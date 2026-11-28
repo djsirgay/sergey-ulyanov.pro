@@ -218,9 +218,9 @@ test('generated homepage provides named, keyboard-focusable rails with correctly
       assert.ok(attr(button,'aria-label'));
     }
   }
-  assert.equal((html.match(/class="case-card feature-case"/g)||[]).length,8);
+  assert.equal((html.match(/data-cover-kind="project"/g)||[]).length,8);
   const registry=JSON.parse(read('scripts/site-content.json'));
-  assert.equal((html.match(/class="recognition-card"/g)||[]).length,registry.recognition.length);
+  assert.equal((html.match(/data-cover-kind="award"/g)||[]).length,registry.home_recognition_priority.length);
   assert.match(html,/href="\/press\/">Speaking &amp; Media<\/a>/);
   assert.match(html,/href="\/evidence\/#awards">Full recognition record/);
   const evidence=read('evidence/index.html');

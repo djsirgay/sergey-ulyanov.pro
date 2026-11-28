@@ -122,3 +122,20 @@
 .press-page .press-source-mark{font-size:14px;line-height:1.35;max-width:calc(100% - 28px);white-space:normal}
 .press-page .press-card>a,.press-page .press-card p>a{font-size:14px;line-height:1.5}
 .press-page .btn.primary:hover,.press-page .btn.primary:focus-visible{color:#0a0c09}
+
+/* Keep the dimensions of each publisher's artwork and each artist's print. */
+.press-editorial-cover{margin:-25px -25px 22px;background:#e5e7dd;color:#18251e;overflow:hidden}
+.press-editorial-cover img{display:block;width:100%;height:clamp(175px,17vw,245px);object-fit:contain;padding:14px}
+.press-editorial-cover figcaption{padding:7px 14px 9px;border-top:1px solid currentColor;font:400 11px/1.4 "Space Mono",monospace}
+.press-cover-square{background:#164767;color:#ebf8ff}
+.press-cover-portrait{background:#d6d1c7}
+.press-cover-wide{background:#332315;color:#f9e2bf}
+.press-cover-print,.press-cover-album{background:#111a18;color:#cbd5c8}
+.press-cover-wide img{padding:0;object-fit:cover}
+.press-page .press-text-entry{height:auto;min-height:0;justify-content:flex-start;border-top:2px solid #91a790}
+.press-text-entry .detail-label{padding-top:4px}
+.press-page .press-pullquote{margin:-25px -25px 22px;padding:26px 24px;background:#d5e3bd;color:#172819}
+.press-page .press-pullquote p{font:700 clamp(25px,2.5vw,39px)/1.08 var(--brand-display);letter-spacing:-.045em;margin:0 0 20px;color:inherit}
+.press-pullquote cite{font:400 11px/1.5 "Space Mono",monospace}
+.press-quote-mark{display:grid;place-content:center;padding-top:.16em;min-height:78px;background:#d5e3bd;color:#19351e;font:80px/.8 Georgia,serif}
+@media(max-width:760px){.press-editorial-cover img{height:clamp(170px,53vw,300px)}.press-page .press-text-entry{padding-block:22px}}

@@ -1,5 +1,13 @@
 {
   "created": "2026-10-23",
+  "home_recognition_priority": [
+    "complex",
+    "collodi",
+    "white-square",
+    "hr",
+    "aws",
+    "authentic-voice"
+  ],
   "home_case_priority": [
     "mcdonalds_mchappy_day",
     "volkswagen_tiguan",
@@ -706,13 +714,17 @@
           }
         },
         {
-          "title": "Refugee storytelling in the U.S.",
-          "text": "I shared what it took to start over in the U.S. through interviews and practical information for newcomers. Human Rights First published my story. In September 2026 I joined the Refugee Storytellers Collective speaker pool for future opportunities; talks are agreed individually.",
+          "title": "Refugee Storytellers Collective",
+          "text": "I joined the Refugee Storytellers Collective in September 2026. My speaker profile connects music, displacement and rebuilding a creative life in Los Angeles. I speak in English, Belarusian and Russian. Human Rights First interviewed me about my experience, and I told my story on the Really From? podcast.",
           "anchor": "migration",
           "links": [
             {
+              "href": "https://www.refugeestorytellerscollective.org/members/sergy-ulyanov",
+              "label": "My Refugee Storytellers Collective profile"
+            },
+            {
               "href": "https://www.humanrightsfirst.org/library/never-lose-yourself-how-music-helped-sergey-reclaim-his-future",
-              "label": "Read the Human Rights First profile"
+              "label": "Read my interview with Human Rights First"
             },
             {
               "href": "https://www.reallyfrompod.com/podcast/episode-21-sergey-ulyanov-belarus-ukraine-asylum",
@@ -725,9 +737,9 @@
           ]
         },
         {
-          "title": "Charity events with BelRosBank",
+          "title": "Charity with Société Générale",
           "anchor": "charity",
-          "text": "Helped organize charity activities in the BelRosBank context, including a concert for children from orphanages. The archive contains a published article about the bank’s charity activities and a group photograph from the concert.",
+          "text": "I helped organize charity activities at BelRosBank, part of Société Générale Group. Bank employees collected school supplies for 57 children from 32 families in Minsk. The magazine clipping shows the children receiving their supplies. A separate archive photograph documents a benefit concert for children from orphanages.",
           "visual": {
             "src": "/assets/work-2026/community-charity-article.webp",
             "caption": "Published article on BelRosBank charity activities, preserved in the project archive.",
@@ -1001,13 +1013,13 @@
       "hero_caption": "Verify You Are Human — poster, detail and exhibition",
       "images": [
         {
-          "src": "/assets/work-2026/recognition-collodi.webp",
-          "full": "/assets/work-2026/recognition-collodi.webp",
+          "src": "/assets/work-2026/recognition/edition/recognition-collodi.webp",
+          "full": "/assets/work-2026/recognition/edition/recognition-collodi.webp",
           "dimensions": [
-            1600,
-            1000
+            1080,
+            1350
           ],
-          "caption": "Creative exhibition portrait of Sergéy Ulyanov beside VERIFY YOU ARE HUMAN, adapted from his announcement.",
+          "caption": "Open-book presentation of VERIFY YOU ARE HUMAN from my exhibition announcement.",
           "framing": "native"
         },
         {
@@ -1017,8 +1029,8 @@
         }
       ],
       "source": {
-        "href": "https://aiap.it/pinocchio-una-metafora-contemporanea/",
-        "label": "Exhibition details from AIAP"
+        "href": "https://www.museomagma.com/evento/pinocchio-una-metafora-contemporanea/",
+        "label": "Exhibition and catalogue at Museo MAGMA"
       },
       "logo": "/assets/sergey-bolt-circle.svg",
       "preview_caption": "Verify You Are Human — poster, detail and exhibition",
@@ -1036,7 +1048,7 @@
       "title": "SCREAM 7 Art Competition",
       "issuer": "Paramount Pictures × Complex",
       "description": "Competition winner. IN PROGRESS was exhibited at Complex LA.",
-      "href": "/case-studies/scream-7-complex/",
+      "href": "/recognition/complex/",
       "image": "/assets/portfolio/award-scream.jpg",
       "alt": "Sergéy Ulyanov and director Kevin Williamson",
       "inset": "/assets/work-2026/recognition-scream-fog.webp",
@@ -1046,6 +1058,10 @@
         {
           "href": "https://www.complex.com/pop-culture/a/complexstaff3/scream-7-complex-la-event",
           "label": "Read the official Complex event recap"
+        },
+        {
+          "href": "/case-studies/scream-7-complex/",
+          "label": "Explore the project"
         }
       ],
       "proof_image": "/assets/work-2026/recognition/scream-exhibition.webp",
@@ -1053,7 +1069,9 @@
       "proof_dimensions": [
         1260,
         1680
-      ]
+      ],
+      "story_heading": "IN PROGRESS",
+      "story": "I created five poster concepts for SCREAM 7. The official competition selected IN PROGRESS, which appeared at Complex LA. The image of Ghostface in the fog is another concept from the same series."
     },
     {
       "id": "collodi",
@@ -1061,18 +1079,22 @@
       "title": "200 per Carlo Collodi",
       "issuer": "Museo MAGMA",
       "description": "VERIFY YOU ARE HUMAN selected for the international exhibition and catalogue.",
-      "href": "/case-studies/carlo-collodi-200/",
-      "image": "/assets/work-2026/recognition-collodi.webp",
-      "alt": "Sergéy Ulyanov beside his Pinocchio poster in his exhibition announcement",
+      "href": "/recognition/collodi/",
+      "image": "/assets/work-2026/recognition/edition/recognition-collodi.webp",
+      "alt": "Open-book presentation of VERIFY YOU ARE HUMAN from the artist’s exhibition announcement",
       "kind": "Exhibition selection",
       "sources": [
         {
-          "href": "https://aiap.it/pinocchio-una-metafora-contemporanea/",
-          "label": "Exhibition details from AIAP"
+          "href": "https://www.museomagma.com/evento/pinocchio-una-metafora-contemporanea/",
+          "label": "Exhibition and catalogue at Museo MAGMA"
         },
         {
           "href": "https://www.museomagma.com/call-for-artists-2026/",
           "label": "Read Museo MAGMA’s exhibition call"
+        },
+        {
+          "href": "/case-studies/carlo-collodi-200/",
+          "label": "Explore the project"
         }
       ],
       "proof_image": "/assets/work-2026/collodi-verify-you-are-human.webp",
@@ -1080,7 +1102,9 @@
       "proof_dimensions": [
         1200,
         1715
-      ]
+      ],
+      "story_heading": "Pinocchio on a smartphone",
+      "story": "A wooden hand holds a phone. Pinocchio’s growing nose reaches toward its human-verification checkbox. I designed the image and type for the bicentenary exhibition. The open-book artwork comes from my post about the selection."
     },
     {
       "id": "aws",
@@ -1088,7 +1112,7 @@
       "title": "AI Summer Camp",
       "issuer": "Cal Poly DxHub × AWS",
       "description": "Selected for a 100-person cohort from nearly 1,300 applicants.",
-      "href": "/case-studies/ai-compliance-platform/",
+      "href": "/recognition/aws/",
       "image": "/assets/portfolio/award-calpoly.jpg",
       "alt": "Cal Poly DxHub and AWS AI Summer Camp cohort",
       "kind": "Cohort selection",
@@ -1096,6 +1120,10 @@
         {
           "href": "/case-studies/ai-compliance-platform/",
           "label": "Read the cohort project case"
+        },
+        {
+          "href": "https://ucm.calpoly.edu/news/cal-polys-digital-transformation-hub-host-two-ai-summer-camps-csu-and-ccc-students",
+          "label": "Cal Poly’s AI Summer Camp announcement"
         }
       ],
       "proof_image": "/assets/work-2026/recognition/calpoly-aws-camp.webp",
@@ -1103,7 +1131,9 @@
       "proof_dimensions": [
         1280,
         616
-      ]
+      ],
+      "story_heading": "From cohort selection to a working prototype",
+      "story": "At the Cal Poly Digital Transformation Hub summer camp, I worked on EHS Mentor. Our prototype turned a compliance training scenario into an interactive workflow using Amazon Bedrock."
     },
     {
       "id": "hr",
@@ -1111,7 +1141,7 @@
       "title": "Silver Screen Partner Prize",
       "issuer": "HR Brand Belarus",
       "description": "Special partner prize in Corporate Video for the Frandesa film team.",
-      "href": "/case-studies/battle-for-the-harvest/",
+      "href": "/recognition/hr/",
       "image": "/assets/portfolio/award-hr.jpg",
       "alt": "Frandesa corporate film recognition",
       "kind": "Team award",
@@ -1120,7 +1150,19 @@
       "proof_dimensions": [
         1200,
         1200
-      ]
+      ],
+      "sources": [
+        {
+          "href": "/case-studies/battle-for-the-harvest/",
+          "label": "Explore the project"
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=WlNI1afayNU",
+          "label": "Watch Frandesa’s film with English subtitles"
+        }
+      ],
+      "story_heading": "A team prize for the film",
+      "story": "The Battle for the Harvest follows the people behind an agricultural season. I worked on the 14-minute Frandesa film. Silver Screen awarded the team its special partner prize in the corporate video category."
     },
     {
       "id": "cci",
@@ -1128,14 +1170,19 @@
       "title": "CCI Quick Grant",
       "issuer": "Center for Cultural Innovation",
       "description": "Professional-development funding supporting A2IM Artist Pro annual membership.",
-      "href": "https://cciarts.org/quick-grant/",
+      "href": "/recognition/cci/",
       "kind": "Grant",
       "sources": [
         {
           "href": "https://cciarts.org/quick-grant/",
           "label": "Read about the CCI Quick Grant program"
         }
-      ]
+      ],
+      "image": "/assets/work-2026/nostalgai_music_releases-hero.webp",
+      "alt": "An independent music release from the artist’s portfolio",
+      "story_heading": "Funding professional development",
+      "story": "The Quick Grant supported a year of A2IM Artist Pro membership. It connected my independent label work with the association’s professional resources. The linked CCI page describes the funding program.",
+      "proof_image": ""
     },
     {
       "id": "authentic-voice",
@@ -1143,7 +1190,7 @@
       "title": "Authentic Voice and Speech",
       "issuer": "Louis Colaianni & Peter Marciano · Routledge",
       "description": "Named in the book’s acknowledgments for inspiration and participation in the authors’ work.",
-      "href": "/evidence/#award-authentic-voice",
+      "href": "/recognition/authentic-voice/",
       "kind": "Book acknowledgment",
       "proof_image": "/assets/work-2026/recognition/authentic-voice-acknowledgments.webp",
       "proof_alt": "Acknowledgments excerpt from Authentic Voice and Speech listing Sergey Ulyanov",
@@ -1165,8 +1212,10 @@
           "label": "Open the acknowledgment case slide"
         }
       ],
-      "image": "/assets/work-2026/recognition/authentic-voice-cover.webp",
-      "alt": "Authentic Voice and Speech: original acknowledgment excerpt with Sergey Ulyanov’s printed name"
+      "image": "/assets/work-2026/recognition/edition/colaianni-spread.webp",
+      "alt": "An open-book composition showing the acknowledgment and Sergéy’s printed name",
+      "story_heading": "A name on the acknowledgments page",
+      "story": "Louis Colaianni and Peter Marciano thanked the people whose inspiration and participation shaped Authentic Voice and Speech. The list includes my name, printed as “Sergey Ulyanov.” The two page excerpts below show the authors’ introduction and the entry."
     },
     {
       "id": "white-square",
@@ -1174,16 +1223,24 @@
       "title": "White Square Award",
       "issuer": "White Square Advertising Festival",
       "description": "Award for the Alfa-Bank corporate calendar.",
-      "href": "/case-studies/societe-generale/",
-      "image": "/assets/portfolio/award-white-square.jpg",
-      "alt": "White Square advertising festival award evidence",
+      "href": "/recognition/white-square/",
+      "image": "/assets/work-2026/recognition/white-square-trophy.webp",
+      "alt": "Close-up of the glass White Square trophy awarded for the Alfa-Bank calendar.",
       "kind": "Team award",
       "proof_image": "/assets/work-2026/recognition/white-square-trophy.webp",
       "proof_alt": "Original photograph of the White Square trophy for the Alfa-Bank corporate calendar",
       "proof_dimensions": [
         1176,
         1200
-      ]
+      ],
+      "sources": [
+        {
+          "href": "/case-studies/societe-generale/",
+          "label": "Explore the project"
+        }
+      ],
+      "story_heading": "A corporate calendar for Alfa-Bank",
+      "story": "The White Square Advertising Festival recognized the team’s work on Alfa-Bank’s corporate calendar in 2014. The glass trophy in the archive carries the festival name, Minsk and the year."
     },
     {
       "id": "bank",
@@ -1191,14 +1248,18 @@
       "title": "Bank Website Awards",
       "issuer": "TIBO and Best Bank Website",
       "description": "Team awards for BelRosBank and successor Alfa-Bank. TIBO 2012 third place, Best Bank Website 2013 first place and TIBO 2014 second place.",
-      "href": "/case-studies/societe-generale/",
-      "image": "/assets/portfolio/award-bank.jpg",
-      "alt": "Bank website and campaign work in the Société Générale case",
+      "href": "/recognition/bank/",
+      "image": "/assets/work-2026/recognition/edition/bank-team.webp",
+      "alt": "BelRosBank website team recognition, shown in a portfolio portrait",
       "kind": "Team awards",
       "sources": [
         {
           "href": "/case-studies/societe-generale/",
           "label": "Read the banking case and award history"
+        },
+        {
+          "href": "https://ruward.ru/cases/1013/",
+          "label": "Developer’s account of the banking website project"
         }
       ],
       "proof_image": "/assets/work-2026/recognition/belrosbank-diploma-presentation.webp",
@@ -1206,7 +1267,9 @@
       "proof_dimensions": [
         900,
         900
-      ]
+      ],
+      "story_heading": "Three placements across two bank identities",
+      "story": "I handled bank-side research and helped select the developer. The BelRosBank website took third at TIBO in 2012. Its successor, Alfa-Bank, won Best Bank Website in 2013 and placed second at TIBO in 2014."
     },
     {
       "id": "tuzin",
@@ -1214,14 +1277,23 @@
       "title": "Heroes of the Year",
       "issuer": "TuzinFM",
       "description": "Discovery shortlist for original Belarusian-language music, under the artist name RAY.",
-      "href": "https://www.svaboda.org/a/patencyjnyja-hieroi-hodu/28134934.html",
+      "href": "/recognition/tuzin/",
       "kind": "Music shortlist",
       "sources": [
         {
           "href": "https://www.svaboda.org/a/patencyjnyja-hieroi-hodu/28134934.html",
           "label": "Read Radio Svaboda’s 2016 report on the TuzinFM shortlist"
+        },
+        {
+          "href": "https://budzma.org/event/uruchennye-premii-hyeroi-hodu-za-2016-hod",
+          "label": "View the awards event listing"
         }
-      ]
+      ],
+      "image": "/assets/press/ray-ocean-grey.jpg",
+      "alt": "Music project artwork from the RAY archive",
+      "story_heading": "Original music in Belarusian",
+      "story": "Under the stage name RAY, I wrote and performed music in Belarusian. TuzinFM included RAY in its Discovery shortlist for Heroes of the Year in 2016. The contemporary coverage lists the nominees.",
+      "proof_image": ""
     },
     {
       "id": "innovation",
@@ -1229,8 +1301,19 @@
       "title": "Innovation Ideas Contest",
       "issuer": "BelRosBank / Société Générale",
       "description": "Winner for a strategic banking product and digital concept.",
-      "href": "/case-studies/societe-generale/",
-      "kind": "Contest winner"
+      "href": "/recognition/innovation/",
+      "kind": "Contest winner",
+      "sources": [
+        {
+          "href": "/case-studies/societe-generale/",
+          "label": "Explore the project"
+        }
+      ],
+      "image": "/assets/work-2026/recognition/edition/innovation.webp",
+      "alt": "Portfolio portrait with a framed Innovation Ideas Contest title card",
+      "story_heading": "An idea for a banking product",
+      "story": "While working at BelRosBank, part of Société Générale Group, I developed a strategic banking product and digital concept. It won the bank’s internal Innovation Ideas Contest in 2012. The framed title in the portfolio portrait identifies the project.",
+      "proof_image": ""
     },
     {
       "id": "motor",
@@ -1246,8 +1329,11 @@
         1200,
         901
       ],
-      "image": "/assets/work-2026/recognition/motoshow-diploma.webp",
-      "alt": "Framed diploma for Best Advertising Game at the International Motor Show"
+      "image": "/assets/work-2026/recognition/edition/motoshow-en.webp",
+      "alt": "English presentation of the Motor Show diploma for Best Advertising Game",
+      "href": "/recognition/motor/",
+      "story_heading": "An advertising game for the exhibition",
+      "story": "The 2011 Minsk International Motor Show recognized BelRosBank for the best advertising game at the exhibition. The diploma names the bank as the recipient. The English display reproduces the award category."
     },
     {
       "id": "ministry",
@@ -1255,143 +1341,23 @@
       "title": "Professional creative-worker status",
       "issuer": "Belarus Ministry of Culture",
       "description": "An expert commission confirmed professional creative-worker status in December 2016.",
-      "kind": "Professional recognition"
-    },
-    {
-      "id": "frandesa-employees",
-      "title": "Employee Recognition",
-      "issuer": "Frandesa",
-      "year": "2019",
-      "description": "Recognized at the company’s employee awards.",
-      "kind": "Recognition",
-      "image": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
-      "alt": "Employee Recognition",
-      "proof_image": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
-      "proof_alt": "Employee Recognition",
+      "kind": "Professional recognition",
+      "href": "/recognition/ministry/",
+      "image": "/assets/work-2026/recognition/edition/ministry-en.webp",
+      "alt": "English exhibit label for Professional creative-worker status",
+      "proof_image": "/assets/work-2026/recognition/edition/ministry-letter-excerpt.webp",
+      "proof_alt": "Public excerpt of the Ministry of Culture letter communicating the commission’s decision",
       "proof_dimensions": [
-        1200,
-        800
+        1080,
+        525
       ],
       "document": true,
+      "story_heading": "Recognition for creative work",
+      "story": "On December 22, 2016, an expert commission confirmed my professional status as a creative worker in Belarus. The Ministry of Culture sent written confirmation of the decision.",
       "sources": [
         {
-          "href": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
-          "label": "View the archival record"
-        }
-      ]
-    },
-    {
-      "id": "regional-festival",
-      "title": "Paints of the Moscow Region",
-      "issuer": "Festival organizers",
-      "year": "2015",
-      "description": "Acknowledged for helping prepare and stage the festival.",
-      "kind": "Acknowledgment",
-      "image": "/assets/work-2026/case-art/regional-festival.webp",
-      "alt": "Paints of the Moscow Region",
-      "proof_image": "/assets/work-2026/case-art/regional-festival.webp",
-      "proof_alt": "Paints of the Moscow Region",
-      "proof_dimensions": [
-        1087,
-        1450
-      ],
-      "document": true,
-      "sources": [
-        {
-          "href": "/assets/work-2026/case-art/regional-festival.webp",
-          "label": "View the archival record"
-        }
-      ]
-    },
-    {
-      "id": "salihorsk",
-      "title": "Community concert acknowledgment",
-      "issuer": "Brotherhood of Saints Peter and Fevronia, Salihorsk",
-      "year": "2015",
-      "description": "Letter of appreciation from the local organizers.",
-      "kind": "Acknowledgment",
-      "image": "/assets/work-2026/case-art/salihorsk.webp",
-      "alt": "Community concert acknowledgment",
-      "proof_image": "/assets/work-2026/case-art/salihorsk.webp",
-      "proof_alt": "Community concert acknowledgment",
-      "proof_dimensions": [
-        720,
-        960
-      ],
-      "document": true,
-      "sources": [
-        {
-          "href": "/assets/work-2026/case-art/salihorsk.webp",
-          "label": "View the archival record"
-        }
-      ]
-    },
-    {
-      "id": "student-of-the-year",
-      "title": "Student of the Year",
-      "issuer": "Moscow regional stage",
-      "year": "2016",
-      "description": "Acknowledged for helping organize the regional stage of the student awards.",
-      "kind": "Acknowledgment",
-      "image": "/assets/work-2026/case-art/student-of-the-year.webp",
-      "alt": "Student of the Year",
-      "proof_image": "/assets/work-2026/case-art/student-of-the-year.webp",
-      "proof_alt": "Student of the Year",
-      "proof_dimensions": [
-        1087,
-        1450
-      ],
-      "document": true,
-      "sources": [
-        {
-          "href": "/assets/work-2026/case-art/student-of-the-year.webp",
-          "label": "View the archival record"
-        }
-      ]
-    },
-    {
-      "id": "cultural-weekend",
-      "title": "Cultural Weekend",
-      "issuer": "Moscow Jam festival",
-      "year": "2016",
-      "description": "Acknowledged for participating in the festival concert program.",
-      "kind": "Acknowledgment",
-      "image": "/assets/work-2026/case-art/cultural-weekend.webp",
-      "alt": "Cultural Weekend",
-      "proof_image": "/assets/work-2026/case-art/cultural-weekend.webp",
-      "proof_alt": "Cultural Weekend",
-      "proof_dimensions": [
-        1087,
-        1450
-      ],
-      "document": true,
-      "sources": [
-        {
-          "href": "/assets/work-2026/case-art/cultural-weekend.webp",
-          "label": "View the archival record"
-        }
-      ]
-    },
-    {
-      "id": "bank-technology",
-      "title": "Bank website technology ranking",
-      "issuer": "Alfa-Bank website team",
-      "year": "2015",
-      "description": "The Alfa-Bank website topped the technology ranking for Belarusian bank websites. Team project credit.",
-      "kind": "Team project ranking",
-      "image": "/assets/work-2026/case-art/bank-technology.webp",
-      "alt": "Bank website technology ranking",
-      "proof_image": "/assets/work-2026/case-art/bank-technology.webp",
-      "proof_alt": "Bank website technology ranking",
-      "proof_dimensions": [
-        700,
-        500
-      ],
-      "document": true,
-      "sources": [
-        {
-          "href": "/assets/work-2026/case-art/bank-technology.webp",
-          "label": "View the archival record"
+          "href": "/assets/work-2026/recognition/edition/ministry-letter-excerpt.webp",
+          "label": "Read the commission decision excerpt"
         }
       ]
     }

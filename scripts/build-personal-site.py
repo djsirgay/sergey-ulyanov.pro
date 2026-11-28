@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, html, re
 from portfolio_links import mark_outbound
+from award_pages import award_index_card, write_award_page
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'scripts/site-content.json').read_text())
 CASES={c['id']:c for c in DATA['case_plans']}
@@ -13,7 +14,7 @@ PORT='/downloads/Sergey_Ulyanov_Portfolio.pdf'
 CV='/downloads/Sergey_Ulyanov_Resume.pdf'
 HEADLINE='Creative Lead & Creative Technologist'
 def head(title,description,route='/',image='/assets/work-2026/sergey-green-portrait.webp'):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080A08"><meta name="color-scheme" content="dark"><meta name="description" content="{e(description)}"><meta name="author" content="Sergéy Ulyanov"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="koKB_BiwCWkfpYI-QJKp0bZKgwkoBjAumQz3xi5W_uU"><link rel="canonical" href="https://sergey-ulyanov.pro{route}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{e(title)} — Sergéy Ulyanov</title><meta property="og:type" content="website"><meta property="og:url" content="https://sergey-ulyanov.pro{route}"><meta property="og:title" content="{e(title)} — Sergéy Ulyanov"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="https://sergey-ulyanov.pro{image}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)} — Sergéy Ulyanov"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="https://sergey-ulyanov.pro{image}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles-personal.css?v=20261128-artwork"><link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261128"><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':'https://sergey-ulyanov.pro'+route,'dateModified':'2026-11-17','author':{'@type':'Person','name':'Sergéy Ulyanov','url':'https://sergey-ulyanov.pro/','jobTitle':HEADLINE,'sameAs':['https://www.linkedin.com/in/charaunic/']}},ensure_ascii=False)}</script></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080A08"><meta name="color-scheme" content="dark"><meta name="description" content="{e(description)}"><meta name="author" content="Sergéy Ulyanov"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="koKB_BiwCWkfpYI-QJKp0bZKgwkoBjAumQz3xi5W_uU"><link rel="canonical" href="https://sergey-ulyanov.pro{route}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{e(title)} — Sergéy Ulyanov</title><meta property="og:type" content="website"><meta property="og:url" content="https://sergey-ulyanov.pro{route}"><meta property="og:title" content="{e(title)} — Sergéy Ulyanov"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="https://sergey-ulyanov.pro{image}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)} — Sergéy Ulyanov"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="https://sergey-ulyanov.pro{image}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles-personal.css?v=20261128-covers"><link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261128"><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':'https://sergey-ulyanov.pro'+route,'dateModified':'2026-11-17','author':{'@type':'Person','name':'Sergéy Ulyanov','url':'https://sergey-ulyanov.pro/','jobTitle':HEADLINE,'sameAs':['https://www.linkedin.com/in/charaunic/']}},ensure_ascii=False)}</script></head><body><a class="skip-link" href="#main">Skip to content</a>'''
 def nav(route='/'):
     items=[('/work/','Work'),('/case-studies/community-advocacy/','Community'),('/research/','Research'),('/press/','Speaking & Media'),('/hire/','About')]
     current=route if route=='/case-studies/community-advocacy/' else ('/work/' if route.startswith('/case-studies/') else route)
@@ -31,6 +32,28 @@ OUT.update({
     'collodi_poster':'International exhibition and catalogue selection',
     'mcdonalds_campaigns':'Localized campaigns · packaging · restaurants',
 })
+def cover_image(src, caption):
+    return f'<img class="community-image" src="{e(src)}" alt="{e(caption)}" loading="lazy" decoding="async">'
+
+def cover_card(kind, key, url, title, description, visual, context, action, logo=None):
+    mark = (f'<img class="community-mark" src="{e(logo)}" alt="{e(context)}" width="140" height="42">'
+            if logo else f'<span class="community-wordmark">{e(context)}</span>')
+    return (f'<a class="community-item community-{e(key)}" data-cover-kind="{e(kind)}" href="{e(url)}">'
+            f'{visual}<div class="community-context">{mark}</div>'
+            f'<div class="community-copy"><h3>{e(title)}</h3><p>{e(description)}</p>'
+            f'<span class="community-cta">{e(action)} ↗</span></div></a>')
+
+def article_mosaic():
+    return ('<div class="article-mosaic" aria-hidden="true">'
+            '<div class="excerpt excerpt-a"><small>Human Rights First</small><strong>Never Lose Yourself</strong><em>How Music Helped Sergey Reclaim His Future</em></div>'
+            '<div class="excerpt excerpt-b"><small>Where Are You Really From?</small><strong>Eleven Attempts</strong><em>Episode 21</em></div>'
+            '<div class="excerpt excerpt-c"><img src="/assets/press/coming-out-stories.webp" alt="" loading="lazy"></div></div>')
+
+def project_cover(cid):
+    c = CASES[cid]
+    image = cover_image(c['preview'], c.get('preview_caption', c['hero_caption']))
+    return cover_card('project', cid, c['route'], SHORT[cid], c['card_summary'], image, c['brand'], 'Explore the case', c['logo'])
+
 def card(cid,feature=False):
     c=CASES[cid]
     return f'''<article class="case-card{' feature-case' if feature else ''}"><a href="{c['route']}"><div class="card-art"><img src="{c['preview']}" width="800" height="570" alt="{e(c.get('preview_caption',c['hero_caption']))}" loading="lazy" decoding="async"></div><div class="card-brand"><img src="{c['logo']}" class="brand-logo" alt="" width="110" height="34"><span class="card-context">{e(c['brand'])}</span></div><h3>{e(SHORT[cid])}</h3><p>{e(c['card_summary'])}</p><span class="card-outcome">{e(OUT[cid])}</span><span class="open-case">Explore the case ↗</span></a></article>'''
@@ -47,7 +70,7 @@ def rail_heading(kicker,title,name,label,detail=''):
 def research_block():return '''<section class="section" id="research"><div class="wrap"><div class="research-box"><div class="research-copy"><div class="eyebrow">Independent research / In development</div><h2>Who gets to teach AI what a culture means?</h2><p>Unmute Belarus is an independent project about how AI uses sources on Belarusian culture and language. Joy of Phonetics is a pronunciation practice prototype.</p><p>In a GUCHNA diagnostic, 13 of 28 test requests reached the ranking stage. The technical report explains what the earlier failures revealed about the system.</p><div class="case-links"><a class="text-link" href="/research/">Explore the research ↗</a><a class="text-link" href="/downloads/GUCHNA-Technical-Report-v1.0.pdf">Read the GUCHNA report (PDF) ↗</a></div></div><div class="research-map" aria-label="Research process: sources, interpretation, review"><div><small>01 / SOURCES</small><strong>Archives, language, lived culture</strong></div><div><small>02 / INTERPRETATION</small><strong>Make the reasoning visible</strong></div><div><small>03 / REVIEW</small><strong>Trace, question, test</strong></div></div></div></div></section>'''
 def case_mark(c):
     if c['id']=='community_campaigns':
-        return '<div class="community-context-marks" aria-label="Separate health, immigrant storytelling and youth contexts"><img class="brand-logo mark-global" src="/assets/work-2026/global-fund.svg" width="150" height="45" alt="The Global Fund"><img class="brand-logo mark-hrf" src="/assets/work-2026/human-rights-first.svg" width="96" height="50" alt="Human Rights First"><img class="brand-logo mark-unicef" src="'+c['logo']+'" width="150" height="45" alt="UNICEF"></div>'
+        return '<div class="community-context-marks" aria-label="Separate health, immigrant storytelling and youth contexts"><img class="brand-logo mark-global" src="/assets/work-2026/global-fund.svg" width="150" height="45" alt="The Global Fund"><span class="community-wordmark">Refugee Storytellers Collective</span><img class="brand-logo mark-unicef" src="'+c['logo']+'" width="150" height="45" alt="UNICEF"></div>'
     return '<img class="case-brand-logo brand-logo" src="'+c['logo']+'" alt="'+e(c['brand'])+'" width="150" height="60">'
 def downloads():return f'''<div class="downloads"><a class="download-card" href="{PORT}"><span><strong>Selected portfolio</strong><small>SELECTED WORK · PDF</small></span><b>↓</b></a><a class="download-card" href="{CV}"><span><strong>Résumé</strong><small>CREATIVE LEADERSHIP · PRODUCTION · APPLIED AI</small></span><b>↓</b></a></div>'''
 # Main homepage source remains readable in canonical ordered fragments.
@@ -57,43 +80,40 @@ frag=ROOT/'site-fragments'
 (frag/'01b-routes.html').write_text('')
 brandids=['mcdonalds_mchappy_day','volkswagen_tiguan','fanta_winter','scream7_complex','sony_entertainment','calpoly_aws_ehs','basf_frandesa','community_campaigns']
 (frag/'02-metrics-brands.html').write_text('<section class="brand-section"><div class="wrap"><div class="brand-grid" aria-label="Selected project contexts">'+''.join(f'<a href="{CASES[k]["route"]}"><img class="brand-logo" src="{CASES[k]["logo"]}" alt="{e(CASES[k]["brand"])}" width="140" height="55"></a>' for k in brandids)+'</div><p class="brand-note">Selected agency, employer, partner and independent-project contexts. See each case for my role.</p></div></section>')
-(frag/'03-work.html').write_text('<section class="section" id="work"><div class="wrap">'+rail_heading('Selected work','A clear idea. A real thing made.','work','projects')+rail_start('work','Selected projects','project-rail')+''.join(card(k,True) for k in DATA['home_case_priority'])+'</div>'+rail_footer('work',len(DATA['home_case_priority']),'/work/','View every case')+'</div></section>')
+(frag/'03-work.html').write_text('<section class="section" id="work"><div class="wrap">'+rail_heading('Selected work','A clear idea. A real thing made.','work','projects')+rail_start('work','Selected projects','community-rail')+''.join(project_cover(k) for k in DATA['home_case_priority'])+'</div>'+rail_footer('work',len(DATA['home_case_priority']),'/work/','View every case')+'</div></section>')
 (frag/'04-capabilities-manifesto.html').write_text('''<section class="section" id="approach"><div class="wrap">'''+rail_heading('How I work','From the first question to the final file.','approach','work stages')+'''<div class="capability-grid card-rail mobile-rail" id="rail-approach" data-rail="approach" role="region" aria-label="Work stages" tabindex="0"><article><span>01 / DEFINE</span><h3>Find the idea.</h3><p>Audience insight, creative strategy, concepts, messaging and scripts grounded in the task.</p></article><article><span>02 / MAKE</span><h3>Get hands-on.</h3><p>Shoots, talent direction, editing, motion and digital layouts. Creative judgment through production.</p></article><article><span>03 / CONNECT</span><h3>Build the system.</h3><p>Campaign toolkits, product storytelling, reusable templates and AI-assisted workflow prototypes.</p></article><article><span>04 / DELIVER</span><h3>Keep it moving.</h3><p>Partner coordination, reviews and approvals, channel adaptations and a useful next iteration.</p></article></div>'''+rail_footer('approach',4)+'''</div></section>''')
 # Community before research, then recognition. File names retain deterministic sorting.
 community=CASES['community_campaigns']
 community_cards=[
-    ('health','Community health','Booklets, posters, websites and outreach for Vstrecha, a Global Fund partner in Belarus.','/case-studies/health-outreach/',{'src':'/assets/work-2026/vstrecha-report-cover.webp','caption':'Vstrecha community health report'},'/assets/work-2026/global-fund.svg','The Global Fund','See the outreach work'),
-    ('migration','Immigrant stories','A Human Rights First profile, podcast interviews and the Refugee Storytellers Collective.','/case-studies/refugee-storytelling/',{'src':'/assets/press/human-rights-first-2026.webp','caption':'Photograph from the Human Rights First story'},'/assets/work-2026/human-rights-first.svg','Human Rights First','Read and listen'),
-    ('youth','Youth & mentoring','Media, mentoring and volunteer work in BELAU and UNICEF contexts.','/case-studies/youth-media/',{'src':'/assets/work-2026/community-youth-archive.webp','caption':'Sergéy’s youth program archive'},community['logo'],'UNICEF','See the youth work'),
-    ('speaking','Public speaking & interviews','Conversations about migration, civic life and rebuilding a creative career.','/press/#interviews',{'src':'/assets/press/unfiltered-stories.jpg','caption':'Unfiltered Stories interview'},None,'Speaking & Media','Watch and listen'),
-    ('charity','Charity concerts','Event communications and archival concert coverage from BelRosBank.','/case-studies/charity-concerts/',{'src':'/assets/work-2026/community-charity-concert.webp','caption':'Archival concert photograph'},None,'BelRosBank','See the concert'),
-    ('culture','Language & culture','Unmute Belarus: an independent project exploring archives, language and AI.','https://research.sergey-ulyanov.pro/system/?lang=en',{'src':'/assets/portfolio/belarus-zubr-emblem.webp','caption':'Zubr illustration for Unmute Belarus'},None,'Unmute Belarus','Explore the research')
+    ('health','Community health','Booklets, posters, websites and outreach for Vstrecha, a Global Fund partner in Belarus.','/case-studies/health-outreach/',{'src':'/assets/work-2026/community-0.webp','caption':'Community health outreach cover'},'/assets/work-2026/global-fund.svg','The Global Fund','See the outreach work'),
+    ('migration','Refugee Storytellers Collective','My speaker profile and interviews on music, migration and rebuilding a creative practice.','/case-studies/refugee-storytelling/',{'src':'/assets/work-2026/community-1.webp','caption':'A traveler with a suitcase on an open road'},None,'Refugee Storytellers Collective','Meet the storyteller'),
+    ('youth','Youth & mentoring','Media, mentoring and volunteer work in BELAU and UNICEF contexts.','/case-studies/youth-media/',{'src':'/assets/work-2026/community-2.webp','caption':'Youth and mentoring program cover'},community['logo'],'UNICEF','See the youth work'),
+    ('culture','Language & culture','Unmute Belarus: an independent project exploring archives, language and AI.','https://research.sergey-ulyanov.pro/system/?lang=en',{'src':'/assets/portfolio/belarus-zubr-emblem.webp','caption':'Zubr illustration for Unmute Belarus'},None,'Unmute Belarus','Explore the research'),
+    ('speaking','Public speaking & interviews','Conversations about migration, civic life and rebuilding a creative career.','/press/#interviews',{'src':'/assets/press/coming-out-stories.webp','caption':'Coming Out Stories show cover'},None,'Speaking & Media','Watch and listen'),
+    ('charity','Charity','School supplies for 57 children in Minsk and a benefit concert.','/case-studies/charity-concerts/',{'src':'/assets/work-2026/charity-school-supplies.webp','caption':'Children holding blue school-supply bags in Minsk'},'/assets/work-2026/societe_generale-logo.svg','Société Générale','See the project')
 ]
 def community_section():
     section='<section class="community-band" id="community"><div class="wrap">'+rail_heading('Community and advocacy','Creativity with purpose.','community','community projects','Stories, tools and practical work that help people stay informed, connected and heard.')+rail_start('community','Community projects','community-rail')
     for key,title,description,url,visual,logo,context,cta in community_cards:
-        mark=f'<img class="community-mark" src="{logo}" alt="{e(context)}" width="140" height="42">' if logo else f'<span class="community-wordmark">{e(context)}</span>'
-        section+=f'<a href="{url}" class="community-item community-{key}"><img class="community-image" src="{visual["src"]}" alt="{e(visual["caption"])}" width="600" height="800" loading="lazy" decoding="async"><div class="community-context">{mark}</div><div class="community-copy"><h3>{e(title)}</h3><p>{e(description)}</p><span class="community-cta">{e(cta)} ↗</span></div></a>'
+        art = article_mosaic() if key == 'speaking' else cover_image(visual['src'],visual['caption'])
+        section += cover_card('community', key, url, title, description, art, context, cta, logo)
     return section+'</div>'+rail_footer('community',len(community_cards),'/case-studies/community-advocacy/','Read about the community work')+'</div></section>'
 comm=community_section()
 (frag/'05-recognition.html').write_text(comm)
 (frag/'05b-public-work.html').write_text(research_block())
 recognitions=DATA['recognition']
+recognition_by_id = {record['id']: record for record in recognitions}
+featured_recognition = [recognition_by_id[key] for key in DATA['home_recognition_priority']]
 def recognition_card(record):
-    tag='a'
-    href=f' href="{e(record.get("href", "/evidence/#award-"+record["id"]))}"'
     image=record.get('image')
+    visual = cover_image(image, record['alt']) if image else f'<span class="award-date-art" aria-hidden="true">{e(record["year"])}</span>'
     if record.get('inset'):
-        visual=f'<div class="recognition-art recognition-art-scream"><img src="{record["image"]}" alt="{e(record["alt"])}" loading="lazy" width="1024" height="1280"><img src="{record["inset"]}" alt="{e(record["inset_alt"])}" loading="lazy" width="1024" height="576"></div>'
-    elif image:
-        visual=f'<div class="recognition-art"><img src="{image}" alt="{e(record["alt"])}" loading="lazy" width="1200" height="750"></div>'
-    else:
-        visual=f'<div class="recognition-art recognition-type" aria-hidden="true"><span>{e(record["year"])}</span></div>'
-    credit=e(record['issuer']+' · '+record['year'])
-    return f'<{tag} class="recognition-card"{href}>{visual}<div class="recognition-copy"><span class="detail-label">{credit}</span><h3>{e(record["title"])}</h3><p>{e(record["description"])}</p></div></{tag}>'
-recognition='<section class="section" id="recognition"><div class="wrap">'+rail_heading('Recognition','Awards, exhibitions and selections.','recognition','recognition')+rail_start('recognition','Awards and recognition','recognition-rail')
-recognition+=''.join(recognition_card(record) for record in recognitions)
-recognition+='</div>'+rail_footer('recognition',len(recognitions),'/evidence/#awards','Full recognition record')+'</div></section>'
+        visual += f'<img class="poster-inset" src="{e(record["inset"])}" alt="{e(record["inset_alt"])}" loading="lazy">'
+    return cover_card('award', record['id'],record.get('href','/evidence/#award-'+record['id']),
+                      record['title'], record['description'], visual, record['issuer']+' · '+record['year'], 'View recognition')
+recognition='<section class="section" id="recognition"><div class="wrap">'+rail_heading('Recognition','Selected recognition.','recognition','recognition')+rail_start('recognition','Awards and recognition','community-rail')
+recognition+=''.join(recognition_card(record) for record in featured_recognition)
+recognition+='</div>'+rail_footer('recognition',len(featured_recognition),'/evidence/#awards','Full recognition record')+'</div></section>'
 # Preserve the existing working inquiry form; no new contact service or data collection.
 old=(frag/'06-contact-tail.html').read_text();form=re.search(r'<details class="inquiry-disclosure">.*?</details>',old,re.S)
 contact=f'''<section class="contact-section" id="contact"><div class="wrap"><div class="contact-grid"><div><div class="eyebrow">Let’s connect</div><h2>Have a role or project<br>in mind?</h2><p>Tell me what you’re hiring for or what you’d like to make.</p><div class="contact-actions"><a class="btn primary" href="mailto:ulyanoow@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/charaunic/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>{downloads()}</div>{form.group(0) if form else ''}</div></section>'''
@@ -127,7 +147,7 @@ for cid,c in CASES.items():
     body=f"""<main id="main"><nav class="wrap case-trail" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/work/#{anchor}">{e(group)}</a><span aria-hidden="true">/</span><span aria-current="page">{e(SHORT[cid])}</span></nav><section class="case-hero"><div class="wrap"><div class="case-heading">{case_mark(c)}<div class="eyebrow">{e(c['brand'])}</div><h1>{e(SHORT[cid])}</h1><p class="deck">{e(c['card_summary'])}</p></div><div class="case-meta"><div><div class="detail-label">The task</div><p>{e(clean(c['task']))}</p></div><div><div class="detail-label">My role</div><p>{e(clean(c['role']))}</p></div></div></div></section>"""
     body+=f'<div class="wrap"><figure class="case-feature">{hero_img}<figcaption>{e(c["hero_caption"])}</figcaption></figure></div>'
     if cid=='community_campaigns':
-        body+='<nav class="wrap library-tabs case-jumps" aria-label="Community topics"><a href="#health">Health outreach</a><a href="#youth">Youth media</a><a href="#migration">Refugee storytelling</a><a href="#charity">Charity events</a></nav>'
+        body+='<nav class="wrap library-tabs case-jumps" aria-label="Community topics"><a href="#health">Health outreach</a><a href="#youth">Youth media</a><a href="#migration">Refugee storytelling</a><a href="#charity">Charity</a></nav>'
     if c['images']:
         body+='<section class="section case-gallery"><div class="wrap">'+section_head('Project gallery','Watch the edits' if cid=='video_editing' else ('Explore the sites' if cid=='web_design' else 'Selected work'))+f'<div class="gallery-grid{" portraits" if cid=="scream7_complex" else ""}{" interface-gallery" if cid=="calpoly_aws_ehs" else ""}">'
         for g in c['images']:
@@ -200,6 +220,12 @@ for key,title,_,route,*_ in community_cards:
         node=ET.SubElement(tree.getroot(),'{'+ns['s']+'}url')
         ET.SubElement(node,'{'+ns['s']+'}loc').text='https://sergey-ulyanov.pro'+route
         ET.SubElement(node,'{'+ns['s']+'}lastmod').text='2026-11-28'
+for record in recognitions:
+    url = 'https://sergey-ulyanov.pro' + record['href']
+    if url not in known:
+        node = ET.SubElement(tree.getroot(), '{'+ns['s']+'}url')
+        ET.SubElement(node, '{'+ns['s']+'}loc').text = url
+        ET.SubElement(node, '{'+ns['s']+'}lastmod').text = '2026-11-28'
 for node in tree.getroot().findall('s:url',ns):
     url=node.find('s:loc',ns).text
     date=node.find('s:lastmod',ns)
@@ -210,17 +236,8 @@ print(f'Built homepage fragments, work library, hire page and {len(CASES)} detai
 body='<main id="main"><section class="library-hero"><div class="wrap"><div class="eyebrow">Project records</div><h1>Recognition &amp; credits</h1><p>A record of awards, selections, funding and project credits.</p><nav class="library-tabs" aria-label="Record categories"><a href="#awards">Recognition</a><a href="#credits">Project credits</a><a href="#affiliations">Affiliations</a></nav></div></section>'
 body+='<section class="section" id="awards"><div class="wrap">'+section_head('Recognition','Awards, exhibitions and selections')+'<div class="compact-experience recognition-records">'
 for record in recognitions:
-    items=record.get('sources') or ([{'href':record['href'],'label':'Read the related case'}] if record.get('href') else [])
-    proof_image=record.get('proof_image',record.get('image'))
-    proof_alt=record.get('proof_alt',record.get('alt',''))
-    proof_class=" proof-document" if record.get('document') else ""
-    proof_width,proof_height=record.get('proof_dimensions',(960,600))
-    proof=f'<a class="record-proof-link" href="{e(proof_image)}" target="_blank" rel="noopener" aria-label="View full image: {e(proof_alt)}"><img class="record-proof{proof_class}" src="{e(proof_image)}" alt="{e(proof_alt)}" width="{proof_width}" height="{proof_height}" loading="lazy" decoding="async"><span>View full image ↗</span></a>' if proof_image else ''
-    if record['id']=='collodi':
-        proof+='<p class="source-caption">Selected poster artwork: VERIFY YOU ARE HUMAN.</p>'
-    if record['id']=='complex':
-        proof+='<p class="source-caption">Sergéy with the selected poster, IN PROGRESS, at Complex LA.</p>'
-    body+=f'<article class="record-card" id="award-{record["id"]}">{proof}<span class="detail-label">{e(record["kind"]+" · "+record["year"])}</span><h3>{e(record["title"])}</h3><p><strong>{e(record["issuer"])}</strong></p><p>{e(record["description"])}</p>{links(items)}</article>'
+    write_award_page(ROOT, record, head, nav, footer, links)
+    body += award_index_card(record)
 body+='</div></div></section><section class="section" id="credits"><div class="wrap">'+section_head('Project credits','Roles and attribution')+'<div class="compact-experience">'
 for cid,c in CASES.items():
     body+=f'<article><div class="detail-label">{e(c["brand"])}</div><h3>{e(SHORT[cid])}</h3><p>{e(clean(c["scope_note"]))}</p><p style="margin-top:18px"><a class="text-link" href="{c["route"]}">Open the full case ↗</a></p></article>'
