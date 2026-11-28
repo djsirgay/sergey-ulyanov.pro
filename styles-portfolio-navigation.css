@@ -1,0 +1,35 @@
+/* Shared navigation for the professional portfolio and the speaking archive. */
+.personal-nav, .press-page .personal-nav {
+  position: sticky; top: 0; z-index: 50; background: #080a08f5;
+  border-bottom: 1px solid #2c382c; font-family: Manrope, sans-serif;
+}
+.personal-nav .nav-inner, .press-page .personal-nav .nav-inner {
+  margin-inline: auto; width: min(92%, 1400px); height: auto; min-height: 76px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 24px; padding-block: 10px;
+}
+.personal-nav .wordmark, .press-page .personal-nav .wordmark {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+  font-weight: 800; color: #f5f7f4; letter-spacing: .08em; text-decoration: none;
+}
+.personal-nav .wordmark img { width: 30px; height: 34px }
+.personal-nav .nav-links, .press-page .personal-nav .nav-links {
+  width: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px;
+}
+.personal-nav .nav-links > a, .press-page .personal-nav .nav-links > a {
+  display: inline-flex; align-items: center; min-height: 40px; color: #f5f7f4;
+  font: 650 13px/1.2 Manrope,sans-serif; letter-spacing: 0; text-transform: none; text-decoration: none;
+}
+.personal-nav .nav-links > a:is(:hover,:focus-visible,[aria-current=page]) { color: #b8ff35 }
+.personal-nav .nav-cta { border: 1px solid #3d4f3d; border-radius: 99px; padding: 6px 12px }
+.personal-nav ~ main :is(section,article)[id] { scroll-margin-top: 96px }
+@media (max-width: 760px) {
+  .personal-nav .nav-inner, .press-page .personal-nav .nav-inner { min-height: 0; gap: 2px; padding: 5px 0; }
+  .personal-nav .nav-links, .press-page .personal-nav .nav-links { width: 100%; gap: 0 4px; justify-content: space-between; }
+  .personal-nav .nav-links > a, .press-page .personal-nav .nav-links > a { min-height: 44px; font-size: 11px; white-space: nowrap; padding-inline: 2px; }
+  .personal-nav .nav-cta, .press-page .personal-nav .nav-cta { border: 0; }
+  .press-page .speaking-jumps { position: static; }
+}
+@media (max-width: 370px) {
+  .personal-nav .nav-inner, .press-page .personal-nav .nav-inner { width: 96%; }
+}

@@ -106,3 +106,26 @@ html{scroll-padding-top:100px}
  .hero-text h1{line-height:.95}
  .hero-text h1 span{-webkit-text-stroke:1px rgba(245,247,244,.8)}
 }
+
+/* Project and recognition rails share the community cards’ tall silhouette. */
+:is(.project-rail,.recognition-rail,.mobile-library-rail,.community-rail) > :is(.case-card,.recognition-card,.community-item) {
+  min-height: 460px; border-radius: 22px; border: 1px solid var(--line);
+}
+.case-grid.mobile-library-rail {
+  display: grid; grid-auto-flow: column; grid-template-columns: none;
+  grid-auto-columns: clamp(280px, 29%, 380px); overflow-x: auto; overflow-y: hidden;
+  gap: 20px; padding: 3px 2px 14px; scroll-snap-type: x mandatory;
+}
+.mobile-library-rail > .case-card { scroll-snap-align: start; overflow: hidden; background: var(--panel) }
+.mobile-library-rail .case-card > a { height: 100%; display: flex; flex-direction: column; padding: 0 18px 20px; }
+.mobile-library-rail .card-art { margin-inline: -18px; border: 0; border-radius: 0; }
+.mobile-library-rail .card-outcome { margin-top: auto; }
+:is(#campaigns,#products,#film,#print) .rail-controls:not([hidden]), .mobile-library-rail + .rail-footer { display:flex }
+.library-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.library-tabs a { display:inline-flex; align-items:center; min-height:44px; }
+.gallery-grid .native-art img { object-fit:contain; }
+.about-intro p { max-width: 67ch; }
+@media (max-width: 720px) {
+  .case-grid.mobile-library-rail { grid-auto-columns: 86%; gap: 14px; }
+  .library-hero .library-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

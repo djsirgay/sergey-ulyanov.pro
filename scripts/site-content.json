@@ -2,13 +2,13 @@
   "created": "2026-10-23",
   "home_case_priority": [
     "mcdonalds_mchappy_day",
-    "cornetto_together_apart",
     "volkswagen_tiguan",
+    "fanta_winter",
     "scream7_complex",
-    "nostalgai_music_releases",
-    "calpoly_aws_ehs",
+    "video_editing",
     "web_design",
-    "video_editing"
+    "calpoly_aws_ehs",
+    "cornetto_together_apart"
   ],
   "case_plans": [
     {
@@ -138,63 +138,62 @@
       ],
       "result": "A set of four creative directions and campaign executions across formats.",
       "scope_note": "Agency campaign work for Volkswagen through Leo Burnett.",
-      "hero": "/assets/work-2026/volkswagen-holiday-billboard-source.webp",
-      "hero_caption": "Holiday Tiguan outdoor creative: an oversized tree on a Tiguan.",
-      "preview": "/assets/work-2026/volkswagen-holiday-hero.webp",
+      "hero": "/assets/work-2026/case-art/vw-holiday-billboard.webp",
+      "hero_caption": "The oversized Christmas tree extends beyond the billboard frame.",
+      "preview": "/assets/work-2026/case-art/vw-holiday.webp",
       "images": [
         {
-          "src": "/assets/work-2026/volkswagen-holiday-source.webp",
+          "src": "/assets/work-2026/case-art/vw-holiday.webp",
           "caption": "“It’s not about size. It’s about character.” Holiday outdoor creative.",
           "title": "Holiday Tiguan",
           "dimensions": [
-            1372,
-            684
+            1706,
+            922
           ],
-          "full": "/assets/work-2026/volkswagen-holiday-source.webp",
+          "full": "/assets/work-2026/case-art/vw-holiday.webp",
           "framing": "native"
         },
         {
-          "src": "/assets/work-2026/volkswagen-wow-billboard-source.webp",
+          "src": "/assets/work-2026/case-art/vw-wow.webp",
           "caption": "A portal in an outdoor execution for the Tiguan launch.",
           "title": "WOW! TIGUAN!",
           "dimensions": [
-            1144,
-            792
+            1113,
+            601
           ],
-          "full": "/assets/work-2026/volkswagen-wow-billboard-source.webp",
+          "full": "/assets/work-2026/case-art/vw-wow.webp",
           "framing": "native"
         },
         {
-          "src": "/assets/work-2026/volkswagen-winter-source.webp",
+          "src": "/assets/work-2026/case-art/vw-winter.webp",
           "caption": "“Your dynamic crossover.” A husky and a Tiguan share the frame in this paid social ad.",
           "title": "Tiguan Winter Edition",
           "dimensions": [
-            1242,
-            1242
+            1706,
+            922
           ],
-          "full": "/assets/work-2026/volkswagen-winter-source.webp",
+          "full": "/assets/work-2026/case-art/vw-winter.webp",
           "framing": "native"
         },
         {
-          "src": "/assets/work-2026/volkswagen-360-preview.webp",
+          "src": "/assets/work-2026/case-art/vw-360.webp",
           "caption": "“Freedom in 360°.” The concept puts three driving environments in the same frame.",
           "title": "Freedom in 360°",
           "dimensions": [
-            1240,
-            620
+            1748,
+            900
           ],
-          "full": "/assets/work-2026/volkswagen-360-source.webp",
+          "full": "/assets/work-2026/case-art/vw-360.webp",
           "framing": "native"
         }
       ],
       "logo": "/assets/work-2026/volkswagen_tiguan-logo.png",
       "hero_dimensions": [
-        1835,
-        1080
+        1635,
+        962
       ],
-      "hero_full": "/assets/work-2026/volkswagen-holiday-billboard-source.webp",
-      "hero_srcset": "/assets/work-2026/volkswagen-holiday-billboard-768.webp 768w, /assets/work-2026/volkswagen-holiday-billboard-source.webp 1835w",
-      "preview_caption": "Holiday Tiguan / Outdoor"
+      "hero_full": "/assets/work-2026/case-art/vw-holiday-billboard.webp",
+      "preview_caption": "Tiguan holiday billboard with an oversized Christmas tree."
     },
     {
       "id": "fanta_winter",
@@ -511,10 +510,21 @@
       ],
       "result": "I presented a working prototype at the Cal Poly DxHub × AWS AI Summer Camp.",
       "scope_note": "Prototype built during the program. I designed the interface, configured servers and Amazon Bedrock, and built the Python/FastAPI application. The public demo is a prototype, not a deployed compliance product.",
-      "hero": "/assets/work-2026/ehs-admin-screen.webp",
-      "hero_caption": "EHS Mentor administrator prototype: document processing, training assignments and progress",
-      "preview": "/assets/work-2026/calpoly_aws_ehs-hero.webp",
+      "hero": "/assets/work-2026/case-art/ehs-dashboard-and-store.webp",
+      "hero_caption": "EHS Mentor dashboard and Safe & Swag store visualization.",
+      "preview": "/assets/work-2026/case-art/ehs-dashboard-and-store.webp",
       "images": [
+        {
+          "src": "/assets/work-2026/ehs-admin-screen.webp",
+          "full": "/assets/work-2026/ehs-admin-screen.webp",
+          "dimensions": [
+            1800,
+            897
+          ],
+          "title": "Administrator dashboard",
+          "caption": "Interface capture from the working EHS Mentor prototype.",
+          "framing": "native"
+        },
         {
           "src": "/assets/work-2026/ehs-learner-screen.webp",
           "caption": "Assigned training and the learner’s safety assistant.",
@@ -546,11 +556,11 @@
         }
       ],
       "hero_dimensions": [
-        1800,
-        897
+        1242,
+        630
       ],
-      "hero_full": "/assets/work-2026/ehs-admin-screen.webp",
-      "preview_caption": "EHS Mentor / interface and device visualization"
+      "hero_full": "/assets/work-2026/case-art/ehs-dashboard-and-store.webp",
+      "preview_caption": "EHS Mentor dashboard and self-service store."
     },
     {
       "id": "societe_generale",
@@ -736,12 +746,17 @@
       ],
       "result": "Health information in print and online, youth media work, and published stories about rebuilding a creative life.",
       "scope_note": "Vstrecha / Global Fund, BELAU / UNICEF and the U.S. storytelling organizations are separate contexts. StoryRise mentorship is in progress.",
-      "hero": "/assets/press/human-rights-first-2026.webp",
-      "hero_caption": "Sergéy Ulyanov, photographed for the Human Rights First profile",
-      "preview": "/assets/work-2026/community-1.webp",
+      "hero": "/assets/work-2026/case-art/17_community.webp",
+      "hero_caption": "Health outreach, immigrant advocacy and youth programs",
+      "preview": "/assets/work-2026/case-art/17_community.webp",
       "images": [],
       "logo": "/assets/work-2026/community_campaigns-logo.svg",
-      "preview_caption": "Immigrant advocacy / symbolic adaptation of my photograph"
+      "preview_caption": "Health outreach, immigrant advocacy and youth programs",
+      "hero_full": "/assets/work-2026/case-art/17_community.webp",
+      "hero_dimensions": [
+        1900,
+        1069
+      ]
     },
     {
       "id": "web_design",
@@ -938,17 +953,28 @@
       ],
       "result": "Ksenia reached the superfinal. I supported the production team during her run.",
       "scope_note": "Production support through EK Publishing & Production. The competition result belongs to the performer and team.",
-      "hero": "/assets/work-2026/xfactor-event-poster.webp",
-      "hero_caption": "Archival event poster featuring Walter Afanasieff and Main Stage finalists",
-      "preview": "/assets/portfolio/case-xfactor.webp",
-      "images": [],
+      "hero": "/assets/work-2026/case-art/15_xfactor.webp",
+      "hero_caption": "Rehearsals, show graphics and backstage video",
+      "preview": "/assets/work-2026/case-art/15_xfactor.webp",
+      "images": [
+        {
+          "src": "/assets/work-2026/xfactor-event-poster.webp",
+          "full": "/assets/work-2026/xfactor-event-poster.webp",
+          "dimensions": [
+            900,
+            610
+          ],
+          "caption": "Archival event poster featuring Walter Afanasieff and Main Stage finalists",
+          "framing": "native"
+        }
+      ],
       "logo": "/assets/sergey-bolt-circle.svg",
       "hero_dimensions": [
-        900,
-        610
+        1900,
+        1069
       ],
-      "hero_full": "/assets/work-2026/xfactor-event-poster.webp",
-      "preview_caption": "X-Factor / Main Stage project archive"
+      "hero_full": "/assets/work-2026/case-art/15_xfactor.webp",
+      "preview_caption": "Rehearsals, show graphics and backstage video"
     },
     {
       "id": "collodi_poster",
@@ -970,10 +996,20 @@
       ],
       "result": "Selected for the international exhibition and catalogue.",
       "scope_note": "Museo MAGMA’s selection notice named exhibitions in Italy, Argentina and Cuba and inclusion in the catalogue and archive. The international jury selected 200 posters from more than 500 submissions.",
-      "hero": "/assets/work-2026/recognition-collodi.webp",
-      "preview": "/assets/work-2026/recognition-collodi.webp",
-      "hero_caption": "Creative exhibition portrait of Sergéy Ulyanov beside VERIFY YOU ARE HUMAN, adapted from his announcement.",
+      "hero": "/assets/work-2026/case-art/16_collodi.webp",
+      "preview": "/assets/work-2026/case-art/16_collodi.webp",
+      "hero_caption": "Verify You Are Human — poster, detail and exhibition",
       "images": [
+        {
+          "src": "/assets/work-2026/recognition-collodi.webp",
+          "full": "/assets/work-2026/recognition-collodi.webp",
+          "dimensions": [
+            1600,
+            1000
+          ],
+          "caption": "Creative exhibition portrait of Sergéy Ulyanov beside VERIFY YOU ARE HUMAN, adapted from his announcement.",
+          "framing": "native"
+        },
         {
           "src": "/assets/work-2026/collodi-verify-you-are-human.webp",
           "caption": "Original poster artwork / VERIFY YOU ARE HUMAN",
@@ -985,7 +1021,12 @@
         "label": "Exhibition details from AIAP"
       },
       "logo": "/assets/sergey-bolt-circle.svg",
-      "preview_caption": "Creative exhibition portrait of Sergéy Ulyanov beside VERIFY YOU ARE HUMAN, adapted from his announcement."
+      "preview_caption": "Verify You Are Human — poster, detail and exhibition",
+      "hero_full": "/assets/work-2026/case-art/16_collodi.webp",
+      "hero_dimensions": [
+        1900,
+        1069
+      ]
     }
   ],
   "recognition": [
@@ -1204,7 +1245,9 @@
       "proof_dimensions": [
         1200,
         901
-      ]
+      ],
+      "image": "/assets/work-2026/recognition/motoshow-diploma.webp",
+      "alt": "Framed diploma for Best Advertising Game at the International Motor Show"
     },
     {
       "id": "ministry",
@@ -1213,6 +1256,144 @@
       "issuer": "Belarus Ministry of Culture",
       "description": "An expert commission confirmed professional creative-worker status in December 2016.",
       "kind": "Professional recognition"
+    },
+    {
+      "id": "frandesa-employees",
+      "title": "Employee Recognition",
+      "issuer": "Frandesa",
+      "year": "2019",
+      "description": "Recognized at the company’s employee awards.",
+      "kind": "Recognition",
+      "image": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
+      "alt": "Employee Recognition",
+      "proof_image": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
+      "proof_alt": "Employee Recognition",
+      "proof_dimensions": [
+        1200,
+        800
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/recognition/frandesa-employee-recognition.webp",
+          "label": "View the archival record"
+        }
+      ]
+    },
+    {
+      "id": "regional-festival",
+      "title": "Paints of the Moscow Region",
+      "issuer": "Festival organizers",
+      "year": "2015",
+      "description": "Acknowledged for helping prepare and stage the festival.",
+      "kind": "Acknowledgment",
+      "image": "/assets/work-2026/case-art/regional-festival.webp",
+      "alt": "Paints of the Moscow Region",
+      "proof_image": "/assets/work-2026/case-art/regional-festival.webp",
+      "proof_alt": "Paints of the Moscow Region",
+      "proof_dimensions": [
+        1087,
+        1450
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/case-art/regional-festival.webp",
+          "label": "View the archival record"
+        }
+      ]
+    },
+    {
+      "id": "salihorsk",
+      "title": "Community concert acknowledgment",
+      "issuer": "Brotherhood of Saints Peter and Fevronia, Salihorsk",
+      "year": "2015",
+      "description": "Letter of appreciation from the local organizers.",
+      "kind": "Acknowledgment",
+      "image": "/assets/work-2026/case-art/salihorsk.webp",
+      "alt": "Community concert acknowledgment",
+      "proof_image": "/assets/work-2026/case-art/salihorsk.webp",
+      "proof_alt": "Community concert acknowledgment",
+      "proof_dimensions": [
+        720,
+        960
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/case-art/salihorsk.webp",
+          "label": "View the archival record"
+        }
+      ]
+    },
+    {
+      "id": "student-of-the-year",
+      "title": "Student of the Year",
+      "issuer": "Moscow regional stage",
+      "year": "2016",
+      "description": "Acknowledged for helping organize the regional stage of the student awards.",
+      "kind": "Acknowledgment",
+      "image": "/assets/work-2026/case-art/student-of-the-year.webp",
+      "alt": "Student of the Year",
+      "proof_image": "/assets/work-2026/case-art/student-of-the-year.webp",
+      "proof_alt": "Student of the Year",
+      "proof_dimensions": [
+        1087,
+        1450
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/case-art/student-of-the-year.webp",
+          "label": "View the archival record"
+        }
+      ]
+    },
+    {
+      "id": "cultural-weekend",
+      "title": "Cultural Weekend",
+      "issuer": "Moscow Jam festival",
+      "year": "2016",
+      "description": "Acknowledged for participating in the festival concert program.",
+      "kind": "Acknowledgment",
+      "image": "/assets/work-2026/case-art/cultural-weekend.webp",
+      "alt": "Cultural Weekend",
+      "proof_image": "/assets/work-2026/case-art/cultural-weekend.webp",
+      "proof_alt": "Cultural Weekend",
+      "proof_dimensions": [
+        1087,
+        1450
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/case-art/cultural-weekend.webp",
+          "label": "View the archival record"
+        }
+      ]
+    },
+    {
+      "id": "bank-technology",
+      "title": "Bank website technology ranking",
+      "issuer": "Alfa-Bank website team",
+      "year": "2015",
+      "description": "The Alfa-Bank website topped the technology ranking for Belarusian bank websites. Team project credit.",
+      "kind": "Team project ranking",
+      "image": "/assets/work-2026/case-art/bank-technology.webp",
+      "alt": "Bank website technology ranking",
+      "proof_image": "/assets/work-2026/case-art/bank-technology.webp",
+      "proof_alt": "Bank website technology ranking",
+      "proof_dimensions": [
+        700,
+        500
+      ],
+      "document": true,
+      "sources": [
+        {
+          "href": "/assets/work-2026/case-art/bank-technology.webp",
+          "label": "View the archival record"
+        }
+      ]
     }
   ]
 }

@@ -221,7 +221,7 @@ test('generated homepage provides named, keyboard-focusable rails with correctly
   assert.equal((html.match(/class="case-card feature-case"/g)||[]).length,8);
   const registry=JSON.parse(read('scripts/site-content.json'));
   assert.equal((html.match(/class="recognition-card"/g)||[]).length,registry.recognition.length);
-  assert.match(html,/href="\/press\/#articles">Articles<\/a>/);
+  assert.match(html,/href="\/press\/">Speaking &amp; Media<\/a>/);
   assert.match(html,/href="\/evidence\/#awards">Full recognition record/);
   const evidence=read('evidence/index.html');
   for(const item of registry.recognition) assert.ok(evidence.includes(`id="award-${item.id}"`),item.id);
@@ -235,17 +235,17 @@ test('generated homepage provides named, keyboard-focusable rails with correctly
   }
 });
 
-test('community cards have four independent destinations and link to real publications, youth work and research',()=>{
+test('community cards have independent destinations and link to real publications, youth work and research',()=>{
   const html=read('index.html');
   const section=html.match(/<section\b[^>]*id="community"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
   const cards=[...section.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(([,attrs])=>hasClass(attrs,'community-item'));
-  assert.equal(cards.length,4,'Every community card must be its own link');
+  assert.equal(cards.length,6,'Every community card must be its own link');
   const destinations=cards.map(([,attrs])=>attr(attrs,'href'));
-  assert.equal(new Set(destinations).size,4);
-  assert.ok(destinations.includes('/case-studies/community-advocacy/#health'));
-  assert.ok(destinations.includes('/case-studies/community-advocacy/#migration'));
-  assert.ok(destinations.includes('/case-studies/community-advocacy/#youth'));
+  assert.equal(new Set(destinations).size,6);
+  assert.ok(destinations.includes('/case-studies/health-outreach/'));
+  assert.ok(destinations.includes('/case-studies/refugee-storytelling/'));
+  assert.ok(destinations.includes('/case-studies/youth-media/'));
   const research=destinations.filter(href=>new URL(href,'https://sergey-ulyanov.pro/').hostname==='research.sergey-ulyanov.pro');
   assert.equal(research.length,1,'Only the cultural-research card points to the research project');
   for(const [card,attrs,body] of cards){
