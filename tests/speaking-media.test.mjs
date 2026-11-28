@@ -32,9 +32,9 @@ function app() {
   return {fields,search,cards,groups,handlers,form,result,empty};
 }
 
-test('media library preserves coverage and groups the October media update without duplicates', () => {
-  assert.equal(entries.length,27);
-  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[9,7,11]);
+test('media library preserves coverage and groups the November media update without duplicates', () => {
+  assert.equal(entries.length,30);
+  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[10,9,11]);
   assert.equal(new Set(a.groups.flatMap(g=>g.children)).size,entries.length,'Every card belongs to a real library section');
   for (const url of ['nashaniva.com/346625','nashaniva.com/327900','Unfiltered Stories','SlavicSac','news.zerkalo.io/life/64426.html','charter97.org/ru/news/2016/10/19/228176/','gay-refugee-belarus-hollywood/']) assert.ok(html.includes(url), url);
   assert.match(html, /paid audience work for Rockin’ Eve with Ryan Seacrest/);
@@ -46,7 +46,7 @@ test('legacy URLs, jump anchors, genuine images and boundaries remain explicit',
   for (const id of ['main','public-work','creative-cultural-work','bio','themes','interviews','articles','music','contact']) assert.ok(html.includes(`id="${id}"`));
   for(const [,url] of html.matchAll(/src="(\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync(new URL(url.slice(1),root)),url);
   assert.match(html,/7\.5 years of LGBTQ\+ communications and community outreach/);
-  assert.match(html,/Welcomed into the Refugee Storytellers Collective community in September 2026/);
+  assert.match(textContent(html),/Welcomed into the Refugee Storytellers Collective community in September 2026/);
   assert.match(html,/English · Written profile/);
   assert.match(html,/pre-order/);
   assert.doesNotMatch(html,/winner\.png|cutout-1|crop-20|keynotes|Stanford researcher|professional speaker for 7\.5/);
@@ -116,7 +116,7 @@ test('new media are credited by original source, format and actual segment rathe
   assert.match(belsat[0].body,/35:08/);
   assert.match(belsat[0].body,/September 2026/);
   assert.doesNotMatch(belsat[0].body,/Sep 26|55 tracks|research validation/);
-  assert.match(html,/"dateModified":"2026-10-21"/);
+  assert.match(html,/"dateModified":"2026-11-28"/);
 });
 test('press metadata has readable page-scoped type and primary hover text stays dark',()=>{
   assert.match(css,/\.press-page \.press-source-mark\{font-size:14px/);
