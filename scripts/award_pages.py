@@ -4,14 +4,29 @@ from html import escape
 from portfolio_links import mark_outbound
 
 
+def record_art(record, featured=False):
+    forms = {
+        'complex': 'exhibition', 'collodi': 'spread', 'authentic-voice': 'spread',
+        'cci': 'sleeve', 'tuzin': 'sleeve', 'motor': 'framed', 'ministry': 'framed',
+    }
+    form = forms.get(record['id'], 'print')
+    image, alt = (escape(record[key], quote=True) for key in ('image', 'alt'))
+    priority = 'fetchpriority="high"' if featured else 'loading="lazy"'
+    inset = ''
+    if form == 'exhibition':
+        poster, poster_alt = (escape(record[key], quote=True) for key in ('inset', 'inset_alt'))
+        inset = f'<img class="exhibit-poster" src="{poster}" alt="{poster_alt}" loading="lazy">'
+    return f'<span class="record-stage stage-{form}"><img class="record-object" src="{image}" alt="{alt}" {priority}>{inset}</span>'
+
+
 def award_index_card(record):
-    route, title, image, alt, kind, year, issuer, description = (
+    route, title, kind, year, issuer, description = (
         escape(record[key], quote=True)
-        for key in ('href', 'title', 'image', 'alt', 'kind', 'year', 'issuer', 'description')
+        for key in ('href', 'title', 'kind', 'year', 'issuer', 'description')
     )
     return f"""<article class="record-card" id="award-{escape(record['id'])}">
     <a class="record-proof-link" href="{route}" aria-label="View {title}">
-    <img class="record-proof" src="{image}" alt="{alt}" loading="lazy"><span>Explore the record ↗</span></a>
+    {record_art(record)}<span>Explore the record ↗</span></a>
     <span class="detail-label">{kind} · {year}</span><h3><a href="{route}">{title}</a></h3>
     <p><strong>{issuer}</strong></p><p>{description}</p></article>"""
 
@@ -28,7 +43,7 @@ def write_award_page(root, record, head, nav, footer, links):
       <a href="/evidence/#awards">Recognition</a></nav>
       <section class="award-intro"><div class="award-intro-copy"><span class="eyebrow">{kind} · {date}</span>
       <h1>{title}</h1><p class="award-issuer">{issuer}</p><p class="award-deck">{description}</p></div>
-      <figure><img src="{image}" alt="{alt}" fetchpriority="high"></figure></section>
+      <figure>{record_art(record, featured=True)}</figure></section>
       <section class="award-story"><h2>{heading}</h2><p>{story}</p></section>"""
     sources = record.get('sources', [])
     proof = record.get('proof_image')
@@ -41,7 +56,6 @@ def write_award_page(root, record, head, nav, footer, links):
         body += '<section class="award-references"><h2>Sources and related work</h2>' + links(sources) + '</section>'
     body += '<p class="award-back"><a class="btn" href="/evidence/#awards">← All recognition</a></p></div></main>'
     header = head(record['title'], record['description'], route, record['image'])
-    header = header.replace('</head>', '<link rel="stylesheet" href="/styles-recognition-records.css?v=20261128"></head>')
     out = root / route.strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     # The common footer closes the main landmark.
