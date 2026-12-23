@@ -565,9 +565,8 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <label class="trackpick">
 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8v4m4-8v12m4-14v16m4-12v8m4-6v4"/></svg>
 <select id="mix" data-tip="soundtrack" autocomplete="off">
-<option value="female" data-t="femaleVoice" selected>English · Female</option>
-<option value="male" data-t="maleVoice">English · Male</option>
-<option value="spanish" data-t="spanishVoice">Español · Female</option>
+<option value="english" data-t="englishVoice" selected>English</option>
+<option value="spanish" data-t="spanishVoice">Español</option>
 <option value="music" data-t="musicOnly">Music only</option>
 </select></label>
 <select id="cc" data-tip="filmCC" autocomplete="off"><option value="off" data-t="noCC">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select>
@@ -968,10 +967,9 @@ function fallback(){
  $('go').parentElement.style.display='flex';$('roam').hidden=true;controls()
 }
 const panel=$('movie'),cut=$('cut')
-Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],femaleVoice:['English · Female','Inglés · Mujer'],maleVoice:['English · Male','Inglés · Hombre'],spanishVoice:['Español · Female','Español · Mujer'],musicOnly:['Music only','Solo música'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
+Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],englishVoice:['English','Inglés'],spanishVoice:['Español','Español'],musicOnly:['Music only','Solo música'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
 const editions={
- female:'film.mp4?v=tide6',
- male:'male-film.mp4?v=tide6',
+ english:'film.mp4?v=tide6',
  spanish:'es-film.mp4?v=tide6',
  music:'music-film.mp4?v=tide4'
 }
@@ -1004,7 +1002,7 @@ $('resumeCut').onclick=startCut
 cut.onplaying=()=>{$('resumeCut').hidden=true}
 function playCut(t,play){
  const revision=++editionChange
- const source=editions[$('mix').value]||editions.female
+ const source=editions[$('mix').value]||editions.english
  const rate=cut.playbackRate
  $('getFilm').href=source
  $('resumeCut').hidden=true
@@ -1034,7 +1032,7 @@ function playFilm(){
  score.pause();film=cut;playing=false;endGestures();panel.hidden=false
  for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=true
  cut.defaultMuted=false;cut.muted=false;try{cut.volume=1}catch{}
- $('mix').value=es?'spanish':'female'
+ $('mix').value=es?'spanish':'english'
  usingCC=es?'es':'off';$('cc').value=usingCC
  playCut(0,true);$('exit').focus({preventScroll:true})
 }
