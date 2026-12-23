@@ -69,7 +69,8 @@ footer.solo{justify-content:flex-end}
 .writing main{padding:16px 0}
 #phase{font-size:clamp(39px,6vw,96px)}
 @media(max-width:760px){
- #title,:lang(ru) #title,#title:lang(be){font-size:12.9vw}
+ #title,:lang(ru) #title{font-size:12.9vw}
+ #title:lang(be){font-size:12.1vw}
  .logo{font-size:18px}
  nav button{min-width:36px}
  #phase{font-size:40px}

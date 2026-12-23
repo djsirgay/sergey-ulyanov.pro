@@ -30,7 +30,7 @@ const copy={
 };
 const $=id=>document.getElementById(id);
 copy.be={
- eyebrow:'Медытацыя ля возера',title:'Новы <i>шанец</i>',
+ eyebrow:'Медытацыя ля возера',title:'Новае <i>дыханне</i>',
  intro:'Пабудзь крыху ля вады. Дыхай у такт святлу ці проста паслухай цішыню.',
  length:'Хвіліны',start:'Пачаць',mode:'Рытм дыхання',guided:'У такт святлу',free:'У сваім рытме',
  about:'Ад Сяргея',heading:'Адкуль тут купал?',
@@ -47,7 +47,7 @@ const extra={
  be:{sounds:['Цішыня','Хвалі','Дождж','Гонг'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',draft:'Адкрыць пошту',reminder:'У каляндар',instructions:'У пошце выберы адкладзеную адпраўку на DATE. Ліст не адпраўляецца аўтаматычна. Або дадай напамін з тэкстам у каляндар.',subject:'Год таму ля вады'},
  ru:{sounds:['Тишина','Волны','Дождь','Гонг'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',draft:'Открыть почту',reminder:'В календарь',instructions:'В почте выбери отложенную отправку на DATE. Само письмо не отправится. Или добавь напоминание с текстом в календарь.',subject:'Год назад у воды'}
 };
-copy.en.title='A New <i>Chance</i>';copy.ru.title='Новый <i>шанс</i>';
+copy.en.title='A New <i>Breath</i>';copy.ru.title='Новый <i>вдох</i>';
 copy.en.how='Choose your time and sound. Follow four seconds in, four out, or turn the guide off and breathe at your own pace.';
 copy.ru.how='Выбери время и звук. Можешь дышать в такт свету или выключить подсказки и дышать в своём ритме.';
 const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
@@ -174,7 +174,7 @@ function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
  const ex=extra[lang];
- document.title=['A New Chance',c.eyebrow].join(' · ');
+ document.title=['A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
  for(const id of ['draft','prompt','reminder'])text(id,ex[id]);
  $('address').placeholder=ex.mail;$('address').setAttribute('aria-label',ex.mail);
@@ -255,7 +255,7 @@ $('reminder').onclick=()=>{
  const title=esc(extra[lang].subject);
  const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//First Light//One Year//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@sergey-ulyanov.pro','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'DURATION:PT10M','CLASS:PRIVATE','SUMMARY:'+title,'DESCRIPTION:'+esc(note),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
- link.download='a-new-chance.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ link.download='a-new-breath.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 };
 $('track').onchange=()=>{
  track=Number($('track').value);sound=track!==0;
