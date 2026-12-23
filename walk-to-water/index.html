@@ -328,6 +328,32 @@ body[data-mode=home] #stops,body[data-mode=home] footer,body:not([data-mode=home
 }
 
 
+#movie .trackpick{display:flex;position:relative;align-items:center;flex-shrink:0}
+#movie .trackpick svg{position:absolute;left:14px;pointer-events:none;color:var(--aqua)}
+#movie #mix,#movie #cc{height:39px;margin:0;width:auto;cursor:pointer;color:var(--cream);color-scheme:dark;padding-right:10px}
+#movie #mix{padding-left:38px}
+#movie select:hover{border-color:var(--aqua)}
+#movie select option{background:#0d323d;color:#fffaf1}
+@media(max-width:790px){
+ #movie #mix,#movie #cc{height:35px;padding-right:6px}
+ #movie #mix{padding-left:31px}
+ #movie .trackpick svg{left:10px;width:15px}
+}
+@media(max-width:390px){
+ #movie .trackpick svg{display:none}
+ #movie #mix,#movie #cc,#movie nav #exit{padding-left:8px;padding-right:5px;font-size:12px}
+ #movie nav{gap:4px;padding-inline:7px}
+}
+#movie nav select:is(#mix,#cc){
+  appearance:none;-webkit-appearance:none;padding-right:30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23b7edda' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:10px 7px
+}
+@media(max-width:500px){
+ #movie nav select:is(#mix,#cc){padding-right:21px;background-position:right 8px center;background-size:8px 6px}
+ #movie .credits{padding-bottom:max(11px,env(safe-area-inset-bottom))}
+}
+
 #resumeCut{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%)}
 #styles,#era>div{display:flex;align-items:center;gap:4px;width:max-content;padding:4px;background:var(--bar);border-radius:32px;box-shadow:0 1px 6px #06162e35}
 #styles{position:absolute;left:var(--edge);top:calc(var(--head) + 128px)}
@@ -534,8 +560,24 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <div id="dock"><div id="author"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov"><img src="bolt.svg" alt=""></a><div id="person"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio">© Sergéy Ulyanov</a><a class="muted" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div>
 <nav><a href="pitch.pdf?v=tide4"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf?v=tide4"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
 <section id="movie" aria-label="A walk to water" hidden>
-<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide5" download data-t="getFilm"></a></nav>
-<button id="resumeCut" class="pill primary" hidden data-t="withSound"></button><video id="cut" controls preload="metadata" poster="shore.jpg?v=tide4" playsinline></video>
+<nav>
+<button id="exit" data-t="backHome"></button>
+<label class="trackpick">
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8v4m4-8v12m4-14v16m4-12v8m4-6v4"/></svg>
+<select id="mix" data-tip="soundtrack" autocomplete="off">
+<option value="female" data-t="femaleVoice" selected>English · Female</option>
+<option value="male" data-t="maleVoice">English · Male</option>
+<option value="spanish" data-t="spanishVoice">Español · Female</option>
+<option value="music" data-t="musicOnly">Music only</option>
+</select></label>
+<select id="cc" data-tip="filmCC" autocomplete="off"><option value="off" data-t="noCC">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select>
+<a id="getFilm" href="film.mp4?v=tide6" download data-t="getFilm"></a>
+</nav>
+<button id="resumeCut" class="pill primary" hidden data-t="withSound"></button>
+<video id="cut" controls preload="metadata" poster="shore.jpg?v=tide4" playsinline>
+<track kind="subtitles" src="en.vtt?v=tide4" label="English" srclang="en">
+<track kind="subtitles" src="es.vtt?v=tide4" label="Español" srclang="es">
+</video>
 <a href="https://sergey-ulyanov.pro/" id="endLink" aria-label="sergey-ulyanov.pro" hidden></a>
 <div class="credits"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio"><img src="bolt.svg" alt=""> © Sergéy Ulyanov</a><a class="creditMail" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a><button id="in3d" data-t="roam"></button><button id="inNote" data-t="tryNote"></button></div></section>
 
@@ -926,8 +968,14 @@ function fallback(){
  $('go').parentElement.style.display='flex';$('roam').hidden=true;controls()
 }
 const panel=$('movie'),cut=$('cut')
-Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],quiet:['Music only','Solo música'],voice:['Narration','Con voz']})
-let prefMuted=false,quiet=false,usingCC='off',beforeVideo=null
+Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],femaleVoice:['English · Female','Inglés · Mujer'],maleVoice:['English · Male','Inglés · Hombre'],spanishVoice:['Español · Female','Español · Mujer'],musicOnly:['Music only','Solo música'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
+const editions={
+ female:'film.mp4?v=tide6',
+ male:'male-film.mp4?v=tide6',
+ spanish:'es-film.mp4?v=tide6',
+ music:'music-film.mp4?v=tide4'
+}
+let prefMuted=false,usingCC='off',beforeVideo=null,editionChange=0,cueTime=null
 function arm(){
  if(sound||prefMuted||film||document.hidden||modal||(mode==='tour'&&!playing))return
  sound=true;score.loop=mode!=='tour';score.volume=.67;controls();if(mode==='tour')score.currentTime=clock
@@ -946,31 +994,59 @@ function showCC(){
  $('cc').value=usingCC
 }
 $('cc').onchange=()=>{usingCC=$('cc').value;showCC()}
-function playCut(t,play){
- $('mix').textContent=tr(quiet?'voice':'quiet')
- $('getFilm').href=quiet?'music-film.mp4?v=tide4':'film.mp4?v=tide5'
- $('endLink').hidden=true;cut.src=$('getFilm').href
- if(!cut.querySelector('track'))for(const lang of ['en','es']){
-  const node=document.createElement('track');node.kind='subtitles';node.label=lang==='en'?'English':'Español';node.srclang=lang;node.src=lang+'.vtt?v=tide4';cut.append(node)
- }
- cut.onloadedmetadata=()=>{if(t)cut.currentTime=t;showCC()}
- if(play)cut.play().catch(()=>{if(!film||cut.error||!cut.paused)return;cut.controls=true;$('resumeCut').hidden=false})
+function startCut(){
+ const revision=editionChange
+ cut.play().catch(error=>{
+  if(revision===editionChange&&film&&cut.paused&&!cut.error&&error.name!=='AbortError')$('resumeCut').hidden=false
+ })
 }
-$('mix').onclick=()=>{quiet=!quiet;playCut(cut.currentTime,!cut.paused)}
+$('resumeCut').onclick=startCut
+cut.onplaying=()=>{$('resumeCut').hidden=true}
+function playCut(t,play){
+ const revision=++editionChange
+ const source=editions[$('mix').value]||editions.female
+ const rate=cut.playbackRate
+ $('getFilm').href=source
+ $('resumeCut').hidden=true
+ $('endLink').hidden=true
+ cueTime=t
+ cut.onloadedmetadata=()=>{
+  if(revision!==editionChange||!film)return
+  if(t>0)cut.currentTime=Math.min(t,cut.duration)
+  cueTime=null
+  cut.playbackRate=rate
+  showCC()
+ }
+ cut.src=source
+ // Keep play() in the initiating gesture, including on mobile.
+ if(play)startCut()
+}
+$('mix').onchange=()=>{
+ const current=[...cut.textTracks].find(track=>track.mode==='showing')
+ if(cut.readyState>0&&!cueTime)usingCC=current?.language||'off'
+ const position=cueTime??cut.currentTime
+ const resume=!cut.paused&&!cut.ended
+ playCut(position,resume)
+}
 function playFilm(){
  if(film)return
- beforeVideo={mode,playing};score.pause();film=cut;playing=false;endGestures();panel.hidden=false
+ beforeVideo={mode,playing}
+ score.pause();film=cut;playing=false;endGestures();panel.hidden=false
  for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=true
- cut.defaultMuted=false;cut.muted=false;try{cut.volume=1}catch{}usingCC=es?'es':'off';playCut(0,true);$('exit').focus({preventScroll:true})
+ cut.defaultMuted=false;cut.muted=false;try{cut.volume=1}catch{}
+ $('mix').value=es?'spanish':'female'
+ usingCC=es?'es':'off';$('cc').value=usingCC
+ playCut(0,true);$('exit').focus({preventScroll:true})
 }
 function closeFilm(){
  if(!film)return
- $('resumeCut').hidden=true;cut.pause();panel.hidden=true;prefMuted=cut.muted;film=null;sound=!prefMuted
+ ++editionChange;cueTime=null;cut.onloadedmetadata=null;$('resumeCut').hidden=true
+ cut.pause();panel.hidden=true;prefMuted=cut.muted;film=null;sound=!prefMuted
  for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=false
  if(location.hash==='#film')history.replaceState(null,'',location.pathname+location.search)
  if(mode==='home')$('go').focus({preventScroll:true});dirty=true;playTo(beforeVideo?.playing||false)
 }
-$('resumeCut').onclick=()=>cut.play().catch(()=>{});cut.onplaying=()=>{$('resumeCut').hidden=true};$('go').onclick=playFilm
+$('go').onclick=playFilm
 $('exit').onclick=closeFilm
 $('in3d').onclick=()=>{closeFilm();go('walk',12)}
 $('inNote').onclick=()=>{closeFilm();marinaExample()}
