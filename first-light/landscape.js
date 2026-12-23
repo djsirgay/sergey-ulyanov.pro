@@ -1,4 +1,4 @@
-// A seeded woodcut landscape. Only the canvas is redrawn when the window changes.
+// The detailed woodcut is painted only on resize. Weather uses a lighter layer.
 function dawn(){
  const canvas=document.getElementById('scene'), c=canvas.getContext('2d');
  const W=innerWidth,H=innerHeight, d=Math.min(devicePixelRatio||1,2,2300/W);
@@ -153,7 +153,85 @@ function dawn(){
   pixels.data.set([v,v,v,rand()*21],i)
  }
  g.putImageData(pixels,0,0);c.fillStyle=c.createPattern(texture,'repeat');c.fillRect(0,0,W,H);
+ weather({W,H,X,Y,horizon,rad,size,mobile,rand});
 }
+
+const weather=(()=>{
+ const layer=document.createElement('canvas'),ctx=layer.getContext('2d');
+ layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2';
+ document.getElementById('scene').after(layer);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame,timer,paint,delay;
+ function tick(now){
+  paint(now/1000);
+  timer=setTimeout(()=>{frame=requestAnimationFrame(tick)},delay);
+ }
+ function sync(){
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  layer.hidden=reduced.matches;
+  if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);
+ }
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',sync);
+ return ({W,H,X,Y,horizon,rad,size,mobile,rand})=>{
+  delay=mobile?50:32;
+  const scale=Math.min(devicePixelRatio||1,1.5,1600/W,1400/H);
+  layer.width=Math.round(W*scale);layer.height=Math.round(H*scale);
+  ctx.scale(scale,scale);
+  const halo=ctx.createRadialGradient(X,Y,rad*.32,X,Y,rad*1.85);
+  halo.addColorStop(0,'#fffbd6');halo.addColorStop(.5,'#ffda8f99');halo.addColorStop(1,'#ffba6900');
+  // Stretch a soft brush into overlapping, feathered strands of high cloud.
+  const brush=document.createElement('canvas');
+  brush.width=brush.height=96;
+  const b=brush.getContext('2d'),mist=b.createRadialGradient(48,48,0,48,48,48);
+  mist.addColorStop(0,'#ffe4d2');mist.addColorStop(1,'#ffe4d200');
+  b.fillStyle=mist;b.fillRect(0,0,96,96);
+  const clouds=Array.from({length:7},(_,i)=>({
+   x:i/7,y:horizon*(.19+.42*rand()),speed:2+3*rand(),
+   strands:Array.from({length:6},()=>[rand()*.16,rand()*.018,.14+rand()*.34,.012+rand()*.032])
+  }));
+  const waves=Array.from({length:mobile?72:138},()=>{
+   const depth=rand()**1.6,offset=rand()+rand()-1;
+   return {depth,offset,phase:rand()*Math.PI*2,speed:.8+rand(),width:.009+.032*rand()};
+  });
+  const flakes=Array.from({length:Math.min(110,Math.ceil(W*H/9400))},()=>({
+   x:rand()*W,y:rand()*H,r:.58+rand()**2*1.46,phase:rand()*Math.PI*2
+  }));
+  paint=t=>{
+   ctx.clearRect(0,0,W,H);
+   for(const cloud of clouds){
+    const span=W+size*.65,x=(span*cloud.x+t*cloud.speed)%span-size*.65;
+    ctx.globalAlpha=.09;
+    for(const [dx,dy,w,h] of cloud.strands)
+     ctx.drawImage(brush,x+dx*size,cloud.y+dy*size,w*size,h*size);
+   }
+   ctx.globalAlpha=.18+.12*Math.sin(.43*t);
+   ctx.fillStyle=halo;
+   ctx.fillRect(X-2*rad,Y-2*rad,4*rad,4*rad);
+   // Moving flecks in the vertical reflection, clear of the cabin and shore.
+   ctx.fillStyle='#fff3bc';
+   for(const {depth,offset,phase,speed,width} of waves){
+    const a=phase+t*speed,light=.5+.5*Math.sin(a);
+    const y=horizon+size*(.005+.32*depth+.003*Math.cos(a));
+    const x=X+size*(offset*(.05+.14*depth)+.013*Math.sin(a*.55));
+    const w=size*width*(.22+light);
+    if(y<horizon+.125*size+9&&x+w/2>X+.022*size)continue;
+    ctx.globalAlpha=.76*light*(1-depth)*(1-Math.abs(offset));
+    ctx.fillRect(x-w/2,y,w,1+light);
+   }
+   ctx.fillStyle='#fffaf0';
+   for(const {x,y,r,phase} of flakes){
+    const drift=14*Math.sin(t*.32+phase)+t*3;
+    const px=(x+drift+20)%(W+40)-20,py=(y+t*(5+r*6))%(H+10)-5;
+    ctx.globalAlpha=(.34+.12*Math.sin(t*.65+phase))*Math.min(1,r);
+    ctx.beginPath();ctx.arc(px,py,r,0,2*Math.PI);ctx.fill();
+   }
+  };
+  sync();
+ };
+})();
 dawn();
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(dawn,110)});

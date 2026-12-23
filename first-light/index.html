@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e2237">
 <meta name="robots" content="noindex,follow">
-<title>First Light · A meditation by Sergéy</title>
-<meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. In English and Russian.">
+<title>A New Chance · A meditation by Sergéy</title>
+<meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Belarusian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
 <link rel="stylesheet" href="gift.css">
@@ -19,13 +19,13 @@
 <div class="wrap">
 <header>
 <div class="logo"><img width="38" height="38" alt="" src="star.svg"> <span>First Light</span></div>
-<nav aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="ru" data-lang="ru">RU</button></nav>
+<nav aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="be" data-lang="be">BE</button><button lang="ru" data-lang="ru">RU</button></nav>
 </header>
 <main id="main">
 <noscript>Enable JavaScript to start your meditation.</noscript>
 <section id="setup">
 <div class="kicker" id="eyebrow"></div>
-<h1 id="title">First <i>Light</i></h1>
+<h1 id="title">A New <i>Chance</i></h1>
 <p id="intro"></p>
 <fieldset><legend id="length"></legend><div id="times"></div></fieldset>
 <div class="actions"><button class="primary" id="start"></button><button id="mode" aria-pressed="true"></button></div>
@@ -41,11 +41,18 @@
 <section id="done" hidden>
 <div class="kicker" id="total"></div>
 <h2 id="closing"></h2><p id="farewell"></p>
-<button id="again" class="primary"></button>
+<form id="letter">
+<label id="prompt" for="message"></label>
+<textarea id="message" maxlength="650" rows="3" required autocomplete="off"></textarea>
+<input id="address" type="email" autocomplete="email" required maxlength="180">
+<p id="instructions"></p>
+<div class="actions"><button class="primary" id="draft"></button><button type="button" class="link" id="reminder"></button></div>
+</form>
+<button id="again" class="link"></button>
 </section>
 </main>
 <footer><button class="link" id="about"></button>
-<button id="sound" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><span id="soundName"></span></button></footer>
+<label id="sound"><svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><select id="track"><option value="0">Silence</option><option value="1">Waves</option><option value="2">Rain</option><option value="3">Gong</option></select></label></footer>
 </div>
 <dialog id="story"><h2 id="heading"></h2><p id="memory"></p><p id="how"></p><form method="dialog"><button class="primary" id="close"></button></form></dialog>
 </body>

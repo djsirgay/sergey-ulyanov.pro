@@ -29,8 +29,33 @@ const copy={
  }
 };
 const $=id=>document.getElementById(id);
+copy.be={
+ eyebrow:'Медытацыя ля возера',title:'Новы <i>шанец</i>',
+ intro:'Пабудзь крыху ля вады. Дыхай у такт святлу ці проста паслухай цішыню.',
+ length:'Хвіліны',start:'Пачаць',mode:'Рытм дыхання',guided:'У такт святлу',free:'У сваім рытме',
+ about:'Ад Сяргея',heading:'Адкуль тут купал?',
+ memory:'Напрыканцы 2021-га я правёў тры дні ў такім купале сярод лясоў Віцебшчыны. Калі зямля сыходзіла з-пад ног, медытацыя дапамагла зноў адчуць апору. Хачу падарыць табе крыху той цішыні.',
+ how:'Выберы час. Святло падказвае рытм: чатыры секунды на ўдых і чатыры на выдых. Дыхай так, як табе зручна. Унізе можна выбраць гук.',
+ close:'Назад',unavailable:'Гук недаступны',pause:'Паўза',resume:'Працягнуць',end:'Завяршыць',hold:'Паўза',holdNote:'Не спяшайся. Возера пачакае.',
+ in:'Удых',out:'Выдых',rest:'Цішыня',again:'Яшчэ раз',
+ guidedNotes:['Расслаб плечы. Дыхай так, як табе зручна.','Адчуй, як паветра праходзіць праз нос.','Калі думкі адцягнулі ўвагу, вярніся да святла.','Адчуй апору пад нагамі.'],
+ freeNote:'Няхай дыханне ідзе сваім ходам. Прыслухайся да гукаў вакол.',
+ complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
+};
+const extra={
+ en:{sounds:['Silence','Waves','Rain','Gong'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',prompt:'What do you want to remember about this moment a year from now?',note:'Right now I feel…',mail:'Your email',draft:'Open email',reminder:'Calendar reminder',instructions:'In your mail app, choose “Schedule send” for DATE. Nothing is sent automatically. Or import a calendar reminder with your note.',subject:'A year ago, by the water'},
+ be:{sounds:['Цішыня','Хвалі','Дождж','Гонг'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',draft:'Адкрыць пошту',reminder:'У каляндар',instructions:'У пошце выберы адкладзеную адпраўку на DATE. Ліст не адпраўляецца аўтаматычна. Або дадай напамін з тэкстам у каляндар.',subject:'Год таму ля вады'},
+ ru:{sounds:['Тишина','Волны','Дождь','Гонг'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',draft:'Открыть почту',reminder:'В календарь',instructions:'В почте выбери отложенную отправку на DATE. Само письмо не отправится. Или добавь напоминание с текстом в календарь.',subject:'Год назад у воды'}
+};
+copy.en.title='A New <i>Chance</i>';copy.ru.title='Новый <i>шанс</i>';
+copy.en.how='Choose your time and sound. Follow four seconds in, four out, or turn the guide off and breathe at your own pace.';
+copy.ru.how='Выбери время и звук. Можешь дышать в такт свету или выключить подсказки и дышать в своём ритме.';
+const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
+const dateLabel=()=>future().toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'});
+const preparation=8000;
+let track=0,lastBell=0;
 const requested=new URL(location.href).searchParams.get('lang');
-let lang=['en','ru'].includes(requested)?requested:navigator.language.startsWith('ru')?'ru':'en';
+let lang=['en','ru','be'].includes(requested)?requested:'en';
 let state='setup',minutes=5,pace=true,sound=false,started=0,held=0,raf=0,lock=null;
 let audio,bed,noise,master;
 const duration=()=>minutes*60000;
@@ -54,13 +79,14 @@ function enableAudio(){
    const data=buffer.getChannelData(channel);
    let last=0;
    for(let i=0;i<frames;i++){
-    last=.958*last+.042*(Math.random()*2-1);
+    const white=Math.random()*2-1;
+    last=track===2 ? .4*last+.14*white:.958*last+.042*white;
     data[i]=last*Math.min(1,i/2048,(frames-i)/2048);
    }
   }
   noise=audio.createBufferSource();noise.buffer=buffer;noise.loop=true;
-  noise.connect(bed);noise.start();
-  for(const [rate,amount] of [[.094,.25],[.138,.12]]){
+  if(track!==3){noise.connect(bed);noise.start()}
+  for(const [rate,amount] of (track===1?[[.094,.25],[.138,.12]]:[])){
    const osc=audio.createOscillator(),depth=audio.createGain();
    osc.frequency.value=rate;depth.gain.value=amount;
    osc.connect(depth).connect(bed.gain);osc.start();
@@ -78,7 +104,7 @@ function waves(active){
 function chime(){
  if(!sound||!audio)return;
  const now=audio.currentTime;
- for(const [tone,level] of [[293.66,.27],[587.6,.07],[882,.025]]){
+ for(const [tone,level] of (track===3?[[146.83,.28],[220,.11],[294,.14],[296,.07],[478,.06],[835,.018]]:[[293.66,.19],[587.6,.04],[882,.018]])){
   const osc=audio.createOscillator(),gain=audio.createGain();
   osc.frequency.value=tone;
   gain.gain.setValueAtTime(.0001,now);
@@ -94,7 +120,7 @@ function quiet(){
 }
 function audioError(){
  quiet();sound=false;paint();
- text('soundName',copy[lang].unavailable);
+ track=0;$('track').value='0';$('track').options[0].textContent=copy[lang].unavailable;
 }
 function playSound(bell){
  if(!sound)return;
@@ -121,7 +147,14 @@ function release(){
  if(lock){lock.release().catch(()=>{});lock=null}
 }
 function frame(){
- const n=Math.min(elapsed(),duration());
+ const raw=elapsed()-preparation;
+ if(raw<0&&state==='playing'){
+  text('phase',extra[lang].intention);text('guide',extra[lang].why);
+  text('clock',String(Math.ceil(-raw/1000)));$('progress').value=0;
+  $('pulse').style.setProperty('--breath','1');return;
+ }
+ if(track===3&&elapsed()-lastBell>=24000&&state==='playing'&&duration()-raw>6500){chime();lastBell=elapsed()}
+ const n=Math.min(Math.max(raw,0),duration());
  if(n>=duration()){finish();return}
  const c=copy[lang],left=Math.ceil((duration()-n)/1000),phase=n%8000/8000;
  // Leave the final partial cycle quiet instead of ending on an inhale.
@@ -140,7 +173,13 @@ function loop(){
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
- document.title=lang==='ru'?'Первый свет · Медитация у воды':'First Light · A lakeside meditation';
+ const ex=extra[lang];
+ document.title=['A New Chance',c.eyebrow].join(' · ');
+ document.body.classList.toggle('writing',state==='done');
+ for(const id of ['draft','prompt','reminder'])text(id,ex[id]);
+ $('address').placeholder=ex.mail;$('address').setAttribute('aria-label',ex.mail);
+ $('message').placeholder=ex.note;
+ text('instructions',ex.instructions.replace('DATE',dateLabel()));
  $('setup').hidden=state!=='setup';
  $('practice').hidden=!active;
  $('done').hidden=state!=='done';
@@ -152,8 +191,9 @@ function paint(){
  $('start').innerHTML=c.start+' <span aria-hidden="true">▷</span>';
  text('pause',state==='paused'?c.resume:c.pause);
  text('kind',pace?c.guided:c.free);
- text('soundName',sound?c.on:c.off);
- text('total',c.complete+' · '+minutes+(lang==='ru'?' мин':' min'));
+ $('track').setAttribute('aria-label',ex.sound);
+ ex.sounds.forEach((label,i)=>$('track').options[i].textContent=label);
+ text('total',c.complete+' · '+minutes+(lang==='ru'?' мин':lang==='be'?' хв':' min'));
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));
  $('sound').setAttribute('aria-pressed',String(sound));
@@ -164,7 +204,7 @@ function paint(){
 function start(){
  clearTimeout(releaseTimer);
  const fresh=state==='setup';
- if(fresh)held=0;
+ if(fresh){held=0;lastBell=0}
  state='playing';started=performance.now();
  playSound(fresh);wake();paint();loop();
  $('pause').focus({preventScroll:true});
@@ -180,7 +220,7 @@ function finish(){
   bed.gain.setTargetAtTime(0,audio.currentTime,.5);
   chime();master.gain.setTargetAtTime(0,audio.currentTime+1.2,.8);mute(5400);
  }
- paint();$('again').focus({preventScroll:true});
+ paint();window.scrollTo(0,0);
 }
 function home(){
  cancelAnimationFrame(raf);state='setup';held=0;
@@ -200,15 +240,32 @@ $('pause').onclick=()=>state==='paused'?start():pause();
 $('end').onclick=$('again').onclick=home;
 $('mode').onclick=()=>{pace=!pace;paint()};
 $('about').onclick=()=>$('story').showModal();
-$('sound').onclick=()=>{
- sound=!sound;
- if(sound&&state==='playing')playSound(false);
- else if(!sound)mute();
+$('letter').onsubmit=e=>{
+ e.preventDefault();
+ const enc=encodeURIComponent;
+ if(!$('message').value.trim())return;
+ location.href='mailto:'+enc($('address').value.trim()).replace('%40','@')+'?subject='+enc(extra[lang].subject)+'&body='+enc($('message').value.trim());
+};
+$('reminder').onclick=()=>{
+ const note=$('message').value.trim();
+ if(!note){$('message').focus();return}
+ const target=future();target.setSeconds(0,0);
+ const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const esc=v=>v.replace(/([\\;,])/g,'\\$1').replace(/\r?\n/g,'\\n');
+ const title=esc(extra[lang].subject);
+ const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//First Light//One Year//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@sergey-ulyanov.pro','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'DURATION:PT10M','CLASS:PRIVATE','SUMMARY:'+title,'DESCRIPTION:'+esc(note),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
+ link.download='a-new-chance.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+$('track').onchange=()=>{
+ track=Number($('track').value);sound=track!==0;
+ quiet();lastBell=elapsed();
+ if(sound&&state==='playing')playSound(track===3);
  paint();
 };
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)pause();
  else if(state==='playing')wake();
 });
-window.addEventListener('pagehide',()=>{pause();quiet();release()});
+window.addEventListener('pagehide',()=>{pause();quiet();release();$('letter').reset()});
 paint();
