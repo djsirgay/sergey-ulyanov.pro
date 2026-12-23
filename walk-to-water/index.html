@@ -534,7 +534,7 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <div id="dock"><div id="author"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov"><img src="bolt.svg" alt=""></a><div id="person"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio">© Sergéy Ulyanov</a><a class="muted" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div>
 <nav><a href="pitch.pdf?v=tide4"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf?v=tide4"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
 <section id="movie" aria-label="A walk to water" hidden>
-<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide4" download data-t="getFilm"></a></nav>
+<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide5" download data-t="getFilm"></a></nav>
 <button id="resumeCut" class="pill primary" hidden data-t="withSound"></button><video id="cut" controls preload="metadata" poster="shore.jpg?v=tide4" playsinline></video>
 <a href="https://sergey-ulyanov.pro/" id="endLink" aria-label="sergey-ulyanov.pro" hidden></a>
 <div class="credits"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio"><img src="bolt.svg" alt=""> © Sergéy Ulyanov</a><a class="creditMail" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a><button id="in3d" data-t="roam"></button><button id="inNote" data-t="tryNote"></button></div></section>
@@ -948,7 +948,7 @@ function showCC(){
 $('cc').onchange=()=>{usingCC=$('cc').value;showCC()}
 function playCut(t,play){
  $('mix').textContent=tr(quiet?'voice':'quiet')
- $('getFilm').href=quiet?'music-film.mp4?v=tide4':'film.mp4?v=tide4'
+ $('getFilm').href=quiet?'music-film.mp4?v=tide4':'film.mp4?v=tide5'
  $('endLink').hidden=true;cut.src=$('getFilm').href
  if(!cut.querySelector('track'))for(const lang of ['en','es']){
   const node=document.createElement('track');node.kind='subtitles';node.label=lang==='en'?'English':'Español';node.srclang=lang;node.src=lang+'.vtt?v=tide4';cut.append(node)
