@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#103440">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="dm.woff2">
+<link rel="preload" as="script" href="city.js?v=tide3">
+<link rel="preload" as="image" href="shore.jpg?v=tide3">
 <title>A walk to water · Long Beach · Sergéy Ulyanov</title>
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="../favicon.svg">
@@ -15,6 +18,8 @@
 :root{--sea:#0d323d;--cream:#fffaf1;--aqua:#b7edda;--sun:#ff7948;--bar:rgba(11,47,59,.95);--edge:clamp(26px,4.2857vw,84px);--head:max(24px,env(safe-area-inset-top));--foot:max(17px,env(safe-area-inset-bottom));font-family:DM,"Helvetica Neue",sans-serif;color:var(--cream);background:var(--sea)}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body:has(#loading) :is(#welcome .actions,#brand,#tools,#styles,#dock,#opc){visibility:hidden}
+#loading {position:absolute;bottom:calc(48px + env(safe-area-inset-bottom));left:var(--edge);font-size:15px;font-weight:700}
 body{isolation:isolate;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;font-size:16px}
 button,textarea,select,input{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}
 button{display:inline-flex;align-items:center;justify-content:center;background:none;border:none;border-radius:100px;padding:0;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,opacity .15s}
@@ -323,16 +328,93 @@ body[data-mode=home] #stops,body[data-mode=home] footer,body:not([data-mode=home
 }
 
 
+#resumeCut{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%)}
+#styles,#era>div{display:flex;align-items:center;gap:4px;width:max-content;padding:4px;background:var(--bar);border-radius:32px;box-shadow:0 1px 6px #06162e35}
+#styles{position:absolute;left:var(--edge);top:calc(var(--head) + 128px)}
+#styles button,#era button{gap:7px;height:32px;font-size:13px;padding:0 12px}
+#styles i{width:10px;height:10px;border-radius:50%;border:1px solid #225c6224;background:#f6ebd6}
+#styles [data-style=day] i{background:#74d7ee}
+#styles [data-style=dusk] i{background:#fd8e63}
+body[data-mode=home] #styles{left:auto;top:auto;bottom:calc(100px + env(safe-area-inset-bottom));right:var(--edge)}
+body[data-mode=home] #styles button{height:42px;padding:0 17px 0 6px;font-size:14px;gap:9px}
+body[data-mode=home] #styles i{width:31px;height:31px;border:1px solid #ffffff60;background-size:cover;background-position:center}
+body[data-mode=home] #styles [data-style=day] i{background-image:url('day.jpg')}
+body[data-mode=home] #styles [data-style=dusk] i{background-image:url('dusk.jpg')}
+body[data-mode=home] #styles [data-style=model] i{background-image:url('model.jpg')}
+#styles button[aria-pressed=true],#era button[aria-pressed=true]{background:var(--cream);color:var(--sea)}
+#styles button:hover,#era button:hover,#modes button:hover{background:var(--aqua);color:var(--sea)}
+body:not([data-mode=home]) #comparePlan,body.failed #styles,body.failed #fly,body.failed #roam,body.failed #peek,[data-mode=aerial] #mini,body:not([data-mode=aerial]) #era{display:none}
+#era{position:absolute;bottom:calc(var(--foot) + 112px);left:50%;transform:translateX(-50%);text-align:center}
+#era>div{margin-inline:auto}
+#era button{height:39px;padding:0 18px;font-size:15px}
+#legend{font-size:12px;font-weight:600;display:block;margin-top:7px;white-space:nowrap;text-shadow:0 1px 3px #092f3e}
+.steps{margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}
+#plans .steps button{height:43px;letter-spacing:-.015em;font-size:14px;padding:0 16px;margin:0}
+#peek{background:var(--sea);color:white}
+#plans .cmpDetail{margin-top:16px}
+body[data-mode=home] #opc{max-width:calc(100vw - 390px);line-height:1.5}
+body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:0}
+#movie #cc{width:auto;margin:0;color:var(--cream)}
+#movie .credits a{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:959px) and (min-height:511px){
+ #styles{top:calc(var(--head) + 158px)}
+ #styles button{font-size:12px;height:31px;padding:0 11px;gap:6px}
+}
+@media(max-width:820px){#plans .steps{order:5;justify-content:center;margin:13px 8px 0}#plans .steps button{padding:0 11px;font-size:13px}}
+@media(max-width:790px){
+ body[data-mode=home] #styles{bottom:calc(150px + env(safe-area-inset-bottom));left:var(--edge);right:auto}
+ body[data-mode=home] #styles button{font-size:13px;padding-right:14px;height:37px}
+ body[data-mode=home] #styles i{width:27px;height:27px}
+ body[data-mode=home] #opc{max-width:calc(100% - var(--edge) * 2);font-size:10px}
+ [data-mode=home] #welcome{top:41%}
+ #era{bottom:calc(var(--foot) + 188px)}
+ #era button{height:35px;font-size:13px}
+ #welcome .actions{display:grid;grid-template-columns:auto auto;width:max-content;max-width:100%}
+ #welcome .actions #exampleBtn{grid-column:auto;justify-self:stretch}
+}
+@media(max-width:500px){
+ #styles button{font-size:12px;height:30px;padding:0 10px;gap:5px}
+ #styles i{width:8px;height:8px}
+ #modes button{font-size:12px;padding:0 13px;min-width:55px}
+ #opc a{display:inline-block}
+}
+@media(max-width:380px){
+ #styles{gap:1px}#styles button{padding:0 8px}
+ #welcome .actions .pill{font-size:12px;gap:5px;padding:0 11px}
+ #modes button{padding:0 9px}
+ body[data-mode=home] #styles button{font-size:12px;padding-right:12px}
+}
+@media(min-height:511px) and (max-height:720px) and (max-width:790px){
+ [data-mode=home] #welcome{top:calc(50vh - 58px)}
+ [data-mode=home] #welcome h1{font-size:10vh;margin:8px 0 12px}
+ [data-mode=home] #welcome .actions{margin-top:14px}
+ [data-mode=home] #welcome .actions button{height:36px}
+ body[data-mode=home] #styles button{height:31px}
+ body[data-mode=home] #styles i{width:22px;height:22px}
+}
+@media(max-height:550px){
+ #styles{top:calc(var(--head) + 87px)}
+ body[data-mode=home] #styles{left:auto;bottom:54px;right:var(--edge)}
+ body[data-mode=home] #styles button,#styles button{padding:0 9px;font-size:12px;height:28px}
+ body[data-mode=home] #styles i,#styles i{display:none}
+ #welcome .actions{display:flex;flex-wrap:wrap;gap:7px}
+ [data-mode=home] #welcome{top:47%}
+ #era{bottom:calc(var(--foot) + 70px)}
+ #era button{height:31px;font-size:13px}
+ #modes button{padding:0 11px;min-width:50px}
+}
+
+#pano{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#075e58}
 </style>
 </head>
 <body data-mode="home">
-<img id="poster" src="shore.jpg" alt="">
+<img id="poster" src="shore.jpg?v=tide3" alt="">
 <canvas id="gl" aria-label="Long Beach 3D"></canvas>
 <div id="scrim"></div>
-<audio id="score" preload="none" src="shore.m4a"></audio>
+<audio id="score" preload="auto" src="shore.m4a"></audio>
 <header>
 <button id="brand" type="button" data-tip="home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 5 Q9 11 18 5 T35 5 M1 12 Q9 18 18 12 T35 12 M1 19 Q9 25 18 19 T35 19"/></svg>LONG BEACH</button>
-<nav id="modes" data-tip="view">
+<nav id="modes" data-tip="view"><button id="flat" aria-haspopup="dialog" data-t="mapView"></button>
 <button data-modebtn="tour" data-t="tour"></button><button data-modebtn="walk" data-t="walk"></button><button data-modebtn="aerial" data-t="aerial"></button>
 </nav>
 <div id="tools">
@@ -348,8 +430,8 @@ body[data-mode=home] #stops,body[data-mode=home] footer,body:not([data-mode=home
 <h1 id="headline">A walk<br>to water<span>.</span></h1>
 <p id="subtitle" data-t="subtitle"></p>
 <div class="actions">
-<button id="go" class="pill primary"><svg width="13" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1L12 8L1 15Z" fill="currentColor"/></svg><span data-t="go"></span></button>
-<button id="roam" class="pill secondary" data-t="roam"></button><button id="exampleBtn" class="pill" data-t="tryNote"></button>
+<button id="fly" class="pill primary" data-t="fly"></button><button id="roam" class="pill secondary" data-t="introWalk"></button><button id="go" class="pill secondary"><svg width="13" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1L12 8L1 15Z" fill="currentColor"/></svg><span data-t="go"></span></button>
+<button id="exampleBtn" class="pill" data-t="tryNote"></button>
 </div>
 <p id="failure" role="alert" data-t="fail" hidden></p>
 </section>
@@ -408,8 +490,8 @@ body[data-mode=home] #stops,body[data-mode=home] footer,body:not([data-mode=home
     <h2 id="compareTitle"></h2>
     <div class="cmpTabs"><button id="mappedButton"></button><button id="optionButton"></button></div>
     <div class="cmpText"><h3 id="mappedTitle"></h3><p id="mappedText"></p><h3 id="draftTitle"></h3><p id="draftText"></p></div>
-    <button id="atCrossing" class="pill primary"></button>
-    <div class="cmpDetail"><p id="limitNote"></p><a id="draftLink" href="https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-draft-downtown-shoreline-vision-plan---draft-vision-concept-1#page=22" target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="steps"><button id="peek" class="pill" data-t="contrast"></button><button id="atCrossing" class="pill primary"></button></div>
+    <div class="cmpDetail"><p id="limitNote"></p><a id="draftLink" href="https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-draft-downtown-shoreline-vision-plan---draft-vision-concept-1#page=22" target="_blank" rel="noopener noreferrer"></a><a id="pano" data-t="nearby" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=33.7657091%2C-118.186366&amp;heading=180&amp;pitch=0&amp;fov=80" target="_blank" rel="noopener noreferrer"></a></div>
     <button id="mapLang"></button>
   </div>
   <div class="planMedia">
@@ -423,15 +505,29 @@ body[data-mode=home] #stops,body[data-mode=home] footer,body:not([data-mode=home
   </div>
 </div>
 </dialog>
+<nav id="styles" aria-label="Lighting">
+<button data-style="model" aria-pressed="false"><i></i><span data-t="model"></span></button>
+<button data-style="day" aria-pressed="true"><i></i><span data-t="day"></span></button>
+<button data-style="dusk" aria-pressed="false"><i></i><span data-t="dusk"></span></button>
+</nav>
+<div id="era"><div><button data-era="existing" data-t="mapped"></button><button data-era="proposal" data-t="future"></button></div><strong id="legend"></strong></div>
 <div id="opc"><a href="https://www.longbeach.gov/lbcd/planning/initiatives--programs/downtown-waterfront/" data-t="scope" target="_blank" rel="noopener"></a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
 <div id="dock"><div id="author"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov"><img src="bolt.svg" alt=""></a><div id="person"><a href="mailto:ulyanoow@gmail.com">© Sergéy Ulyanov</a><a class="muted" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div>
-<nav><a href="pitch.pdf"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
+<nav><a href="pitch.pdf?v=tide3"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf?v=tide3"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
 <section id="movie" aria-label="A walk to water" hidden>
-<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4" download data-t="getFilm"></a></nav>
-<video id="cut" controls preload="none" poster="shore.jpg" playsinline></video>
+<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide3" download data-t="getFilm"></a></nav>
+<button id="resumeCut" class="pill primary" hidden data-t="go"></button><video id="cut" controls preload="none" poster="shore.jpg" playsinline></video>
 <div class="credits"><a href="mailto:ulyanoow@gmail.com"><img src="bolt.svg" alt=""> © Sergéy Ulyanov</a><button id="in3d" data-t="roam"></button><button id="inNote" data-t="tryNote"></button></div></section>
 
-<script src="city.js"></script>
+<div id="loading" role="status">Long Beach &nbsp; · &nbsp; Preparing the walk…</div>
+<script>
+const loadLabel=document.getElementById("loading");
+if(new URLSearchParams(location.search).get('lang')==='es')loadLabel.textContent='Long Beach · Preparando el recorrido…';
+const startMusic=document.getElementById('score');
+startMusic.volume=.67;startMusic.loop=true;
+if(!document.hidden&&!['#film','#compare','#marina'].includes(location.hash))startMusic.play().catch(()=>{});
+</script>
+<script src="city.js?v=tide3"></script>
 <script>
 (()=>{
 'use strict';
@@ -520,7 +616,7 @@ function translate(){
  all('[data-t]').forEach(n=>n.textContent=tr(n.dataset.t));
  all('[data-tip]').forEach(n=>issue(n,tr(n.dataset.tip)));
  const cat=$('category'),curr=cat.value;cat.replaceChildren(...cats.map(c=>new Option(c[es+1],c[0])));if(curr)cat.value=curr;
- $('comment').placeholder=tr('placeholder');controls();timeline(true);translatePlan();
+ $('comment').placeholder=tr('placeholder');controls();timeline(true);translatePlan();styleState();
 }
 function audioSync(force=false){
  const play=sound&&!modal&&!film&&(mode!=='tour'||playing)&&!document.hidden;
@@ -540,6 +636,7 @@ function seekTo(v){
  timeline();controls();audioSync(true)
 }
 function go(next,time=clock,auto=false,jump=false){
+ if(next!=='aerial')epoch('proposal');
  if(failed&&next!=='home'){playFilm();return}
  held={};pointers.clear();canvas.classList.remove('held');
  if(next==='walk'&&(jump||!look||mode!=='aerial')){
@@ -717,7 +814,7 @@ const localDate=value=>new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-
 const stopTime=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
 let sampleOpen=false;
 function noteWhere(){
- $('where').textContent=storedPose.stop+' / '+tr(mode==='walk'?'walking':mode)+(mode==='tour'?' / '+stopTime(storedPose.tourSeconds):'')
+ $('where').textContent=storedPose.stop+' / '+tr(storedPose.lighting)+' / '+tr(storedPose.scenario==='existing'?'mapped':'future')+' / '+tr(mode==='walk'?'walking':mode)+(mode==='tour'?' / '+stopTime(storedPose.tourSeconds):'')
 }
 function openNote(sample=false){
  if(modal||failed)return;
@@ -731,7 +828,7 @@ function openNote(sample=false){
  $('comment').setCustomValidity('');
  if(sample){$('category').value='shade';$('comment').value=tr('placeholder')}
  if(notes.length){refreshNotes();$('copyNotes').textContent=tr('copyNotes')}
- render();storedPose={mode,stop:closestStop(),tourSeconds:+clock.toFixed(3),view:Array.from(pose,n=>+n.toFixed(4)),elapsedSeconds:+elapsed.toFixed(3),capturedAt:new Date().toISOString()};
+ render();storedPose={mode,lighting:sky,scenario:era,stop:closestStop(),tourSeconds:+clock.toFixed(3),view:Array.from(pose,n=>+n.toFixed(4)),elapsedSeconds:+elapsed.toFixed(3),capturedAt:new Date().toISOString()};
  try{pendingImg=snapshot()}catch{pendingImg=''}
  $('frameShot').hidden=!pendingImg;$('frameShot').src=pendingImg||$('poster').src;
  noteWhere();controls();
@@ -786,7 +883,7 @@ function refreshNotes(){
   make('small',entry.categoryLabel+' / '+tr(entry.mode)+' / '+(entry.mode==='tour'?stopTime(entry.tourSeconds)+' / ':'')+localDate(entry.savedAt))
   if(entry.image){const img=make('img','');img.src=entry.image;img.alt=entry.stop}
   make('p',entry.note)
-  const loc='X '+entry.view[0].toFixed(1)+' m   /   Z '+entry.view[2].toFixed(1)+' m'
+  const loc=tr(entry.lighting)+' · '+tr(entry.scenario==='existing'?'mapped':'future')+' / X '+entry.view[0].toFixed(1)+' m   /   Z '+entry.view[2].toFixed(1)+' m'
   make('small',loc)
   summary.push([entry.id+'. '+locationLabel+' — '+entry.categoryLabel,entry.note,loc].join('\n'))
  }
@@ -805,21 +902,22 @@ $('copyNotes').onclick=async()=>{
 $('review').addEventListener('toggle',()=>{if($('review').open&&!$('noteBox').hasAttribute('data-saved'))$('review').scrollIntoView({block:'start'})})
 
 function fallback(){
- failed=true;mode='home';body.dataset.mode='home';body.classList.add('failed');clock=0;playing=false;score.pause();canvas.hidden=true;$('failure').hidden=false;
+ $('in3d').hidden=$('inNote').hidden=$('peek').hidden=$('exampleBtn').hidden=true;failed=true;mode='home';body.dataset.mode='home';body.classList.add('failed');clock=0;playing=false;score.pause();canvas.hidden=true;$('failure').hidden=false;
  $('go').parentElement.style.display='flex';$('roam').hidden=true;controls()
 }
 const panel=$('movie'),cut=$('cut')
 Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],quiet:['Music only','Solo música'],voice:['Narration','Con voz']})
-let prefMuted=false,quiet=false,usingCC='off',pendingTime=0,mutedOnce=false
+let prefMuted=false,quiet=false,usingCC='off',beforeVideo=null
 function arm(){
- if(sound||prefMuted||film||document.hidden||modal)return
- sound=true;score.loop=true;score.volume=.67;controls()
- score.play().catch(()=>{if(score.paused){sound=false;controls()}})
+ if(sound||prefMuted||film||document.hidden||modal||(mode==='tour'&&!playing))return
+ sound=true;score.loop=mode!=='tour';score.volume=.67;controls();if(mode==='tour')score.currentTime=clock
+ score.play().catch(e=>{if(score.paused&&e.name!=='AbortError'){sound=false;controls()}})
 }
 function first(e){
  if(e.target.closest?.('#sound,#movie,#go'))return
  arm()
 }
+document.addEventListener('click',first,{capture:true})
 document.addEventListener('pointerdown',first,{capture:true})
 document.addEventListener('keydown',first,{capture:true})
 $('sound').onclick=()=>{prefMuted=sound;sound=!sound;controls();audioSync(true)}
@@ -830,29 +928,29 @@ function showCC(){
 $('cc').onchange=()=>{usingCC=$('cc').value;showCC()}
 function playCut(t,play){
  $('mix').textContent=tr(quiet?'voice':'quiet')
- $('getFilm').href=quiet?'music-film.mp4':'film.mp4'
+ $('getFilm').href=quiet?'music-film.mp4?v=tide3':'film.mp4?v=tide3'
  cut.src=$('getFilm').href
  if(!cut.querySelector('track'))for(const lang of ['en','es']){
   const node=document.createElement('track');node.kind='subtitles';node.label=lang==='en'?'English':'Español';node.srclang=lang;node.src=lang+'.vtt';cut.append(node)
  }
  cut.onloadedmetadata=()=>{if(t)cut.currentTime=t;showCC()}
- if(play)cut.play().catch(()=>{})
+ if(play)cut.play().catch(()=>{if(!film||cut.error||!cut.paused)return;cut.controls=true;$('resumeCut').hidden=false})
 }
 $('mix').onclick=()=>{quiet=!quiet;playCut(cut.currentTime,!cut.paused)}
 function playFilm(){
  if(film)return
- score.pause();film=cut;playing=false;endGestures();panel.hidden=false
- for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc)'))elem.inert=true
+ beforeVideo={mode,playing};score.pause();film=cut;playing=false;endGestures();panel.hidden=false
+ for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=true
  cut.muted=prefMuted;usingCC=es?'es':'off';playCut(0,true);$('exit').focus({preventScroll:true})
 }
 function closeFilm(){
  if(!film)return
- cut.pause();panel.hidden=true;prefMuted=cut.muted;film=null;sound=!prefMuted
- for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc)'))elem.inert=false
+ $('resumeCut').hidden=true;cut.pause();panel.hidden=true;prefMuted=cut.muted;film=null;sound=!prefMuted
+ for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=false
  if(location.hash==='#film')history.replaceState(null,'',location.pathname+location.search)
- $('go').focus({preventScroll:true});dirty=true;controls();audioSync(true)
+ if(mode==='home')$('go').focus({preventScroll:true});dirty=true;playTo(beforeVideo?.playing||false)
 }
-$('go').onclick=playFilm
+$('resumeCut').onclick=()=>cut.play().catch(()=>{});cut.onplaying=()=>{$('resumeCut').hidden=true};$('go').onclick=playFilm
 $('exit').onclick=closeFilm
 $('in3d').onclick=()=>{closeFilm();go('walk',12)}
 $('inNote').onclick=()=>{closeFilm();marinaExample()}
@@ -911,13 +1009,64 @@ window.addEventListener('message',e=>{
 if(location.hash==='#compare')requestAnimationFrame(seePlan)
 window.addEventListener('hashchange',()=>{if(location.hash==='#compare')seePlan()})
 
-translate();
+let sky='day',era='proposal'
+Object.assign(copy,{
+ model:['Model','Maqueta'],day:['Day','Día'],dusk:['Dusk','Ocaso'],mapView:['Map','Mapa'],
+ mapped:['Mapped streets','Red actual'],future:['Draft idea','Propuesta'],
+ contrast:['Compare in 3D','Comparar en 3D'],built:['Mapped streets · Illustrative buildings','Red actual · Edificios ilustrativos'],draft:['March 2025 draft · Illustrative route','Marzo de 2025 · Ruta ilustrativa'],
+ fly:['Start tour','Iniciar recorrido'],tryLink:['See a sample note','Ver nota de ejemplo'],
+ introWalk:['Walk freely','Pasear'], layers:['Scene style','Estilo de escena'],
+ filmOnly:['Play film · 36s','Ver video · 36 s']
+})
+function styleState(){
+ $('styles').setAttribute('aria-label',tr('layers'))
+ all('[data-style]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.style===sky)))
+ all('[data-era]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.era===era)))
+ $('legend').textContent=tr(era==='existing'?'built':'draft')
+}
+function lighting(k){
+ sky=k;world?.style?.(k);body.dataset.sky=k;dirty=true;styleState()
+}
+function epoch(k){
+ if(k!==era){world?.context?.(k);dirty=true;lastMap='';era=k}
+ body.dataset.era=era;styleState()
+}
+function center3D(which='proposal'){
+ orbit={angle:.165,pitch:1.02,r:innerHeight>innerWidth?900:660}
+ go('aerial',12,false,true);epoch(which)
+}
+all('[data-style]').forEach(b=>b.onclick=()=>lighting(b.dataset.style))
+all('[data-era]').forEach(b=>b.onclick=()=>epoch(b.dataset.era))
+$('flat').onclick=seePlan
+$('peek').onclick=()=>{resume=false;dismiss();center3D(divider.value>=50?'existing':'proposal')}
+$('fly').onclick=()=>go('tour',0,true)
+$('brand').onclick=()=>{go('home',0);if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+all('[data-modebtn]').forEach(b=>b.onclick=()=>{
+ const next=b.dataset.modebtn
+ if(next===mode)return
+ if(next==='aerial')center3D()
+ else if(next==='walk')go('walk',mode==='tour'?clock:12,false,true)
+ else go('tour',mode==='walk'?byStop[stopNames.indexOf(closestStop())]:0,true)
+})
+const takeView=()=>{
+ const label=location.hash.toLowerCase()
+ if(failed||!world?.style)return
+ if(label==='#dusk'){go('walk',29,false,true);lighting('dusk')}
+ if(label==='#city'||label==='#existing'||label==='#aerial')center3D(label==='#existing'?'existing':'proposal')
+ if(label==='#model'){lighting('model');center3D()}
+}
+if(!world?.style){$('in3d').hidden=$('inNote').hidden=true;$('peek').hidden=true;$('fly').hidden=true}
+window.addEventListener('hashchange',takeView)
+requestAnimationFrame(takeView)
+Object.assign(copy,{nearby:['Nearby imagery in Google Street View ↗','Imágenes cercanas en Google Street View ↗']})
+
+$('loading').remove();sound=!score.paused;translate();
 if(!world||!world.frames||!world.draw){fallback();$('exampleBtn').hidden=true;return}
 try{initMap();render();requestAnimationFrame(tick)}catch(err){console.warn(err);fallback();return}
 function marinaExample(lang){
  if(modal||film||failed)return;
  if(lang==='es'||lang==='en'){es=lang==='es'?1:0;translate()}
- go('tour',byStop[3],false,true);
+ lighting('dusk');go('tour',byStop[3],false,true);
  openNote(true)
 }
 function openHash(){
