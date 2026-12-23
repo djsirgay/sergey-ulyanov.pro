@@ -9,16 +9,17 @@
 <meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Belarusian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="gift.css?v=message1">
+<link rel="stylesheet" href="gift.css?v=story2">
 <script src="landscape.js?v=27b" defer></script>
-<script src="gift.js?v=message1" defer></script>
+<script src="story.js?v=story2" defer></script>
+<script src="gift.js?v=story2" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="pulse" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-<div class="logo"><img width="38" height="38" alt="" src="star.svg"></div>
+<div class="logo"><img width="38" height="38" alt="" src="star.svg"><button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button></div>
 <nav aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="be" data-lang="be">BE</button><button lang="ru" data-lang="ru">RU</button></nav>
 </header>
 <main id="main">
@@ -44,18 +45,42 @@
 <form id="letter">
 <label id="prompt" for="message"></label>
 <textarea id="message" maxlength="650" rows="3" required autocomplete="off"></textarea>
-<input id="address" type="email" autocomplete="email" required maxlength="180">
+<div class="delivery">
+<p><span id="autoNote"></span> <a id="privacy" href="https://www.followupthen.com/privacy" target="_blank" rel="noopener noreferrer"></a></p>
+<div class="actions"><button class="primary" id="draft" type="button"></button><button type="button" class="link" id="reminder"></button></div>
+<p id="mailHelp" role="status" hidden></p>
+<details id="manual">
+<summary id="manualLabel"></summary>
 <p id="instructions"></p>
-<div class="actions"><button class="primary" id="draft"></button><button type="button" class="link" id="reminder"></button></div>
+<input id="address" type="email" autocomplete="email" maxlength="180" required>
+<button id="self" class="link" type="submit"></button>
+</details>
+</div>
 </form>
 <button id="again" class="link"></button>
 </section>
 </main>
-<footer><button class="link" id="about"></button>
+<footer>
 <button class="link" id="special" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▷</span> <span id="filmLabel">A special message</span></button>
 <label id="sound"><svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><select id="track"><option value="0">Silence</option><option value="1">Waves</option><option value="2">Rain</option><option value="3">Gong</option></select></label></footer>
 </div>
-<dialog id="story"><h2 id="heading"></h2><p id="memory"></p><p id="how"></p><form method="dialog"><button class="primary" id="close"></button></form></dialog>
+<dialog id="story" aria-labelledby="heading">
+<form method="dialog" class="storyTop">
+<span class="kicker" id="chapter"></span><button id="close" autofocus aria-label="Close">×</button>
+</form>
+<article tabindex="0" id="pages">
+<h2 id="heading"></h2>
+<div id="memory"></div>
+<p id="how"></p>
+</article>
+<div class="booklet">
+<a id="pdf" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer">
+<svg width="27" height="32" viewBox="0 0 27 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 1h15l8 8v22H2zM17 1v8h8M13.5 12v12m-5-5 5 5 5-5"/></svg>
+<span>YearCompass <small id="paper"></small></span>
+</a>
+<a id="formats" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer"></a>
+</div>
+</dialog>
 <dialog id="film" aria-labelledby="filmTitle">
 <form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
 <div id="player"></div>

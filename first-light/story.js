@@ -1,0 +1,69 @@
+// The text is the public part of the New Year letter, without individual greetings.
+const stories={
+ en:{
+  about:'Read the story',chapter:'Belarus · Winter 2021',heading:'Why the little dome?',
+  paragraphs:[
+   'Minsk, 2021. I was afraid I’d go to prison for taking part in the protests. I was on antidepressants, applying for jobs abroad and getting nowhere. Meditation helped me feel the ground under my feet again.',
+   'I was about to spend New Year’s alone when Instagram, in a rare act of public service, suggested a retreat in a dome by a ruined white church in the forests of northern Belarus.',
+   'Three days of skiing, sauna, snow, sound baths… and two and a half hours standing barefoot on nails. Yes, hours. A guide held my hands and asked about my intention. Ohhhh, did I have one.',
+   'Before you start worrying about me: I’m recommending the notebook.',
+   'On the last day they handed us YearCompass. We were supposed to finish it before we got home. I wrote on the bus, on the subway, then squatting outside my front door. Going inside felt like cheating.',
+   'I wrote down what I’d lost, what I’d managed to do and what I wanted. Freedom. A place to be myself. To learn English. Palm trees and an ocean, since I had the pen out anyway.',
+   'I promised myself 6 a.m. wake-ups, push-ups, sit-ups and a decent breakfast. Even in U.S. immigration detention in May 2022, I kept up what I could.',
+   'That December I reread it. Almost everything had come true. At the end of 2023, halfway through my next YearCompass, I noticed something.',
+   'I was writing in English.'
+  ],
+  how:'Print it out and write by hand. Give one wish a page. Then make yourself one small promise you can keep tomorrow morning.',
+  pdf:'en-US-YearCompass-booklet-US-letter-printable.pdf',paper:'Download PDF · US Letter',formats:'Other languages & sizes',locale:'en'
+ },
+ ru:{
+  about:'Прочитать историю',chapter:'Беларусь · Зима 2021',heading:'Откуда здесь купол?',
+  paragraphs:[
+   'Минск, 2021-й. Боюсь, что меня посадят за участие в протестах. Депрессия, антидепрессанты, бесконечные отклики на работу за границей. В ответ — тишина. Немного почувствовать землю под ногами помогали медитации.',
+   'Новый год я собирался встречать один. И тут инстаграм впервые в жизни предложил мне что-то дельное. Так я оказался в купольном домике среди витебских лесов, рядом с развалинами Белой церкви.',
+   'Три дня. Лыжи, баня, снег, звуковые ванны. И я босиком на гвоздях. Два с половиной часа. Да-да. Проводник держал меня за руки и спрашивал, какое у меня намерение. А намерение у меня было огооо какое.',
+   'И пока ты не подумал, что я в секте, уточню: тебе я предлагаю только тетрадь.',
+   'В последний день нам раздали YearCompass. Из всей группы дописал только я. Сначала в автобусе, потом в метро, а последние строчки — на корточках у двери своей квартиры. Зайти домой было бы уже нечестно :)',
+   'Там были мои победы, провалы и желания. Свобода. Место, где можно быть собой. Выучить английский. Ну и раз уж ручка в руке — пальмы и океан.',
+   'А ещё я обещал себе вставать в шесть, отжиматься, качать пресс и нормально завтракать. Что мог, я делал даже в американском иммиграционном детеншне в мае 2022-го.',
+   'В декабре перечитал. Почти всё сбылось. А в конце 2023-го заполнял очередной компас и вдруг поймал себя на том, что…',
+   'Пишу по-английски. Воооот тааааак.'
+  ],
+  how:'Распечатай тетрадь и пиши от руки. Подари одному желанию хотя бы страницу. И дай себе одно маленькое обещание, которое сможешь выполнить уже завтра утром.',
+  pdf:'ru-RU-YearCompass-booklet-A4-printable.pdf',paper:'Скачать PDF · A4',formats:'Другие языки и форматы',locale:'ru'
+ },
+ be:{
+  about:'Прачытаць гісторыю',chapter:'Беларусь · Зіма 2021',heading:'Адкуль тут купал?',
+  paragraphs:[
+   'Мінск, 2021 год. Я баяўся, што мяне пасадзяць за ўдзел у пратэстах. Рассылаў рэзюмэ за мяжу. У адказ — цішыня. І вось тады медытацыя дапамагла мне зноў адчуць зямлю пад нагамі.',
+   'Новы год я збіраўся сустракаць адзін. І тут інстаграм раптам прапанаваў нешта карыснае. Так я апынуўся ў доміку пад купалам сярод лясоў Віцебшчыны, ля руінаў Белай царквы.',
+   'Тры дні. Лыжы, лазня, снег, гукавыя ванны. І я босы на цвіках. Дзве з паловай гадзіны. Так-так. Праваднік трымаў мяне за рукі і пытаўся, з якім намерам я сюды прыйшоў. А намер у мяне быў ого-го які!',
+   'Адразу ўдакладню: табе я прапаную толькі сшытак. Без цвікоў :)',
+   'У апошні дзень нам раздалі YearCompass. З усёй групы дапісаў толькі я. Спачатку ў аўтобусе, потым у метро, а апошнія радкі — на кукішках перад дзвярыма сваёй кватэры. Зайсці дадому было б ужо несумленна.',
+   'Я запісаў усё, што атрымалася і што не атрымалася. А потым — чаго хачу. Волі. Месца, дзе можна быць сабой. Вывучыць англійскую мову. Ну і, раз ужо ручка ў руцэ, — пальмаў і акіяна.',
+   'Я паабяцаў сабе ўставаць а шостай, рабіць зарадку і нармальна снедаць. Што мог, рабіў нават у іміграцыйным цэнтры ўтрымання ў ЗША ў траўні 2022-га.',
+   'У снежні перачытаў. Амаль усё збылося. А напрыканцы 2023-га запаўняў чарговы сшытак і раптам заўважыў, што…',
+   'Пішу па-англійску. Воооось таааак.'
+  ],
+  how:'Раздрукуй сшытак і пішы ад рукі. Падары адной мары хаця б старонку. І дай сабе адно маленькае абяцанне, якое можна выканаць ужо заўтра раніцай.',
+  pdf:'be-BY-YearCompass-booklet-A4-printable.pdf',paper:'Спампаваць PDF · A4',formats:'Іншыя мовы і фарматы',locale:'by'
+ }
+};
+
+function renderStory(language,closeLabel){
+ const dialog=document.getElementById('story');
+ if(dialog.lang===language)return;
+ const story=stories[language];
+ dialog.lang=language;
+ for(const key of ['about','chapter','heading','how','paper','formats']){
+  document.getElementById(key).textContent=story[key];
+ }
+ document.getElementById('close').setAttribute('aria-label',closeLabel);
+ document.getElementById('memory').replaceChildren(...story.paragraphs.map(line=>{
+  const p=document.createElement('p');
+  p.textContent=line;
+  return p;
+ }));
+ document.getElementById('pdf').href='https://booklet.yearcompass.com/'+story.pdf;
+ document.getElementById('formats').href='https://yearcompass.com/'+story.locale+'/';
+}
