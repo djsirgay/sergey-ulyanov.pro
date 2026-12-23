@@ -9,9 +9,9 @@
 <meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Belarusian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="gift.css?v=27b">
+<link rel="stylesheet" href="gift.css?v=message1">
 <script src="landscape.js?v=27b" defer></script>
-<script src="gift.js?v=breath" defer></script>
+<script src="gift.js?v=message1" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -52,8 +52,14 @@
 </section>
 </main>
 <footer><button class="link" id="about"></button>
+<button class="link" id="special" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▷</span> <span id="filmLabel">A special message</span></button>
 <label id="sound"><svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><select id="track"><option value="0">Silence</option><option value="1">Waves</option><option value="2">Rain</option><option value="3">Gong</option></select></label></footer>
 </div>
 <dialog id="story"><h2 id="heading"></h2><p id="memory"></p><p id="how"></p><form method="dialog"><button class="primary" id="close"></button></form></dialog>
+<dialog id="film" aria-labelledby="filmTitle">
+<form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
+<div id="player"></div>
+<a id="filmLink" class="link" href="https://youtu.be/80HU_Bt5gn8" target="_blank" rel="noopener">Watch on YouTube</a>
+</dialog>
 </body>
 </html>

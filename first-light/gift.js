@@ -29,6 +29,11 @@ const copy={
  }
 };
 const $=id=>document.getElementById(id);
+const filmCopy={
+ en:['A special message','Close','Watch on YouTube'],
+ be:['Асаблівае пасланне','Закрыць','Глядзець на YouTube'],
+ ru:['Особое послание','Закрыть','Смотреть на YouTube']
+};
 copy.be={
  eyebrow:'Медытацыя ля возера',title:'Новае <i>дыханне</i>',
  intro:'Пабудзь крыху ля вады. Дыхай у такт святлу ці проста паслухай цішыню.',
@@ -184,6 +189,10 @@ function paint(){
  $('practice').hidden=!active;
  $('done').hidden=state!=='done';
  $('about').hidden=active;
+ $('special').hidden=active;
+ const [label,close,external]=filmCopy[lang];
+ text('filmLabel',label);text('filmTitle',label);text('filmLink',external);
+ $('filmClose').setAttribute('aria-label',close);
  document.querySelector('footer').classList.toggle('solo',active);
  document.body.classList.toggle('paced',pace&&active);
  for(const id of ['eyebrow','intro','length','mode','about','heading','memory','how','close','end','again','closing','farewell'])text(id,c[id]);
@@ -240,6 +249,23 @@ $('pause').onclick=()=>state==='paused'?start():pause();
 $('end').onclick=$('again').onclick=home;
 $('mode').onclick=()=>{pace=!pace;paint()};
 $('about').onclick=()=>$('story').showModal();
+$('special').onclick=()=>{
+ quiet();
+ const frame=document.createElement('iframe');
+ frame.title=filmCopy[lang][0];
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ frame.allowFullscreen=true;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/80HU_Bt5gn8?autoplay=1&playsinline=1&rel=0&hl='+lang;
+ $('player').replaceChildren(frame);
+ $('film').showModal();
+};
+$('film').onclose=()=>$('player').replaceChildren();
+$('film').onclick=e=>{
+ if(e.target!==$('film'))return;
+ const r=$('film').getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('film').close();
+};
 $('letter').onsubmit=e=>{
  e.preventDefault();
  const enc=encodeURIComponent;
