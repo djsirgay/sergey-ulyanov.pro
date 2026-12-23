@@ -51,7 +51,7 @@ copy.en.title='A New <i>Chance</i>';copy.ru.title='Новый <i>шанс</i>';
 copy.en.how='Choose your time and sound. Follow four seconds in, four out, or turn the guide off and breathe at your own pace.';
 copy.ru.how='Выбери время и звук. Можешь дышать в такт свету или выключить подсказки и дышать в своём ритме.';
 const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
-const dateLabel=()=>future().toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'});
+const dateLabel=()=>lang==='be'?future().toLocaleDateString('en-GB').replaceAll('/','.'):future().toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'});
 const preparation=8000;
 let track=0,lastBell=0;
 const requested=new URL(location.href).searchParams.get('lang');
