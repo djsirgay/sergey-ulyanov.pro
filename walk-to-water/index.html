@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#103440">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="dm.woff2">
-<link rel="preload" as="script" href="city.js?v=tide3">
-<link rel="preload" as="image" href="shore.jpg?v=tide3">
+<link rel="preload" as="script" href="city.js?v=tide4">
+<link rel="preload" as="image" href="shore.jpg?v=tide4">
 <title>A walk to water · Long Beach · Sergéy Ulyanov</title>
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="../favicon.svg">
@@ -405,10 +405,29 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 }
 
 #pano{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#075e58}
+#planBefore{filter:grayscale(1) contrast(.9) brightness(1.01)}
+#planAfter{filter:saturate(1.25) contrast(1.035)}
+#clipBox .cmLine{width:4px;background:#fff;box-shadow:0 0 0 1px #19404d45,0 0 16px #06273650}
+#clipBox .cmLine span{color:#0b3341;border-color:white;background:var(--sun);width:41px;height:41px;top:55%}
+:is(.cmpTabs,#era) button:before{content:"";display:block;width:10px;height:10px;flex-shrink:0;border-radius:50%;background:#86939c;box-shadow:0 0 0 1px #102f391f}
+#plans #optionButton:before,#era [data-era="proposal"]:before{background:var(--sun)}
+#plans .cmpTabs button{gap:7px}
+#plans #optionButton[aria-pressed=true]{background:#0e584e}
+#plans #mappedButton[aria-pressed=true]{background:#354349}
+#plans .cmpText h3{border-left:4px solid #8f999d;padding-left:9px}
+#plans .cmpText #draftTitle{border-color:#f26737}
+#movie #endLink{position:absolute;cursor:pointer;border-radius:6px;z-index:1}
+#movie #endLink:hover,#movie #endLink:focus-visible{background:#c6fff111;box-shadow:inset 0 -2px #c9f9e8}
+#movie #resumeCut{display:flex;align-items:center;gap:6px;background:var(--sun);box-shadow:0 2px 18px #08283240}
+#movie .credits a:first-child{margin-right:4px}
+#movie .credits a.creditMail{color:var(--aqua);margin-right:auto}
+#movie .credits a:hover{text-decoration:underline}
+@media(max-width:730px){#movie .credits a.creditMail{display:none}#movie .credits a:first-child{margin-right:auto}#cmpHint{font-size:11px;line-height:1.3}#plans .cmpTabs button{font-size:12px;padding:8px 11px}}
+@media(max-width:355px){#movie .credits a:first-child{font-size:10px}#movie .credits button{padding:7px 9px;font-size:11px}}
 </style>
 </head>
 <body data-mode="home">
-<img id="poster" src="shore.jpg?v=tide3" alt="">
+<img id="poster" src="shore.jpg?v=tide4" alt="">
 <canvas id="gl" aria-label="Long Beach 3D"></canvas>
 <div id="scrim"></div>
 <audio id="score" preload="auto" src="shore.m4a"></audio>
@@ -512,12 +531,13 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 </nav>
 <div id="era"><div><button data-era="existing" data-t="mapped"></button><button data-era="proposal" data-t="future"></button></div><strong id="legend"></strong></div>
 <div id="opc"><a href="https://www.longbeach.gov/lbcd/planning/initiatives--programs/downtown-waterfront/" data-t="scope" target="_blank" rel="noopener"></a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
-<div id="dock"><div id="author"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov"><img src="bolt.svg" alt=""></a><div id="person"><a href="mailto:ulyanoow@gmail.com">© Sergéy Ulyanov</a><a class="muted" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div>
-<nav><a href="pitch.pdf?v=tide3"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf?v=tide3"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
+<div id="dock"><div id="author"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov"><img src="bolt.svg" alt=""></a><div id="person"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio">© Sergéy Ulyanov</a><a class="muted" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div>
+<nav><a href="pitch.pdf?v=tide4"><span data-t="deck"></span><span class="muted">PDF · 7</span></a><a href="field-guide.pdf?v=tide4"><span data-t="leaf"></span><span class="muted">PDF · EN / ES</span></a><a href="project/"><span data-t="brief"></span><span class="muted" data-t="handoff"></span></a></nav></div>
 <section id="movie" aria-label="A walk to water" hidden>
-<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide3" download data-t="getFilm"></a></nav>
-<button id="resumeCut" class="pill primary" hidden data-t="go"></button><video id="cut" controls preload="none" poster="shore.jpg" playsinline></video>
-<div class="credits"><a href="mailto:ulyanoow@gmail.com"><img src="bolt.svg" alt=""> © Sergéy Ulyanov</a><button id="in3d" data-t="roam"></button><button id="inNote" data-t="tryNote"></button></div></section>
+<nav><button id="exit" data-t="backHome"></button><button id="mix"></button><select id="cc" aria-label="Subtitles"><option value="off">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select><a id="getFilm" href="film.mp4?v=tide4" download data-t="getFilm"></a></nav>
+<button id="resumeCut" class="pill primary" hidden data-t="withSound"></button><video id="cut" controls preload="metadata" poster="shore.jpg?v=tide4" playsinline></video>
+<a href="https://sergey-ulyanov.pro/" id="endLink" aria-label="sergey-ulyanov.pro" hidden></a>
+<div class="credits"><a href="https://sergey-ulyanov.pro/" aria-label="Sergéy Ulyanov · Portfolio"><img src="bolt.svg" alt=""> © Sergéy Ulyanov</a><a class="creditMail" href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a><button id="in3d" data-t="roam"></button><button id="inNote" data-t="tryNote"></button></div></section>
 
 <div id="loading" role="status">Long Beach &nbsp; · &nbsp; Preparing the walk…</div>
 <script>
@@ -527,7 +547,7 @@ const startMusic=document.getElementById('score');
 startMusic.volume=.67;startMusic.loop=true;
 if(!document.hidden&&!['#film','#compare','#marina'].includes(location.hash))startMusic.play().catch(()=>{});
 </script>
-<script src="city.js?v=tide3"></script>
+<script src="city.js?v=tide4"></script>
 <script>
 (()=>{
 'use strict';
@@ -928,10 +948,10 @@ function showCC(){
 $('cc').onchange=()=>{usingCC=$('cc').value;showCC()}
 function playCut(t,play){
  $('mix').textContent=tr(quiet?'voice':'quiet')
- $('getFilm').href=quiet?'music-film.mp4?v=tide3':'film.mp4?v=tide3'
- cut.src=$('getFilm').href
+ $('getFilm').href=quiet?'music-film.mp4?v=tide4':'film.mp4?v=tide4'
+ $('endLink').hidden=true;cut.src=$('getFilm').href
  if(!cut.querySelector('track'))for(const lang of ['en','es']){
-  const node=document.createElement('track');node.kind='subtitles';node.label=lang==='en'?'English':'Español';node.srclang=lang;node.src=lang+'.vtt';cut.append(node)
+  const node=document.createElement('track');node.kind='subtitles';node.label=lang==='en'?'English':'Español';node.srclang=lang;node.src=lang+'.vtt?v=tide4';cut.append(node)
  }
  cut.onloadedmetadata=()=>{if(t)cut.currentTime=t;showCC()}
  if(play)cut.play().catch(()=>{if(!film||cut.error||!cut.paused)return;cut.controls=true;$('resumeCut').hidden=false})
@@ -941,7 +961,7 @@ function playFilm(){
  if(film)return
  beforeVideo={mode,playing};score.pause();film=cut;playing=false;endGestures();panel.hidden=false
  for(const elem of document.querySelectorAll('body > :is(header,main,footer,#dock,#opc,#styles,#era)'))elem.inert=true
- cut.muted=prefMuted;usingCC=es?'es':'off';playCut(0,true);$('exit').focus({preventScroll:true})
+ cut.defaultMuted=false;cut.muted=false;try{cut.volume=1}catch{}usingCC=es?'es':'off';playCut(0,true);$('exit').focus({preventScroll:true})
 }
 function closeFilm(){
  if(!film)return
@@ -955,6 +975,19 @@ $('exit').onclick=closeFilm
 $('in3d').onclick=()=>{closeFilm();go('walk',12)}
 $('inNote').onclick=()=>{closeFilm();marinaExample()}
 $('exampleBtn').onclick=()=>marinaExample()
+function endCardLink(){
+ const a=$('endLink')
+ a.hidden=!film||cut.currentTime<32.45
+ if(a.hidden)return
+ const rect=cut.getBoundingClientRect(),k=Math.min(rect.width/1920,rect.height/1080)
+ const x=rect.left+(rect.width-1920*k)/2,y=rect.top+(rect.height-1080*k)/2
+ a.style.left=(x+90*k)+'px';a.style.top=(y+757*k)+'px'
+ a.style.width=(685*k)+'px';a.style.height=(92*k)+'px'
+}
+cut.addEventListener('timeupdate',endCardLink)
+cut.addEventListener('seeked',endCardLink)
+cut.addEventListener('ended',endCardLink)
+window.addEventListener('resize',endCardLink)
 window.addEventListener('keydown',e=>{if(film&&e.key==='Escape')closeFilm()})
 function deepLink(){
  if(location.hash==='#film')playFilm()
@@ -969,8 +1002,8 @@ requestAnimationFrame(()=>{deepLink();arm()})
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
 const cmpAssets={"before": {"en": {"title": "Mapped conditions · Long Beach", "description": "Linden Avenue ends at East Seaside Way. Farther south, parking aisles and separate South Linden Avenue service roads cross the district. Marina Green Park and surface parking lie between Shoreline Drive and the marina. North is up. The scale bar represents 100 metres.", "src": "before-en.svg"}, "es": {"title": "Situación cartografiada · Long Beach", "description": "Linden Avenue termina en East Seaside Way. Más al sur hay pasillos de estacionamiento y vías de servicio de South Linden Avenue. Entre Shoreline Drive y la marina se encuentran Marina Green Park y un estacionamiento en superficie. El norte está arriba. La escala representa 100 metros.", "src": "before-es.svg"}}, "after": {"en": {"title": "One possible connection · Long Beach", "description": "The orange route illustrates a walk south across Shoreline Drive, then southwest along the waterfront. The March 2025 draft proposes a through street for people walking and driving. Hatching shows a possible park expansion above parking. These ideas come from different stages. North is up. The scale bar represents 100 metres.", "src": "after-en.svg"}, "es": {"title": "Una conexión posible · Long Beach", "description": "La ruta naranja ilustra un recorrido a pie hacia el sur que cruza Shoreline Drive y sigue hacia el suroeste junto al agua. El borrador de marzo de 2025 propone una calle de paso para peatones y vehículos. El rayado indica una posible ampliación del parque sobre el estacionamiento. Las ideas corresponden a distintas etapas. El norte está arriba. La escala representa 100 metros.", "src": "after-es.svg"}}};
 const cmWords=[
- ['What changes?', 'Mapped streets','Draft idea','Where Linden ends','Linden Avenue ends at Seaside Way. Separate service roads run through the parking lots farther south.','What the draft proposes','A through street could take people on foot or by car to the waterfront. Marina Green Park could extend over parking.','Walk the crossing  ↗','This study combines ideas from different phases. The alignment and crossing are illustrative.','City draft · March 2025 · pp. 22, 35–36 ↗','Drag the divider or use the arrow keys.','Compare plans','ES','Mapped streets on the left. Draft idea on the right.'],
- ['¿Qué cambia?','Red actual','Propuesta','Hasta dónde llega Linden','Linden Avenue termina en Seaside Way. Más al sur hay vías de servicio entre los estacionamientos.','Qué propone el borrador','Una calle permitiría llegar a pie o en auto al paseo marítimo. Marina Green Park podría ampliarse sobre el estacionamiento.','Explorar el cruce  ↗','Este estudio reúne ideas de distintas etapas. El trazado y el cruce son ilustrativos.','Borrador municipal · Marzo de 2025 · págs. 22, 35–36 ↗','Arrastra la línea o usa las flechas del teclado.','Comparar planos','EN','Red actual a la izquierda. Propuesta a la derecha.']
+ ['What changes?', 'Mapped streets','Draft idea','Where Linden ends','Linden Avenue ends at Seaside Way. Separate service roads run through the parking lots farther south.','What the draft proposes','A through street could take people on foot or by car to the waterfront. Marina Green Park could extend over parking.','Walk the crossing  ↗','This study combines ideas from different phases. The alignment and crossing are illustrative.','City draft · March 2025 · pp. 22, 35–36 ↗','Drag to compare · Gray shows today’s streets. Color shows the draft.','Compare plans','ES','Mapped streets in gray on the left. Draft proposal in color on the right.'],
+ ['¿Qué cambia?','Red actual','Propuesta','Hasta dónde llega Linden','Linden Avenue termina en Seaside Way. Más al sur hay vías de servicio entre los estacionamientos.','Qué propone el borrador','Una calle permitiría llegar a pie o en auto al paseo marítimo. Marina Green Park podría ampliarse sobre el estacionamiento.','Explorar el cruce  ↗','Este estudio reúne ideas de distintas etapas. El trazado y el cruce son ilustrativos.','Borrador municipal · Marzo de 2025 · págs. 22, 35–36 ↗','Desliza para comparar · En gris, la red actual. En color, la propuesta.','Comparar planos','EN','Red actual a la izquierda. Propuesta a la derecha.']
 ];
 const cmpButton=$('comparePlan'),cmpDialog=$('plans'),divider=$('planRange')
 function positionPlan(v){
@@ -986,14 +1019,14 @@ function translatePlan(){
  ;['compareTitle','mappedButton','optionButton','mappedTitle','mappedText','draftTitle','draftText','atCrossing','limitNote','draftLink','cmpHint','compareText','mapLang'].forEach((id,i)=>$(id).textContent=words[i])
  issue(cmpButton,words[11]);issue($('mapLang'),es?'English':'Español')
  for(const [id,key] of [['planBefore','before'],['planAfter','after']]){
-  const asset=cmpAssets[key][es?'es':'en'];$(id).src=asset.src;$(id).alt=asset.description
+  const asset=cmpAssets[key][es?'es':'en'];$(id).src=asset.src+'?v=tide4';$(id).alt=asset.description
  }
  $('draftLink').href=es?'https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-shorelinedraftvisionconcept_spanish#page=22':'https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-draft-downtown-shoreline-vision-plan---draft-vision-concept-1#page=22'
  positionPlan(divider.value)
 }
 function seePlan(){
  if(modal||film)return
- translatePlan();positionPlan(31);showDialog(cmpDialog);cmpDialog.scrollTop=0
+ translatePlan();positionPlan(43);showDialog(cmpDialog);cmpDialog.scrollTop=0
 }
 divider.oninput=()=>positionPlan(divider.value)
 $('mappedButton').onclick=()=>positionPlan(100);$('optionButton').onclick=()=>positionPlan(0)
@@ -1011,7 +1044,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#compare')seePlan(
 
 let sky='day',era='proposal'
 Object.assign(copy,{
- model:['Model','Maqueta'],day:['Day','Día'],dusk:['Dusk','Ocaso'],mapView:['Map','Mapa'],
+ withSound:['▶  Play with sound','▶  Ver con sonido'],model:['Model','Maqueta'],day:['Day','Día'],dusk:['Dusk','Ocaso'],mapView:['Map','Mapa'],
  mapped:['Mapped streets','Red actual'],future:['Draft idea','Propuesta'],
  contrast:['Compare in 3D','Comparar en 3D'],built:['Mapped streets · Illustrative buildings','Red actual · Edificios ilustrativos'],draft:['March 2025 draft · Illustrative route','Marzo de 2025 · Ruta ilustrativa'],
  fly:['Start tour','Iniciar recorrido'],tryLink:['See a sample note','Ver nota de ejemplo'],
@@ -1051,6 +1084,7 @@ all('[data-modebtn]').forEach(b=>b.onclick=()=>{
 const takeView=()=>{
  const label=location.hash.toLowerCase()
  if(failed||!world?.style)return
+ if(label==='#crossing'){go('walk',23,false,true);lighting('dusk')}
  if(label==='#dusk'){go('walk',29,false,true);lighting('dusk')}
  if(label==='#city'||label==='#existing'||label==='#aerial')center3D(label==='#existing'?'existing':'proposal')
  if(label==='#model'){lighting('model');center3D()}
