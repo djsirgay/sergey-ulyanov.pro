@@ -174,7 +174,8 @@ h1{font-size:clamp(53px,16.8vw,90px)}
 #mode,#sound,.link{font-size:13px}
 .actions{gap:8px 14px}
 .primary{padding:12px 20px;min-height:50px;gap:13px}
-#sound{padding:0 8px 0 2px}
+#sound{padding:0 8px 0 2px;margin-left:auto}
+#track{field-sizing:content;min-width:5em}
 p{margin:8px 0 18px}
 fieldset{margin-bottom:18px}
 footer{flex-wrap:wrap;gap:4px 10px}
