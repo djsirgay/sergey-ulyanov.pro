@@ -13,8 +13,20 @@ test('A New Breath: standalone installation opens the meditation, with real PNG 
  assert.equal(manifest.name,'A New Breath');
  const html=read('index.html');
  assert.match(html,/rel="manifest" href="manifest.webmanifest"/);
- assert.match(html,/rel="apple-touch-icon" href="icon-180.png"/);
- for(const item of [...manifest.icons,{src:'icon-180.png',sizes:'180x180'}]){
+ const mark=read('star.svg').match(/<path d="([^"]+)"/)[1];
+ assert.ok(read('compass.svg').includes(mark));
+ for(const page of ['index.html','year/index.html']){
+  const head=read(page).split('</head>')[0];
+  const icons=[...head.matchAll(/<link rel="(icon|apple-touch-icon)" href="([^"]+)" sizes="([^"]+)"/g)]
+   .map(([,rel,path,size])=>[rel,new URL(path,scope+page).pathname,size]);
+  for(const [name,size] of [['compass.svg','any'],['compass-16.png','16x16'],['compass-32.png','32x32'],['icon-180.png','180x180']]){
+   const kind=size==='180x180'?'apple-touch-icon':'icon';
+   assert.ok(icons.some(([rel,url,dims])=>rel===kind&&url==='/first-light/'+name&&dims===size),page+' '+name);
+  }
+ }
+ assert.ok(manifest.icons.some(item=>item.purpose==='maskable'&&item.sizes==='512x512'));
+ const browserIcons=[16,32].map(n=>({src:'compass-'+n+'.png',sizes:n+'x'+n}));
+ for(const item of [...manifest.icons,...browserIcons,{src:'icon-180.png',sizes:'180x180'}]){
   const data=read(item.src,null);
   assert.equal(data.toString('ascii',1,4),'PNG');
   assert.equal(data.readUInt32BE(16)+'x'+data.readUInt32BE(20),item.sizes);
@@ -73,7 +85,10 @@ test('A New Breath: offline navigation reuses one complete public shell without 
  for(const path of ['year/?lang=be','year/index.html?lang=uk']){
   assert.equal((await request(scope+path,'navigate')).toString(),read('year/index.html'));
  }
- for(const [,asset] of read('year/index.html').matchAll(/(?:src|href)="([^":]+\.(?:css|js|svg)(?:\?[^"]*)?)"/g)){
+ for(const {src} of JSON.parse(read('manifest.webmanifest')).icons){
+  assert.ok(await request(scope+src),'Missing launcher icon: '+src);
+ }
+ for(const [,asset] of read('year/index.html').matchAll(/(?:src|href)="([^":]+\.(?:css|js|svg|png|webmanifest)(?:\?[^"]*)?)"/g)){
   assert.ok(await request(new URL(asset,scope+'year/').href),'Missing journal asset: '+asset);
  }
  assert.equal(request(scope+'year/pdf/en-a4.pdf'),undefined);

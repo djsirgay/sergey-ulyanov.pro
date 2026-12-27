@@ -367,7 +367,7 @@
  }
  function installPage(){
   const box=el('div','dInstall'),badge=el('img');
-  badge.src='icon-192.png';badge.alt='';
+  badge.src='icon-192.png?v=compass1';badge.alt='';
   box.append(badge,el('h3','dTitle','A New Breath'),el('p','dIntro',w.about));
   if(install.installed())box.append(el('p','dMeta',w.installed));
   else if(install.canPrompt())box.append(btn(w.get,()=>install.prompt(),'dPrimary','phone'));
