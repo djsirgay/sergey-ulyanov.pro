@@ -109,7 +109,7 @@ function makeAtmosphere(ctx, destination) {
   return src;
  }
  const blue = noise(7.131), white = noise(11.837);
- const buses = [null, ...Array.from({length:5}, () => gain(0, destination))];
+ const buses = [null, ...Array.from({length:6}, () => gain(0, destination))];
  const [ , surf, rain, bowl ] = buses;
  // Water always audible below the independent, much slower swells of foam.
  const roll = gain(.265, surf);
@@ -176,8 +176,39 @@ function makeAtmosphere(ctx, destination) {
   prepared.add(track);
  }
 
+ // Three singing bowls, each rubbed at its own slow pace. The lower bowl
+ // keeps ringing as the higher two drift in and out on either side.
+ function soundBath(track) {
+  if (prepared.has(track)) return;
+  const bath = buses[track];
+  for (const [hz, level, pan, period, depth, beat] of [
+   [164.8, .034, -.12, 31.7, .29, .17],
+   [247.1, .026,  .45, 22.3, -.45, .31],
+   [329.9, .018, -.51, 16.9, .47, .23]
+  ]) {
+   const place = ctx.createStereoPanner?.() || bath;
+   if (place !== bath) {
+    place.pan.value = pan;
+    place.connect(bath);
+   }
+   const ring = gain(1 - Math.abs(depth), place);
+   const swell = oscillator(1 / period, ring.gain, depth);
+   oscillator(hz, ring, level);
+   // Two close resonances make gentle beats. Higher, slightly inharmonic
+   // partials bloom with the swell and die away before the fundamental.
+   const twin = oscillator(hz + beat, ring, level * .29);
+   swell.connect(gain(.08, twin.frequency));
+   const shimmer = gain(1 - Math.abs(depth), ring);
+   swell.connect(gain(depth, shimmer.gain));
+   oscillator(hz * 2.673, shimmer, level * .14);
+   oscillator(hz * 5.09, shimmer, level * .035);
+  }
+  prepared.add(track);
+ }
+
  function select(track) {
   if (track === 4 || track === 5) woods(track);
+  if (track === 6) soundBath(track);
   const now = ctx.currentTime;
   for (let i = 1; i < buses.length; i++) {
    const param = buses[i].gain;
@@ -191,6 +222,29 @@ function makeAtmosphere(ctx, destination) {
 // Resuming a suspended context must happen synchronously inside a gesture.
 function makeLakeAudio(onState) {
  let ctx, master, atmosphere, timer, selected = 0, playing = false, unavailable = false;
+ let sleepGain, playbackSession;
+ function sleepPlayback(enabled) {
+  // Opt in only for an explicitly started night session, never for previews.
+  try {
+   if (enabled && navigator.audioSession?.type === 'auto') {
+    navigator.audioSession.type = 'playback';
+    playbackSession = navigator.audioSession;
+   } else if (!enabled && playbackSession) {
+    if (playbackSession.type === 'playback') playbackSession.type = 'auto';
+    playbackSession = null;
+   }
+  } catch { /* Audio Session is optional. */ }
+ }
+ function scheduleFade(remaining) {
+  // The audio thread can reach silence even when page timers are throttled.
+  // Keep this independent from the short pause/resume ramp on the master.
+  const now = ctx.currentTime, fade = 60;
+  sleepGain.cancelScheduledValues(now);
+  sleepGain.setValueAtTime(remaining === null ? 1 : Math.min(1, remaining / fade), now);
+  if (remaining === null) return;
+  if (remaining > fade) sleepGain.setValueAtTime(1, now + remaining - fade);
+  sleepGain.linearRampToValueAtTime(0, now + remaining);
+ }
  function report() {
   onState(unavailable ? 'error' : !playing ? 'off' :
    ctx?.state === 'running' ? 'playing' : 'waiting');
@@ -200,9 +254,10 @@ function makeLakeAudio(onState) {
   const active = ctx;
   active.resume().then(report, () => { if (ctx === active) report(); });
  }
- function play(track) {
+ function play(track, remaining = null) {
   if (!track) return stop();
   clearTimeout(timer);
+  sleepPlayback(remaining !== null);
   try {
    if (!ctx || ctx.state === 'closed') {
     const Audio = window.AudioContext || window.webkitAudioContext;
@@ -210,11 +265,14 @@ function makeLakeAudio(onState) {
     ctx.onstatechange = report;
     master = ctx.createGain();
     master.gain.value = 0;
-    master.connect(ctx.destination);
+    const night = ctx.createGain();
+    sleepGain = night.gain;
+    master.connect(night).connect(ctx.destination);
     atmosphere = makeAtmosphere(ctx, master);
     selected = 0;
    }
    unavailable = false;
+   scheduleFade(remaining);
    if (selected !== track) atmosphere.select(track);
    selected = track;
    if (!playing) {
@@ -233,6 +291,7 @@ function makeLakeAudio(onState) {
  }
  function stop() {
   clearTimeout(timer);
+  sleepPlayback(false);
   playing = false;
   report();
   if (!ctx || ctx.state === 'closed') return;
@@ -263,12 +322,13 @@ function makeLakeAudio(onState) {
  }
  function dispose() {
   clearTimeout(timer);
+  sleepPlayback(false);
   playing = false;
   if (ctx) {
    ctx.onstatechange = null;
    if (ctx.state !== 'closed') ctx.close().catch(()=>{});
   }
-  ctx = master = atmosphere = null;
+  ctx = master = atmosphere = sleepGain = null;
   selected = 0;
  }
  return {play,stop,resume,finish,dispose};

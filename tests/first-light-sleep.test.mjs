@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const read=file=>readFileSync(new URL('../first-light/'+file,import.meta.url),'utf8');
+const markup=read('index.html');
+const languages=[...markup.matchAll(/data-lang="(\w+)"/g)].map(m=>m[1]);
+const tracks=[...markup.matchAll(/<option value="(\d+)"/g)];
+
+// Use the page's actual controls and timers with a virtual night, no network.
+function session(query=''){
+ let time=0,tick=null,alarm=null;
+ const fields={},events={},calls=[];
+ const node=()=>({
+  children:[],dataset:{},classList:{toggle(){}},style:{setProperty(){}},focus(){},
+  setAttribute(k,v){this[k]=v},append(child){this.children.push(child)},add(){},
+  querySelectorAll:()=>languages.map(lang=>({...node(),lang,dataset:{lang}}))
+ });
+ const $=id=>fields[id]??=node();
+ $('track').options=tracks.map(node);
+ const document={
+  body:node(),documentElement:node(),getElementById:$,querySelector:$,createElement:node,
+  addEventListener:(name,fn)=>{events[name]=fn}
+ };
+ const location=new URL('https://example.org/first-light/'+query);
+ const context={
+  document,location,URL,Option:class{},history:{replaceState:(_,__,url)=>{location.href=url.href}},
+  window:{scrollTo(){},addEventListener(){}},navigator:{},Date:{now:()=>time},performance:{now:()=>time},
+  requestAnimationFrame:fn=>{tick=fn},cancelAnimationFrame:()=>{tick=null},
+  setTimeout:(fn,ms)=>{tick=fn;alarm=time+ms},clearTimeout:()=>{tick=null;alarm=null},
+  letterWords:Object.fromEntries(languages.map(lang=>[lang,{}])),setupLetters:()=>({render(){},clear(){}}),
+  makeLakeAudio:()=>({play:(...args)=>calls.push(args),stop:()=>calls.push('stop'),finish:()=>calls.push('chime')})
+ };
+ runInNewContext(read('gift.js'),context);
+ return {$,calls,location,
+  advance:ms=>{time+=ms;if(tick&&(alarm===null||time>=alarm))tick()},
+  hide:hidden=>{document.hidden=hidden;events.visibilitychange()}
+ };
+}
+
+test('A New Breath: sleep is ten hours, survives hiding, pauses explicitly and ends quietly',()=>{
+ const {$,calls,advance,hide}=session('?lang=en&sleep=1&sound=bath');
+ assert.equal($('track').value,'6');
+ assert.equal($('sleep')['aria-pressed'],'true');
+ $('start').onclick();
+ assert.deepEqual(calls.at(-1),[6,36000]);
+ assert.equal($('clock').textContent,'10:00:00');
+ advance(1000);
+ assert.equal($('clock').textContent,'09:59:59');
+ $('pause').onclick();
+ advance(123456);
+ $('pause').onclick();
+ assert.deepEqual(calls.at(-1),[6,35999]);
+ hide(true);
+ assert.notEqual(calls.at(-1),'stop');
+ advance(35969000);
+ hide(false);
+ assert.equal($('clock').textContent,'00:00:30');
+ assert.deepEqual(calls.at(-1),[6,30]);
+ hide(true);
+ advance(30000);
+ assert.equal($('done').hidden,false);
+ assert.equal(calls.at(-1),'stop');
+ assert.ok(!calls.includes('chime'));
+});
+
+test('A New Breath: seven languages, separate ten-minute session, original pause and chime',()=>{
+ assert.deepEqual(languages,['it','ru','tr','be','en','uk','es']);
+ for(const lang of languages){
+  const {$,calls,advance,hide,location}=session('?lang='+lang);
+  assert.equal($('track').value,'1');
+  assert.ok($('track').options[6].textContent);
+  $('sleep').onclick();
+  assert.match($('sleepLabel').textContent,/10/);
+  assert.equal(location.searchParams.get('sleep'),'1');
+  $('times').children.find(b=>Number(b.value)===10).onclick();
+  assert.equal(location.searchParams.has('sleep'),false);
+  assert.equal($('mode').hidden,false);
+  $('start').onclick();
+  assert.equal($('clock').textContent,'8');
+  advance(8000);
+  assert.equal($('clock').textContent,'10:00');
+  hide(true);
+  assert.equal(calls.at(-1),'stop');
+  hide(false);
+  $('pause').onclick();
+  advance(600000);
+  assert.equal(calls.at(-1),'chime');
+ }
+});

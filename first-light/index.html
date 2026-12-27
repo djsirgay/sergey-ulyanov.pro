@@ -9,13 +9,13 @@
 <meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Spanish, Italian, Turkish, Belarusian, Ukrainian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="gift.css?v=compact1">
+<link rel="stylesheet" href="gift.css?v=sleep1">
 <script src="landscape.js?v=shore1" defer></script>
 <script src="story.js?v=uk1" defer></script>
-<script src="soundscape.js?v=grove1" defer></script>
+<script src="soundscape.js?v=sleep1" defer></script>
 <script src="card.js?v=uk1" defer></script>
 <script src="letters.js?v=uk1" defer></script>
-<script src="gift.js?v=compact1" defer></script>
+<script src="gift.js?v=sleep1" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -23,7 +23,15 @@
 <div class="wrap">
 <header>
 <div class="logo"><img width="38" height="38" alt="" src="star.svg"><button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button></div>
-<nav aria-label="Language"><button lang="en" title="English" data-lang="en">EN</button><button lang="es" title="Español" data-lang="es">ES</button><button lang="it" title="Italiano" data-lang="it">IT</button><button lang="tr" title="Türkçe" data-lang="tr">TR</button><button lang="be" title="Беларуская" data-lang="be">BE</button><button lang="uk" title="Українська" aria-label="Українська" data-lang="uk">UK</button><button lang="ru" title="Русский" data-lang="ru">RU</button></nav>
+<nav aria-label="Language">
+  <button lang="it" title="Italiano" data-lang="it">IT</button>
+  <button lang="ru" title="Русский" data-lang="ru">RU</button>
+  <button lang="tr" title="Türkçe" data-lang="tr">TR</button>
+  <button lang="be" title="Беларуская" data-lang="be">BE</button>
+  <button lang="en" title="English" data-lang="en">EN</button>
+  <button lang="uk" title="Українська" aria-label="Українська" data-lang="uk">UK</button>
+  <button lang="es" title="Español" data-lang="es">ES</button>
+</nav>
 </header>
 <main id="main">
 <noscript>Enable JavaScript to start your meditation.</noscript>
@@ -31,7 +39,14 @@
 <div class="kicker" id="eyebrow"></div>
 <h1 id="title">A New <i>Breath</i></h1>
 <p id="intro"></p>
-<fieldset><legend id="length"></legend><div id="times"></div></fieldset>
+<div class="duration">
+<span id="length"></span>
+<div id="times" role="group" aria-labelledby="length"></div>
+<button id="sleep" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M20.9 14.3A9.3 9.3 0 0 1 9.7 3.1a9.2 9.2 0 1 0 11.2 11.2Z"/></svg>
+<span id="sleepLabel">Sleep · 10 h</span>
+</button>
+</div>
 <div class="actions"><button class="primary" id="start"></button><button id="mode" aria-pressed="true"></button></div>
 </section>
 <section id="practice" hidden>
@@ -87,6 +102,7 @@
 <option value="3">Gong</option>
 <option value="4">Birdsong</option>
 <option value="5">Night crickets</option>
+<option value="6">Sound bath</option>
 </select>
 </div></footer>
 </div>

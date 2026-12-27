@@ -15,7 +15,7 @@ button,a{color:inherit}
 button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
 :focus-visible{outline:3px solid #ffcb76;outline-offset:5px}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;outline:none;padding:5vh 0 6vh 2.5vw;max-width:min(57vw,780px)}
-.kicker,legend{font:600 12px/1.45 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kicker,#length{font:600 12px/1.45 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .kicker:before{content:"";display:inline-block;background:currentColor;width:34px;height:1px;vertical-align:middle;margin-right:14px}
 h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0;text-wrap:balance}
 h1{font-size:clamp(80px,min(9.7vw,15vh),164px);line-height:.95;letter-spacing:-.072em;margin:.15em 0 .2em}
@@ -39,8 +39,14 @@ footer .link{font-size:inherit}
 body.paced #pulse{opacity:1}
 #pulse:after{content:"";position:absolute;inset:-7%;border:1px solid #fff5cd88;border-radius:50%}
 @media(prefers-reduced-motion:reduce){#pulse{display:none}}
-fieldset{margin:0 0 26px;border:0;padding:0;min-width:0}
-legend{margin-bottom:10px;padding:0;color:#f6e8cf;font-size:11px}
+.duration{display:grid;width:max-content;max-width:100%;grid-template-columns:auto auto;align-items:center;gap:10px 14px;margin-bottom:26px}
+#length{font-size:11px;color:#f6e8cf;grid-column:1/-1}
+#sleep{display:inline-flex;align-items:center;justify-self:end;gap:7px;border-radius:28px;white-space:nowrap;padding:0 15px;height:46px;font-size:14px;color:var(--gold);border:1px solid #ffda9285;background:#091e3273}
+#sleep:hover{border-color:var(--gold)}
+#sleep[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+#sleep[aria-pressed=true] svg{fill:currentColor}
+body.sleeping .wrap{background-color:#040c1a96;transition:background-color 3s}
+body.sleeping #phase{font-size:clamp(34px,6vw,80px)}
 #times{display:flex;gap:6px;flex-wrap:wrap}
 #times button{border:1px solid #efe8d25c;border-radius:50%;width:46px;height:46px;line-height:1;font-size:16px;background:#091e3273;font-variant-numeric:tabular-nums}
 #times button[aria-pressed=true]{color:#142939;background:#fff4de;border-color:#fff4de}
@@ -88,6 +94,12 @@ footer.solo{justify-content:flex-end}
 .writing .wrap{background:#071828b8}
 .writing main{padding:16px 0}
 #phase{font-size:clamp(39px,6vw,96px)}
+@media(max-width:960px){
+ .duration{grid-template-columns:1fr auto;gap:7px}
+ #length{grid-column:1}
+ #times{grid-row:2;grid-column:1/-1}
+ #sleep{grid-column:2;grid-row:1;height:40px;padding:0 13px}
+}
 @media(max-width:760px){
  #title,:lang(ru) #title{font-size:12.9vw}
  #title:lang(be),#title:lang(uk){font-size:12.1vw}
@@ -190,7 +202,7 @@ h1{font-size:clamp(53px,16.8vw,90px)}
 #sound{padding:0 8px 0 2px;margin-left:auto}
 #track{field-sizing:content;min-width:5em}
 p{margin:8px 0 18px}
-fieldset{margin-bottom:18px}
+.duration{margin-bottom:18px}
 footer{flex-wrap:wrap;gap:4px 10px}
 }
 @media(max-width:410px){
@@ -203,5 +215,5 @@ footer{flex-wrap:wrap;gap:4px 10px}
 @media(max-height:700px) and (max-width:760px){
 main{padding-top:calc(34svh - 32px)}
 .kicker{font-size:10px}
-#setup p{font-size:15px;margin-bottom:12px}
+#setup p{font-size:15px;margin-bottom:8px}
 }

@@ -87,27 +87,45 @@ copy.be={
  complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
 };
 const extra={
- uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',prompt:'Що з цієї миті тобі хочеться згадати за рік?',note:'Зараз я відчуваю…',mail:'Твоя електронна адреса',reminder:'Додати до календаря',subject:'Рік тому біля води'},
- tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',prompt:'Bir yıl sonra bu andan neyi hatırlamak istersin?',note:'Şu an hissettiğim…',mail:'E-posta adresin',reminder:'Takvime ekle',subject:'Bir yıl önce, göl kıyısında'},
- it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
- es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',prompt:'Dentro de un año, ¿qué te gustaría recordar de este momento?',note:'Ahora mismo siento…',mail:'Tu correo electrónico',reminder:'Añadir al calendario',subject:'Hace un año, junto al agua'},
- en:{sounds:['Silence','Waves','Rain','Gong','Birdsong','Night crickets'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',prompt:'What do you want to remember about this moment a year from now?',note:'Right now I feel…',mail:'Your email',reminder:'Calendar reminder',subject:'A year ago, by the water'},
- be:{sounds:['Цішыня','Хвалі','Дождж','Гонг','Спевы птушак','Начныя цвыркуны'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',reminder:'У каляндар',subject:'Год таму ля вады'},
- ru:{sounds:['Тишина','Волны','Дождь','Гонг','Пение птиц','Ночные сверчки'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',reminder:'В календарь',subject:'Год назад у воды'}
+ uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни','Звукова ванна'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',prompt:'Що з цієї миті тобі хочеться згадати за рік?',note:'Зараз я відчуваю…',mail:'Твоя електронна адреса',reminder:'Додати до календаря',subject:'Рік тому біля води'},
+ tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri','Ses banyosu'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',prompt:'Bir yıl sonra bu andan neyi hatırlamak istersin?',note:'Şu an hissettiğim…',mail:'E-posta adresin',reminder:'Takvime ekle',subject:'Bir yıl önce, göl kıyısında'},
+ it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni','Bagno sonoro'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
+ es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos','Baño de sonido'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',prompt:'Dentro de un año, ¿qué te gustaría recordar de este momento?',note:'Ahora mismo siento…',mail:'Tu correo electrónico',reminder:'Añadir al calendario',subject:'Hace un año, junto al agua'},
+ en:{sounds:['Silence','Waves','Rain','Gong','Birdsong','Night crickets','Sound bath'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',prompt:'What do you want to remember about this moment a year from now?',note:'Right now I feel…',mail:'Your email',reminder:'Calendar reminder',subject:'A year ago, by the water'},
+ be:{sounds:['Цішыня','Хвалі','Дождж','Гонг','Спевы птушак','Начныя цвыркуны','Гукавая ванна'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',reminder:'У каляндар',subject:'Год таму ля вады'},
+ ru:{sounds:['Тишина','Волны','Дождь','Гонг','Пение птиц','Ночные сверчки','Звуковая ванна'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',reminder:'В календарь',subject:'Год назад у воды'}
+};
+const sleepCopy={
+ en:{label:'Sleep · 10 h',title:'Good night',note:'Let your breath settle. The session fades out gently, without a chime.'},
+ es:{label:'Dormir · 10 h',title:'Buenas noches',note:'Respira a tu ritmo. El sonido se apagará poco a poco, sin campanada final.'},
+ it:{label:'Sonno · 10 h',title:'Buonanotte',note:'Respira al tuo ritmo. Il suono svanirà dolcemente, senza un segnale finale.'},
+ tr:{label:'Uyku · 10 sa',title:'İyi geceler',note:'Kendi ritminde nefes al. Ses yavaşça azalacak, sonunda zil çalmayacak.'},
+ be:{label:'Сон · 10 гадз',title:'Дабранач',note:'Дыхай у сваім рытме. Гук пакрысе сціхне. У канцы не будзе званка.'},
+ uk:{label:'Сон · 10 год',title:'На добраніч',note:'Дихай у своєму ритмі. Звук поступово стихне, без дзвінка наприкінці.'},
+ ru:{label:'Сон · 10 ч',title:'Спокойной ночи',note:'Дыши в своём ритме. Звук плавно стихнет. В конце не будет звонка.'}
 };
 const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
 const preparation=8000;
 const deliveryCopy=letterWords;
-let track=1;
-const requested=new URL(location.href).searchParams.get('lang');
+const preset=new URL(location.href).searchParams;
+const requested=preset.get('lang');
+let track=preset.get('sound')==='bath'?6:1;
 let lang=Object.hasOwn(copy,requested)?requested:'en';
 let state='setup',minutes=5,pace=true,started=0,held=0,raf=0,lock=null;
-const duration=()=>minutes*60000;
-const elapsed=()=>held+(state==='playing'?Math.max(0,performance.now()-started):0);
+let sleepMode=preset.get('sleep')==='1',sleepTick;
+const duration=()=>sleepMode?10*60*60*1000:minutes*60000;
+// The wall clock includes time spent with the device asleep.
+const now=()=>sleepMode?Date.now():performance.now();
+const elapsed=()=>held+(state==='playing'?Math.max(0,now()-started):0);
+function formatClock(seconds){
+ const parts=[Math.floor(seconds/60)%60,seconds%60];
+ if(sleepMode)parts.unshift(Math.floor(seconds/3600));
+ return parts.map(v=>String(v).padStart(2,'0')).join(':');
+}
 function text(id,value){
  if($(id).textContent!==value)$(id).textContent=value;
 }
-let soundState='waiting', previousTrack=1, preview=true;
+let soundState='waiting', previousTrack=track, preview=true;
 const controls={
  uk:['Увімкнути звук','Вимкнути звук','Зберегти листівку','Не вдалося зберегти листівку. Скопіюй текст перед виходом.'],
  tr:['Çal','Sesi kapat','Kartpostalı kaydet','Kartpostal kaydedilemedi. Ayrılmadan önce notunu kopyala.'],
@@ -129,13 +147,15 @@ function paintSound(){
  control.setAttribute('aria-label',control.title);
 }
 function syncSound(){
- if(state==='paused'||state==='done'||(state==='setup'&&!preview)||document.hidden||$('film').open||!track)lake.stop();
- else lake.play(track);
+ const overnight=sleepMode&&state==='playing';
+ if(state==='paused'||state==='done'||(state==='setup'&&!preview)||(document.hidden&&!overnight)||$('film').open||!track)lake.stop();
+ else lake.play(track,overnight?Math.max(0,duration()-elapsed())/1000:null);
 }
 function changeTrack(value){
  preview=true;
  if(value)previousTrack=value;
  track=value;
+ updatePreset();
  $('track').value=String(track);
  syncSound();
  paintSound();
@@ -152,10 +172,10 @@ function unlockSound(event){
 }
 for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{passive:true});
 async function wake(){
- if(lock||!navigator.wakeLock||document.hidden||state!=='playing')return;
+ if(sleepMode||lock||!navigator.wakeLock||document.hidden||state!=='playing')return;
  try{
   const result=await navigator.wakeLock.request('screen');
-  if(state!=='playing'||lock){await result.release();return}
+  if(sleepMode||state!=='playing'||lock){await result.release();return}
   lock=result;
   result.addEventListener('release',()=>{if(lock===result)lock=null});
  }catch{/* Screen locks are optional. */}
@@ -164,7 +184,7 @@ function release(){
  if(lock){lock.release().catch(()=>{});lock=null}
 }
 function frame(){
- const raw=elapsed()-preparation;
+ const raw=elapsed()-(sleepMode?0:preparation);
  if(raw<0&&state==='playing'){
   text('phase',extra[lang].intention);text('guide',extra[lang].why);
   text('clock',String(Math.ceil(-raw/1000)));$('progress').value=0;
@@ -174,17 +194,27 @@ function frame(){
  if(n>=duration()){finish();return}
  const c=copy[lang],left=Math.ceil((duration()-n)/1000),phase=n%8000/8000;
  // Leave the final partial cycle quiet instead of ending on an inhale.
- const paused=state==='paused',rest=!pace||n>=duration()-duration()%8000;
- text('phase',paused?c.hold:rest?c.rest:phase<.5?c.in:c.out);
- text('guide',paused?c.holdNote:rest?c.freeNote:c.guidedNotes[Math.floor(n/16000)%4]);
- text('clock',[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':'));
+ const paused=state==='paused',rest=sleepMode||!pace||n>=duration()-duration()%8000;
+ text('phase',paused?c.hold:sleepMode?sleepCopy[lang].title:rest?c.rest:phase<.5?c.in:c.out);
+ text('guide',paused?c.holdNote:sleepMode?sleepCopy[lang].note:rest?c.freeNote:c.guidedNotes[Math.floor(n/16000)%4]);
+ text('clock',formatClock(left));
  $('progress').value=n/duration();
  $('pulse').style.setProperty('--breath',rest?'1':String(1+.38*(1-Math.cos(phase*Math.PI*2))));
 }
 function loop(){
  if(state!=='playing')return;
  frame();
- if(state==='playing')raf=requestAnimationFrame(loop);
+ if(state!=='playing')return;
+ if(sleepMode){
+  // One tick a second is enough without a breathing animation. A hidden
+  // tab only needs a deadline; the audio clock handles the final fade.
+  const left=Math.max(0,duration()-elapsed());
+  sleepTick=setTimeout(loop,document.hidden?left:Math.min(left,left%1000||1000));
+ }else raf=requestAnimationFrame(loop);
+}
+function stopLoop(){
+ clearTimeout(sleepTick);
+ cancelAnimationFrame(raf);
 }
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
@@ -212,59 +242,75 @@ function paint(){
  text('filmLabel',label);text('filmTitle',label);text('filmLink',external);
  $('filmClose').setAttribute('aria-label',close);
  document.querySelector('footer').classList.toggle('solo',active);
- document.body.classList.toggle('paced',pace&&active);
- for(const id of ['eyebrow','intro','length','mode','end','again','closing','farewell'])text(id,c[id]);
+ document.body.classList.toggle('paced',pace&&active&&!sleepMode);
+ document.body.classList.toggle('sleeping',sleepMode&&active);
+ for(const id of ['eyebrow','length','mode','end','again','closing','farewell'])text(id,c[id]);
  if(typeof renderStory==='function')renderStory(lang,close);
  else $('about').hidden=true;
  $('title').innerHTML=c.title;
  $('start').innerHTML=c.start+' <span aria-hidden="true">▷</span>';
  text('pause',state==='paused'?c.resume:c.pause);
- text('kind',pace?c.guided:c.free);
+ const night=sleepCopy[lang];
+ text('sleepLabel',night.label);
+ $('sleep').setAttribute('aria-pressed',String(sleepMode));
+ $('mode').hidden=sleepMode;
+ text('intro',sleepMode?night.note:c.intro);
+ text('kind',sleepMode?night.label:pace?c.guided:c.free);
  $('track').setAttribute('aria-label',ex.sound);
  ex.sounds.forEach((label,i)=>$('track').options[i].textContent=label);
- text('total',c.complete+' · '+minutes+({ru:' мин',be:' хв',uk:' хв',tr:' dk'}[lang]||' min'));
+ text('total',sleepMode?night.label:c.complete+' · '+minutes+({ru:' мин',be:' хв',uk:' хв',tr:' dk'}[lang]||' min'));
  letters.render();
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));
  paintSound();
  languageButtons.forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
- for(const b of $('times').children)b.setAttribute('aria-pressed',String(Number(b.value)===minutes));
+ for(const b of $('times').children)b.setAttribute('aria-pressed',String(!sleepMode&&Number(b.value)===minutes));
  if(active)frame();
 }
 function start(){
  if(state==='setup')held=0;
- state='playing';started=performance.now();
+ state='playing';started=now();
  syncSound();wake();paint();loop();
  $('pause').focus({preventScroll:true});
 }
 function pause(){
  if(state!=='playing')return;
- held=elapsed();state='paused';cancelAnimationFrame(raf);
+ held=elapsed();state='paused';stopLoop();
  lake.stop();release();paint();
 }
 function finish(){
- state='done';cancelAnimationFrame(raf);release();
- lake.finish();
+ state='done';stopLoop();release();
+ if(sleepMode)lake.stop();
+ else lake.finish();
  paint();window.scrollTo(0,0);
 }
 function home(){
  if(state==='done')letters.clear();
  // End session stops the ambience too. Keep the selection for the next Begin.
  preview=false;
- cancelAnimationFrame(raf);state='setup';held=0;
+ stopLoop();state='setup';held=0;
  release();syncSound();paint();$('start').focus({preventScroll:true});
 }
 for(const t of [1,3,5,10,15,20,30]){
  const b=document.createElement('button');b.value=t;b.textContent=t;
- b.onclick=()=>{minutes=t;paint()};
+ b.onclick=()=>{sleepMode=false;minutes=t;updatePreset();paint()};
  $('times').append(b);
 }
+$('sleep').onclick=()=>{sleepMode=!sleepMode;updatePreset();paint()};
 const languageNav=document.querySelector('nav');
 const languageButtons=languageNav.querySelectorAll('[data-lang]');
 const languagePicker=document.createElement('select');
+function updatePreset(){
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang);
+ if(sleepMode)url.searchParams.set('sleep','1');
+ else url.searchParams.delete('sleep');
+ if(track===6)url.searchParams.set('sound','bath');
+ else url.searchParams.delete('sound');
+ if(url.href!==location.href)history.replaceState(null,'',url);
+}
 function changeLanguage(code){
- lang=code;const url=new URL(location.href);
- url.searchParams.set('lang',lang);history.replaceState(null,'',url);paint();
+ lang=code;updatePreset();paint();
 }
 for(const btn of languageButtons){
  const option=new Option(btn.title,btn.dataset.lang);
@@ -340,7 +386,10 @@ $('reminder').onclick=()=>{
 $('track').value=String(track);
 $('track').onchange=()=>changeTrack(Number($('track').value));
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){
+ if(sleepMode&&state==='playing'){
+  stopLoop();loop();
+  if(!document.hidden&&state==='playing')syncSound();
+ }else if(document.hidden){
   if(state==='playing')pause();
   else lake.stop();
  }else if(state==='setup')syncSound();
