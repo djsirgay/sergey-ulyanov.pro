@@ -26,7 +26,7 @@ const languages=Object.keys(labels);
 const tracks=[...markup.matchAll(/<option value="(\d+)"/g)];
 
 // Use the page's actual controls and timers with a virtual night, no network.
-function session(query=''){
+function session(query='',storage,installed=false){
  let time=0,tick=null,alarm=null;
  const fields={},events={},calls=[];
  const node=()=>({
@@ -43,7 +43,8 @@ function session(query=''){
  const location=new URL('https://example.org/first-light/'+query);
  const context={
   document,location,URL,Option:class{},history:{replaceState:(_,__,url)=>{location.href=url.href}},
-  window:{scrollTo(){},addEventListener(){}},navigator:{},Date:{now:()=>time},performance:{now:()=>time},
+  window:{scrollTo(){},addEventListener(){},BreathInstall:{installed:()=>installed}},localStorage:storage,
+  navigator:{},Date:{now:()=>time},performance:{now:()=>time},
   requestAnimationFrame:fn=>{tick=fn},cancelAnimationFrame:()=>{tick=null},
   setTimeout:(fn,ms)=>{tick=fn;alarm=time+ms},clearTimeout:()=>{tick=null;alarm=null},
   letterWords:Object.fromEntries(languages.map(lang=>[lang,{}])),setupLetters:()=>({render(){},clear(){}}),
@@ -55,6 +56,25 @@ function session(query=''){
   hide:hidden=>{document.hidden=hidden;events.visibilitychange()}
  };
 }
+
+test('A New Breath: only the installed app restores the chosen language, and explicit links win',()=>{
+ const data=new Map(),store={getItem:key=>data.get(key),setItem:(key,v)=>data.set(key,v)};
+ const launch=(query='',installed=true,storage=store)=>session(query,storage,installed).context.document.documentElement.lang;
+ assert.equal(launch(),'en');
+ session('?lang=be',store,false);
+ assert.equal(launch(),'be');
+ assert.equal(launch('',false),'en');
+ assert.equal(launch(),'be');
+ session('',store,true).context.changeLanguage('uk');
+ assert.equal(launch(),'uk');
+ assert.equal(launch('?lang=pl&sleep=1&sound=bath'),'pl');
+ assert.equal(launch('?lang=unknown'),'en');
+ assert.equal(launch(),'pl');
+ assert.equal(launch('',true,{getItem:()=>'constructor'}),'en');
+ const blocked={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};
+ assert.equal(launch('',true,blocked),'en');
+ assert.equal(launch('?lang=ro',true,blocked),'ro');
+});
 
 test('A New Breath: mobile and desktop show BY and UA while shared links keep be and uk',()=>{
  assert.deepEqual(labels,{lv:'LV',lt:'LT',ro:'RO',et:'ET',pl:'PL',it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});

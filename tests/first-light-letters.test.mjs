@@ -7,10 +7,10 @@ import {randomUUID} from 'node:crypto';
 const src=['future-copy','letters'].map(name=>readFileSync(new URL('../first-light/'+name+'.js',import.meta.url),'utf8')).join('\n');
 const tomorrowYear=new Date(2027,11,26,12);
 function form(hash='#letter',lang='en'){
- const calls=[], fields={}, replies=[];
+ const calls=[], fields={}, replies=[], events={};
  const $=id=>fields[id]??={value:'',setAttribute(k,v){this[k]=v},setCustomValidity(v){this.error=v},scrollIntoView(){},focus(){},reportValidity(){return true}};
  const ctx={
-  window:{},location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
+  window:{addEventListener:(type,fn)=>{events[type]=fn}},location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
   lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'},uk:{start:'Почати'}}, future:(years=1)=>new Date(2026+years,11,26,12),
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
@@ -24,8 +24,38 @@ function form(hash='#letter',lang='en'){
  runInNewContext(src+'\nconst api=setupLetters();api.render()',ctx);
  $('message').value='My private note';
  $('address').value='test@example.org';
- return {$,calls,replies,ctx,submit:()=>$('letter').onsubmit({preventDefault(){}})};
+ $('letter').reset=()=>{for(const id of ['intent','promise','message','address','verify'])$(id).value=''};
+ return {$,calls,replies,ctx,events,submit:()=>$('letter').onsubmit({preventDefault(){}})};
 }
+test('Future letters: returning from webmail preserves a frozen draft and verification challenge, not the code',async()=>{
+ const {$,events,submit,calls,replies}=form();
+ $('years5').onclick();
+ $('intent').value='Keep learning';
+ $('promise').value='Call home';
+ replies.push({status:'code'},{status:'scheduled',due:new Date(2031,11,26,12).getTime()});
+ await submit();
+ $('verify').value='123';
+ events.pagehide({persisted:true});
+ events.pageshow({persisted:true});
+ assert.equal($('verify').value,'');
+ assert.equal($('address').value,'test@example.org');
+ assert.equal($('address').readOnly,true);
+ assert.equal($('message').value,'My private note');
+ assert.equal($('years5')['aria-pressed'],'true');
+ assert.equal(calls.length,1);
+ $('verify').value='654321';
+ await submit();
+ assert.equal(calls[1].body.id,calls[0].body.id);
+ assert.match(calls[1].body.note,/Keep learning[\s\S]*Call home[\s\S]*My private note/);
+ assert.match($('letterResult').text,/2031/);
+});
+test('Future letters: a discarded page clears private fields instead of keeping a draft',()=>{
+ const {$,events}=form();
+ events.pagehide({persisted:false});
+ events.pageshow({persisted:true});
+ assert.equal($('message').value,'');
+ assert.equal($('address').value,'');
+});
 test('A New Breath: the video reply is separate from the standalone future letter',()=>{
  const html=readFileSync(new URL('../first-light/index.html',import.meta.url),'utf8');
  const film=html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)[0];

@@ -179,8 +179,28 @@ const preparation=8000;
 const deliveryCopy=letterWords;
 const preset=new URL(location.href).searchParams;
 const requested=preset.get('lang');
+const languageKey='breath.language.v1';
+function rememberLanguage(code){
+ try{localStorage.setItem(languageKey,code)}catch{ /* Private browsing can disable storage. */ }
+}
+function initialLanguage(){
+ // A shared link wins. Only launching the installed app without a language
+ // restores a preference; a plain web visit stays English and never clears it.
+ if(requested!==null){
+  if(!Object.hasOwn(copy,requested))return 'en';
+  rememberLanguage(requested);
+  return requested;
+ }
+ if(window.BreathInstall?.installed()){
+  try{
+   const saved=localStorage.getItem(languageKey);
+   if(Object.hasOwn(copy,saved))return saved;
+  }catch{ /* Storage unavailable. */ }
+ }
+ return 'en';
+}
 let track=preset.get('sound')==='bath'?6:1;
-let lang=Object.hasOwn(copy,requested)?requested:'en';
+let lang=initialLanguage();
 let state='setup',minutes=5,pace=true,started=0,held=0,raf=0,lock=null;
 let sleepMode=preset.get('sleep')==='1',sleepTick;
 const duration=()=>sleepMode?10*60*60*1000:minutes*60000;
@@ -427,7 +447,7 @@ function updatePreset(){
  if(url.href!==location.href)history.replaceState(null,'',url);
 }
 function changeLanguage(code){
- lang=code;updatePreset();paint();
+ lang=code;rememberLanguage(code);updatePreset();paint();
 }
 for(const btn of languageButtons){
  const option=new Option(btn.title,btn.dataset.lang);
@@ -515,6 +535,6 @@ document.addEventListener('visibilitychange',()=>{
   else lake.stop();
  }else if(state==='setup')syncSound();
 });
-window.addEventListener('pagehide',()=>{pause();lake.dispose();release();$('letter').reset()});
+window.addEventListener('pagehide',()=>{pause();lake.dispose();release()});
 window.addEventListener('pageshow',()=>{if(state==='setup')syncSound()});
 paint();

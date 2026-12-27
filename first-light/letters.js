@@ -181,6 +181,23 @@ function setupLetters(){
  let mode=cancelLink?'cancel':'request',result=cancelLink?(match?'question':'gone'):'';
  let busy=false,id='',due=0,entry=direct,years=1,submitted='';
  const intervals=[1,5,10],fields=[$('intent'),$('promise'),note];
+ // A trip to webmail can freeze the page in the back/forward cache. Browsers
+ // may clear autocomplete=off fields. Keep only a temporary, in-memory copy
+ // with the existing challenge, never the verification code or a disk draft.
+ let frozen=null;
+ window.addEventListener('pagehide',event=>{
+  frozen=event.persisted&&mode!=='cancel'?{values:fields.map(f=>f.value),email:address.value}:null;
+  form.reset();
+ });
+ window.addEventListener('pageshow',event=>{
+  const draft=frozen;
+  frozen=null;
+  if(!event.persisted||!draft)return;
+  fields.forEach((field,i)=>field.value=draft.values[i]);
+  address.value=submitted?'':draft.email;
+  code.value='';
+  render();
+ });
  const target=()=>due?new Date(due):future(years);
  function compose(){
   if(submitted)return submitted;

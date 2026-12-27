@@ -22,8 +22,8 @@
  const format=ms=>new Date(ms).toISOString().slice(14,19);
  const size=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.ceil(n/1e3)+' KB';
  const kind=item=>item.file?w.audio:w.original;
- const languageName=()=>window.BreathVoices[lang].language;
- const sub=item=>item.file?languageName()+' · '+item.length:
+ const languageName=(code=lang)=>window.BreathVoices[code].language;
+ const sub=item=>item.file?languageName(item.language)+' · '+item.length:
   item.minutes+' '+w.min+' · '+extra[lang].sounds[item.track];
  const icons={
   heart:'M12 20S3 14.5 3 8.8C3 3 10 2 12 6.7 14 2 21 3 21 8.8 21 14.5 12 20 12 20Z',
@@ -186,11 +186,11 @@
   if(lead||count(group))body.append(progressBar(group));
   b.append(body,icon('next'));return b;
  }
- function recently(){
-  return visible().filter(i=>pos(i)>0).sort((a,b)=>db.data.listening[b.id].time-db.data.listening[a.id].time);
+ function recently(items){
+  return items.filter(i=>pos(i)>0).sort((a,b)=>db.data.listening[b.id].time-db.data.listening[a.id].time);
  }
  function browse(){
-  const last=recently()[0];
+  const last=recently(visible())[0];
   if(last)shelf.append(el('h3','dMeta',w.resume),row(last));
   const grid=el('div','dGrid');
   for(const group of courses)if(lessons(group.id).length)grid.append(collection(group));
@@ -273,17 +273,12 @@
  }
  function practice(item){
   const offset=pos(item);
-  const run=async ms=>{
-   let plan=item;
-   if(saved(item)){
-    try{
-     const stored=await db.read(item);
-     if(stored?.id===item.id&&stored.minutes===item.minutes)plan={...item,copy:stored.copy};
-    }catch{ /* Built-in practices are always part of the app. */ }
-   }
+  const run=ms=>{
+   // The offline shell already contains every timed practice. Use its current
+   // translations, even when the downloaded plan predates a language.
    if(!dialog.open||current!==item.id||view!=='detail')return;
    if(!ms&&offset)db.position(item,0);
-   dialog.close();beginJourney(plan,ms);
+   dialog.close();beginJourney(item,ms);
   };
   shelf.append(el('p','dPrompt',item.copy[lang][1]));
   const actions=el('div','dActions');
@@ -320,21 +315,27 @@
   box.append(el('div','dMeta',w.question),input,save,status);shelf.append(box);
  }
 
+ // The public catalog follows the UI language. A visitor's own library
+ // keeps every recording, even if they have since switched languages.
+ const personalItems={
+  favorites:()=>list.filter(i=>db.data.hearts[i.id]),
+  downloads:()=>list.filter(saved),
+  resume:()=>recently(list),
+  progress:()=>list.filter(i=>db.data.completed[i.id]).sort((a,b)=>db.data.completed[b.id]-db.data.completed[a.id]),
+  notes:()=>db.data.journal
+ };
  function mine(){
   const tabs=[
-   ['resume','clock',recently().length],
-   ['favorites','heart',visible().filter(i=>db.data.hearts[i.id]).length],
-   ['downloads','down',visible().filter(saved).length],
-   ['progress','check',visible().filter(i=>db.data.completed[i.id]).length],
-   ['notes','pencil',db.data.journal.length]
+   ['resume','clock'],['favorites','heart'],['downloads','down'],
+   ['progress','check'],['notes','pencil']
   ];
   shelf.append(el('h3','dTitle',w.mine));
   const bank=el('div','dBank');
   bank.append(el('span','dMeta',w.light+' · '+count(course('beginning'))+' / 21'),progressBar(course('beginning')));
   shelf.append(bank);
-  for(const [key,glyph,n] of tabs){
+  for(const [key,glyph] of tabs){
    const button=btn(w[key],()=>jump(key),'dTab',glyph);
-   button.append(el('small','',String(n)),icon('next'));shelf.append(button);
+   button.append(el('small','',String(personalItems[key]().length)),icon('next'));shelf.append(button);
   }
   shelf.append(el('p','dCredit',w.local));
  }
@@ -354,13 +355,7 @@
  }
  function personal(){
   head(w.mine);shelf.append(el('h3','dTitle',w[view]));
-  const items=({
-   favorites:()=>visible().filter(i=>db.data.hearts[i.id]),
-   downloads:()=>visible().filter(saved),
-   resume:recently,
-   progress:()=>visible().filter(i=>db.data.completed[i.id]).sort((a,b)=>db.data.completed[b.id]-db.data.completed[a.id]),
-   notes:()=>db.data.journal
-  })[view]();
+  const items=personalItems[view]();
   if(view==='downloads'){
    const total=items.reduce((n,i)=>n+db.files.get(i.id),0);
    shelf.append(el('p','dIntro',size(total)+' · '+w.downloadHelp),el('p','dMeta',ready?w.ready:w.noOffline));

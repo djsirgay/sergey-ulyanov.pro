@@ -57,3 +57,48 @@ test('A New Breath: old audio bookmarks still address the same lessons after swi
   assert.equal(catalog.find(i=>i.id==='ucla-'+(number+1)).file,'audio/'+path);
  }
 });
+
+test('A New Breath: my library keeps every language, while the catalog and its resume row stay local',async()=>{
+ const node=()=>({
+  children:[],style:{},append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},
+  replaceChildren(){this.children=[]},classList:{add(){}},focus(){},setAttribute(k,v){this[k]=v},
+  addEventListener(){},showModal(){this.open=true},close(){this.open=false}
+ });
+ const fields={},$=id=>fields[id]??=node(),shelf=$('shelf');
+ const document={createElement:node,createElementNS:node};
+ const [ru,pl]=['ru','pl'].map(code=>media[0].lessons.find(i=>i.language===code));
+ const db={
+  data:{journal:[],hearts:{[ru.id]:1},completed:{[ru.id]:1},
+   listening:{[ru.id]:{time:2,ms:13000},[pl.id]:{time:1,ms:5000}}},
+  files:new Map([[ru.id,ru.bytes],['first-1',500]]),scan:async()=>{},
+  read:async()=>({id:'first-1',minutes:journeys.find(g=>g.id==='first').lessons[0].minutes,copy:{en:['old']}})
+ };
+ let started;
+ const context={window:{...window,addEventListener(){},BreathInstall:{offlineReady:async()=>true}},
+  lang:'pl',document,$,text:(id,v)=>{$(id).textContent=v},createSanctuary:()=>db,
+  state:'setup',lake:{stop(){}},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},beginJourney:item=>{started=item}};
+ runInNewContext(read('library.js'),context);
+ await Promise.resolve();
+ const rows=()=>shelf.children.filter(e=>e.className==='dRow').map(row=>row.children[0]);
+ const info=row=>row.children[1].children.map(n=>n.textContent);
+ $('explore').onclick();
+ assert.equal(info(rows()[0])[0],pl.name);
+ const tabs=()=>shelf.children.filter(e=>e.className==='dTab');
+ for(const [i,count] of [2,1,2,1,0].entries()){
+  $('mine').onclick();
+  const tab=tabs()[i];
+  assert.equal(tab.children[1].textContent,String(count));
+  if(!count)continue;
+  tab.onclick();
+  assert.equal(rows().length,count);
+  const russian=rows().find(r=>info(r)[0]===ru.name);
+  assert.ok(russian);
+  assert.ok(info(russian)[1].includes('Русский'));
+  assert.ok(!info(russian)[1].includes('Polski'));
+ }
+ $('mine').onclick();tabs()[2].onclick();
+ rows().find(row=>info(row)[0]!==ru.name).onclick();
+ await shelf.children.find(e=>e.className==='dActions').children[0].onclick();
+ assert.equal(started.id,'first-1');
+ assert.ok(started.copy.pl[1]);
+});
