@@ -26,12 +26,34 @@ test('A New Breath: all course days have a title, an instruction and a reflectio
   }
  }
 });
-test('A New Breath: films have online-only IDs and page markup loads no external media',()=>{
- const videos=media.find(g=>g.id==='chopra').lessons;
- assert.equal(new Set(videos.map(i=>i.video)).size,7);
- for(const item of videos){
-  assert.match(item.video,/^[A-Za-z0-9_-]{11}$/);
-  assert.ok(!item.file);
+test('A New Breath: only audio in the practice library, with the correct language on each shelf',()=>{
+ const recordings=media.flatMap(g=>g.lessons);
+ assert.equal(new Set(recordings.map(i=>i.id)).size,recordings.length);
+ assert.equal(new Set(recordings.map(i=>i.file)).size,recordings.length);
+ const totals={en:10,ru:9,be:5,uk:5,it:7,tr:5,es:9};
+ for(const lang of languages){
+  const shelf=window.BreathInLanguage(recordings,lang);
+  assert.equal(shelf.length,totals[lang]);
+  assert.ok(shelf.every(i=>i.language===lang));
+  const local=window.BreathInLanguage(media.find(g=>g.id==='lake').lessons,lang);
+  assert.deepEqual([...local.map(i=>i.seconds)],[60,90,120,180,240]);
+  assert.ok(local.every(i=>i.file==='audio/'+i.id+'.mp3'&&i.id.startsWith('lake-'+lang+'-')));
+  assert.equal(window.BreathInLanguage(journeys[0].lessons,lang).length,21);
+  assert.ok(window.BreathVoices[lang].credit&&window.BreathVoices[lang].source);
  }
+ for(const item of recordings){
+  assert.ok(!item.video&&item.name.trim()&&item.credit.trim());
+  assert.match(item.file,/^audio\/[\w.-]+\.(wav|mp3)$/);
+  assert.equal(readFileSync(new URL('../first-light/'+item.file,import.meta.url)).length,item.bytes);
+  assert.ok(item.seconds>0&&item.length.includes(':'));
+ }
+ assert.doesNotMatch(read('library.js'),/iframe|youtube|item\.video/i);
  assert.doesNotMatch(read('index.html'),/<(?:iframe|script|audio|img)\b[^>]*\bsrc="https?:/);
+ assert.doesNotMatch(read('sw.js'),/\.(wav|mp3)\b/);
+});
+test('A New Breath: old audio bookmarks still address the same lessons after switching languages',()=>{
+ const catalog=media.find(g=>g.id==='ucla').lessons;
+ for(const [number,path] of ['Body-Scan-Meditation.mp3','01_Breathing_Meditation.mp3','Russian-bodyscan.mp3','Spanish-bodyscan.mp3','Italian-Shortbodyscan.wav'].entries()){
+  assert.equal(catalog.find(i=>i.id==='ucla-'+(number+1)).file,'audio/'+path);
+ }
 });

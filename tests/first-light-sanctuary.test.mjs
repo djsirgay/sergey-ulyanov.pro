@@ -129,9 +129,8 @@ test('A New Breath: a complete spoken recording round-trips byte-for-byte and ha
 
 test('A New Breath: no downloads for YouTube, unavailable shell, partial or invalid audio',async()=>{
  const storage=device(), store=storage.open();
- const videos=streams.find(series=>series.id==='chopra').lessons;
- assert.ok(videos.length);
- for(const video of videos)await assert.rejects(store.download(video),/offline/);
+ // A stale bookmark from the old video catalog must never be downloaded.
+ await assert.rejects(store.download({id:'chopra-1',video:'legacy'}),/offline/);
  storage.shellReady=false;
  for(const item of [plan,recording])await assert.rejects(store.download(item),/offline/);
  assert.equal(storage.requests.length,0);

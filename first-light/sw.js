@@ -1,6 +1,6 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'compass1';
+const version = prefix + 'voices1';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
@@ -9,9 +9,9 @@ const files = [
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
   'gift.css?v=shores1', 'landscape.js?v=shore1', 'story.js?v=shores1',
   'soundscape.js?v=sleep1', 'card.js?v=uk1', 'letters.js?v=uk1',
-  'gift.js?v=letter1', 'install.js?v=dome1', 'library.css?v=dome1',
-  'library-copy.js?v=dome1', 'journeys.js?v=dome1', 'streams.js?v=dome1',
-  'sanctuary.js?v=dome1', 'library.js?v=compass1',
+  'gift.js?v=letter1', 'install.js?v=dome1', 'library.css?v=voices1',
+  'library-copy.js?v=voices1', 'journeys.js?v=dome1', 'streams.js?v=voices1',
+  'sanctuary.js?v=dome1', 'library.js?v=voices1',
   'year/index.html', 'year/journal.css?v=1', 'year/content.js?v=1',
   'year/strings.js?v=1', 'year/journal.js?v=1',
   ...['en','ru','it','es','tr','be','uk'].map(lang=>'year/'+lang+'.jpg')

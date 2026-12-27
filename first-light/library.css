@@ -56,7 +56,11 @@
 .art-release{--sky:#806386;--night:#332843;--glow:#f2a799}
 .art-pause{--sky:#947348;--night:#362831;--glow:#f5b275}
 .art-ucla{--sky:#446896;--night:#102f54;--glow:#80baf2}
-.art-chopra{--sky:#874e46;--night:#482339;--glow:#ff995a}
+.art-lake{--sky:#397e85;--night:#102f41;--glow:#90ddcf;--sun:#ffe5ad}
+.art-lake:has(+.art-beginning){grid-column:1/-1}
+.art-lake:before{bottom:29%;box-shadow:0 0 34px 5px #99d9c7,0 0 0 10px #ffe9bb26,0 0 0 21px #ffe9bb1a}
+.art-lake .dSlogan,.art-ucla .dSlogan{font-style:normal;color:#e0f0f1;font-size:14px}
+.dRowTitle{min-width:0}
 .dCoverText{display:flex;flex-direction:column;gap:8px;width:69%;text-shadow:0 2px 6px #06162875}
 .dCoverText strong{font:clamp(23px,2.9vw,29px)/1.04 Georgia,serif;letter-spacing:-.035em}
 .art-beginning strong{font-size:clamp(30px,4.4vw,44px)}
@@ -103,9 +107,6 @@
 .dTab:hover{color:var(--gold)}
 .dTab small{margin-left:auto;font:16px system-ui,sans-serif}
 .dTab svg{color:var(--gold)}
-.dVideo{aspect-ratio:16/9;background:linear-gradient(140deg,#1f4157,#0a1926);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:14px;overflow:hidden}
-.dVideo small{color:#d2e2f0;padding:0 6px}
-.dVideo iframe{width:100%;height:100%;border:0}
 #library audio{width:100%;display:block}
 .dInstall{margin:18px auto;max-width:510px;text-align:center}
 .dInstall img{width:100px;height:100px;border-radius:24px}

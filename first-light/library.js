@@ -2,13 +2,15 @@
 (()=>{
  'use strict';
  const dialog=$('library'), shelf=$('shelf'), install=window.BreathInstall;
- const courses=[...window.BreathJourneys,...window.BreathStreams];
+ const courses=[...window.BreathStreams,...window.BreathJourneys];
  const list=courses.flatMap(group=>group.lessons.map((lesson,index)=>({
-  ...lesson,id:group.id+'-'+(index+1),group:group.id,index, paced:['first','beginning','pause'].includes(group.id)
+  ...lesson,id:lesson.id||group.id+'-'+(index+1),group:group.id,index, paced:['first','beginning','pause'].includes(group.id)
  })));
  const get=id=>list.find(item=>item.id===id);
  const course=id=>courses.find(g=>g.id===id);
- const lessons=id=>list.filter(item=>item.group===id);
+ // Keep the full index for existing notes and downloads. Filter only the visible shelf.
+ const visible=()=>window.BreathInLanguage(list,lang);
+ const lessons=id=>visible().filter(item=>item.group===id);
  let w=window.BreathWords[lang],view='browse',stack=[],current='',ready=false,cleanup=null;
  let noticeTimer,activeNote='',pending=new Set();
  const db=createSanctuary(()=>alertUser(w.failed));
@@ -19,8 +21,9 @@
  const pos=item=>db.data.listening[item.id]?.ms||0;
  const format=ms=>new Date(ms).toISOString().slice(14,19);
  const size=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.ceil(n/1e3)+' KB';
- const kind=item=>item.video?w.video:item.file?w.audio:w.original;
- const sub=item=>item.video?'YouTube · EN · '+w.needs:item.file?item.language.toUpperCase()+' · '+item.length:
+ const kind=item=>item.file?w.audio:w.original;
+ const languageName=()=>window.BreathVoices[lang].language;
+ const sub=item=>item.file?languageName()+' · '+item.length:
   item.minutes+' '+w.min+' · '+extra[lang].sounds[item.track];
  const icons={
   heart:'M12 20S3 14.5 3 8.8C3 3 10 2 12 6.7 14 2 21 3 21 8.8 21 14.5 12 20 12 20Z',
@@ -117,8 +120,7 @@
   label.lang=item.language||lang;
   const detail=[options.group?title(course(item.group)):'',sub(item),pos(item)?'↻ '+format(pos(item)):'',saved(item)?size(db.files.get(item.id)):''].filter(Boolean).join(' · ');
   t.append(label,el('small','',detail));main.append(mark,t);
-  line.append(main,favButton(item,true));
-  if(!item.video)line.append(storeButton(item,true));
+  line.append(main,favButton(item,true),storeButton(item,true));
   return line;
  }
  function symbol(b,label,pressed){
@@ -166,31 +168,32 @@
 
  function progressBar(group){
   const box=el('span','dTicks'),n=count(group);
-  box.setAttribute('role','img');box.setAttribute('aria-label',w.done+': '+n+' / '+group.lessons.length);
+  box.setAttribute('role','img');box.setAttribute('aria-label',w.done+': '+n+' / '+lessons(group.id).length);
   for(const i of lessons(group.id))box.append(el('i',db.data.completed[i.id]?'lit':''));
   return box;
  }
  function collection(group){
   const lead=group.id==='beginning',b=btn('',()=>jump('group',group.id),'dCover art-'+group.id);
   const body=el('span','dCoverText'),items=lessons(group.id);
-  const lengths=items.map(i=>i.minutes);
+  const lengths=items.map(i=>i.minutes||Math.ceil(i.seconds/60));
   const range=Math.min(...lengths)+'–'+Math.max(...lengths)+' '+w.min;
   const days={en:'days',ru:'дней',be:'дзён',uk:'днів',it:'giorni',es:'días',tr:'gün'};
-  const meta=group.title?kind(items[0])+' · '+items.length:group.id==='sound'?w.free:
+  const meta=items[0].file?languageName()+' · '+items.length+' · '+range:group.id==='sound'?w.free:
    group.id==='pause'||lead?range:items.length+' '+(group.id==='night'?w.nights:days[lang])+' · '+range;
   body.append(el('span','dMeta',meta),el('strong','',title(group)));
+  if(items[0].file)body.append(el('span','dSlogan',group.id==='lake'?window.BreathVoices[lang].credit:items[0].credit));
   if(lead)body.append(el('span','dSlogan',w.noReset));
   if(lead||count(group))body.append(progressBar(group));
   b.append(body,icon('next'));return b;
  }
  function recently(){
-  return list.filter(i=>pos(i)>0).sort((a,b)=>db.data.listening[b.id].time-db.data.listening[a.id].time);
+  return visible().filter(i=>pos(i)>0).sort((a,b)=>db.data.listening[b.id].time-db.data.listening[a.id].time);
  }
  function browse(){
   const last=recently()[0];
   if(last)shelf.append(el('h3','dMeta',w.resume),row(last));
   const grid=el('div','dGrid');
-  for(const group of courses)grid.append(collection(group));
+  for(const group of courses)if(lessons(group.id).length)grid.append(collection(group));
   shelf.append(grid);
  }
  function showCourse(group){
@@ -199,21 +202,28 @@
   shelf.append(el('h3','dTitle',title(group)),el('div','dMeta',w.done+' · '+count(group)+' / '+items.length),progressBar(group));
   if(group.id==='beginning')shelf.append(el('p','dIntro',w.noReset));
   if(group.id==='ucla')shelf.append(external('UCLA Mindful · '+w.other,'https://www.uclahealth.org/uclamindful/guided-meditations'));
-  if(group.id==='chopra')shelf.append(external('The Chopra Well · YouTube','https://www.youtube.com/channel/UC6d0RMVcoXNCkTpG8PW2dBA'));
   const pending=items.find(i=>!db.data.completed[i.id]);
-  if(pending&&count(group)>0&&!group.title){
+  if(pending&&count(group)>0&&!items[0].file){
    shelf.append(btn(w.next+' · '+name(pending),()=>jump('detail',pending.id),'dPrimary','play'));
   }
-  for(const item of items)shelf.append(row(item,{numbers:!group.title}));
-  if(group.id==='ucla')shelf.append(credits());
+  for(const item of items)shelf.append(row(item,{numbers:!item.file}));
+  if(items[0].file)shelf.append(credits(items[0],true));
  }
- function credits(item){
+ function credits(item,collection=false){
   const block=el('div','dCredit');
+  if(item.group==='lake'){
+   const voice=window.BreathVoices[item.language];
+   block.append('A New Breath · '+voice.credit+' · ',external('Piper / '+voice.model,voice.source));
+   if(item.language==='tr')block.append(' · ',external('Antalia (Patientdesk.ai)','https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus'),
+    ' · Antalia Turkish single-speaker scripted speech · ozgurguler · ',
+    external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+   return block;
+  }
   block.append(external('UCLA Mindful','https://www.uclahealth.org/uclamindful/guided-meditations'),
-   ' · Mindful Meditations · Diana Winston'+(item?'':' · Inguna Reinfelde · Eric Lopez, Ph.D. · Lulu Burton')+
+   ' · Mindful Meditations · Diana Winston'+(item.language==='en'?'':' · '+item.credit)+
    ' · © 2011–2024 The Regents of the University of California · Unmodified · ',
    external('CC BY-NC-ND 4.0','https://creativecommons.org/licenses/by-nc-nd/4.0/'));
-  if(item)block.append(' · ',external(w.source,item.source));
+  if(!collection)block.append(' · ',external(w.source,item.source));
   return block;
  }
  function markButton(item){
@@ -225,22 +235,9 @@
   b.setAttribute('aria-pressed',String(done));return b;
  }
  function player(item){
-  if(item.video){
-   const screen=el('div','dVideo');
-   screen.append(btn(w.begin,()=>{
-    const frame=el('iframe');
-    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.title=item.name;frame.referrerPolicy='strict-origin-when-cross-origin';
-    frame.src='https://www.youtube-nocookie.com/embed/'+item.video+'?playsinline=1&rel=0&autoplay=1&hl='+lang;
-    screen.replaceChildren(frame);
-   },'dPrimary','play'),el('small','',w.youtube));
-   shelf.append(screen,external(w.watch,'https://www.youtube.com/watch?v='+item.video));
-   cleanup=()=>screen.replaceChildren();
-   return;
-  }
   const audio=el('audio'),issue=el('p','dIntro',w.error);
   issue.hidden=true;audio.controls=true;audio.preload='metadata';
-  audio.setAttribute('aria-label',item.name);
+  audio.lang=item.language;audio.setAttribute('aria-label',item.name);
   let disposed=false,objectUrl='',lastSave=0;
   function remember(){
    if(!disposed&&!audio.ended&&audio.currentTime>0)db.position(item,1000*audio.currentTime);
@@ -266,7 +263,9 @@
    remember();disposed=true;audio.pause();audio.removeAttribute('src');audio.load();
    if(objectUrl)URL.revokeObjectURL(objectUrl);
   };
-  shelf.append(el('p','dIntro',item.credit),audio,issue);
+  if(item.group==='ucla')shelf.append(el('p','dIntro',item.credit));
+  else shelf.append(el('p','dIntro',item.credit+' · '+extra[lang].sounds[1]));
+  shelf.append(audio,issue);
  }
  function practice(item){
   const offset=pos(item);
@@ -291,14 +290,14 @@
  function detail(item){
   const group=course(item.group);
   head(title(group));
-  const day=group.title||['sound','pause'].includes(group.id)?'':w.day+' '+(item.index+1)+' · ';
+  const day=item.file||['sound','pause'].includes(group.id)?'':w.day+' '+(item.index+1)+' · ';
   const titleNode=el('h3','dTitle',name(item));titleNode.lang=item.language||lang;
   shelf.append(el('div','dMeta',day+sub(item)),titleNode);
   if(item.copy)practice(item);
   else player(item);
   const buttons=el('div','dActions dTools');
   buttons.append(favButton(item));
-  if(!item.video)buttons.append(storeButton(item),el('small','fileSize',fileSize(item)));
+  buttons.append(storeButton(item),el('small','fileSize',fileSize(item)));
   buttons.append(markButton(item));shelf.append(buttons);
   if(item.file)shelf.append(credits(item));
   const box=el('div','dReflect'),input=el('textarea'),status=el('small');
@@ -318,9 +317,9 @@
  function mine(){
   const tabs=[
    ['resume','clock',recently().length],
-   ['favorites','heart',list.filter(i=>db.data.hearts[i.id]).length],
-   ['downloads','down',db.files.size],
-   ['progress','check',list.filter(i=>db.data.completed[i.id]).length],
+   ['favorites','heart',visible().filter(i=>db.data.hearts[i.id]).length],
+   ['downloads','down',visible().filter(saved).length],
+   ['progress','check',visible().filter(i=>db.data.completed[i.id]).length],
    ['notes','pencil',db.data.journal.length]
   ];
   shelf.append(el('h3','dTitle',w.mine));
@@ -350,10 +349,10 @@
  function personal(){
   head(w.mine);shelf.append(el('h3','dTitle',w[view]));
   const items=({
-   favorites:()=>list.filter(i=>db.data.hearts[i.id]),
-   downloads:()=>list.filter(saved),
+   favorites:()=>visible().filter(i=>db.data.hearts[i.id]),
+   downloads:()=>visible().filter(saved),
    resume:recently,
-   progress:()=>list.filter(i=>db.data.completed[i.id]).sort((a,b)=>db.data.completed[b.id]-db.data.completed[a.id]),
+   progress:()=>visible().filter(i=>db.data.completed[i.id]).sort((a,b)=>db.data.completed[b.id]-db.data.completed[a.id]),
    notes:()=>db.data.journal
   })[view]();
   if(view==='downloads'){
