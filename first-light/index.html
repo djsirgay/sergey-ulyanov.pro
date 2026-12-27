@@ -27,18 +27,18 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=shores26c">
+<link rel="stylesheet" href="gift.css?v=letters27a">
 <link rel="stylesheet" href="library.css?v=voices1">
-<link rel="stylesheet" href="contact.css?v=shores26c">
+<link rel="stylesheet" href="contact.css?v=letters27a">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=shore1" defer></script>
 <script src="story.js?v=shores26c" defer></script>
 <script src="soundscape.js?v=sleep1" defer></script>
 <script src="card.js?v=shores26c" defer></script>
 <script src="future-copy.js?v=shores26c" defer></script>
-<script src="letters.js?v=shores26c" defer></script>
+<script src="letters.js?v=letters27a" defer></script>
 <script src="tea.js?v=shores26c" defer></script>
-<script src="contact.js?v=shores26c" defer></script>
+<script src="contact.js?v=letters27a" defer></script>
 <script src="gift.js?v=shores26c" defer></script>
 <script src="library-copy.js?v=shores26c" defer></script>
 <script src="journeys.js?v=shores26c" defer></script>
@@ -125,13 +125,14 @@
 <div class="delivery">
 
 <div id="routing">
-<input id="address" type="email" autocomplete="email" required maxlength="180" autocapitalize="none" spellcheck="false">
+<input id="address" type="email" autocomplete="email" required maxlength="180" autocapitalize="none" spellcheck="false" aria-describedby="explain deliveryPrivacy">
 <p id="explain"></p>
-<input id="verify" hidden disabled type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="explain" required>
+<input id="verify" hidden disabled type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="explain deliveryPrivacy" required>
+<p id="deliveryPrivacy"><strong id="privacyLabel"></strong> <span id="privacyNote"></span></p>
 </div>
 <p id="letterResult" role="status" hidden></p>
 <div class="actions">
-<button id="schedule" class="primary" type="submit" disabled></button>
+<button id="schedule" class="primary" type="submit" aria-describedby="deliveryPrivacy" disabled></button>
 <button id="changeAddress" class="link" type="button" hidden></button>
 </div>
 <div class="actions keepsakes">
@@ -212,13 +213,20 @@
 <form id="postcard" hidden method="post" autocomplete="off" novalidate aria-labelledby="postcardPrompt" aria-describedby="postcardPrivacy">
 <label id="postcardPrompt" for="postcardMessage">Your message to Sergey</label>
 <textarea id="postcardMessage" rows="5" maxlength="4000" required></textarea>
-<label class="postcardChoice"><input type="checkbox" id="postcardAnonymous" checked><span id="postcardChoice">Send anonymously</span></label>
-<div id="postcardReply" hidden>
-<label id="postcardReplyLabel" for="postcardEmail">Email for a reply (optional)</label>
-<input id="postcardEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" disabled>
+<label class="postcardChoice"><input type="checkbox" id="postcardAnonymous" aria-controls="postcardByline" aria-describedby="postcardPrivacy"><span id="postcardChoice">Send without my name</span></label>
+<div class="postcardContact">
+<div id="postcardByline">
+<label id="postcardNameLabel" for="postcardName">Your name</label>
+<input id="postcardName" type="text" autocomplete="name" maxlength="100" required dir="auto">
+</div>
+<div id="postcardReply">
+<label id="postcardReplyLabel" for="postcardEmail">Your email</label>
+<input id="postcardEmail" type="email" autocomplete="email" maxlength="254" autocapitalize="none" spellcheck="false" required aria-describedby="postcardPrivacy">
+</div>
 </div>
 <input id="postcardHoney" type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-<p id="postcardPrivacy">FormSubmit forwards your message to Sergey. In anonymous mode, only the text is shared with him. Leave out identifying details.</p>
+<p id="postcardPrivacy" aria-live="polite">FormSubmit forwards your message, name and email to Sergey, who keeps them for correspondence.</p>
+<label class="postcardChoice"><input type="checkbox" id="postcardUpdates" autocomplete="off"><span id="postcardUpdatesLabel">I’d like occasional emails about A New Breath.</span></label>
 <div class="postcardActions">
 <button type="submit" id="postcardSend" class="primary">Send message</button>
 <p id="postcardResult" role="status" aria-live="polite"></p>

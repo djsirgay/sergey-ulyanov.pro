@@ -2,7 +2,8 @@
 const letterWords={
  pl:{
   brand:'Nowy oddech',title:'List do siebie',cancelTitle:'Twój list',cancel:'Anuluj wysyłkę i usuń list',
-  intro:'Data wysyłki: DATE. Najpierw potwierdź swój adres e-mail. Sergey może zobaczyć twój adres i przeczytać list w swoim prywatnym projekcie Google. Kopia może zostać w jego wysłanych wiadomościach w Gmailu. Nie podawaj poufnych informacji.',
+  intro:'Data wysyłki: DATE. Najpierw potwierdź swój adres e-mail.',
+  privacyLabel:'Prywatność.',privacyNote:'Twój adres e-mail i list są przechowywane w prywatnym projekcie Google do wysyłki lub anulowania. Siergiej ma do nich dostęp. Kopia wysłanego listu może pozostać w Gmailu. Nie zapisujemy cię na newsletter.',
   request:'Wyślij mi kod',code:'6-cyfrowy kod',change:'Zmień adres lub poproś o nowy kod',
   sent:'Sprawdź skrzynkę odbiorczą i folder ze spamem. Wpisz kod w ciągu 15 minut. Zachowaj wiadomość z kodem. Znajdziesz w niej link do anulowania wysyłki.',
   scheduled:'Planowana wysyłka: DATE. Aby ją anulować, użyj linku z wiadomości z kodem.',
@@ -14,7 +15,8 @@ const letterWords={
  },
  lt:{
   brand:'Naujas įkvėpimas',title:'Laiškas sau',cancelTitle:'Tavo laiškas',cancel:'Atšaukti siuntimą ir ištrinti laišką',
-  intro:'Siuntimo data: DATE. Pirmiausia patvirtink savo el. pašto adresą. Savo privačiame „Google“ projekte Sergejus gali matyti tavo el. pašto adresą ir perskaityti laišką. Kopija gali likti tarp jo išsiųstų laiškų „Gmail“ pašte. Nerašyk nieko konfidencialaus.',
+  intro:'Siuntimo data: DATE. Pirmiausia patvirtink savo el. pašto adresą.',
+  privacyLabel:'Privatumas.',privacyNote:'Tavo el. pašto adresas ir laiškas saugomi privačiame „Google“ projekte, kol laiškas išsiunčiamas arba atšaukiamas. Sergejus turi prieigą prie jų. Išsiųsto laiško kopija gali likti „Gmail“. Naujienlaiškio neprenumeruosi.',
   request:'Gauti kodą',code:'6 skaitmenų kodas',change:'Keisti adresą arba prašyti naujo kodo',
   sent:'Patikrink gautus laiškus ir šlamšto aplanką. Įvesk kodą per 15 minučių. Išsaugok laišką su kodu: jame rasi nuorodą siuntimui atšaukti.',
   scheduled:'Numatyta siuntimo data: DATE. Jei norėsi atšaukti siuntimą, pasinaudok nuoroda laiške su kodu.',
@@ -26,7 +28,8 @@ const letterWords={
  },
  lv:{
   brand:'Jauna elpa',title:'Vēstule sev',cancelTitle:'Tava vēstule',cancel:'Atcelt sūtīšanu un dzēst vēstuli',
-  intro:'Nosūtīšanas datums: DATE. Vispirms apstiprini savu e-pasta adresi. Savā privātajā Google projektā Sergejs var redzēt tavu e-pasta adresi un izlasīt vēstuli. Kopija var palikt viņa Gmail nosūtīto vēstuļu mapē. Neraksti neko konfidenciālu.',
+  intro:'Nosūtīšanas datums: DATE. Vispirms apstiprini savu e-pasta adresi.',
+  privacyLabel:'Privātums.',privacyNote:'Tava e-pasta adrese un vēstule glabājas privātā Google projektā līdz nosūtīšanai vai atcelšanai. Sergejam ir piekļuve abiem. Nosūtītās vēstules kopija var palikt Gmail. Tevi nepierakstīsim jaunumiem.',
   request:'Saņemt kodu',code:'6 ciparu kods',change:'Mainīt adresi vai pieprasīt jaunu kodu',
   sent:'Pārbaudi iesūtni un surogātpasta mapi. Ievadi kodu 15 minūšu laikā. Saglabā e-pasta ziņojumu ar kodu. Tajā ir saite, lai vēlāk varētu atcelt sūtīšanu.',
   scheduled:'Plānotais nosūtīšanas datums: DATE. Lai atceltu sūtīšanu, izmanto saiti e-pasta ziņojumā ar kodu.',
@@ -38,7 +41,8 @@ const letterWords={
  },
  et:{
   brand:'Uus hingamine',title:'Kiri iseendale',cancelTitle:'Sinu kiri',cancel:'Tühista saatmine ja kustuta kiri',
-  intro:'Saatmiskuupäev: DATE. Esmalt kinnita oma e-posti aadress. Sergey näeb oma privaatses Google’i projektis sinu e-posti aadressi ja saab su kirja lugeda. Kirja koopia võib jääda tema Gmaili saadetud kirjade kausta. Ära lisa tundlikke andmeid.',
+  intro:'Saatmiskuupäev: DATE. Esmalt kinnita oma e-posti aadress.',
+  privacyLabel:'Privaatsus.',privacyNote:'Sinu e-posti aadress ja kiri on kuni saatmise või tühistamiseni privaatses Google’i projektis. Sergeil on neile juurdepääs. Saadetud kirja koopia võib jääda Gmaili. Me ei lisa sind uudiskirja saajate hulka.',
   request:'Saada mulle kood',code:'6-kohaline kood',change:'Muuda aadressi või küsi uut koodi',
   sent:'Vaata oma postkasti ja rämpsposti kausta. Sisesta kood 15 minuti jooksul. Hoia koodiga e-kiri alles. Seal on link, mille kaudu saad saatmise hiljem tühistada.',
   scheduled:'Kiri läheb teele kuupäeval DATE. Saatmise tühistamiseks kasuta koodiga e-kirjas olevat linki.',
@@ -50,7 +54,8 @@ const letterWords={
  },
  ro:{
   brand:'Un nou suflu',title:'O scrisoare pentru tine',cancelTitle:'Scrisoarea ta',cancel:'Anulează trimiterea și șterge scrisoarea',
-  intro:'Data trimiterii: DATE. Mai întâi, confirmă adresa de e-mail. Sergey îți poate vedea adresa și îți poate citi scrisoarea în proiectul său privat de pe Google. E posibil să rămână o copie în mesajele trimise din Gmail. Nu include informații confidențiale.',
+  intro:'Data trimiterii: DATE. Mai întâi, confirmă adresa de e-mail.',
+  privacyLabel:'Confidențialitate.',privacyNote:'Adresa ta de e-mail și scrisoarea sunt păstrate într-un proiect Google privat până la trimitere sau anulare. Sergey are acces la ele. În Gmail poate rămâne o copie a scrisorii trimise. Nu te abonăm la noutăți.',
   request:'Trimite-mi un cod',code:'Cod din 6 cifre',change:'Schimbă adresa sau cere un cod nou',
   sent:'Verifică mesajele primite și dosarul Spam. Introdu codul în 15 minute. Păstrează e-mailul cu codul. Conține linkul de care ai nevoie dacă vrei să anulezi trimiterea.',
   scheduled:'Trimiterea e programată pentru DATE. Ca să o anulezi, folosește linkul din e-mailul cu codul.',
@@ -62,7 +67,8 @@ const letterWords={
  },
  uk:{
   brand:'Новий подих',title:'Лист собі',cancelTitle:'Твій лист',cancel:'Скасувати надсилання й видалити лист',
-  intro:'Дата надсилання — DATE. Спершу підтвердь свою електронну адресу. У своєму приватному проєкті Google Сергій може бачити твою адресу й читати твій лист. У його пошті Gmail може залишитися копія. Не вказуй конфіденційних даних.',
+  intro:'Дата надсилання — DATE. Спершу підтвердь свою електронну адресу.',
+  privacyLabel:'Приватність.',privacyNote:'До надсилання або скасування твоя електронна адреса й лист зберігаються в закритому проєкті Google. Сергій має до них доступ. Копія надісланого листа може залишитися в Gmail. Підписки на розсилку не буде.',
   request:'Отримати код',code:'Код із 6 цифр',change:'Змінити адресу або отримати новий код',
   sent:'Перевір пошту й папку «Спам». Введи код протягом 15 хвилин. Збережи лист із кодом: у ньому є посилання для скасування надсилання.',
   scheduled:'Лист буде надіслано DATE. Щоб скасувати надсилання, перейди за посиланням у листі з кодом.',
@@ -74,7 +80,8 @@ const letterWords={
  },
  tr:{
   title:'Kendine bir mektup',cancelTitle:'Mektubun',cancel:'Gönderimi iptal et ve mektubu sil',
-  intro:'Gönderim tarihi: DATE. Önce e-posta adresini doğrula. Sergey, özel Google projesinde adresini görebilir ve mektubunu okuyabilir. Gmail hesabının Gönderilmiş klasöründe bir kopya kalabilir. Hassas bilgilerini paylaşma.',
+  intro:'Gönderim tarihi: DATE. Önce e-posta adresini doğrula.',
+  privacyLabel:'Gizlilik.',privacyNote:'E-posta adresin ve mektubun, mektup gönderilene veya gönderimi iptal edene kadar özel bir Google projesinde saklanır. Sergey ikisini de görebilir. Gönderilen mektubun bir kopyası Gmail’de kalabilir. Bültene kaydolmazsın.',
   request:'Bana kod gönder',code:'6 haneli kod',change:'Adresi değiştir veya yeni kod iste',
   sent:'Gelen kutuna ve spam klasörüne bak. Kodu 15 dakika içinde gir. Gönderimi daha sonra iptal edebilmek için bu e-postayı sakla.',
   scheduled:'Mektubunun gönderileceği tarih: DATE. İptal etmek için kodun gönderildiği e-postadaki bağlantıyı kullan.',
@@ -86,7 +93,8 @@ const letterWords={
  },
  it:{
   title:'Una lettera per te', cancelTitle:'La tua lettera', cancel:'Annulla l’invio ed elimina la lettera',
-  intro:'Data di invio: DATE. Prima verifica il tuo indirizzo email. Sergey può vedere il tuo indirizzo e leggere la lettera nel suo progetto Google privato. Una copia potrebbe restare nella sua posta inviata su Gmail. Non inserire dati sensibili.',
+  intro:'Data di invio: DATE. Prima verifica il tuo indirizzo email.',
+  privacyLabel:'Privacy.',privacyNote:'Il tuo indirizzo email e la lettera restano in un progetto Google privato fino all’invio o all’annullamento. Sergey può leggere entrambi. Una copia della lettera inviata può restare in Gmail. Non ti iscriviamo alla newsletter.',
   request:'Ricevi un codice', code:'Codice a 6 cifre', change:'Cambia indirizzo o richiedi un altro codice',
   sent:'Controlla la posta, anche la cartella spam. Inserisci il codice entro 15 minuti. Conserva l’email per poter annullare l’invio.',
   scheduled:'Invio programmato: DATE. Per annullarlo, usa il link nell’email con il codice.',
@@ -98,7 +106,8 @@ const letterWords={
  },
  es:{
   title:'Una carta para ti', cancelTitle:'Tu carta', cancel:'Cancelar el envío y eliminar la carta',
-  intro:'Fecha de envío: DATE. Primero verifica tu correo. Sergey puede ver tu dirección y tu carta en su proyecto privado de Google. Es posible que se guarde una copia en su Gmail. Evita incluir datos confidenciales.',
+  intro:'Fecha de envío: DATE. Primero verifica tu correo.',
+  privacyLabel:'Privacidad.',privacyNote:'Tu correo y tu carta se guardan en un proyecto privado de Google hasta el envío o la cancelación. Sergey tiene acceso a ambos. Puede quedar una copia de la carta enviada en Gmail. No te suscribimos al boletín.',
   request:'Recibir un código', code:'Código de 6 dígitos', change:'Cambiar el correo o pedir otro código',
   sent:'Revisa tu bandeja de entrada y la carpeta de spam. Introduce el código en los próximos 15 minutos. Guarda el correo por si quieres cancelar el envío.',
   scheduled:'Envío programado para el DATE. Puedes cancelarlo con el enlace del correo que contiene el código.',
@@ -110,7 +119,8 @@ const letterWords={
  },
  en:{
   title:'A letter to yourself', cancelTitle:'Your letter', cancel:'Cancel delivery and delete',
-  intro:'Delivery: DATE. Verify your address first. Sergey can see your email and letter in his private Google project. His Gmail may keep a sent copy. Leave out sensitive details.',
+  intro:'Delivery: DATE. Verify your address first.',
+  privacyLabel:'Privacy.',privacyNote:'Your email and letter are stored in a private Google project until delivery or cancellation. Sergey can read both. A sent copy may remain in Gmail. This won’t subscribe you to updates.',
   request:'Email me a code', code:'6-digit code', change:'Change email or resend',
   sent:'Check your email, including spam. Enter the code within 15 minutes. Keep the email to cancel later.',
   scheduled:'Scheduled for DATE. To cancel, use the link in your confirmation email.',
@@ -122,7 +132,8 @@ const letterWords={
  },
  ru:{
   title:'Письмо себе', cancelTitle:'Твоё письмо', cancel:'Отменить отправку и удалить',
-  intro:'Дата отправки — DATE. Сначала подтверди адрес. Сергей видит адрес и письмо в своём закрытом проекте Google. В его Gmail может остаться копия. Не указывай конфиденциальные данные.',
+  intro:'Дата отправки — DATE. Сначала подтверди адрес.',
+  privacyLabel:'Приватность.',privacyNote:'До отправки или отмены твой email и письмо хранятся в закрытом проекте Google. У Сергея есть доступ к ним. В Gmail может остаться копия отправленного письма. Подписки на рассылку не будет.',
   request:'Получить код', code:'Код из 6 цифр', change:'Сменить адрес или повторить',
   sent:'Проверь почту и папку «Спам». Введи код в течение 15 минут. Сохрани письмо со ссылкой для отмены.',
   scheduled:'Отправка запланирована на DATE. Отменить её можно по ссылке в письме с кодом.',
@@ -134,7 +145,8 @@ const letterWords={
  },
  be:{
   title:'Ліст сабе', cancelTitle:'Твой ліст', cancel:'Скасаваць адпраўку і выдаліць',
-  intro:'Дата адпраўкі — DATE. Спачатку пацвердзі адрас. Сяргей бачыць адрас і ліст у сваім прыватным праекце Google. У яго Gmail можа застацца копія. Не пішы нічога канфідэнцыйнага.',
+  intro:'Дата адпраўкі — DATE. Спачатку пацвердзі адрас.',
+  privacyLabel:'Прыватнасць.',privacyNote:'Да адпраўкі або скасавання твой адрас і ліст захоўваюцца ў закрытым праекце Google. Сяргей мае да іх доступ. Копія дасланага ліста можа застацца ў Gmail. Падпіскі на рассылку не будзе.',
   request:'Атрымаць код', code:'Код з 6 лічбаў', change:'Змяніць адрас ці паўтарыць',
   sent:'Правер пошту і папку «Спам». Увядзі код цягам 15 хвілін. Захавай ліст са спасылкай для скасавання.',
   scheduled:'Адпраўка запланаваная на DATE. Скасаваць яе можна па спасылцы ў лісце з кодам.',
@@ -249,6 +261,7 @@ function setupLetters(){
   $('changeAddress').disabled=busy;
   text('changeAddress',w.change);
   text('explain',info(checking?'sent':'intro'));
+  text('privacyLabel',w.privacyLabel);text('privacyNote',w.privacyNote);
   text('schedule',busy?w.busy:checking?f.send.replace('DATE',date):w.request);
   text('letterResult',result==='mismatch'?f.mismatch:result?info(result):'');
   $('letterResult').hidden=!result;

@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const html=read('first-light/index.html'),script=read('first-light/contact.js');
 const endpoint=read('site.js').match(/fetch\('(https:\/\/formsubmit\.co\/ajax\/\w+)'/)[1];
-const fields={message:'Hello from the lake',_subject:'A New Breath',_template:'table',
+const fields={message:'Hello from the lake',email:'reply@example.org',Updates:'No',_subject:'A New Breath | Postcard',_template:'table',
  _url:'https://sergey-ulyanov.pro/first-light/',_captcha:'false'};
 
 // The isolated context has a recording stub, never access to the real delivery service.
@@ -22,7 +22,8 @@ function form(){
  }
  const $=id=>elements[id],card=$('postcard'),note=$('postcardMessage');
  const anonymous=$('postcardAnonymous'),email=$('postcardEmail'),result=$('postcardResult');
- card.reset=()=>{note.value=email.value='';anonymous.checked=true};
+ const writer=$('postcardName'),updates=$('postcardUpdates');
+ card.reset=()=>{writer.value=note.value=email.value='';anonymous.checked=updates.checked=false};
  $('film').open=true;
  $('message').value='Private future letter';
  $('address').value='owner@example.org';
@@ -39,19 +40,21 @@ function form(){
  const submit=()=>card.submit({preventDefault(){}});
  const paint=window.BreathContact.paint;
  paint('en');
- return {$,calls,replies,card,note,email,anonymous,result,paint,submit,open:()=>$('writeMe').click()};
+ return {$,calls,replies,card,note,email,writer,updates,anonymous,result,paint,submit,open:()=>$('writeMe').click()};
 }
 
 test('The video reply opens on demand, stops playback and changes language without losing the draft',()=>{
  assert.match(html,/contact\.css\?v=[a-z0-9]+/);
  assert.match(html,/contact\.js\?v=[a-z0-9]+[\s\S]*src="gift\.js/);
  const {$,open,note,anonymous,email,card,paint,calls}=form();
- assert.ok(card.hidden&&anonymous.checked&&email.disabled);
+ assert.ok(card.hidden&&!anonymous.checked&&!email.disabled);
+ assert.ok($('postcardName').required&&!$('postcardUpdates').checked);
+ assert.match(html,/<input id="postcardEmail"[^>]* required/);
  open();
  assert.ok($('player').cleared&&$('player').hidden&&$('filmActions').hidden);
- assert.ok(!card.hidden&&note.focused&&$('postcardReply').hidden);
+ assert.ok(!card.hidden&&note.focused&&!$('postcardReply').hidden&&!$('postcardByline').hidden);
  note.value=fields.message;
- const labels=['postcardPrompt','postcardChoice','postcardReplyLabel','postcardSend','postcardPrivacy'];
+ const labels=['postcardPrompt','postcardChoice','postcardNameLabel','postcardReplyLabel','postcardSend','postcardPrivacy','postcardUpdatesLabel'];
  const languages=[...html.matchAll(/data-lang="(\w+)"/g)].map(match=>match[1]);
  const prompts=new Set();
  for(const lang of languages){
@@ -68,11 +71,19 @@ test('The video reply opens on demand, stops playback and changes language witho
  assert.equal(calls.length,0);
 });
 
-test('Anonymous submission sends only the message and fixed delivery fields, once',async()=>{
- const {$,calls,replies,open,note,email,submit,result}=form();
+test('Without a signature the name is omitted, even when autofilled, but the email is always sent once',async()=>{
+ const {$,calls,replies,open,note,email,writer,anonymous,submit,result}=form();
  open();
  note.value='  '+fields.message+'  ';
- email.value='autofilled@example.org';
+ writer.value='Do not send';
+ anonymous.checked=true;anonymous.change();
+ assert.ok($('postcardByline').hidden&&writer.disabled&&!writer.required);
+ assert.equal(writer.value,'');
+ assert.match($('postcardPrivacy').textContent,/email address to Sergey even without your name/);
+ writer.value='Accidental autofill';
+ await submit();
+ assert.ok(!calls.length&&email.focused);
+ email.value=fields.email;
  replies.push({success:true});
  const pending=submit();
  assert.ok($('postcardSend').disabled&&note.readOnly);
@@ -88,36 +99,50 @@ test('Anonymous submission sends only the message and fixed delivery fields, onc
  assert.deepEqual(request.body,fields);
  assert.match(result.textContent,/accepted/);
  assert.equal(note.value,'');
+ assert.ok(!anonymous.checked&&writer.required&&!writer.disabled);
  assert.ok(!$('postcardSend').disabled&&!note.readOnly);
 });
 
-test('A reply address is optional, checked when provided and excluded when anonymity is restored',async()=>{
- const {open,note,email,anonymous,calls,replies,submit}=form();
+test('A signed letter requires a non-blank name and valid email; it never opts the visitor in by default',async()=>{
+ const {open,note,email,writer,anonymous,calls,replies,submit}=form();
  open();
  note.value=fields.message;
- anonymous.checked=false;anonymous.change();
- assert.equal(email.disabled,false);
+ writer.value='   ';
+ await submit();
+ assert.ok(writer.focused&&!calls.length);
+ writer.value='  Mira  ';
+ await submit();
+ assert.ok(!calls.length&&email.focused);
  email.value='bad';email.validity.valid=false;
  await submit();
  assert.ok(email.focused);
  assert.equal(calls.length,0);
- email.validity.valid=true;email.value='reply@example.org';
- anonymous.checked=true;anonymous.change();
- assert.equal(email.value,'');
- assert.equal(email.disabled,true);
- anonymous.checked=false;anonymous.change();
- await submit();
- assert.deepEqual(calls[0].body,fields);
- email.value='reply@example.org';
+ email.validity.valid=true;email.value=fields.email;
  replies.push({success:'true'});
  await submit();
- assert.deepEqual(calls[1].body,{...fields,email:'reply@example.org'});
- assert.ok(anonymous.checked&&email.disabled&&!email.value&&!note.value);
+ assert.deepEqual(calls[0].body,{...fields,name:'Mira'});
+ assert.ok(!anonymous.checked&&!email.disabled&&!email.value&&!writer.value&&!note.value);
+});
+
+test('Only affirmative consent marks a postcard for news, and changing the address resets that choice',async()=>{
+ const {$,open,note,email,writer,updates,replies,calls,submit,paint}=form();
+ open();paint('ru');
+ writer.value='Мира';note.value=fields.message;
+ email.value='different@example.org';updates.checked=true;
+ email.value=fields.email;email.input();
+ assert.equal(updates.checked,false);
+ updates.checked=true;
+ replies.push({success:true});
+ await submit();
+ assert.deepEqual(calls[0].body,{...fields,name:'Мира',Updates:'Yes',Consent:$('postcardUpdatesLabel').textContent,
+  _subject:'A New Breath | Postcard | News signup'});
+ assert.ok(!updates.checked);
 });
 
 test('A missing message or a filled honeypot never posts; unconfirmed delivery keeps the draft',async()=>{
- const {$,open,submit,calls,replies,note,result}=form();
+ const {$,open,submit,calls,replies,note,result,email,writer}=form();
  open();
+ writer.value='Mira';email.value=fields.email;
  note.value='   ';await submit();
  note.value='a'.repeat(4001);await submit();
  note.value=fields.message;
