@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A walk to water — Long Beach | Sergéy Ulyanov</title>
+<link rel="canonical" href="https://sergey-ulyanov.pro/long-beach/">
+<meta name="theme-color" content="#07303a">
+<meta property="og:type" content="website"><meta property="og:title" content="A Walk to Water · Long Beach | Sergéy Ulyanov">
+<meta property="og:description" content="A short film, a walk in 3D and a bilingual field guide explore a proposed route from Linden Avenue to the marina.">
+<meta property="og:url" content="https://sergey-ulyanov.pro/long-beach/">
+<meta property="og:image" content="https://sergey-ulyanov.pro/long-beach/dusk29.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+const spanish=new URLSearchParams(location.search).get("lang")==="es";
+function handoff(){
+ const action=location.hash.slice(1).toLowerCase();
+ const key={walk:'walk',crossing:'crossing',dusk:'dusk',existing:'existing',marina:'marina',note:'marina',tour:'tour',model:'model',city:'city','3d':'city',compare:'compare'}[action];
+ if(typeof key==='string'){location.replace('walk/'+(spanish?'?lang=es':'')+'#'+key);return true}
+ return false;
+}
+handoff();
+</script>
+<meta name="description" content="An independent wayfinding study of a proposed connection from Linden Avenue to the Long Beach waterfront. Film, interactive map and bilingual field guide by Sergéy Ulyanov.">
+<link rel="icon" href="walk/bolt.svg">
+<style>
+@font-face{font-family:DM;src:url(walk/dm.woff2);font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.47 DM,Arial,sans-serif;--ink:#07303a;--cream:#fffaf1;--accent:#ff7547;--sea:#c7f1dc}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #feb534;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}
+img,video{display:block;width:100%}h1,h2{letter-spacing:-.057em;line-height:.98;font-weight:800}h1{font-size:clamp(54px,6.8vw,104px)}h2{font-size:clamp(33px,3.6vw,56px);line-height:1.05}h3{font-size:22px;line-height:1.15;letter-spacing:-.025em}
+em{font-style:normal;color:var(--accent)}.wrap{width:min(89%,1310px);margin:auto}
+header,footer{color:var(--cream);background:var(--ink)}.bar,.brand,.links,.row,.actions,.bar a,.buttons{display:flex;align-items:center}
+.bar{padding:22px 0;border-bottom:1px solid #fff4;justify-content:space-between;gap:18px}.bar a,.cta,.links a{font-weight:700;text-decoration:none}.bar .brand{gap:10px;font-size:19px;letter-spacing:-.02em}.brand img{width:35px}.links{gap:27px;font-size:15px}.links a:hover,.bar a:hover{text-decoration:underline}
+.hero,.two{display:grid;grid-template-columns:.83fr 1.17fr;align-items:center;gap:5%}.hero{padding:clamp(42px,5.5vw,86px) 0}.label{font-size:12px;line-height:1.45;text-transform:uppercase;letter-spacing:.14em;font-weight:750;display:block;margin:0 0 18px}.hero .label{color:var(--sea)}.intro{font-size:clamp(17px,1.45vw,23px);margin:22px 0 28px;max-width:33ch;line-height:1.38}.actions{flex-wrap:wrap;gap:20px}.cta{display:inline-flex;align-items:center;gap:15px;font-size:16px;background:var(--accent);color:#092d34;border:0;border-radius:3px;padding:14px 21px;line-height:1.2}.cta:hover{background:var(--sea)}.quiet{font-size:15px;font-weight:650}.hero figure{margin:0;position:relative}.poster{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;overflow:hidden}.poster img{aspect-ratio:16/9;object-fit:cover}.play{position:absolute;inset:0;display:grid;place-items:center}.play svg{width:clamp(52px,6vw,82px);filter:drop-shadow(0 4px 14px #10293477)}.poster:hover .play{color:var(--accent)}.row{gap:20px;justify-content:space-between}figcaption{padding-top:10px;font-size:13px;font-weight:550}.hero figcaption{color:#cee0df}.facts{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #ffffff48;padding:24px 0 29px;gap:35px;font-size:15px}.facts b{display:block;font-size:12px;letter-spacing:.11em;color:var(--sea);text-transform:uppercase;margin-bottom:4px}
+section{padding:clamp(51px,6vw,94px) 0}.two{grid-template-columns:1fr 1fr;gap:8%}.two p{max-width:47ch;margin:18px 0}.two .label,.route .label{color:#256659}.textlink{font-weight:700;font-size:16px;display:inline-block;margin-top:8px}.map{position:relative;aspect-ratio:1;--v:41%;isolation:isolate;overflow:hidden}.map img{position:absolute;inset:0}.map .next{clip-path:inset(0 0 0 var(--v))}.map input{position:absolute;height:100%;width:100%;opacity:0;cursor:ew-resize;margin:0;z-index:1}.map:focus-within{outline:3px solid #c45828;outline-offset:3px}.line{position:absolute;height:100%;left:var(--v);border-left:3px solid var(--ink)}.line b{position:absolute;top:52%;background:var(--ink);color:white;padding:7px 10px;border-radius:20px;transform:translate(-51%,-50%);font-size:18px;line-height:1.2;white-space:nowrap}.mc{max-width:495px;width:100%;justify-self:center}.buttons{gap:7px;margin-top:13px}.buttons button{font-size:13px;font-weight:700;color:var(--ink);background:none;border:1px solid #85a19d;padding:8px 13px;border-radius:3px;flex-grow:1}.buttons button[aria-pressed=true],.buttons button:hover{background:var(--ink);color:white}
+.route{border-top:1px solid #bbc9bc}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin-top:32px}.cards a{text-decoration:none;display:block}.cards a:hover h3{text-decoration:underline}.cards h3{margin:17px 0 8px;font-size:clamp(19px,1.65vw,26px)}.cards i{display:block;margin-top:12px;font-size:14px;font-style:normal;font-weight:bold;color:#255d51}.guide{background:#d8f4e4}.guide figure{order:-1}.guide p:last-child{margin-bottom:0}.guide img{box-shadow:0 8px 30px #183d371a}.guide .cta{background:var(--ink);color:#fff}.guide .cta:hover{background:#145c5a}
+footer{padding:37px 0 25px}footer p{font-size:14px;color:#cde1db;max-width:92ch;margin:12px 0}footer .bar{border:0;border-top:1px solid #fff4;margin-top:28px;font-size:15px;flex-wrap:wrap;gap:12px}.no,[hidden]{display:none!important}
+@media(max-width:905px){.hero,.two{grid-template-columns:1fr;gap:34px}.intro{max-width:52ch}.hero br{display:none}.hero h1{font-size:clamp(55px,9.5vw,88px)}.facts{gap:17px}.cards{grid-template-columns:1fr;gap:32px}.two p{max-width:60ch}.guide figure{order:0}.cards h3{font-size:23px}}
+@media(max-width:610px){.bar{padding:16px 0}.bar .brand{font-size:17px}.links a:not(.language,.walk){display:none}.links{font-size:14px}.facts{grid-template-columns:1fr;gap:14px}.facts b{margin:0}.actions{gap:15px}.cta{padding:13px 16px}.hero .label{font-size:11px;letter-spacing:.085em}.row{gap:6px;flex-wrap:wrap;font-size:12px}.buttons button{padding:8px 6px}.wrap{width:88%}.bar .brand img{width:26px}}
+section,video{scroll-margin-top:14px}
+#fold{height:auto}.formats{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap;font-size:14px}.formats a{font-weight:650}.formats span{font-weight:550;color:#375e55}
+.links .language{font-size:13px;border:1px solid #82a69b;border-radius:20px;padding:3px 9px}
+.links .language:hover{background:var(--sea);color:var(--ink);text-decoration:none}
+.poster{color:#fff}.label{letter-spacing:.114em}#film{aspect-ratio:16/9;background:#031f26}#film:not([hidden]){display:block}
+.hero figcaption a{color:#fff}.cta:focus-visible{outline-color:#fff}
+@media(max-width:830px){.links{gap:14px}.links .book{display:none}}@media(max-width:430px){.links{gap:10px}.links .language{padding:2px 7px}.bar .brand{gap:6px;font-size:15px}.bar{gap:6px}.bar .brand img{width:23px}.links .walk{font-size:13px}.hero .intro{max-width:32ch}.hero h1{font-size:clamp(43px,11vw,60px)}}
+@media(max-width:352px){.bar .brand img{display:none}.links .walk{font-size:12px}.bar .brand{font-size:14px}}
+@page{size:letter;margin:14mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:11pt}.wrap{width:100%}header,footer{color:var(--ink);background:#fff}nav,.actions,.play,.links,.buttons,.bar img,.textlink,.cards i,.quiet,video{display:none!important}.poster[hidden]{display:block!important}.bar{padding:8pt 0}h1,.hero h1{font-size:40pt}.hero br{display:block}.hero,.two{grid-template-columns:.88fr 1.12fr;gap:22pt}.intro{margin:11pt 0;font-size:13pt}.hero{padding:16pt 0}.facts,.cards{grid-template-columns:repeat(3,1fr);gap:12pt}.facts{padding:13pt 0;font-size:10pt;border-block:1px solid #a9bdb4}.hero .label,.hero figcaption,.facts b,footer p{color:#254f50}.label{font-size:8.5pt;margin-bottom:7pt}h2{font-size:23pt}.two p{margin:10pt 0}.route{break-before:page;padding:10pt 0 20pt}.cards{margin-top:14pt;font-size:10pt}.cards h3{font-size:12pt}.guide{padding:15pt}.guide figure{order:-1}section{padding:24pt 0}footer{padding:14pt 0 0}footer p{font-size:9pt}.bar{flex-wrap:wrap}footer .bar{margin-top:8pt}.no{display:block}}
+</style></head>
+<body><header><div class="wrap"><div class="bar"><a class="brand" href="https://sergey-ulyanov.pro/"><img src="walk/bolt.svg" alt="">Sergéy Ulyanov</a><nav class="links"><a href="#aerial">Map</a><a href="#guide">Field guide</a><a class="book" href="/downloads/built-environment-public-engagement.pdf">Portfolio PDF ↗</a><a class="language" id="toggleLang" href="?lang=es" lang="es" aria-label="Español">ES</a><a class="walk" href="walk/#walk">Walk in 3D ↗</a></nav></div>
+<div class="hero"><div><span class="label">Long Beach, CA &nbsp; / &nbsp; Independent study</span>
+<h1>A walk <br>to water<em>.</em></h1><p class="intro">Could someone find the marina from Linden Avenue without asking for directions?</p>
+<div class="actions"><button class="cta" id="watch" aria-controls="film">▶ &nbsp; Watch 36s</button><a class="quiet" href="walk/#crossing">Try the crossing ↗</a></div></div>
+<figure id="player"><button class="poster" id="cover" aria-label="Play the 36-second film"><img src="dusk29.jpg" alt="A family on the proposed promenade at dusk, beside the marina"><span class="play"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#fffaf1"/><path d="M37 28L63 45L37 62Z" fill="#103440"/></svg></span></button><video id="film" controls playsinline preload="none" poster="dusk29.jpg" hidden src="walk/film.mp4"><track kind="captions" label="English" src="walk/en.vtt" srclang="en"><track kind="subtitles" label="Español" src="walk/es.vtt" srclang="es"></video>
+<figcaption class="row"><span>Downtown Marina &nbsp; / &nbsp; Concept view</span><a id="trackSwitch" href="?lang=es#film" lang="es">Ver en español ↗</a></figcaption></figure></div>
+<div class="facts"><div><b>My role</b>Concept, art direction and interactive design</div><div><b>Source</b>Long Beach’s March 2025 shoreline draft</div><div><b>What I made</b>Film, 3D walk and bilingual workshop kit</div></div></div></header>
+<main><section class="wrap two" id="aerial"><div><span class="label">01 &nbsp; / &nbsp; The design decision</span><h2>Start where the street ends<em>.</em></h2><p>Linden Avenue ends at Seaside Way. The city’s draft proposes a new connection to the marina. A line on a map leaves a question for anyone on foot. Where do I cross?</p>
+<p>I kept the maps at the same scale and lined up the landmarks. Then I moved the camera to eye level. In the 3D walk, each note saves the view that prompted the question.</p>
+<a class="textlink" href="walk/#aerial">See the route from above ↗</a></div>
+<figure class="mc"><div class="map" id="compare"><img src="walk/before-en.svg" alt="Mapped streets, with Linden Avenue ending at Seaside Way"><img class="next" src="walk/after-en.svg" alt="Illustrative street extension and possible later park expansion"><div class="line"><b>‹ &nbsp; ›</b></div><input aria-label="Amount of the mapped street plan visible" id="split" type="range" min="0" max="100" value="41"></div>
+<div class="buttons"><button data-at="100">Mapped streets</button><button data-at="41" aria-pressed="true">Compare</button><button data-at="0">Draft idea</button></div><figcaption class="row"><span>Drag the divider to compare</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption></figure></section>
+<section class="wrap route" id="route"><span class="label">02 &nbsp; / &nbsp; The walk</span><h2>Three places to pause<em>.</em></h2>
+<div class="cards">
+<a href="walk/#walk"><img src="day14.jpg" alt="Sidewalk on Linden Avenue"><h3>01 &nbsp; Linden Avenue</h3>Where would you look for the first sign to the marina?<i>Start walking ↗</i></a>
+<a href="walk/#crossing"><img src="day23.jpg" alt="A parent with a stroller at the curb"><h3>02 &nbsp; Shoreline Drive</h3>What would help you cross here with a child?<i>Stand at the curb ↗</i></a>
+<a href="walk/#marina"><img src="day29.jpg" alt="Trees and benches along the waterfront"><h3>03 &nbsp; Downtown Marina</h3>Where could you sit in the shade and still see the boats?<i>Open a sample note ↗</i></a></div></section>
+<section class="guide" id="guide"><div class="wrap two"><div><span class="label">03 &nbsp; / &nbsp; Proposed workshop</span><h2>One question, on screen or on paper<em>.</em></h2>
+<p>I designed the field guide around the same three stops, so someone without a phone can take part. In a ten-minute session, a facilitator would mark the first hesitation, sketch a sign there and invite a second person to try the route.</p>
+<p>The team could then compare both paths and decide where to test a sign. This exercise has yet to be field-tested.</p>
+<div class="actions"><a class="cta" href="field-guide.pdf">Bilingual guide · PDF ↗</a><a class="quiet" href="walk/project/">Workshop brief ↗</a></div>
+<div class="formats"><span>Print one language</span><a href="field-guide-en.pdf" lang="en">English ↗</a><a href="field-guide-es.pdf" lang="es">Español ↗</a></div></div>
+<figure><img id="fold" width="792" height="612" src="guide2.png" loading="lazy" alt="Inside the printed guide with three locations and space for notes"><div class="buttons"><button data-page="2" aria-pressed="true">English</button><button data-page="4" lang="es">Español</button></div></figure></div></section></main>
+<footer><div class="wrap"><strong>Sources and scope</strong>
+<p>I combined two phases of the <a href="https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-draft-downtown-shoreline-vision-plan---draft-vision-concept-1#page=22">March 2025 draft</a> to illustrate a possible walk. Street geometry, buildings and crossings are approximate. This independent portfolio study was not commissioned or endorsed by the City or its consultants.</p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. <a href="walk/map-data.json" download>Adapted map data</a>. Production used AI-assisted tools and synthetic narration. Sample comments are illustrative. Notes stay in the current tab until exported.</p>
+<div class="bar"><a href="https://sergey-ulyanov.pro/">© Sergéy Ulyanov &nbsp; / &nbsp; sergey-ulyanov.pro</a><a href="/downloads/built-environment-public-engagement.pdf">Built Environment &amp; Public Engagement · PDF ↗</a><a href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com</a></div></div></footer>
+<script>
+const get=id=>document.getElementById(id),film=get('film'),cover=get('cover'),watch=get('watch'),split=get('split');
+const all=q=>[...document.querySelectorAll(q)],tr=(en,es)=>spanish?es:en;
+const sample=get('fold');
+const playText=tr('▶  Watch 36s','▶  Ver 36 s'),again=tr('▶  Watch again','▶  Ver de nuevo');
+let activated=false;
+async function play(){
+ activated=true;film.hidden=false;cover.hidden=true;
+ if(!film.paused){film.pause();return}
+ try{await film.play()}catch{watch.textContent=tr('▶  Play with sound','▶  Ver con sonido');film.focus({preventScroll:true})}
+}
+watch.onclick=cover.onclick=play;
+film.onplay=()=>watch.textContent=tr('Ⅱ  Pause film','Ⅱ  Pausar video');
+film.onpause=()=>watch.textContent=tr('▶  Resume film','▶  Continuar');
+film.onended=()=>{cover.hidden=false;film.hidden=true;watch.textContent=again};
+function slide(n){
+ split.value=n;
+ split.setAttribute('aria-valuetext',tr(n+'% mapped streets, '+(100-n)+'% proposed route',n+'% red actual, '+(100-n)+'% recorrido propuesto'));
+ get('compare').style.setProperty('--v',n+'%');
+ all('[data-at]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.at===+n)));
+ document.querySelector('.line').style.visibility=(n==0||n==100)?'hidden':'visible';
+}
+split.oninput=()=>slide(split.value);
+all('[data-at]').forEach(b=>b.onclick=()=>slide(+b.dataset.at));slide(41);
+function leaflet(n){
+ sample.src='guide'+n+'.png';
+ sample.alt=n===4?'Interior de la guía en español con tres paradas y espacio para notas':'Inside the English guide with three locations and space for notes';
+ all('[data-page]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.page===n)));
+}
+all('[data-page]').forEach(b=>b.onclick=()=>leaflet(+b.dataset.page));
+leaflet(spanish?4:2);
+if(spanish){
+ document.documentElement.lang='es';
+ document.title='Hacia el mar · Long Beach | Sergéy Ulyanov';
+ const put=(selector,...values)=>all(selector).forEach((e,i)=>{if(values[i])e.innerHTML=values[i]});
+ put('.links a','Mapa','Guía','Portafolio PDF ↗','EN','Recorrido 3D ↗');
+ get('toggleLang').lang='en';get('toggleLang').setAttribute('aria-label','English');
+ put('.hero .label','Long Beach, CA &nbsp; / &nbsp; Estudio independiente');
+ put('h1','Hacia <br>el mar<em>.</em>');
+ put('.intro','¿Se puede llegar a la marina desde Linden Avenue sin preguntar por el camino?');
+ put('.hero .quiet','Prueba el cruce ↗');
+ cover.setAttribute('aria-label','Ver el video de 36 segundos');
+ cover.querySelector('img').alt='Una familia en el paseo propuesto junto a la marina al atardecer';
+ film.src='walk/es-film.mp4';watch.textContent=playText;
+ put('.hero figcaption span','Downtown Marina &nbsp; / &nbsp; Vista conceptual');
+ get('trackSwitch').textContent='Watch in English ↗';get('trackSwitch').lang='en';get('trackSwitch').href='?lang=en#film';
+ put('.facts div','<b>Mi trabajo</b>Concepto, dirección de arte y diseño interactivo','<b>Fuente</b>Borrador del plan costero de Long Beach de marzo de 2025','<b>Materiales</b>Video, recorrido 3D y guía bilingüe para el taller');
+ put('#aerial .label','01 &nbsp; / &nbsp; La decisión de diseño');
+ put('#aerial h2','Donde termina la calle<em>.</em>');
+ put('#aerial p','Linden Avenue termina en Seaside Way. La ciudad propone extender la calle hasta la marina. Al mirar la línea en el plano, quien va a pie se pregunta cómo cruzar.','Alineé los puntos de referencia de los dos mapas a la misma escala. Después bajé la cámara al nivel de los ojos. En el recorrido 3D, cada nota guarda la vista que motivó la pregunta.');
+ put('.textlink','Ver el recorrido desde arriba ↗');
+ all('.map img').forEach((img,i)=>{img.src=img.getAttribute('src').replace('-en.svg','-es.svg');img.alt=i?'Extensión propuesta de la calle y posible ampliación del parque':'Red actual con el final de Linden Avenue en Seaside Way'});
+ split.setAttribute('aria-label','Porcentaje de la red actual visible');
+ put('[data-at]','Red actual','Comparar','Propuesta');
+ put('.mc figcaption span','Arrastra la línea para comparar');
+ put('.mc figcaption a','© Colaboradores de OpenStreetMap');
+ put('.route .label','02 &nbsp; / &nbsp; El recorrido');
+ put('.route h2','Tres paradas<em>.</em>');
+ const points=[['¿Dónde buscarías el primer letrero hacia la marina?','Empieza a caminar','Acera de Linden Avenue'],['¿Qué te ayudaría a cruzar aquí con un niño?','Acércate al cruce','Una persona con una carriola en la acera'],['¿Dónde podrías sentarte a la sombra y seguir viendo los barcos?','Ver una nota de ejemplo','Árboles y bancas junto a la marina']];
+ all('.cards a').forEach((a,i)=>{
+  a.querySelector('h3').nextSibling.nodeValue=points[i][0];
+  a.querySelector('i').textContent=points[i][1]+' ↗';
+  a.querySelector('img').alt=points[i][2];
+ });
+ put('.guide .label','03 &nbsp; / &nbsp; Taller propuesto');
+ put('.guide h2','Una pregunta, en pantalla o en papel<em>.</em>');
+ put('.guide p','La guía incluye las mismas tres paradas para que también pueda participar quien no tenga teléfono. En diez minutos, la persona que facilita el taller marcaría el primer momento de duda, dibujaría un letrero en ese punto e invitaría a alguien más a probar la ruta.','El equipo podría comparar ambos recorridos y elegir dónde probar un letrero. Este ejercicio aún no se ha realizado con participantes.');
+ put('.guide .actions a','Guía bilingüe · PDF ↗','Plan del taller (inglés) ↗');
+ put('.formats span','Imprimir un idioma');
+ put('footer strong','Fuentes y alcance');
+ put('footer p','Combiné dos etapas del <a href="https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-shorelinedraftvisionconcept_spanish#page=22">borrador de marzo de 2025</a> para ilustrar una posible ruta. Las calles, los edificios y los cruces son aproximados. Es un estudio independiente, sin encargo ni aval de la ciudad o sus consultores.','Datos del mapa © <a href="https://www.openstreetmap.org/copyright">Colaboradores de OpenStreetMap</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. <a href="walk/map-data.json" download>Datos adaptados</a>. Utilicé herramientas de IA y narración sintética. Las notas de ejemplo son ilustrativas. Las notas se guardan solo en esta pestaña hasta que las exportes.');
+ all('a[href^="walk/#"]').forEach(a=>a.href='walk/?lang=es'+a.hash);
+}
+function sync(){
+ const hash=location.hash;
+ get('toggleLang').href=(spanish?'?lang=en':'?lang=es')+hash;
+ if(hash==='#film'){
+  if(film.paused)play();
+  requestAnimationFrame(()=>get('player').scrollIntoView({block:'center'}));
+ }else{
+  if(activated)film.pause();
+  if(hash==='#map')get('aerial').scrollIntoView();
+  if(hash==='#field')get('guide').scrollIntoView();
+ }
+}
+window.addEventListener('hashchange',()=>{if(!handoff())sync()});
+window.addEventListener('pagehide',()=>film.pause());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause()});
+sync();
+
+</script></body></html>
