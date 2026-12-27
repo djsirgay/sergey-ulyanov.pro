@@ -32,6 +32,22 @@ const stories={
   how:'Imprime el cuaderno y escribe a mano. Dedícale una página entera a un deseo. Luego hazte una pequeña promesa que puedas cumplir mañana mismo al despertar.',
   pdf:'es-ES-YearCompass-booklet-A4-printable.pdf',paper:'Descargar PDF · A4',formats:'Otros idiomas y formatos',locale:'es'
  },
+ it:{
+  about:'Leggi la storia',chapter:'Bielorussia · Inverno 2021',heading:'E quella cupola in riva al lago?',
+  paragraphs:[
+   'Minsk, 2021. Avevo paura di finire in prigione per aver partecipato alle proteste. Prendevo antidepressivi e mandavo curriculum all’estero. Niente da fare. La meditazione mi ha aiutato a sentire di nuovo la terra sotto i piedi.',
+   'Stavo per passare il Capodanno da solo quando, per una volta, Instagram mi ha suggerito qualcosa di utile: un ritiro in una casetta a forma di cupola, accanto alle rovine di una chiesa bianca, nei boschi del nord della Bielorussia.',
+   'Tre giorni di sci, sauna, neve, bagni sonori… e due ore e mezza in piedi, scalzo, sui chiodi. Sì, ore. Una guida mi teneva per mano e mi chiedeva se avessi in mente un’intenzione per quella pratica. Ohhh, se ce l’avevo!',
+   'Prima che tu cominci a preoccuparti per me, una precisazione: ti consiglio il quaderno. Non i chiodi :)',
+   'L’ultimo giorno ci hanno dato un quaderno, YearCompass. Dovevamo finirlo prima di rientrare a casa. Di tutto il gruppo ci sono riuscito solo io. Ho scritto sull’autobus, poi in metropolitana e le ultime righe le ho scritte accovacciato davanti alla porta di casa. Entrare sarebbe stato barare.',
+   'Ho messo nero su bianco i miei successi, i miei fiaschi e i miei desideri. La libertà. Un posto dove poter essere me stesso. Imparare l’inglese. E già che avevo la penna in mano, un po’ di palme e un oceano.',
+   'Mi sono anche promesso di alzarmi alle sei, fare flessioni e addominali e concedermi una buona colazione. Nel maggio del 2022, persino in un centro di detenzione per immigrati negli Stati Uniti, ho continuato a fare quello che potevo.',
+   'Quel dicembre ho riletto il quaderno. Si era avverato quasi tutto. E alla fine del 2023, a metà del mio nuovo YearCompass, mi sono accorto di una cosa…',
+   'Stavo scrivendo in inglese.'
+  ],
+  how:'Stampa il quaderno e scrivi a mano. Dedica una pagina intera a un desiderio. Poi fatti una piccola promessa che potrai mantenere già domattina.',
+  pdf:'it-IT-YearCompass-booklet-A4-printable.pdf',paper:'Scarica il PDF · A4',formats:'Altre lingue e formati',locale:'it'
+ },
  ru:{
   about:'Прочитать историю',chapter:'Беларусь · Зима 2021',heading:'Откуда здесь купол?',
   paragraphs:[

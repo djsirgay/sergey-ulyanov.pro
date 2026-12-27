@@ -12,7 +12,7 @@ function form(hash='#letter',lang='en'){
  const ctx={
   location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
-  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'}}, future:()=>tomorrowYear,
+  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'}}, future:()=>tomorrowYear,
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
   fetch:async(url,opt)=>{
    calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
@@ -60,6 +60,20 @@ test('A New Breath: Spanish verification, date, confirmation and cancellation',a
  assert.match($('letterResult').text,/Envío programado para el 26 de diciembre de 2027/);
  const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'es');
  assert.match(undo.$('cancelInfo').text,/cancelar el envío/);
+});
+test('A New Breath: Italian verification, scheduling and cancellation',async()=>{
+ const {$,calls,replies,submit}=form('#letter','it');
+ assert.equal($('schedule').text,'Ricevi un codice');
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();
+ assert.equal(calls[0].body.lang,'it');
+ assert.equal($('schedule').text,'Invia tra un anno');
+ $('verify').value='123456';
+ await submit();
+ assert.match($('letterResult').text,/Invio programmato: 26 dicembre 2027/);
+ const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'it');
+ assert.match(undo.$('cancelInfo').text,/annullare l’invio/);
+ assert.equal(undo.calls.length,0);
 });
 test('A New Breath: opening a cancellation link does not take action without a click',async()=>{
  const id='a'.repeat(32), token='b'.repeat(32);

@@ -1,4 +1,15 @@
 const copy={
+ it:{
+  eyebrow:'Meditazione in riva al lago',title:'Un nuovo <i>respiro</i>',
+  intro:'Fermati un momento in riva all’acqua. Respira al ritmo della luce o resta in ascolto.',
+  length:'Minuti',start:'Inizia',mode:'Respiro guidato',guided:'Segui la luce',free:'Meditazione libera',
+  on:'Onde attive',off:'Audio disattivato',unavailable:'Audio non disponibile',
+  pause:'Pausa',resume:'Riprendi',end:'Termina',hold:'In pausa',holdNote:'Prenditi il tuo tempo. Il lago ti aspetta.',
+  in:'Inspira',out:'Espira',rest:'Respira',again:'Ancora un po’',
+  guidedNotes:['Rilassa le spalle. Respira al tuo ritmo.','Dove senti il respiro più chiaramente?','Se la mente vaga, riporta con calma l’attenzione alla luce.','Senti il suolo sotto i piedi.'],
+  freeNote:'Lascia che il respiro trovi il suo ritmo. Torna ad ascoltare i suoni intorno a te.',
+  complete:'Il tuo tempo al lago',closing:'Eccoti di nuovo qui.',farewell:'Ascolta un suono vicino a te. Porta con te un po’ di questa quiete.'
+ },
  es:{
   eyebrow:'Meditación junto al lago',title:'Un nuevo <i>aliento</i>',
   intro:'Tómate un momento junto al agua. Respira al ritmo de la luz o simplemente siéntate a escuchar.',
@@ -35,6 +46,7 @@ const copy={
 };
 const $=id=>document.getElementById(id);
 const filmCopy={
+ it:['Un messaggio speciale','Chiudi','Guarda su YouTube'],
  es:['Un mensaje especial','Cerrar','Ver en YouTube'],
  en:['A special message','Close','Watch on YouTube'],
  be:['Асаблівае пасланне','Закрыць','Глядзець на YouTube'],
@@ -51,6 +63,7 @@ copy.be={
  complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
 };
 const extra={
+ it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
  es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',prompt:'Dentro de un año, ¿qué te gustaría recordar de este momento?',note:'Ahora mismo siento…',mail:'Tu correo electrónico',reminder:'Añadir al calendario',subject:'Hace un año, junto al agua'},
  en:{sounds:['Silence','Waves','Rain','Gong','Birdsong','Night crickets'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',prompt:'What do you want to remember about this moment a year from now?',note:'Right now I feel…',mail:'Your email',reminder:'Calendar reminder',subject:'A year ago, by the water'},
  be:{sounds:['Цішыня','Хвалі','Дождж','Гонг','Спевы птушак','Начныя цвыркуны'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',reminder:'У каляндар',subject:'Год таму ля вады'},
@@ -70,6 +83,7 @@ function text(id,value){
 }
 let soundState='waiting', previousTrack=1, preview=true;
 const controls={
+ it:['Riproduci','Disattiva audio','Salva la cartolina','Non è stato possibile salvare la cartolina. Copia il testo prima di uscire.'],
  es:['Reproducir','Silenciar','Guardar postal','No se pudo guardar. Copia el texto antes de salir.'],
  en:['Play','Mute','Save a postcard','Couldn’t save. Copy your note before leaving.'],
  ru:['Включить','Выключить звук','Сохранить открытку','Не удалось сохранить. Скопируй текст перед выходом.'],
@@ -147,7 +161,7 @@ function loop(){
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
- document.querySelector('nav').setAttribute('aria-label',{en:'Language',es:'Idioma',be:'Мова',ru:'Язык'}[lang]);
+ document.querySelector('nav').setAttribute('aria-label',{en:'Language',es:'Idioma',it:'Lingua',be:'Мова',ru:'Язык'}[lang]);
  const ex=extra[lang];
  document.title=['A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');

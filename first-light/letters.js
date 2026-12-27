@@ -1,5 +1,17 @@
 // Only the address goes to the send-only service before the visitor submits a code.
 const letterWords={
+ it:{
+  title:'Una lettera per te', cancelTitle:'La tua lettera', cancel:'Annulla l’invio ed elimina la lettera',
+  intro:'Data di invio: DATE. Prima verifica il tuo indirizzo email. Sergey può vedere il tuo indirizzo e leggere la lettera nel suo progetto Google privato. Una copia potrebbe restare nella sua posta inviata su Gmail. Non inserire dati sensibili.',
+  request:'Ricevi un codice', confirm:'Invia tra un anno', code:'Codice a 6 cifre', change:'Cambia indirizzo o richiedi un altro codice',
+  sent:'Controlla la posta, anche la cartella spam. Inserisci il codice entro 15 minuti. Conserva l’email per poter annullare l’invio.',
+  scheduled:'Invio programmato: DATE. Per annullarlo, usa il link nell’email con il codice.',
+  busy:'Un momento…', incorrect:'Il codice non corrisponde. Controlla le sei cifre.',
+  invalid:'Controlla l’indirizzo email e il testo della lettera.', limited:'Attendi almeno 90 secondi prima di riprovare. Se hai raggiunto il limite giornaliero, riprova domani.',
+  expired:'Il codice è scaduto. Richiedine un altro.', retry:'Non abbiamo ricevuto conferma. Controlla la connessione e riprova.',
+  missing:'Prima scrivi qualche parola.',calendarHelp:'Importa nel calendario il file .ics che hai scaricato. Contiene il testo della tua lettera.',
+  question:'Vuoi annullare l’invio ed eliminare la lettera? Non potrai recuperarla.',cancelled:'Invio annullato. La lettera è stata eliminata.',gone:'Questo link non è più attivo.'
+ },
  es:{
   title:'Una carta para ti', cancelTitle:'Tu carta', cancel:'Cancelar el envío y eliminar la carta',
   intro:'Fecha de envío: DATE. Primero verifica tu correo. Sergey puede ver tu dirección y tu carta en su proyecto privado de Google. Es posible que se guarde una copia en su Gmail. Evita incluir datos confidenciales.',

@@ -5,7 +5,7 @@ async function saveBreathCard(note,lang){
  if(!c||!scene?.width||!scene.height||!card.toBlob||!('download' in link))throw Error('Card unavailable');
  const today=new Date(),next=future();
  const [written,revisit]={
-  en:['WRITTEN','READ AGAIN'],es:['ESCRITA EL','VOLVER A LEER EL'],ru:['НАПИСАНО','ПЕРЕЧИТАТЬ'],be:['НАПІСАНА','ПЕРАЧЫТАЦЬ']
+  en:['WRITTEN','READ AGAIN'],es:['ESCRITA EL','VOLVER A LEER EL'],it:['SCRITTA','DA RILEGGERE'],ru:['НАПИСАНО','ПЕРЕЧИТАТЬ'],be:['НАПІСАНА','ПЕРАЧЫТАЦЬ']
  }[lang];
  const dates=new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric'});
  const date=d=>lang==='be'&&!dates.resolvedOptions().locale.startsWith('be')
