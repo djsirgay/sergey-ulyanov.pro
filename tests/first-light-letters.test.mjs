@@ -12,7 +12,7 @@ function form(hash='#letter',lang='en'){
  const ctx={
   location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
-  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'}}, future:()=>tomorrowYear,
+  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'},uk:{start:'Почати'}}, future:()=>tomorrowYear,
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
   fetch:async(url,opt)=>{
    calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
@@ -95,6 +95,31 @@ test('A New Breath: Turkish verification, scheduling and cancellation',async()=>
  undo.replies.push({status:'cancelled'});
  await undo.$('cancelLetter').onclick();
  assert.match(undo.$('cancelInfo').text,/Mektubun silindi/);
+});
+test('A New Breath: Ukrainian verification, scheduling and cancellation',async()=>{
+ const {$,calls,replies,submit}=form('#letter','uk');
+ assert.equal($('total').text,'Новий подих');
+ assert.equal($('schedule').text,'Отримати код');
+ assert.match($('explain').text,/26 грудня 2027/);
+ replies.push({status:'code'},{status:'incorrect'},{status:'scheduled',due:tomorrowYear.getTime()});
+ $('message').value='Пам’ятай, як тихо було біля озера.';
+ await submit();
+ assert.equal(calls[0].body.lang,'uk');
+ assert.ok(!('note' in calls[0].body));
+ assert.equal($('schedule').text,'Надіслати за рік');
+ $('verify').value='123456';
+ await submit();
+ assert.match($('letterResult').text,/Перевір усі шість цифр/);
+ $('verify').value='654321';
+ await submit();
+ assert.equal(calls[2].body.note,$('message').value);
+ assert.match($('letterResult').text,/Лист буде надіслано 26 грудня 2027/);
+ const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'uk');
+ assert.match(undo.$('cancelInfo').text,/Скасувати надсилання/);
+ assert.equal(undo.calls.length,0);
+ undo.replies.push({status:'cancelled'});
+ await undo.$('cancelLetter').onclick();
+ assert.match(undo.$('cancelInfo').text,/Лист видалено/);
 });
 test('A New Breath: opening a cancellation link does not take action without a click',async()=>{
  const id='a'.repeat(32), token='b'.repeat(32);

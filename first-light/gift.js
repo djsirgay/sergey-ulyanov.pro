@@ -1,4 +1,15 @@
 const copy={
+ uk:{
+  eyebrow:'Медитація біля озера',title:'Новий <i>подих</i>',
+  intro:'Побудь трохи біля води. Дихай у такт світлу або просто слухай.',
+  length:'Хвилини',start:'Почати',mode:'Ритм дихання',guided:'У такт світлу',free:'У своєму ритмі',
+  on:'Шум хвиль',off:'Без звуку',unavailable:'Звук недоступний',
+  pause:'Пауза',resume:'Продовжити',end:'Завершити',hold:'Пауза',holdNote:'Не поспішай. Озеро зачекає.',
+  in:'Вдих',out:'Видих',rest:'Просто дихай',again:'Ще трохи',
+  guidedNotes:['Розслаб плечі. Дихай у своєму ритмі.','Де ти найвиразніше відчуваєш своє дихання?','Якщо думки відволікають, м’яко поверни увагу до світла.','Відчуй опору під ногами.'],
+  freeNote:'Дозволь диханню знайти свій ритм. Прислухайся до звуків довкола.',
+  complete:'Час біля води',closing:'З поверненням!',farewell:'Прислухайся до якогось звуку поруч. Візьми із собою трохи цієї тиші.'
+ },
  tr:{
   eyebrow:'Göl kıyısında meditasyon',title:'Yeni Bir <i>Nefes</i>',
   intro:'Göl kıyısında biraz dur. Işığın ritmiyle nefes alıp ver ya da sadece dinle.',
@@ -57,6 +68,7 @@ const copy={
 };
 const $=id=>document.getElementById(id);
 const filmCopy={
+ uk:['Особливе послання','Закрити','Дивитися на YouTube'],
  tr:['Sana özel bir mesaj','Kapat','YouTube’da izle'],
  it:['Un messaggio speciale','Chiudi','Guarda su YouTube'],
  es:['Un mensaje especial','Cerrar','Ver en YouTube'],
@@ -75,6 +87,7 @@ copy.be={
  complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
 };
 const extra={
+ uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',prompt:'Що з цієї миті тобі хочеться згадати за рік?',note:'Зараз я відчуваю…',mail:'Твоя електронна адреса',reminder:'Додати до календаря',subject:'Рік тому біля води'},
  tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',prompt:'Bir yıl sonra bu andan neyi hatırlamak istersin?',note:'Şu an hissettiğim…',mail:'E-posta adresin',reminder:'Takvime ekle',subject:'Bir yıl önce, göl kıyısında'},
  it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
  es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',prompt:'Dentro de un año, ¿qué te gustaría recordar de este momento?',note:'Ahora mismo siento…',mail:'Tu correo electrónico',reminder:'Añadir al calendario',subject:'Hace un año, junto al agua'},
@@ -96,6 +109,7 @@ function text(id,value){
 }
 let soundState='waiting', previousTrack=1, preview=true;
 const controls={
+ uk:['Увімкнути звук','Вимкнути звук','Зберегти листівку','Не вдалося зберегти листівку. Скопіюй текст перед виходом.'],
  tr:['Çal','Sesi kapat','Kartpostalı kaydet','Kartpostal kaydedilemedi. Ayrılmadan önce notunu kopyala.'],
  it:['Riproduci','Disattiva audio','Salva la cartolina','Non è stato possibile salvare la cartolina. Copia il testo prima di uscire.'],
  es:['Reproducir','Silenciar','Guardar postal','No se pudo guardar. Copia el texto antes de salir.'],
@@ -175,7 +189,7 @@ function loop(){
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
- document.querySelector('nav').setAttribute('aria-label',{en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',ru:'Язык'}[lang]);
+ document.querySelector('nav').setAttribute('aria-label',{en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',uk:'Мова',ru:'Язык'}[lang]);
  const ex=extra[lang];
  document.title=['A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
@@ -204,7 +218,7 @@ function paint(){
  text('kind',pace?c.guided:c.free);
  $('track').setAttribute('aria-label',ex.sound);
  ex.sounds.forEach((label,i)=>$('track').options[i].textContent=label);
- text('total',c.complete+' · '+minutes+({ru:' мин',be:' хв',tr:' dk'}[lang]||' min'));
+ text('total',c.complete+' · '+minutes+({ru:' мин',be:' хв',uk:' хв',tr:' dk'}[lang]||' min'));
  letters.render();
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));

@@ -1,5 +1,17 @@
 // Only the address goes to the send-only service before the visitor submits a code.
 const letterWords={
+ uk:{
+  brand:'Новий подих',title:'Лист собі',cancelTitle:'Твій лист',cancel:'Скасувати надсилання й видалити лист',
+  intro:'Дата надсилання — DATE. Спершу підтвердь свою електронну адресу. У своєму приватному проєкті Google Сергій може бачити твою адресу й читати твій лист. У його пошті Gmail може залишитися копія. Не вказуй конфіденційних даних.',
+  request:'Отримати код',confirm:'Надіслати за рік',code:'Код із 6 цифр',change:'Змінити адресу або отримати новий код',
+  sent:'Перевір пошту й папку «Спам». Введи код протягом 15 хвилин. Збережи лист із кодом: у ньому є посилання для скасування надсилання.',
+  scheduled:'Лист буде надіслано DATE. Щоб скасувати надсилання, перейди за посиланням у листі з кодом.',
+  busy:'Секундочку…',incorrect:'Код не збігається. Перевір усі шість цифр.',
+  invalid:'Перевір електронну адресу й текст листа.',limited:'Зачекай щонайменше 90 секунд і спробуй ще раз. Якщо денний ліміт вичерпано, спробуй завтра.',
+  expired:'Термін дії коду минув. Отримай новий код.',retry:'Підтвердження не надійшло. Перевір з’єднання й спробуй ще раз.',
+  missing:'Спершу напиши кілька слів.',calendarHelp:'Додай завантажений файл .ics до календаря. У файлі є текст твого листа.',
+  question:'Скасувати надсилання й видалити лист? Відновити його буде неможливо.',cancelled:'Надсилання скасовано. Лист видалено.',gone:'Це посилання більше не діє.'
+ },
  tr:{
   title:'Kendine bir mektup',cancelTitle:'Mektubun',cancel:'Gönderimi iptal et ve mektubu sil',
   intro:'Gönderim tarihi: DATE. Önce e-posta adresini doğrula. Sergey, özel Google projesinde adresini görebilir ve mektubunu okuyabilir. Gmail hesabının Gönderilmiş klasöründe bir kopya kalabilir. Hassas bilgilerini paylaşma.',
@@ -103,7 +115,7 @@ function setupLetters(){
    day.toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'}).replace(/\.$/,'');
   const info=key=>(w[key]||w.retry).replace('DATE',date);
   if(entry){
-   text('total','A New Breath');
+   text('total',w.brand||'A New Breath');
    text('closing',cancelling?w.cancelTitle:w.title);
    text('again',copy[lang].start);
   }

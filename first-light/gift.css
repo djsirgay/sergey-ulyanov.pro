@@ -89,7 +89,7 @@ footer.solo{justify-content:flex-end}
 #phase{font-size:clamp(39px,6vw,96px)}
 @media(max-width:760px){
  #title,:lang(ru) #title{font-size:12.9vw}
- #title:lang(be){font-size:12.1vw}
+ #title:lang(be),#title:lang(uk){font-size:12.1vw}
  #title:lang(es),#title:lang(it){font-size:11.3vw}
  .logo{font-size:18px}
  nav button{min-width:36px}
@@ -149,7 +149,10 @@ body:has(dialog[open]){overflow:hidden}
 #formats::after{content:' ↗'}
 @media(max-width:600px){
  #about{font-size:16px;text-underline-offset:4px}
- #about:lang(ru),#about:lang(be),#about:lang(es),#about:lang(it),#about:lang(tr){font-size:15px;max-width:11ch}
+ #about:lang(ru),#about:lang(be),#about:lang(es),#about:lang(it),#about:lang(tr),#about:lang(uk){font-size:15px;max-width:11ch}
+ header{flex-wrap:wrap;gap:4px 8px}
+ nav{margin-left:auto}
+ nav button{min-width:clamp(30px,8.1vw,36px)}
  #special{font-size:13px;gap:6px}
  #special span:first-child{width:24px;height:24px}
  .booklet{padding-block:12px;gap:8px}
@@ -184,12 +187,8 @@ footer{flex-wrap:wrap;gap:4px 10px}
  header{gap:6px}
  .logo:has(#about:not([hidden])){gap:5px}
  .logo img{width:24px;height:24px}
- nav button{min-width:clamp(29px,8.9vw,36px)}
+ nav button{min-width:clamp(28px,7.65vw,32px)}
  #about{font-size:14px}
-}
-@media(max-width:339px){
- header{flex-wrap:wrap}
- nav{margin-left:auto}
 }
 @media(max-height:700px) and (max-width:760px){
 main{padding-top:calc(34svh - 32px)}
