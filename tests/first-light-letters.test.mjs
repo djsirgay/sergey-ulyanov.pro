@@ -4,15 +4,15 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {randomUUID} from 'node:crypto';
 
-const src=readFileSync(new URL('../first-light/letters.js',import.meta.url),'utf8');
+const src=['future-copy','letters'].map(name=>readFileSync(new URL('../first-light/'+name+'.js',import.meta.url),'utf8')).join('\n');
 const tomorrowYear=new Date(2027,11,26,12);
 function form(hash='#letter',lang='en'){
  const calls=[], fields={}, replies=[];
- const $=id=>fields[id]??={value:'',setAttribute(){},scrollIntoView(){},focus(){},reportValidity(){return true}};
+ const $=id=>fields[id]??={value:'',setAttribute(k,v){this[k]=v},setCustomValidity(v){this.error=v},scrollIntoView(){},focus(){},reportValidity(){return true}};
  const ctx={
-  location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
+  window:{},location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
-  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'},uk:{start:'Почати'}}, future:()=>tomorrowYear,
+  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'},uk:{start:'Почати'}}, future:(years=1)=>new Date(2026+years,11,26,12),
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
   fetch:async(url,opt)=>{
    calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
@@ -21,10 +21,10 @@ function form(hash='#letter',lang='en'){
    return {ok:true,json:async()=>response};
   }
  };
- runInNewContext(src+'\nsetupLetters().render()',ctx);
+ runInNewContext(src+'\nconst api=setupLetters();api.render()',ctx);
  $('message').value='My private note';
  $('address').value='test@example.org';
- return {$,calls,replies,submit:()=>$('letter').onsubmit({preventDefault(){}})};
+ return {$,calls,replies,ctx,submit:()=>$('letter').onsubmit({preventDefault(){}})};
 }
 test('A New Breath: the video reply is separate from the standalone future letter',()=>{
  const html=readFileSync(new URL('../first-light/index.html',import.meta.url),'utf8');
@@ -34,7 +34,7 @@ test('A New Breath: the video reply is separate from the standalone future lette
  assert.match(film,/<form id="postcard" hidden/);
  assert.doesNotMatch(film,/mailto:|id="(?:letter|address|message|verify)"/);
  const {$,calls}=form('#letter');
- assert.equal($('closing').text,'A letter to yourself');
+ assert.equal($('closing').text,'A letter to my future self');
  assert.equal($('letter').hidden,false);
  assert.equal(calls.length,0);
 });
@@ -44,7 +44,7 @@ test('A New Breath: request contains no letter, failed confirmation never promis
  await submit();
  const id=calls[0].body.id;
  assert.match(id,/^[a-f0-9]{32}$/);
- assert.deepEqual(calls[0].body,{action:'request',id,email:'test@example.org',lang:'en'});
+ assert.deepEqual(calls[0].body,{action:'request',id,email:'test@example.org',lang:'en',years:'1'});
  assert.equal(calls[0].credentials,'omit');
  assert.equal($('verify').disabled,false);
  $('verify').value='123456';
@@ -55,7 +55,7 @@ test('A New Breath: request contains no letter, failed confirmation never promis
  assert.match($('letterResult').text,/No confirmation/);
  await submit();
  assert.deepEqual(calls[2].body,calls[3].body);
- assert.deepEqual(calls[3].body,{action:'confirm',note:'My private note',id,code:'654321',due:String(tomorrowYear.getTime())});
+ assert.deepEqual(calls[3].body,{action:'confirm',note:'My private note',years:'1',id,code:'654321',due:String(tomorrowYear.getTime())});
  assert.match($('letterResult').text,/Scheduled for/);
  await submit();
  assert.equal(calls.length,4);
@@ -66,7 +66,7 @@ test('A New Breath: Spanish verification, date, confirmation and cancellation',a
  replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
  await submit();
  assert.equal(calls[0].body.lang,'es');
- assert.equal($('schedule').text,'Enviar dentro de un año');
+ assert.equal($('schedule').text,'Programar para el 26 de diciembre de 2027');
  $('verify').value='123456';
  await submit();
  assert.match($('letterResult').text,/Envío programado para el 26 de diciembre de 2027/);
@@ -79,7 +79,7 @@ test('A New Breath: Italian verification, scheduling and cancellation',async()=>
  replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
  await submit();
  assert.equal(calls[0].body.lang,'it');
- assert.equal($('schedule').text,'Invia tra un anno');
+ assert.equal($('schedule').text,'Programma l’invio per il 26 dicembre 2027');
  $('verify').value='123456';
  await submit();
  assert.match($('letterResult').text,/Invio programmato: 26 dicembre 2027/);
@@ -96,7 +96,7 @@ test('A New Breath: Turkish verification, scheduling and cancellation',async()=>
  await submit();
  assert.equal(calls[0].body.lang,'tr');
  assert.ok(!('note' in calls[0].body));
- assert.equal($('schedule').text,'Bir yıl sonra gönder');
+ assert.equal($('schedule').text,'26 Aralık 2027 için planla');
  $('verify').value='123456';
  await submit();
  assert.equal(calls[1].body.note,$('message').value);
@@ -118,7 +118,7 @@ test('A New Breath: Ukrainian verification, scheduling and cancellation',async()
  await submit();
  assert.equal(calls[0].body.lang,'uk');
  assert.ok(!('note' in calls[0].body));
- assert.equal($('schedule').text,'Надіслати за рік');
+ assert.equal($('schedule').text,'Запланувати на 26 грудня 2027 р.');
  $('verify').value='123456';
  await submit();
  assert.match($('letterResult').text,/Перевір усі шість цифр/);
@@ -143,4 +143,68 @@ test('A New Breath: opening a cancellation link does not take action without a c
  assert.deepEqual(calls[0].body,{action:'cancel',id,token});
  assert.ok(!calls[0].url.includes(token));
  assert.equal($('cancelLetter').hidden,true);
+});
+test('Future letters: every language and period shows the exact date and keeps choices frozen while checking',async()=>{
+ for(const lang of 'en ru be uk pl lt lv et ro it tr es'.split(' ')){
+  for(const years of [1,5,10]){
+   const {$,calls,replies,submit,ctx}=form('#letter',lang);
+   const f=ctx.window.BreathFutureWords[lang];
+   $('years'+years).onclick();
+   assert.equal($('years'+years)['aria-pressed'],'true');
+   assert.equal($('futureLabel').text,f.open);
+   assert.match($('readDate').text,new RegExp(2026+years));
+   const due=new Date(2026+years,11,26,12).getTime();
+   replies.push({status:'code'},{status:'scheduled',due});
+   $('intent').value='First';$('promise').value='Second';
+   await submit();
+   assert.equal(calls[0].body.years,String(years));
+   assert.ok(!('note' in calls[0].body));
+   assert.ok($('years5').disabled);
+   $('years5').onclick();
+   assert.match($('schedule').text,new RegExp(2026+years));
+   $('verify').value='123456';
+   await submit();
+   assert.equal(calls[1].body.years,String(years));
+   assert.equal(calls[1].body.due,String(due));
+   assert.equal(calls[1].body.note,f.intent+': First\n\n'+f.promise+': Second\n\nMy private note');
+   assert.match($('letterResult').text,new RegExp(2026+years));
+  }
+ }
+});
+test('Future letters: wrong confirmation date never shows a success message',async()=>{
+ const {$,replies,submit,ctx}=form();
+ $('years10').onclick();
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();await submit();
+ assert.equal($('letterResult').text,ctx.window.BreathFutureWords.en.mismatch);
+ assert.ok($('schedule').disabled);
+});
+test('Future letters: count includes headings, any field alone works, overlong/empty messages do not send',async()=>{
+ const {$,submit,calls,ctx}=form();
+ $('message').value=' ';
+ await submit();
+ assert.equal(calls.length,0);
+ $('intent').value='a'.repeat(650);
+ $('intent').oninput();
+ assert.equal($('letterCount')['data-over'],'true');
+ await submit();assert.equal(calls.length,0);
+ $('intent').value='a'.repeat(650-'My intention: '.length);
+ $('intent').oninput();
+ assert.equal($('letterCount').text,'650 / 650');
+ assert.equal(runInNewContext('api.read()',ctx).length,650);
+ $('intent').value='';$('promise').value='Start today';
+ assert.equal(runInNewContext('api.read()',ctx),'A promise to myself: Start today');
+});
+test('Future letters: choosing a different period after a rate limit cannot reuse a stale date',async()=>{
+ const {$,submit,calls,replies}=form();
+ replies.push({status:'limited'},{status:'code'});
+ await submit();
+ $('years10').onclick();
+ assert.match($('readDate').text,/2036/);
+ await submit();
+ assert.equal(calls[1].body.years,'10');
+ assert.match($('schedule').text,/2036/);
+ $('changeAddress').onclick();
+ $('years5').onclick();
+ assert.match($('readDate').text,/2031/);
 });

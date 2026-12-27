@@ -1,9 +1,9 @@
 // This keepsake never leaves the browser. Only the finished PNG is downloaded.
-async function saveBreathCard(note,lang){
+async function saveBreathCard(note,lang,next){
  const scene=document.getElementById('scene'),link=document.createElement('a');
  const card=document.createElement('canvas'),c=card.getContext('2d');
  if(!c||!scene?.width||!scene.height||!card.toBlob||!('download' in link))throw Error('Card unavailable');
- const today=new Date(),next=future();
+ const today=new Date();
  const [written,revisit,brand='A New Breath']={
   pl:['NAPISANO','PRZECZYTAJ ZNOWU','Nowy oddech'],
   lt:['PARAŠYTA','PERSKAITYK VĖL','Naujas įkvėpimas'],

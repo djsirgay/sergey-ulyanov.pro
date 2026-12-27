@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
+test('A New Breath: all future letters preserve the local time and clamp leap days to February 28',()=>{
+ const {context}=session();
+ for(const [month,day] of [[1,29],[2,31],[11,31]]){
+  context.Date=class extends Date{
+   constructor(){super(2028,month,day,11,30)}
+  };
+  for(const years of [1,5,10]){
+   const target=runInNewContext('future('+years+')',context);
+   assert.equal(target.getFullYear(),2028+years);
+   assert.equal(target.getMonth(),month);
+   assert.equal(target.getDate(),month===1?28:day);
+   assert.equal(target.getHours(),11);
+   assert.equal(target.getMinutes(),30);
+  }
+ }
+});
 const read=file=>readFileSync(new URL('../first-light/'+file,import.meta.url),'utf8');
 const markup=read('index.html');
 const labels=Object.fromEntries([...markup.matchAll(/data-lang="(\w+)">([^<]+)<\/button>/g)].map(m=>[m[1],m[2]]));

@@ -96,7 +96,7 @@
    activeNote=value;text('noteStatus',w.saved);
   }else text('noteStatus',w.failed);
  };
- $('message').addEventListener('input',()=>text('noteStatus',$('message').value.trim()===activeNote&&activeNote?w.saved:''));
+ $('letter').addEventListener('input',()=>text('noteStatus',activeNote&&letters.compose()===activeNote?w.saved:''));
  function jump(section,id='',push=true){
   if(push)stack.push([view,current,shelf.scrollTop]);
   else stack=[];

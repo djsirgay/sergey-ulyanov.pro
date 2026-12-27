@@ -1,20 +1,20 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'paper12b';
+const version = prefix + 'shores26c';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
   'compass.svg', 'compass-16.png', 'compass-32.png',
   'icon-180.png?v=compass1', 'icon-192.png?v=compass1',
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
-  'gift.css?v=paper12b', 'landscape.js?v=shore1', 'story.js?v=paper12b',
-  'soundscape.js?v=sleep1', 'card.js?v=paper12b', 'letters.js?v=paper12b',
-  'gift.js?v=paper12b', 'install.js?v=dome1', 'library.css?v=voices1',
-  'library-copy.js?v=paper12b', 'journeys.js?v=paper12b', 'streams.js?v=paper12b',
-  'sanctuary.js?v=dome1', 'library.js?v=paper12b',
-  'privacy.js?v=paper12b','privacy.css?v=paper12b','contact.css?v=paper12b','contact.js?v=paper12b',
-  'year/index.html', 'year/journal.css?v=paper12b', 'year/strings.js?v=paper12b', 'year/journal.js?v=paper12b',
-  ...['en','ru','it','es','tr','be','uk','lt','lv','et','pl','ro'].map(lang=>'year/2026-27/'+lang+'.jpg')
+  'gift.css?v=shores26c', 'landscape.js?v=shore1', 'story.js?v=shores26c',
+  'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=shores26c',
+  'gift.js?v=shores26c', 'install.js?v=dome1', 'library.css?v=voices1',
+  'library-copy.js?v=shores26c', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
+  'sanctuary.js?v=dome1', 'library.js?v=shores26c',
+  'privacy.js?v=shores26c','privacy.css?v=shores26c','contact.css?v=shores26c','tea.js?v=shores26c','contact.js?v=shores26c',
+  'year/index.html', 'year/journal.css?v=shores26c', 'year/strings.js?v=shores26c', 'year/journal.js?v=shores26c',
+  ...['en','ru','it','es','tr','be','uk','lt','lv','et','pl','ro'].map(lang=>'year/'+lang+'.jpg')
 ].map(path => new URL(path, base).href);
 
 self.addEventListener('install', event => {

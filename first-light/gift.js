@@ -147,18 +147,18 @@ copy.be={
  complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
 };
 const extra={
- pl:{sounds:['Cisza','Fale','Deszcz','Gong','Śpiew ptaków','Nocne świerszcze','Kąpiel w dźwiękach'],sound:'Dźwięki w tle',intention:'Twoja intencja',why:'Co cię tu dziś sprowadza? Pomyśl o jednym słowie.',prompt:'Co z tej chwili chcesz pamiętać za rok?',note:'W tej chwili czuję…',mail:'Twój adres e-mail',reminder:'Dodaj do kalendarza',subject:'Rok temu nad wodą'},
- lt:{sounds:['Tyla','Bangos','Lietus','Gongas','Paukščių giesmės','Svirplių čirškimas','Garsų vonia'],sound:'Fono garsai',intention:'Tavo ketinimas',why:'Kas tave šiandien čia atvedė? Mintyse įvardyk tai vienu žodžiu.',prompt:'Ką iš šios akimirkos norėtum prisiminti po metų?',note:'Dabar jaučiu…',mail:'Tavo el. pašto adresas',reminder:'Įtraukti į kalendorių',subject:'Prieš metus prie vandens'},
- lv:{sounds:['Klusums','Viļņi','Lietus','Gongs','Putnu dziesmas','Circeņi naktī','Skaņu pelde'],sound:'Fona skaņas',intention:'Tavs nodoms',why:'Kas tevi šodien šurp atveda? Pasaki to domās vienā vārdā.',prompt:'Ko no šī brīža tu gribētu atcerēties pēc gada?',note:'Šobrīd es jūtu…',mail:'Tava e-pasta adrese',reminder:'Pievienot kalendāram',subject:'Pirms gada pie ūdens'},
- et:{sounds:['Vaikus','Lained','Vihm','Gong','Linnulaul','Kilgid öös','Helivann'],sound:'Taustahelid',intention:'Sinu kavatsus',why:'Mis sind täna siia tõi? Ütle see mõttes ühe sõnaga.',prompt:'Mida tahaksid sellest hetkest aasta pärast mäletada?',note:'Praegu tunnen…',mail:'Sinu e-posti aadress',reminder:'Lisa kalendrisse',subject:'Aasta tagasi vee ääres'},
- ro:{sounds:['Liniște','Valuri','Ploaie','Gong','Cântec de păsări','Greieri în noapte','Baie de sunet'],sound:'Sunete de fundal',intention:'Intenția ta',why:'Ce te-a adus aici azi? Spune-ți în gând un singur cuvânt.',prompt:'Ce ai vrea să-ți amintești peste un an din clipa asta?',note:'Acum simt…',mail:'Adresa ta de e-mail',reminder:'Adaugă în calendar',subject:'Acum un an, pe malul apei'},
- uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни','Звукова ванна'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',prompt:'Що з цієї миті тобі хочеться згадати за рік?',note:'Зараз я відчуваю…',mail:'Твоя електронна адреса',reminder:'Додати до календаря',subject:'Рік тому біля води'},
- tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri','Ses banyosu'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',prompt:'Bir yıl sonra bu andan neyi hatırlamak istersin?',note:'Şu an hissettiğim…',mail:'E-posta adresin',reminder:'Takvime ekle',subject:'Bir yıl önce, göl kıyısında'},
- it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni','Bagno sonoro'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
- es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos','Baño de sonido'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',prompt:'Dentro de un año, ¿qué te gustaría recordar de este momento?',note:'Ahora mismo siento…',mail:'Tu correo electrónico',reminder:'Añadir al calendario',subject:'Hace un año, junto al agua'},
- en:{sounds:['Silence','Waves','Rain','Gong','Birdsong','Night crickets','Sound bath'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',prompt:'What do you want to remember about this moment a year from now?',note:'Right now I feel…',mail:'Your email',reminder:'Calendar reminder',subject:'A year ago, by the water'},
- be:{sounds:['Цішыня','Хвалі','Дождж','Гонг','Спевы птушак','Начныя цвыркуны','Гукавая ванна'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',prompt:'Што з гэтага моманту табе хочацца запомніць праз год?',note:'Зараз я адчуваю…',mail:'Твая электронная пошта',reminder:'У каляндар',subject:'Год таму ля вады'},
- ru:{sounds:['Тишина','Волны','Дождь','Гонг','Пение птиц','Ночные сверчки','Звуковая ванна'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',reminder:'В календарь',subject:'Год назад у воды'}
+ pl:{sounds:['Cisza','Fale','Deszcz','Gong','Śpiew ptaków','Nocne świerszcze','Kąpiel w dźwiękach'],sound:'Dźwięki w tle',intention:'Twoja intencja',why:'Co cię tu dziś sprowadza? Pomyśl o jednym słowie.',mail:'Twój adres e-mail'},
+ lt:{sounds:['Tyla','Bangos','Lietus','Gongas','Paukščių giesmės','Svirplių čirškimas','Garsų vonia'],sound:'Fono garsai',intention:'Tavo ketinimas',why:'Kas tave šiandien čia atvedė? Mintyse įvardyk tai vienu žodžiu.',mail:'Tavo el. pašto adresas'},
+ lv:{sounds:['Klusums','Viļņi','Lietus','Gongs','Putnu dziesmas','Circeņi naktī','Skaņu pelde'],sound:'Fona skaņas',intention:'Tavs nodoms',why:'Kas tevi šodien šurp atveda? Pasaki to domās vienā vārdā.',mail:'Tava e-pasta adrese'},
+ et:{sounds:['Vaikus','Lained','Vihm','Gong','Linnulaul','Kilgid öös','Helivann'],sound:'Taustahelid',intention:'Sinu kavatsus',why:'Mis sind täna siia tõi? Ütle see mõttes ühe sõnaga.',mail:'Sinu e-posti aadress'},
+ ro:{sounds:['Liniște','Valuri','Ploaie','Gong','Cântec de păsări','Greieri în noapte','Baie de sunet'],sound:'Sunete de fundal',intention:'Intenția ta',why:'Ce te-a adus aici azi? Spune-ți în gând un singur cuvânt.',mail:'Adresa ta de e-mail'},
+ uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни','Звукова ванна'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',mail:'Твоя електронна адреса'},
+ tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri','Ses banyosu'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',mail:'E-posta adresin'},
+ it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni','Bagno sonoro'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',mail:'Il tuo indirizzo email'},
+ es:{sounds:['Silencio','Olas','Lluvia','Gong','Canto de aves','Grillos nocturnos','Baño de sonido'],sound:'Sonido de fondo',intention:'Tu intención',why:'¿Qué te trae aquí hoy? Piensa en una palabra.',mail:'Tu correo electrónico'},
+ en:{sounds:['Silence','Waves','Rain','Gong','Birdsong','Night crickets','Sound bath'],sound:'Soundscape',intention:'Set an intention',why:'What brought you here today? Hold one word in mind.',mail:'Your email'},
+ be:{sounds:['Цішыня','Хвалі','Дождж','Гонг','Спевы птушак','Начныя цвыркуны','Гукавая ванна'],sound:'Гук',intention:'Твой намер',why:'Дзеля чаго ты тут сёння? Назаві гэта адным словам сам сабе.',mail:'Твая электронная пошта'},
+ ru:{sounds:['Тишина','Волны','Дождь','Гонг','Пение птиц','Ночные сверчки','Звуковая ванна'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',mail:'Твоя почта'}
 };
 const sleepCopy={
  pl:{label:'Sen · 10 godz.',title:'Dobranoc',note:'Oddychaj spokojnie. Dźwięk stopniowo ucichnie, bez dzwonka na koniec.'},
@@ -174,7 +174,7 @@ const sleepCopy={
  uk:{label:'Сон · 10 год',title:'На добраніч',note:'Дихай у своєму ритмі. Звук поступово стихне, без дзвінка наприкінці.'},
  ru:{label:'Сон · 10 ч',title:'Спокойной ночи',note:'Дыши в своём ритме. Звук плавно стихнет. В конце не будет звонка.'}
 };
-const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
+const future=(years=1)=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+years);if(m!==d.getMonth())d.setDate(0);return d};
 const preparation=8000;
 const deliveryCopy=letterWords;
 const preset=new URL(location.href).searchParams;
@@ -317,16 +317,25 @@ function paint(){
  const ex=extra[lang];
  document.title=[deliveryCopy[lang].brand||'A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
- for(const id of ['prompt','reminder'])text(id,ex[id]);
  const delivery=deliveryCopy[lang];
  text('card',controls[lang][2]);
  text('mailHelp',$('mailHelp').dataset.hint==='cardError'?controls[lang][3]:delivery.calendarHelp);
  $('address').placeholder=ex.mail;$('address').setAttribute('aria-label',ex.mail);
- $('message').placeholder=ex.note;
  $('setup').hidden=state!=='setup';
  $('practice').hidden=!active;
  $('done').hidden=state!=='done';
- $('about').hidden=active;
+ $('about').hidden=active||state==='done';
+ $('backLake').hidden=state!=='done';
+ const shortcuts=window.LakeShortcuts?.[lang];
+ if(shortcuts){
+  text('backLake','← '+window.BreathFutureWords[lang].back);
+  text('shortStory',shortcuts[0]);
+  text('shortFuture',shortcuts[1]);
+  $('futureLink').setAttribute('aria-label',window.BreathFutureWords[lang].open);
+ }
+ window.BreathTea?.paint(lang);
+ $('futureLink').hidden=state!=='setup';
+ $('futureLink').href=location.search+'#letter';
  $('special').hidden=active;
  const [label,close,external,writeMe]=filmCopy[lang];
  text('filmLabel',label);text('filmTitle',label);text('filmLink',external);
@@ -383,6 +392,7 @@ function finish(){
  paint();window.scrollTo(0,0);
 }
 function home(){
+ if(state==='done'&&letters.unsent?.()&&!window.confirm(window.LakeShortcuts[lang][2]))return;
  const lesson=journey?.item;
  if(lesson){
   checkpoint();
@@ -430,6 +440,7 @@ languageNav.append(languagePicker);
 $('start').onclick=()=>start();
 $('pause').onclick=()=>state==='paused'?start():pause();
 $('end').onclick=$('again').onclick=home;
+$('backLake').onclick=()=>{if(!$('again').disabled)home()};
 $('mode').onclick=()=>{pace=!pace;paint()};
 $('about').onclick=()=>{
  $('story').showModal();
@@ -456,22 +467,13 @@ for(const modal of [$('film'),$('story')])modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-function readNote(){
- const input=$('message'),note=input.value.trim();
- input.setCustomValidity(note?'':deliveryCopy[lang].missing);
- if(!note)input.reportValidity();
- return note;
-}
-$('message').oninput=()=>{
- $('message').setCustomValidity('');
- $('mailHelp').hidden=true;
-};
+function readNote(){return letters.read()}
 $('card').onclick=async()=>{
  const note=readNote();
  if(!note)return;
  $('mailHelp').hidden=true;
  $('card').disabled=true;
- try{await saveBreathCard(note,lang)}
+ try{await saveBreathCard(note,lang,letters.target())}
  catch{
   $('mailHelp').dataset.hint='cardError';
   text('mailHelp',controls[lang][3]);
@@ -480,14 +482,22 @@ $('card').onclick=async()=>{
 };
 const letters=setupLetters();
 if(letters.direct)state='done';
+$('futureLink').onclick=event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(state!=='setup')return;
+ history.replaceState(null,'',location.pathname+location.search+'#letter');
+ letters.open();state='done';syncSound();paint();
+ window.scrollTo(0,0);$('closing').focus({preventScroll:true});
+};
 $('reminder').onclick=()=>{
  const note=readNote();
  if(!note)return;
- const target=future();target.setSeconds(0,0);
+ const target=letters.target();target.setSeconds(0,0);
  const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
  const esc=v=>v.replace(/([\\;,])/g,'\\$1').replace(/\r?\n/g,'\\n');
- const title=esc(extra[lang].subject);
- const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//First Light//One Year//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@sergey-ulyanov.pro','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'DURATION:PT10M','CLASS:PRIVATE','SUMMARY:'+title,'DESCRIPTION:'+esc(note),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const title=esc(window.BreathFutureWords[lang].title);
+ const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//First Light//Future Letter//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@sergey-ulyanov.pro','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(target),'DURATION:PT10M','CLASS:PRIVATE','SUMMARY:'+title,'DESCRIPTION:'+esc(note),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
  link.download='a-new-breath.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
  $('mailHelp').dataset.hint='calendarHelp';

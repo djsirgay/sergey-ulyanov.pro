@@ -64,7 +64,7 @@
  try{consent=localStorage.getItem(key)}catch{}
  apply(consent);
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(e.newValue)});
- for(const [id,event] of [['explore','library_open'],['start','meditation_start'],['download','yearcompass_download'],['pdf','yearcompass_download']]){
+ for(const [id,event] of [['explore','library_open'],['start','meditation_start'],['download','yearcompass_download'],['original','yearcompass_download']]){
   document.getElementById(id)?.addEventListener('click',()=>report(event));
  }
  document.addEventListener('play',e=>{if(e.target.matches?.('#library audio'))report('practice_play')},true);

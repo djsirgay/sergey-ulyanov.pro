@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild the static Two Shores editions with Python 3 and reportlab 4.4.9.
+"""YearCompass 2026/27, redesigned for A New Breath · CC BY-NC-SA 4.0.
 
-Run from any directory. The reading editions print at full size. Print the
-booklets at full size, landscape, duplex on the short edge. Nest the three
-sheets in order, outside first, and fold along the two central ticks.
-
-Refresh each website cover from first-light/year using:
-pdftoppm -f 1 -l 1 -scale-to 1050 -jpeg -jpegopt quality=89,optimize=y -singlefile pdf/en-a4.pdf en
-Replace en with the desired language code in both places.
+Run with reportlab 4.4.9 and PyMuPDF 1.26.4. Sources are the publisher's
+unmodified printable editions supplied alongside this adaptation.
 """
-
+import re
+import unicodedata
+import fitz
 import json
 from math import cos, pi, sin
 from pathlib import Path
@@ -259,114 +256,301 @@ def front(c, book, w, h):
         label(c, x, h*.128-i*22*scale, line, SERIF, 18*scale, SLATE, "center")
 
 
-def back(c, book, w, h):
-    x = w / 2
-    scale = h / 800
-    star(c, x, .72*h, 11*scale)
-    disc(c, x, .72*h, 17*scale, None, HONEY)
-    for i in range(3):
-        disc(c, x, (.675-.024*i)*h, (1.8-.4*i)*scale, HONEY)
-    boat(c, x, .568*h, 1.9*scale)
-    for dx, dy, length in [(-72, 2, 21), (46, 2, 18), (-91, -8, 26), (58, -8, 31),
-                           (-51, -24, 43), (9, -25, 21), (-18, -33, 21)]:
-        segment(c, x+dx*scale, .568*h+dy*scale, x+(dx+length)*scale, .568*h+dy*scale, MIST)
-    for i, line in enumerate(lines(book["close"], SERIF, 30*scale, .67*w)):
-        label(c, x, h*(.423-.046*i), line, SERIF, 30*scale, INK, "center")
-    label(c, x, .144*h, BRAND.upper(), SANS, 11*scale, GOLD, "center", 2.4*scale)
-    label(c, x, .105*h, URL, SANS, 12*scale, SLATE, "center")
-    c.linkURL("https://" + URL, (.24*w, .096*h, .76*w, .123*h))
+
+NEW_EDITIONS = {
+    "pl": ("Dwa brzegi", "Dziennik na przełom roku", "Brzeg za mną", "Brzeg przede mną"),
+    "lt": ("Du krantai", "Metų sandūros dienoraštis", "Krantas už manęs", "Krantas priešakyje"),
+    "lv": ("Divi krasti", "Gadu mijas dienasgrāmata", "Krasts aiz muguras", "Krasts priekšā"),
+    "et": ("Kaks kallast", "Aastavahetuse päevik", "Kallas mu selja taga", "Kallas mu ees"),
+    "ro": ("Două maluri", "Jurnal la cumpăna dintre ani", "Malul din urmă", "Malul din față"),
+}
+LICENSE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ORIGIN = "https://yearcompass.com/"
 
 
-def chapter(c, book, w, h, index, lang):
-    title, guide, *questions = book["chapters"][index]
-    phase = 0 if index < 4 else 1 if index < 6 else 2
-    heading = book["phases"][phase]
-    if lang == "tr":
-        heading = heading.replace("i", "İ")
-    scale = h / 800
-    margin = w * .094
-    width = w - 2*margin
-    y = h * .921
+def read_copy(lang):
+    """Read printed lines in reading order, not the PDF's reverse object order.
+    The publisher's Latvian A4 edition is already imposed on rotated spreads.
+    Never translate or substitute another edition's prompts.
+    """
+    path, = (YEAR / "2026-27").glob(f"{lang}-*-A4-printable.pdf")
+    pages = {}
+    with fitz.open(path) as doc:
+        assert len(doc) == (10 if lang == "lv" else 20)
+        for n in range(2, 21):
+            folded = len(doc) == 10
+            page = doc[min(n-1, 20-n) if folded else n-1]
+            k = A4[1] / page.rect.height
+            parts = []
+            for block in page.get_text("dict", flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"]:
+                for line in block.get("lines", []):
+                    box = fitz.Rect(line["bbox"]) * page.rotation_matrix
+                    x = box.x0
+                    if folded:
+                        right = page.rect.width / 2
+                        if (box.x0 >= right) != bool(n % 2):
+                            continue
+                        x -= right * (n % 2)
+                    x, y = x*k, box.y0*k
+                    value = "".join(span["text"] for span in line["spans"])
+                    value = unicodedata.normalize("NFKC", value).replace("\xad", "").strip()
+                    if lang == "ro":
+                        # Modern Romanian uses comma-below, not the legacy Turkish cedilla.
+                        value = value.translate(str.maketrans("ţŢşŞ", "țȚșȘ"))
+                    size = max(s["size"] for s in line["spans"]) * k
+                    if not value or y < 40 or y > 800 or re.fullmatch(r"«\s*\d+\s*»", value):
+                        continue
+                    parts.append((round(y), round(x), round(size), value))
+            pages[n] = sorted(parts)
+            if not parts:
+                raise ValueError((lang, n))
+    return pages
 
-    # A small chart of the passage, with one star for today's chapter.
-    label(c, margin, y, heading.upper(), SANS, 11*scale, GOLD, tracking=1.45*scale)
-    label(c, w-margin, y, ("2026", EDITION, "2027")[phase], SANS, 11*scale, SLATE,
-          "right", tracking=1.15*scale)
-    segment(c, margin, .902*h, w-margin, .902*h, RULE)
-    size = min(41*scale, width / pdfmetrics.stringWidth(title, SERIF, 1))
-    label(c, margin, .837*h, title, SERIF, size)
-    guide_lines = lines(guide, SANS, 14*scale, width)
-    for i, row in enumerate(guide_lines):
-        label(c, margin, h*(.796-.024*i), row, SANS, 14*scale, SLATE)
-    top = min(.726, .776 - len(guide_lines)*.024) * h
-    block = (top - h*.059) / 2
-    for j, question in enumerate(questions):
-        start = top - block*j
-        prompt = lines(question, SERIF, 21*scale, width)
-        for i, row in enumerate(prompt):
-            label(c, margin, start-i*25*scale, row, SERIF, 21*scale, INK)
-        # A folded booklet needs the same real pen clearance as a full sheet.
-        first = start - (len(prompt)-1)*25*scale - max(26, scale*34)
-        last = start - block + 40*scale
-        intervals = int((first-last) / 22)
-        if intervals < 3:
-            raise ValueError(f"Insufficient writing space: {lang} {title}")
-        for i in range(intervals + 1):
-            y = first + (last-first) * i / intervals
-            segment(c, margin, y, w-margin, y, RULE, .48)
 
-    y = h*.056
-    label(c, margin, y, book["title"], SERIF, 14*scale, SLATE)
-    for j in range(10):
-        x = w/2 + (j-4.5) * 13*scale
-        if j == index:
-            star(c, x, y+4*scale, 7*scale)
+def join_rows(rows):
+    return " ".join(v for _, _, _, v in rows)
+
+
+def sections(rows, threshold=21):
+    result = []
+    for row in rows:
+        if row[2] >= threshold:
+            result.append((row[3], []))
         else:
-            disc(c, x, y+4*scale, 1.38*scale, MIST)
-    label(c, w-margin, y, f"{index + 1:02} / 10", SANS, 11*scale, SLATE, "right", scale)
+            result[-1][1].append(row)
+    return result
 
 
-# Physical page numbers as seen from the printer. Leaf 1 is the front cover.
-FOLIOS = [(12, 1), (2, 11), (10, 3), (4, 9), (8, 5), (6, 7)]
+def groups(rows, gap=30):
+    out = []
+    for row in rows:
+        if not out or row[0] - out[-1][-1][0] > gap:
+            out.append([])
+        out[-1].append(row)
+    return [join_rows(group) for group in out]
+
+
+def book_page(c, book, w, h, n, rows, lang):
+    c.saveState()
+    k = h / A4[1]
+    c.scale(k, k)
+    w, h = w / k, A4[1]
+    margin = w*.088
+    width = w - 2*margin
+    def line(text, y, size, face=SERIF, color=INK, align="left", x=margin, span=width, tracking=0):
+        size = min(size, (span - max(0, len(text)-1)*tracking)/max(.01, pdfmetrics.stringWidth(text,face,1)))
+        if size < 9:
+            raise ValueError(("Small type",lang,n,size,text))
+        label(c, x, h-y, text, face, size, color, align, tracking)
+    def para(text, y, size=16, face=SERIF, color=INK, center=False, x=margin, span=width):
+        if text:
+            for v in lines(text, face, size, span):
+                line(v, y, size, face, color, "center" if center else "left", x+span/2 if center else x, span)
+                y += size*1.25
+        return y
+    def space(top, end, x=margin, span=width, blank=False):
+        if end-top < 0:
+            raise ValueError(("Not enough writing space",lang,n,top,end))
+        count = int((end-top)/27) if not blank else 0
+        for index in range(count+1):
+            baseline = h-end + (end-top)*index/max(count,1)
+            segment(c, x, baseline, x+span, baseline, RULE, .58)
+
+    phase = book["phases"][0 if n<=12 else -1]
+    if lang == "tr":
+        phase = phase.replace("i", "İ")
+    line(phase.upper(), 47, 11, SANS, GOLD, tracking=1.4, span=width-80)
+    line("2026" if n<=12 else "2027", 47, 12, SANS, SLATE, "right", w-margin, tracking=1.3)
+    segment(c, margin, h-60, w-margin, h-60, RULE)
+    line(book["title"], 804, 14, SERIF, SLATE, span=width*.25)
+    for j in range(2,21):
+        x = w/2+(j-11)*10
+        if j==n:
+            star(c,x,42,6.5)
+        else:
+            disc(c,x,42,1.12,MIST)
+    line(f"{n:02} / 20",804,11,SANS,SLATE,"right",w-margin,tracking=1)
+    masthead = join_rows([r for r in rows if r[0]<90])
+    rows = [r for r in rows if r[0]>=90]
+
+    if n==2:
+        line(masthead,112,39)
+        y = 123
+        for title, body in sections(rows):
+            line(title,y+23,21)
+            y += 45
+            for p in groups(body):
+                y = para(p,y,13.5,SANS,SLATE)+6
+        if y>802:
+            raise ValueError((lang,n,"Introduction",y))
+    elif n==3:
+        star(c,w/2,h-191,15)
+        disc(c,w/2,h-191,25,None,HONEY)
+        line(masthead,293,42,align="center",x=w/2)
+        y=356
+        for p in groups(rows):
+            y=para(p,y,21,center=True,span=width*.86,x=margin+width*.07)+25
+        boat(c,w/2,h-671,1.7)
+    elif n==13:
+        line(masthead,178,39,align="center",x=w/2)
+        line(join_rows(rows),291,91,align="center",x=w/2)
+        lake(c,w/2,376,.8*w)
+    elif n in (4,8,10,11,14):
+        title,body=sections(rows)[0]
+        line(title,120,36)
+        bottom=[r for r in body if r[0]>720]
+        y=para(join_rows([r for r in body if r not in bottom]),160,16,SANS,SLATE)
+        if bottom:
+            para(join_rows(bottom),744,11.5,SANS,SLATE)
+        space(y+31,713 if bottom else 755,blank=n in (8,11,14))
+    elif n in (5,15):
+        title,body=sections(rows)[0]
+        line(title,117,33)
+        columns=[r for r in body if r[1]>270 and r[0]<745]
+        base=columns[0][0]
+        y=para(join_rows([r for r in body if r[0]<base-7]),149,14,SANS,SLATE)+13
+        cells=[r for r in body if base-7<=r[0]<745]
+        bottom=[r for r in body if r[0]>=745]
+        for col in (0,1):
+            items=groups([r for r in cells if (r[1]>270)==col])
+            if len(items) not in (4,5):
+                raise ValueError(("Fields",lang,n,items))
+            step=(733-y)/len(items)
+            for i,name in enumerate(items):
+                x=margin+col*(width+24)/2
+                span=(width-24)/2
+                top=para(name,y+i*step,15.5,x=x,span=span)
+                space(top+9,y+(i+1)*step-25,x,span)
+        if bottom:
+            para(join_rows(bottom),743,10.5,SANS,SLATE)
+    elif n in (6,7,9,16,17,18):
+        parts=sections(rows)
+        for part,(title,body) in enumerate(parts):
+            top=112+part*350
+            line(title,top,31)
+            prompts=groups(body)
+            if len(prompts)!=(3 if n==9 else 6):
+                raise ValueError(("Prompts",lang,n,prompts))
+            step=99 if n==9 else 105
+            for i,value in enumerate(prompts):
+                y=top+37+step*i
+                end=para(value,y,17.5)
+                space(end+9,y+step-30)
+    elif n in (12,19):
+        split=568 if n==12 else 648
+        parts=sections([r for r in rows if r[0]<split])
+        if len(parts)!=(3 if n==12 else 2):
+            raise ValueError(("Sections",lang,n,parts))
+        starts=[107,235,363] if n==12 else [107,309]
+        for i,((title,body),y) in enumerate(zip(parts,starts)):
+            line(title,y,27)
+            end=para(join_rows(body),y+26,14)
+            bottom=(starts[i+1]-34 if i+1<len(starts) else split-29)
+            space(min(end+12,bottom),bottom)
+        star(c,w/2,h-split,9)
+        y=split+32
+        for _,_,size,s in [r for r in rows if r[0]>=split]:
+            heading=size>=20
+            line(s,y,20 if heading else 14,SERIF,INK if heading else SLATE,"center",w/2)
+            y+=22 if heading else 17
+        if y>810:
+            raise ValueError((lang,n,"Closing",y))
+    elif n==20:
+        line(join_rows([r for r in rows if r[0]<163]),131,29,align="center",x=w/2)
+        fields=[r for r in rows if 163<=r[0]<395]
+        for i,(_,_,_,v) in enumerate(fields):
+            x=margin+i*width*.56
+            line(v,242,15,SANS,SLATE,x=x,span=width*.44)
+            segment(c,x,h-221,x+.44*width,h-221,RULE)
+        boat(c,w/2,h-338,1.9)
+        star(c,w/2,h-283,11)
+        for i,delta in enumerate((0,8,16)):
+            segment(c,w/2-64+delta,h-352-i*10,w/2+64-delta,h-352-i*10,MIST)
+        tail=[r for r in rows if r[0]>=395]
+        step=min(19,220/max(1,len(tail)))
+        for i,(_,_,_,v) in enumerate(tail):
+            line(v,419+i*step,14,align="center",x=w/2)
+        segment(c,margin,h-660,w-margin,h-660,RULE)
+        for i,(v,link) in enumerate([
+            ("YearCompass 2026 / 2027  ·  Invisible University International",ORIGIN),
+            ("A New Breath  ·  adapted layout by Sergey Ulyanov  ·  CC BY-NC-SA 4.0",LICENSE),
+            ("yearcompass.com   /   creativecommons.org/licenses/by-nc-sa/4.0/",LICENSE),
+            (URL,"https://"+URL),
+        ]):
+            y=689+i*21
+            line(v,y,11,SANS,GOLD if i==0 else SLATE,"center",w/2)
+            c.linkURL(link,(margin,h-y-4,w-margin,h-y+14))
+    c.restoreState()
+
+
+FOLIOS = [(20-i,1+i) if i%2==0 else (1+i,20-i) for i in range(10)]
 FORMATS = {"a4": A4, "letter": letter, "a5": landscape(A4), "half": landscape(letter)}
 
-
-def build(book, lang, size):
+def build(book, pages, lang, size, directory):
     paper = FORMATS[size]
-    imposes = size in ("a5", "half")
-    w, h = paper[0] / (2 if imposes else 1), paper[1]
-    destination = YEAR / "pdf" / f"{lang}-{size}.pdf"
-    destination.parent.mkdir(exist_ok=True)
+    folded = size in ("a5", "half")
+    w, h = paper[0] / (2 if folded else 1), paper[1]
+    destination = directory / f"{lang}-{size}.pdf"
     c = Canvas(str(destination), pagesize=paper, lang=lang, invariant=1,
                initialFontName=SERIF, pageCompression=1)
-    c.setTitle(f'{book["title"]} | {EDITION}')
-    c.setAuthor(BRAND)
-    c.setSubject(book["subtitle"])
+    c.setTitle(f'{book["title"]} | YearCompass {EDITION}')
+    c.setAuthor("YearCompass · Invisible University International")
+    c.setSubject("Adapted layout by Sergey Ulyanov · CC BY-NC-SA 4.0 · " + LICENSE)
     c.setCreator(BRAND)
-    for spread in FOLIOS if imposes else [(p,) for p in range(1, 13)]:
+    for spread in FOLIOS if folded else [(p,) for p in range(1, 21)]:
         for side, leaf in enumerate(spread):
             c.saveState()
             c.translate(side * w, 0)
             if leaf == 1:
                 front(c, book, w, h)
-            elif leaf == 12:
-                back(c, book, w, h)
             else:
-                chapter(c, book, w, h, leaf - 2, lang)
+                book_page(c, book, w, h, leaf, pages[leaf], lang)
             c.restoreState()
-        if imposes:
+        if folded:
             segment(c, w, 15, w, 23, MIST)
             segment(c, w, h-15, w, h-23, MIST)
         c.showPage()
     c.save()
 
 
+def check_edition(path, pages):
+    """Check every printed prompt on its own leaf after final PDF encoding."""
+    with fitz.open(path) as doc:
+        folded=path.stem.endswith(("-a5","-half"))
+        assert len(doc)==(10 if folded else 20)
+        for page in doc:
+            leaves=FOLIOS[page.number] if folded else (page.number+1,)
+            width=page.rect.width/len(leaves)
+            for side,n in enumerate(leaves):
+                if n==1:
+                    continue
+                area=fitz.Rect(side*width,0,(side+1)*width,page.rect.height)
+                printed="".join(page.get_text(clip=area).split())
+                for y,_,_,text in pages[n]:
+                    if y<90 and n not in (2,3,13):
+                        continue  # replaced the running header with the shore title
+                    if "".join(text.split()) not in printed:
+                        raise ValueError((path,n,"Missing source text",text))
+            for block in page.get_text("dict")["blocks"]:
+                for row in block.get("lines",[]):
+                    x,y,right,bottom=row["bbox"]
+                    if not page.rect.contains(fitz.Rect(row["bbox"])) or (folded and x<width<right):
+                        raise ValueError((path,page.number+1,"Outside page or across fold"))
+
+
 if __name__ == "__main__":
     source = (YEAR / "content.js").read_text(encoding="utf-8")
     books = json.loads(source[source.index("{"):source.rindex("}") + 1])
-    for lang, book in books.items():
-        if len(book["chapters"]) != 10 or any(len(row) != 4 for row in book["chapters"]):
-            raise ValueError(f"Expected 10 chapters with two prompts each in {lang}")
+    for lang,(title,subtitle,behind,ahead) in NEW_EDITIONS.items():
+        books[lang] = dict(title=title,subtitle=subtitle,phases=[behind,ahead])
+    directory=YEAR / "pdf"
+    directory.mkdir(exist_ok=True)
+    for lang,book in books.items():
+        book["intro"] = "YearCompass  ·  " + book["phases"][0] + "  /  " + book["phases"][-1]
+        pages=read_copy(lang)
         for size in FORMATS:
-            build(book, lang, size)
-        print(f"Built {lang}: {', '.join(FORMATS)}")
+            build(book, pages, lang, size, directory)
+            check_edition(directory / f"{lang}-{size}.pdf",pages)
+        with fitz.open(directory / (lang+"-a4.pdf")) as doc:
+            doc[0].get_pixmap(matrix=fitz.Matrix(1.25,1.25)).save(str(YEAR / (lang+".jpg")), jpg_quality=91)
+        print(f"Built {lang}: {', '.join(FORMATS)}",flush=True)

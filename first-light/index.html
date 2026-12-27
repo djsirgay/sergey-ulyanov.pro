@@ -27,24 +27,26 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=paper12b">
+<link rel="stylesheet" href="gift.css?v=shores26c">
 <link rel="stylesheet" href="library.css?v=voices1">
-<link rel="stylesheet" href="contact.css?v=paper12b">
+<link rel="stylesheet" href="contact.css?v=shores26c">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=shore1" defer></script>
-<script src="story.js?v=paper12b" defer></script>
+<script src="story.js?v=shores26c" defer></script>
 <script src="soundscape.js?v=sleep1" defer></script>
-<script src="card.js?v=paper12b" defer></script>
-<script src="letters.js?v=paper12b" defer></script>
-<script src="contact.js?v=paper12b" defer></script>
-<script src="gift.js?v=paper12b" defer></script>
-<script src="library-copy.js?v=paper12b" defer></script>
-<script src="journeys.js?v=paper12b" defer></script>
-<script src="streams.js?v=paper12b" defer></script>
+<script src="card.js?v=shores26c" defer></script>
+<script src="future-copy.js?v=shores26c" defer></script>
+<script src="letters.js?v=shores26c" defer></script>
+<script src="tea.js?v=shores26c" defer></script>
+<script src="contact.js?v=shores26c" defer></script>
+<script src="gift.js?v=shores26c" defer></script>
+<script src="library-copy.js?v=shores26c" defer></script>
+<script src="journeys.js?v=shores26c" defer></script>
+<script src="streams.js?v=shores26c" defer></script>
 <script src="sanctuary.js?v=dome1" defer></script>
-<script src="library.js?v=paper12b" defer></script>
-<link rel="stylesheet" href="privacy.css?v=paper12b">
-<script src="privacy.js?v=paper12b" defer></script>
+<script src="library.js?v=shores26c" defer></script>
+<link rel="stylesheet" href="privacy.css?v=shores26c">
+<script src="privacy.js?v=shores26c" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -54,10 +56,11 @@
 <header>
 <div class="logo">
 <img width="38" height="38" alt="" src="star.svg">
-<button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button>
-<a id="yearLink" href="year/">
-<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></svg>
-<span id="yearLabel">YearCompass</span>
+<button id="backLake" hidden type="button"></button>
+<button id="about" aria-haspopup="dialog" aria-controls="story"><span id="longStory">Read the story</span><span id="shortStory" aria-hidden="true"></span></button>
+<a id="futureLink" href="#letter" aria-controls="done">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+<span id="futureLabel">A letter to my future self</span><span id="shortFuture" aria-hidden="true"></span>
 </a>
 </div>
 <nav aria-label="Language">
@@ -102,12 +105,25 @@
 </section>
 <section id="done" hidden>
 <div class="kicker" id="total"></div>
-<h2 id="closing"></h2><p id="farewell"></p>
+<h2 id="closing" tabindex="-1"></h2><p id="farewell"></p>
 <form id="letter" method="post" autocomplete="off">
+<div class="futureFields">
+<div><label id="intentLabel" for="intent"></label>
+<textarea id="intent" maxlength="650" rows="2" aria-describedby="letterHint letterCount"></textarea></div>
+<div><label id="promiseLabel" for="promise"></label>
+<textarea id="promise" maxlength="650" rows="2" aria-describedby="letterHint letterCount"></textarea></div>
+</div>
 <label id="prompt" for="message"></label>
-<textarea id="message" maxlength="650" rows="3" required autocomplete="off"></textarea>
+<textarea id="message" maxlength="650" rows="3" aria-describedby="letterHint letterCount"></textarea>
+<div class="futureMeta"><span id="letterHint"></span><output id="letterCount" for="intent promise message" aria-live="off"></output></div>
+<fieldset id="period">
+<legend id="when"></legend>
+<div class="futureChoices"><button type="button" id="years1"></button><button type="button" id="years5"></button><button type="button" id="years10"></button></div>
+<p id="readDate" aria-live="polite"></p>
+</fieldset>
 <div id="keepNote" hidden><button type="button" class="link" id="saveNote"></button> <span role="status" id="noteStatus"></span></div>
 <div class="delivery">
+
 <div id="routing">
 <input id="address" type="email" autocomplete="email" required maxlength="180" autocapitalize="none" spellcheck="false">
 <p id="explain"></p>
@@ -122,6 +138,7 @@
 <button type="button" id="card" class="link"></button>
 <button type="button" class="link" id="reminder"></button>
 </div>
+<p id="calendarPrivacy"></p>
 <p id="mailHelp" role="status" hidden></p>
 </div>
 </form>
@@ -173,26 +190,23 @@
 <h2 id="heading"></h2>
 <div id="memory"></div>
 <p id="how"></p>
-<a id="formats" href="year/" target="_blank" rel="noopener noreferrer"></a>
 </article>
 <div class="booklet">
-<a id="pdf" href="year/" download rel="noopener noreferrer">
-<svg width="27" height="32" viewBox="0 0 27 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 1h15l8 8v22H2zM17 1v8h8M13.5 12v12m-5-5 5 5 5-5"/></svg>
-<span>YearCompass <small id="paper"></small></span>
-</a>
-<a id="yearStory" href="year/" target="_blank" rel="noopener noreferrer"><span id="yearTitle">2026/27</span><small id="yearIntro">Print edition ↗</small></a>
+<a id="yearStory" href="year/" target="_blank" rel="noopener noreferrer"><span id="yearTitle">YearCompass · 2026 / 2027</span><small id="yearIntro">Choose your booklet and see how to print it</small></a>
 </div>
 </dialog>
 <dialog id="film" aria-labelledby="filmTitle">
 <form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
 <div id="player"></div>
 <div class="filmActions" id="filmActions">
+<p id="teaText" hidden></p>
 <button id="writeMe" type="button" aria-controls="postcard" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
 </svg>
 <span id="writeMeLabel">Write me a letter</span>
 </button>
+<a id="teaLink" hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 9h14v4a7 7 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-2M3 21h15M7 6C5 4 9 4 7 2M12 6c-2-2 2-2 0-4"/></svg><span id="teaLabel"></span></a>
 <a id="filmLink" class="link" href="https://youtu.be/80HU_Bt5gn8" target="_blank" rel="noopener">Watch on YouTube</a>
 </div>
 <form id="postcard" hidden method="post" autocomplete="off" novalidate aria-labelledby="postcardPrompt" aria-describedby="postcardPrivacy">

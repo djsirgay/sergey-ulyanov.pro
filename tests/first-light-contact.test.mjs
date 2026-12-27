@@ -43,8 +43,8 @@ function form(){
 }
 
 test('The video reply opens on demand, stops playback and changes language without losing the draft',()=>{
- assert.match(html,/contact\.css\?v=paper12/);
- assert.match(html,/contact\.js\?v=paper12[\s\S]*src="gift\.js/);
+ assert.match(html,/contact\.css\?v=[a-z0-9]+/);
+ assert.match(html,/contact\.js\?v=[a-z0-9]+[\s\S]*src="gift\.js/);
  const {$,open,note,anonymous,email,card,paint,calls}=form();
  assert.ok(card.hidden&&anonymous.checked&&email.disabled);
  open();

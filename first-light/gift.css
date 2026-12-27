@@ -64,12 +64,12 @@ footer.solo{justify-content:flex-end}
 #setup #mode[aria-pressed=false]{text-decoration:line-through;text-decoration-color:#ffffff80}
 #about{font:italic clamp(17px,2vw,22px)/1.3 Georgia,serif;min-height:44px;text-align:left;color:var(--cream);text-decoration:underline dotted var(--gold) 1.8px;text-underline-offset:6px}
 #about:is(:hover,:focus-visible){color:var(--gold);text-decoration-style:solid}
-#yearLink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:italic clamp(17px,2vw,22px)/1.3 Georgia,serif;color:var(--gold);text-decoration:none}
-#yearLink svg{flex:none}
-#yearLink span{text-decoration:underline dotted 1.5px;text-underline-offset:6px}
-#yearLink:hover span{text-decoration-style:solid}
-#yearLink:before{content:"";height:18px;border-left:1px solid #fff5e652;margin-inline:6px}
-#about[hidden]~#yearLink,.writing #yearLink{display:none}
+#futureLink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:italic clamp(17px,2vw,22px)/1.3 Georgia,serif;color:var(--gold);text-decoration:none}
+#futureLink svg{flex:none}
+#futureLink span{text-decoration:underline dotted 1.5px;text-underline-offset:6px}
+#futureLink:hover span{text-decoration-style:solid}
+#futureLink:before{content:"";height:18px;border-left:1px solid #fff5e652;margin-inline:6px}
+#about[hidden]~#futureLink,.writing #futureLink{display:none}
 .logo:has(#about:not([hidden])) img{transition:transform .5s}
 @media(prefers-reduced-motion:no-preference){.logo:has(#about:hover) img{transform:rotate(45deg)}}
 #sound{padding:0 10px 0 6px;gap:2px}
@@ -78,8 +78,29 @@ footer.solo{justify-content:flex-end}
 #track option{background:#102739}
 #title,:lang(ru) #title{font-size:clamp(44px,min(8.1vw,14vh),116px);letter-spacing:-.06em}
 #title:lang(be),#title:lang(es),#title:lang(it){font-size:clamp(42px,min(7vw,14vh),115px)}
-#letter{max-width:490px;margin:0 0 10px}
-#letter label{font:23px Georgia,serif}
+#letter{max-width:650px;margin:0 0 10px}
+#letter label,#period legend{display:block;font:20px/1.3 Georgia,serif}
+.futureFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.futureFields>div{display:flex;flex-direction:column;justify-content:space-between}
+.futureMeta{display:flex;align-items:start;justify-content:space-between;gap:16px;color:#dae5ec;font-size:13px}
+#letterCount{flex:none;color:var(--gold);font-variant-numeric:tabular-nums}
+#letterCount[data-over=true]{color:#ffb999;font-weight:bold}
+#period{min-width:0;margin:20px 0 0;padding:0;border:0}
+#period legend{padding:0}
+.futureChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.futureChoices button{border:1px solid #ffda9266;background:#071f30aa;border-radius:22px;font-size:14px;line-height:1.2;padding:8px;min-height:44px;overflow-wrap:anywhere}
+.futureChoices button[aria-pressed=true]{color:var(--ink);background:var(--gold);font-weight:600}
+.futureChoices button:disabled{cursor:default}
+#readDate{font:italic 18px/1.3 Georgia,serif;color:var(--gold);max-width:none;margin:10px 0}
+#calendarPrivacy{font-size:13px;margin:0;color:#cfdae2}
+#letter .link{min-height:44px}
+#letter #changeAddress{max-width:100%}
+#letter .actions{gap:6px 20px}
+#keepNote{margin-bottom:10px}
+
+#letter .primary{max-width:100%}
+@media(max-width:980px){.futureFields{grid-template-columns:1fr}}
+@media(max-width:420px){.futureChoices{gap:5px}.futureChoices button{padding:8px 4px;font-size:13px}}
 #letter textarea,#letter input{display:block;width:100%;margin:10px 0;border:1px solid #e9e1cd88;border-radius:12px;color:white;background:#081828cf;padding:12px;resize:vertical;font:16px/1.4 Arial,sans-serif}
 #letter ::placeholder{color:#d7e2e9}
 .delivery p{font-size:14px;line-height:1.5;color:#e4ebf1;margin:10px 0 16px}
@@ -90,7 +111,9 @@ footer.solo{justify-content:flex-end}
 #verify::placeholder{letter-spacing:normal}
 .delivery button:disabled{cursor:wait;opacity:.7}
 .keepsakes{margin-top:12px;gap:6px 22px}
-#done #closing{font-size:clamp(40px,5vw,74px);line-height:1.04}
+#done #closing{font-size:clamp(36px,4.5vw,62px);line-height:1.06;margin-bottom:20px;outline:none}
+.writing #done{max-width:650px}
+.writing main{width:100%}
 #done #farewell{font-size:16px;margin-bottom:18px}
 #done #again{color:var(--gold)}
 #withdraw #cancelInfo{font-size:17px}
@@ -116,7 +139,7 @@ footer.solo{justify-content:flex-end}
  #phase{font-size:40px}
  .writing .wrap{background:#071828d6}
 }
-@media(max-width:1060px),(max-height:500px) and (pointer:coarse){
+@media(max-width:1240px),(max-height:500px) and (pointer:coarse){
  /* Show only the language code; the native picker keeps full names and a 44px tap target. */
  nav[data-current]{position:relative;justify-content:center;gap:8px;width:60px;height:32px;font-size:12px}
  nav[data-current] button{display:none}
@@ -179,34 +202,31 @@ body:has(dialog[open]){overflow:hidden}
 #memory p:last-child{font-style:italic;font-size:clamp(23px,3.2vw,30px);color:#86521f;line-height:1.15}
 #pages #how{border-top:1px solid #8b5d343b;padding-top:16px;font-family:inherit;font-size:16px;margin:0}
 .booklet{border-top:1px solid #8b5d343b;background:#f6ecd7;padding:16px var(--edge)}
-#pdf{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:23px/1.1 Georgia,serif}
-#pdf small{display:block;font:600 13px/1.45 system-ui,sans-serif;color:#704617;margin-top:4px}
-#pdf:hover small,#formats:hover{text-decoration:underline}
-#formats{font-size:14px;text-underline-offset:4px;text-align:right;text-decoration:underline dotted}
-#formats::after{content:' ↗'}
-#story #formats{display:inline-block;max-width:none;margin-top:12px;text-align:left}
-#yearStory{text-align:right;text-decoration:none;font:23px/1.1 Georgia,serif}
+#yearStory{display:block;width:100%;text-align:center;text-decoration:none;font:23px/1.1 Georgia,serif}
 #yearStory small{display:block;color:#704617;font:600 13px/1.45 system-ui,sans-serif;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px}
+#yearStory small:after{content:" ↗"}
 #yearStory:hover small{text-decoration-style:solid}
 @media(max-width:860px){
- #yearLink{font-size:15px;gap:5px}
- #yearLink:before{margin-inline:3px}
+ #futureLink{font-size:15px;gap:5px}
+ #futureLink:before{margin-inline:3px}
 }
 @media(max-width:600px){
  #yearStory{font-size:19px}
  #yearStory small{font-size:11px}
- #yearLink svg{display:none}
- #yearLink{font-size:14px}
- #yearLink:before{margin-inline:2px}
+ #futureLink svg{display:none}
+ #futureLink{font-size:14px}
+ #futureLink:before{margin-inline:2px}
  .logo{min-width:0}
 }
-@media(max-width:450px){
- header .logo{flex:1}
- #yearLink{flex:none}
- #yearLink:before{display:none}
- #yearLink svg{display:block}
- #yearLink{justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffda9275}
- #yearLink span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){
+ header .logo{flex:1;gap:8px}
+ .logo img{display:block;width:25px;height:25px}
+ #about,#futureLink{flex:0 1 auto;line-height:1.45;text-underline-offset:3px;overflow-wrap:anywhere}
+ #futureLink:before{margin-inline:0 3px}
+ #futureLink{flex:0 1 auto;gap:7px}
+ #futureLink span{text-underline-offset:3px}
+ #futureLink svg{display:none}
+ .writing main{padding:18px 0}
 }
 @media(max-width:600px){
  #about{font-size:16px;text-underline-offset:4px}
@@ -217,10 +237,6 @@ body:has(dialog[open]){overflow:hidden}
  #special{font-size:13px;gap:6px}
  #special span:first-child{width:24px;height:24px}
  .booklet{padding-block:12px;gap:8px}
- #pdf{font-size:19px;gap:7px}
- #pdf svg{width:21px}
- #formats{font-size:13px;max-width:12ch}
- #pdf small{font-size:11px}
  .storyTop .kicker{letter-spacing:.08em}
  .storyTop .kicker:before{width:16px;margin-right:8px}
 }
@@ -265,4 +281,18 @@ main{padding-top:calc(34svh - 32px)}
  #track{min-width:0;max-width:24vw}
  #special{text-align:left;overflow-wrap:anywhere}
  #directNote{width:44px;margin:auto}
+}
+#shortStory,#shortFuture{display:none}
+#backLake{min-height:44px;font:italic 18px Georgia,serif;text-decoration:underline dotted;text-underline-offset:5px}
+#teaLink{gap:9px;font:italic clamp(18px,2.2vw,22px)/1.3 Georgia,serif;color:var(--gold);text-decoration:underline dotted;text-underline-offset:6px}
+#teaText{max-width:64ch;flex-basis:100%;margin:6px 0;font:18px/1.4 Georgia,serif;color:var(--cream)}
+@media(max-width:1330px){
+ #shortStory,#shortFuture{display:inline}
+ #longStory,#futureLabel{display:none}
+ #futureLink,#about{font-size:clamp(15px,1.65vw,20px)}
+}
+@media(max-width:600px){
+ .logo #shortStory,.logo #shortFuture{font-size:15px}
+ #backLake{font-size:16px}
+ #teaText{text-align:center;font-size:16px}
 }

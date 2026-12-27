@@ -2,50 +2,72 @@
  const copy=window.YearPrint;
  const byId=id=>document.getElementById(id);
  const picker=byId('language');
+ const sizes=byId('sizes');
+ const labels={a4:'A4',a5:'A5',letter:'US Letter',half:'Half Letter'};
  const requested=new URL(location.href).searchParams.get('lang');
- for(const [code,[,label]] of Object.entries(copy)){
-  const option=new Option(label,code);
+ for(const [code,{name}] of Object.entries(copy)){
+  const option=new Option(name,code);
   option.lang=code;
   picker.add(option);
  }
  picker.value=Object.hasOwn(copy,requested)?requested:'en';
+ let selected;
+
+ function choose(size){
+  const lang=picker.value;
+  const text=copy[lang];
+  const folded=size==='a5'||size==='half';
+  const us=size==='letter'||size==='half';
+  byId('help').textContent=(folded?text.fold:text.full).replace('{sheet}',us?'US Letter':'A4');
+  byId('download').href='pdf/'+lang+'-'+size+'.pdf';
+  byId('download').download='Two-Shores-YearCompass-2026-2027-'+lang+'-'+size+'.pdf';
+  byId('selected').textContent=labels[size];
+
+  // The unmodified Latvian A4 file contains a preimposed A5 booklet.
+  // Only the English publisher files have US paper options.
+  const originalUS=lang==='en'&&us;
+  const originalSize=originalUS?(folded?'US-half-letter':'US-letter'):(folded&&lang!=='lv'?'A5':'A4');
+  const edition=originalUS?'en-US':text.locale;
+  const file=edition+'-YearCompass-booklet-'+originalSize+'-printable.pdf';
+  const original=byId('original');
+  original.href='2026-27/'+file;
+  original.download=file;
+  original.textContent=text.original+' · '+(text.originalSize||(originalUS?labels[size]:originalSize));
+ }
+
  function render(){
   const lang=picker.value;
-  const [locale,,language,lead,format,booklet,download,full,fold]=copy[lang];
+  const text=copy[lang];
   document.documentElement.lang=lang;
-  picker.setAttribute('aria-label',language);
+  const name=text.title+' · YearCompass 2026 / 2027';
+  document.title=name+' · '+text.home;
+  picker.setAttribute('aria-label',text.language);
   byId('home').href='../?lang='+lang;
-  byId('cover').src='2026-27/'+lang+'.jpg';
-  byId('format').textContent=format;
-  byId('caption').textContent=download;
-  byId('lead').textContent=lead;
-  const options=byId('sizes');
-  options.replaceChildren();
-  // The publisher's Latvian A4 file already places two A5 pages on each sheet.
-  const editions=lang==='lv'?[['A4',booklet+' A5',true]]:[
-    ['A4','A4',false],['A5',booklet+' A5',true]
-  ];
-  if(lang==='en')editions.unshift(['US-letter','US Letter',false],['US-half-letter','Half Letter',true]);
-  editions.forEach(([size,name,isFolded],index)=>{
-   const us=size.startsWith('US-');
-   const radio=document.createElement('input');
-   radio.type='radio';radio.name='size';radio.value=size;
-   const label=document.createElement('label');
-   label.append(radio,name);
-   options.append(label);
-   const choose=()=>{
-    byId('help').textContent=(isFolded?fold:full).replace('A4',us?'US Letter':'A4');
-    const pdf=(us?'en-US':locale)+'-YearCompass-booklet-'+size+'-printable.pdf';
-    byId('download').href='2026-27/'+pdf;
-    byId('download').download=pdf;
-   };
-   radio.addEventListener('change',choose);
-   if(index===0){radio.checked=true;choose()}
-  });
+  byId('homeTitle').textContent=text.home;
+  byId('cover').alt=name;
+  byId('cover').src=lang+'.jpg';
+  for(const id of ['title','lead','format','guide','credit'])byId(id).textContent=text[id];
+  byId('caption').textContent=text.download;
+  text.steps.forEach((step,i)=>{byId('step'+i).textContent=step});
+  const size=selected||(lang==='en'?'letter':'a4');
+  for(const radio of sizes.querySelectorAll('input')){
+   radio.checked=radio.value===size;
+   const booklet=radio.value==='a5'||radio.value==='half';
+   radio.setAttribute('aria-label',(booklet?text.booklet+' ':'')+labels[radio.value]);
+  }
+  choose(size);
  }
+ sizes.addEventListener('change',event=>{
+  selected=event.target.value;
+  choose(selected);
+ });
  picker.addEventListener('change',()=>{
-  history.replaceState(null,'','?lang='+picker.value);
+  const url=new URL(location.href);
+  url.searchParams.set('lang',picker.value);
+  history.replaceState(null,'',url);
   render();
  });
  render();
+ picker.hidden=false;
+ byId('formats').hidden=false;
 })();
