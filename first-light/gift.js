@@ -333,7 +333,7 @@ function paint(){
   text('shortFuture',shortcuts[1]);
   $('futureLink').setAttribute('aria-label',window.BreathFutureWords[lang].open);
  }
- window.BreathTea?.paint(lang);
+ window.BreathSupport?.paint(lang);
  $('futureLink').hidden=state!=='setup';
  $('futureLink').href=location.search+'#letter';
  $('special').hidden=active;

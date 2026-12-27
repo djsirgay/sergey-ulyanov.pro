@@ -16,7 +16,8 @@ function form(){
   elements[id]={
    value:'',textContent:'',validity:{valid:true},maxLength:Number(tag.match(/maxlength="(\d+)"/)?.[1]),
    hidden:tag.includes(' hidden'),checked:tag.includes(' checked'),disabled:tag.includes(' disabled'),
-   addEventListener(type,fn){this[type]=fn},focus(){this.focused=true},
+   addEventListener(type,fn){const prior=this[type];this[type]=e=>{prior?.(e);return fn(e)}},
+   focus(){this.focused=true},scrollIntoView(){},
    setAttribute(name,value){this[name]=value},replaceChildren(){this.cleared=true}
   };
  }
@@ -27,7 +28,8 @@ function form(){
  $('film').open=true;
  $('message').value='Private future letter';
  $('address').value='owner@example.org';
- runInNewContext(script,{
+ $('monthlyForm').reset=()=>{$('monthlyEmail').value=$('monthlyAmount').value=''};
+ runInNewContext([script,read('first-light/support-copy.js'),read('first-light/support.js')].join('\n'),{
   window,document:{getElementById:$},location:new URL(fields._url+'?secret=private#cancel=secret'),
   AbortController,FormData,setTimeout,clearTimeout,
   fetch:async (url,init)=>{
@@ -38,10 +40,60 @@ function form(){
   }
  });
  const submit=()=>card.submit({preventDefault(){}});
- const paint=window.BreathContact.paint;
+ const paint=lang=>{window.BreathContact.paint(lang);window.BreathSupport.paint(lang)};
  paint('en');
  return {$,calls,replies,card,note,email,writer,updates,anonymous,result,paint,submit,open:()=>$('writeMe').click()};
 }
+
+test('Gratitude is opt-in, under the film only, with no suggested amount in any locale',()=>{
+ const {$,paint,calls}=form();
+ assert.match(html,/<a id="giveOnce" href="https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+" target="_blank" rel="noopener noreferrer"/);
+ assert.ok($('support').hidden&&$('monthlyForm').hidden);
+ for(const [,lang] of html.matchAll(/data-lang="(\w+)"/g)){
+  paint(lang);
+  for(const id of ['thanksLabel','thanksText','giveOnce','giveMonthly','monthlySummary','monthlyBack','amountLabel','monthlyEmailLabel','monthlySubmit']){
+   assert.ok($(id).textContent?.trim(),lang+' '+id);
+   assert.doesNotMatch($(id).textContent,/\d|☕|\btea\b|ча[её]м/iu);
+  }
+  assert.match($('monthlySummary').textContent,/FormSubmit/);
+  assert.match($('monthlySummary').textContent,/Stripe/);
+ }
+ $('thanksToggle').click();
+ assert.ok(!$('support').hidden&&$('monthlyForm').hidden);
+ $('giveMonthly').click();
+ assert.ok(!$('monthlyForm').hidden&&!$('monthlyAmount').value);
+ $('monthlyBack').click();
+ assert.ok($('monthlyForm').hidden);
+ assert.equal(calls.length,0);
+});
+
+test('A monthly request carries only the chosen amount, email and locale, never a card or subscription',async()=>{
+ const {$,paint,calls,replies}=form();
+ paint('ru');
+ const submit=()=>$('monthlyForm').submit({preventDefault(){}});
+ const amount=$('monthlyAmount'),email=$('monthlyEmail');
+ $('thanksToggle').click();$('giveMonthly').click();
+ email.value='support@example.org';
+ for(const bad of ['','0,00','-1','1.234','1e4','1,2,3','USD']){amount.value=bad;await submit()}
+ assert.equal(calls.length,0);
+ amount.value='12,5';
+ replies.push({success:false},{success:true});
+ await submit();
+ assert.equal(amount.value,'12,5');
+ assert.match($('monthlyResult').textContent,/Не удалось/);
+ const pending=submit();await submit();await pending;
+ assert.equal(calls.length,2);
+ const {url,body}=calls[1];
+ assert.equal(url,endpoint);
+ assert.deepEqual(Object.keys(body).sort(),['Language','Monthly USD','_captcha','_subject','_template','_url','email','message']);
+ assert.equal(body.Language,'ru');
+ assert.equal(body.email,'support@example.org');
+ assert.equal(body['Monthly USD'],'12.50');
+ assert.equal(body._subject,'A New Breath | Monthly support request');
+ assert.match(body.message,/not an authorization/);
+ assert.match($('monthlyResult').textContent,/не оформлена/);
+ assert.ok(!email.value&&!amount.value);
+});
 
 test('The video reply opens on demand, stops playback and changes language without losing the draft',()=>{
  assert.match(html,/contact\.css\?v=[a-z0-9]+/);

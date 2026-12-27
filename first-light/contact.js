@@ -187,10 +187,16 @@ window.BreathContact=(()=>{
   body.append('Updates',updates.checked?'Yes':'No');
   if(updates.checked)body.append('Consent',words.updates);
   body.append('_subject',updates.checked?'A New Breath | Postcard | News signup':'A New Breath | Postcard');
+  state='sending';render();
+  if(await deliver(body)){
+   form.reset();state='sent';
+  }else state='failed';
+  render();
+ });
+ async function deliver(body){
   body.append('_url','https://sergey-ulyanov.pro/first-light/');
   body.append('_template','table');
   body.append('_captcha','false');
-  state='sending';render();
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try{
    const response=await fetch('https://formsubmit.co/ajax/5fbc3aa60c7f89f0edb8afa14702e228',{
@@ -199,20 +205,17 @@ window.BreathContact=(()=>{
    });
    if(!response.ok)throw Error('Request failed');
    const data=await response.json();
-   if(data.success!==true&&data.success!=='true')throw Error('Unconfirmed');
-   form.reset();
-   state='sent';
+   return data.success===true||data.success==='true';
   }catch{
-   state='failed';
+   return false;
   }finally{
    clearTimeout(timer);
-   render();
   }
- });
+ }
  function start(){
   show(true);
   film.showModal();
   message.focus();
  }
- return {paint,start};
+ return {paint,start,deliver};
 })();

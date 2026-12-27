@@ -27,7 +27,7 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=letters27a">
+<link rel="stylesheet" href="gift.css?v=heart27a">
 <link rel="stylesheet" href="library.css?v=voices1">
 <link rel="stylesheet" href="contact.css?v=letters27a">
 <script src="install.js?v=dome1" defer></script>
@@ -37,9 +37,10 @@
 <script src="card.js?v=shores26c" defer></script>
 <script src="future-copy.js?v=shores26c" defer></script>
 <script src="letters.js?v=letters27a" defer></script>
-<script src="tea.js?v=shores26c" defer></script>
-<script src="contact.js?v=letters27a" defer></script>
-<script src="gift.js?v=shores26c" defer></script>
+<script src="support-copy.js?v=heart27a" defer></script>
+<script src="contact.js?v=heart27a" defer></script>
+<script src="support.js?v=heart27a" defer></script>
+<script src="gift.js?v=heart27a" defer></script>
 <script src="library-copy.js?v=shores26c" defer></script>
 <script src="journeys.js?v=shores26c" defer></script>
 <script src="streams.js?v=shores26c" defer></script>
@@ -200,15 +201,37 @@
 <form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
 <div id="player"></div>
 <div class="filmActions" id="filmActions">
-<p id="teaText" hidden></p>
+<p id="thanksText" hidden></p>
 <button id="writeMe" type="button" aria-controls="postcard" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
 </svg>
 <span id="writeMeLabel">Write me a letter</span>
 </button>
-<a id="teaLink" hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 9h14v4a7 7 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-2M3 21h15M7 6C5 4 9 4 7 2M12 6c-2-2 2-2 0-4"/></svg><span id="teaLabel"></span></a>
+<button id="thanksToggle" hidden type="button" aria-controls="support" aria-expanded="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+<path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/>
+</svg><span id="thanksLabel"></span></button>
 <a id="filmLink" class="link" href="https://youtu.be/80HU_Bt5gn8" target="_blank" rel="noopener">Watch on YouTube</a>
+<section id="support" hidden aria-labelledby="thanksLabel">
+<div class="supportOptions">
+<a id="giveOnce" href="https://buy.stripe.com/7sYfZh6T89hbdyj0I4aAw30" target="_blank" rel="noopener noreferrer"></a>
+<button id="giveMonthly" type="button" aria-controls="monthlyForm" aria-expanded="false"></button>
+</div>
+<form id="monthlyForm" method="post" hidden novalidate autocomplete="off" aria-labelledby="giveMonthly" aria-describedby="monthlySummary">
+<p id="monthlySummary"></p>
+<div class="monthlyFields">
+<label><span id="amountLabel"></span><input id="monthlyAmount" type="text" required maxlength="16" inputmode="decimal" dir="ltr"></label>
+<label><span id="monthlyEmailLabel"></span><input id="monthlyEmail" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false"></label>
+</div>
+<input id="monthlyHoney" type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<div class="actions">
+<button type="submit" id="monthlySubmit" class="primary"></button>
+<button type="button" id="monthlyBack" class="link"></button>
+</div>
+<p role="status" id="monthlyResult" aria-live="polite"></p>
+</form>
+</section>
 </div>
 <form id="postcard" hidden method="post" autocomplete="off" novalidate aria-labelledby="postcardPrompt" aria-describedby="postcardPrivacy">
 <label id="postcardPrompt" for="postcardMessage">Your message to Sergey</label>
