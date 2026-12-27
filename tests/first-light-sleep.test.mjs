@@ -31,7 +31,7 @@ function session(query=''){
  const fields={},events={},calls=[];
  const node=()=>({
   children:[],dataset:{},classList:{toggle(){}},style:{setProperty(){}},focus(){},
-  setAttribute(k,v){this[k]=v},append(child){this.children.push(child)},add(){},
+  setAttribute(k,v){this[k]=v},append(child){this.children.push(child)},add(child){this.children.push(child)},
   querySelectorAll:()=>languages.map(lang=>({...node(),lang,dataset:{lang},textContent:labels[lang]}))
  });
  const $=id=>fields[id]??=node();
@@ -57,10 +57,11 @@ function session(query=''){
 }
 
 test('A New Breath: mobile and desktop show BY and UA while shared links keep be and uk',()=>{
- assert.deepEqual(labels,{pl:'PL',lt:'LT',lv:'LV',et:'ET',ro:'RO',it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});
+ assert.deepEqual(labels,{lv:'LV',lt:'LT',ro:'RO',et:'ET',pl:'PL',it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});
  for(const lang of languages){
   const {$,context,location}=session('?lang='+lang+'&sleep=1&sound=bath');
   assert.equal($('nav').dataset.current,labels[lang]);
+  assert.deepEqual($('nav').children[0].children.map(option=>option.lang),languages);
   assert.equal(context.document.documentElement.lang,lang);
   for(const code of ['uk','be','en']){
    context.changeLanguage(code);
@@ -125,7 +126,7 @@ test('A New Breath: sleep is ten hours, survives hiding, pauses explicitly and e
 });
 
 test('A New Breath: twelve languages, separate ten-minute session, original pause and chime',()=>{
- assert.deepEqual(languages,['pl','lt','lv','et','ro','it','ru','tr','be','en','uk','es']);
+ assert.deepEqual(languages,['lv','lt','ro','et','pl','it','ru','tr','be','en','uk','es']);
  for(const lang of languages){
   const {$,calls,advance,hide,location}=session('?lang='+lang);
   assert.equal($('track').value,'1');

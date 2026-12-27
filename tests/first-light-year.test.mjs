@@ -53,7 +53,7 @@ test('Two Shores is print-only, credits YearCompass and provides a printable fal
  assert.equal(page.fields.title.textContent,'Two Shores');
  assert.equal(languages.length,12);
  assert.deepEqual(Object.keys(page.copy).sort(),languages.slice().sort());
- assert.equal(page.fields.language.children.length,12);
+ assert.deepEqual(page.fields.language.children.map(option=>option.value),languages);
 });
 
 test('All twelve locales show the lake cover, four guide steps and settings for all four print formats',()=>{

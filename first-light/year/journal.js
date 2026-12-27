@@ -5,8 +5,9 @@
  const sizes=byId('sizes');
  const labels={a4:'A4',a5:'A5',letter:'US Letter',half:'Half Letter'};
  const requested=new URL(location.href).searchParams.get('lang');
- for(const [code,{name}] of Object.entries(copy)){
-  const option=new Option(name,code);
+ // Mirror the language bar at the lake, independently of translation file order.
+ for(const code of ['lv','lt','ro','et','pl','it','ru','tr','be','en','uk','es']){
+  const option=new Option(copy[code].name,code);
   option.lang=code;
   picker.add(option);
  }
