@@ -10,6 +10,7 @@ nav{border-radius:50px;background:#102338ad;border:1px solid #ffffff55;padding:3
 nav{flex-shrink:0}
 nav button{font-size:12px;min-width:44px;height:34px;border-radius:50px}
 nav [aria-pressed=true]{color:var(--ink);background:var(--cream)}
+nav select{display:none}
 button,a{color:inherit}
 button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
 :focus-visible{outline:3px solid #ffcb76;outline-offset:5px}
@@ -96,6 +97,15 @@ footer.solo{justify-content:flex-end}
  #phase{font-size:40px}
  .writing .wrap{background:#071828d6}
 }
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){
+ /* Show only the language code; the native picker keeps full names and a 44px tap target. */
+ nav[data-current]{position:relative;justify-content:center;gap:8px;width:60px;height:32px;font-size:12px}
+ nav[data-current] button{display:none}
+ nav[data-current]::before{content:attr(data-current)}
+ nav[data-current]::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+ nav[data-current] select{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:44px;opacity:0;font-size:16px;cursor:pointer}
+ nav[data-current]:focus-within{outline:3px solid #ffcb76;outline-offset:5px}
+}
 @media(max-width:350px){.logo span{font-size:16px}.logo img{width:25px}.logo{gap:4px}}
 @media(max-width:760px){#practice{padding-bottom:5svh}}
 #practice,#done,#setup{min-width:0;width:100%}
@@ -149,7 +159,7 @@ body:has(dialog[open]){overflow:hidden}
 #formats::after{content:' ↗'}
 @media(max-width:600px){
  #about{font-size:16px;text-underline-offset:4px}
- #about:lang(ru),#about:lang(be),#about:lang(es),#about:lang(it),#about:lang(tr),#about:lang(uk){font-size:15px;max-width:11ch}
+ #about:lang(ru),#about:lang(be),#about:lang(es),#about:lang(it),#about:lang(tr),#about:lang(uk){font-size:15px}
  header{flex-wrap:wrap;gap:4px 8px}
  nav{margin-left:auto}
  nav button{min-width:clamp(30px,8.1vw,36px)}

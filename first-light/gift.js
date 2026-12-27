@@ -189,7 +189,11 @@ function loop(){
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
- document.querySelector('nav').setAttribute('aria-label',{en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',uk:'Мова',ru:'Язык'}[lang]);
+ const languageLabel={en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',uk:'Мова',ru:'Язык'}[lang];
+ languageNav.setAttribute('aria-label',languageLabel);
+ languagePicker.setAttribute('aria-label',languageLabel);
+ languagePicker.value=lang;
+ languageNav.dataset.current=lang.toUpperCase();
  const ex=extra[lang];
  document.title=['A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
@@ -223,7 +227,7 @@ function paint(){
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));
  paintSound();
- document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
+ languageButtons.forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
  for(const b of $('times').children)b.setAttribute('aria-pressed',String(Number(b.value)===minutes));
  if(active)frame();
 }
@@ -255,10 +259,21 @@ for(const t of [1,3,5,10,15,20,30]){
  b.onclick=()=>{minutes=t;paint()};
  $('times').append(b);
 }
-document.querySelectorAll('[data-lang]').forEach(btn=>btn.onclick=()=>{
- lang=btn.dataset.lang;const url=new URL(location.href);
+const languageNav=document.querySelector('nav');
+const languageButtons=languageNav.querySelectorAll('[data-lang]');
+const languagePicker=document.createElement('select');
+function changeLanguage(code){
+ lang=code;const url=new URL(location.href);
  url.searchParams.set('lang',lang);history.replaceState(null,'',url);paint();
-});
+}
+for(const btn of languageButtons){
+ const option=new Option(btn.title,btn.dataset.lang);
+ option.lang=btn.lang;
+ languagePicker.add(option);
+ btn.onclick=()=>changeLanguage(btn.dataset.lang);
+}
+languagePicker.onchange=()=>changeLanguage(languagePicker.value);
+languageNav.append(languagePicker);
 $('start').onclick=start;
 $('pause').onclick=()=>state==='paused'?start():pause();
 $('end').onclick=$('again').onclick=home;
