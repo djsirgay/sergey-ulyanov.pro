@@ -26,6 +26,20 @@ function form(hash='#letter',lang='en'){
  $('address').value='test@example.org';
  return {$,calls,replies,submit:()=>$('letter').onsubmit({preventDefault(){}})};
 }
+test('A New Breath: the video reply is separate from the standalone future letter',()=>{
+ const html=readFileSync(new URL('../first-light/index.html',import.meta.url),'utf8');
+ const film=html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)[0];
+ const href=film.match(/<a id="writeMe" href="([^"]+)"/)[1];
+ assert.ok(film.indexOf('id="writeMe"')>film.indexOf('id="player"'));
+ const contact=new URL(href);
+ assert.equal(contact.protocol,'mailto:');
+ assert.equal(contact.pathname,'ulyanoow@gmail.com');
+ assert.deepEqual([...contact.searchParams],[['subject','A New Breath']]);
+ const {$,calls}=form('#letter');
+ assert.equal($('closing').text,'A letter to yourself');
+ assert.equal($('letter').hidden,false);
+ assert.equal(calls.length,0);
+});
 test('A New Breath: request contains no letter, failed confirmation never promises delivery',async()=>{
  const {$,calls,replies,submit}=form();
  replies.push({status:'code'},{status:'incorrect'},null,{status:'scheduled',due:tomorrowYear.getTime()});

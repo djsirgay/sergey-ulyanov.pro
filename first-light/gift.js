@@ -68,13 +68,13 @@ const copy={
 };
 const $=id=>document.getElementById(id);
 const filmCopy={
- uk:['Особливе послання','Закрити','Дивитися на YouTube'],
- tr:['Sana özel bir mesaj','Kapat','YouTube’da izle'],
- it:['Un messaggio speciale','Chiudi','Guarda su YouTube'],
- es:['Un mensaje especial','Cerrar','Ver en YouTube'],
- en:['A special message','Close','Watch on YouTube'],
- be:['Асаблівае пасланне','Закрыць','Глядзець на YouTube'],
- ru:['Особое послание','Закрыть','Смотреть на YouTube']
+ uk:['Особливе послання','Закрити','Дивитися на YouTube','Напиши мені листа'],
+ tr:['Sana özel bir mesaj','Kapat','YouTube’da izle','Bana bir mektup yaz'],
+ it:['Un messaggio speciale','Chiudi','Guarda su YouTube','Scrivimi una lettera'],
+ es:['Un mensaje especial','Cerrar','Ver en YouTube','Escríbeme una carta'],
+ en:['A special message','Close','Watch on YouTube','Write me a letter'],
+ be:['Асаблівае пасланне','Закрыць','Глядзець на YouTube','Напішы мне ліст'],
+ ru:['Особое послание','Закрыть','Смотреть на YouTube','Напиши мне письмо']
 };
 copy.be={
  eyebrow:'Медытацыя ля возера',title:'Новае <i>дыханне</i>',
@@ -253,8 +253,9 @@ function paint(){
  $('done').hidden=state!=='done';
  $('about').hidden=active;
  $('special').hidden=active;
- const [label,close,external]=filmCopy[lang];
+ const [label,close,external,writeMe]=filmCopy[lang];
  text('filmLabel',label);text('filmTitle',label);text('filmLink',external);
+ text('writeMeLabel',writeMe);
  $('filmClose').setAttribute('aria-label',close);
  document.querySelector('footer').classList.toggle('solo',active);
  document.body.classList.toggle('paced',pace&&active&&!sleepMode);

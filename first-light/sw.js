@@ -1,13 +1,13 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'dome2';
+const version = prefix + 'letter1';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png',
-  'gift.css?v=dome1', 'landscape.js?v=shore1', 'story.js?v=uk1',
+  'gift.css?v=letter1', 'landscape.js?v=shore1', 'story.js?v=uk1',
   'soundscape.js?v=sleep1', 'card.js?v=uk1', 'letters.js?v=uk1',
-  'gift.js?v=dome2', 'install.js?v=dome1', 'library.css?v=dome1',
+  'gift.js?v=letter1', 'install.js?v=dome1', 'library.css?v=dome1',
   'library-copy.js?v=dome1', 'journeys.js?v=dome1', 'streams.js?v=dome1',
   'sanctuary.js?v=dome1', 'library.js?v=dome1'
 ].map(path => new URL(path, base).href);

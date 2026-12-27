@@ -25,7 +25,7 @@
 <link rel="icon" href="star.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="gift.css?v=dome1">
+<link rel="stylesheet" href="gift.css?v=letter1">
 <link rel="stylesheet" href="library.css?v=dome1">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=shore1" defer></script>
@@ -33,7 +33,7 @@
 <script src="soundscape.js?v=sleep1" defer></script>
 <script src="card.js?v=uk1" defer></script>
 <script src="letters.js?v=uk1" defer></script>
-<script src="gift.js?v=dome2" defer></script>
+<script src="gift.js?v=letter1" defer></script>
 <script src="library-copy.js?v=dome1" defer></script>
 <script src="journeys.js?v=dome1" defer></script>
 <script src="streams.js?v=dome1" defer></script>
@@ -162,7 +162,15 @@
 <dialog id="film" aria-labelledby="filmTitle">
 <form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
 <div id="player"></div>
+<div class="filmActions">
+<a id="writeMe" href="mailto:ulyanoow@gmail.com?subject=A%20New%20Breath">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+</svg>
+<span id="writeMeLabel">Write me a letter</span>
+</a>
 <a id="filmLink" class="link" href="https://youtu.be/80HU_Bt5gn8" target="_blank" rel="noopener">Watch on YouTube</a>
+</div>
 </dialog>
 </body>
 </html>
