@@ -1,5 +1,21 @@
 // The text is the public part of the New Year letter, without individual greetings.
 const stories={
+ tr:{
+  about:'Hikâyeyi oku',chapter:'Belarus · 2021 kışı',heading:'Peki ya göl kıyısındaki o kubbe?',
+  paragraphs:[
+   'Minsk, 2021. Protestolara katıldığım için hapse girmekten korkuyordum. Antidepresan kullanıyordum. Yurt dışında iş başvurusu yapmadığım yer kalmamıştı. Ses seda yoktu. Meditasyon sayesinde ayaklarımın yeniden yere bastığını hissetmeye başladım.',
+   'Yılbaşını yalnız geçirecektim ki Instagram, kırk yılda bir de olsa, işe yarar bir öneriyle çıkageldi. Kendimi Belarus’un kuzeyinde, Vitebsk ormanlarında, beyaz bir kilisenin kalıntılarının yanı başında, kubbe şeklinde küçük bir evde buldum. Bir meditasyon kampındaydım.',
+   'Üç gün boyunca kayak, sauna, kar, ses banyoları… Bir de çivilerin üzerinde çıplak ayakla tam iki buçuk saat ayakta durdum. Evet, saat. Rehberim ellerimi tutmuş, oraya hangi niyetle geldiğimi soruyordu. Ohoo, bir bilsen!',
+   'Benim için endişelenmeye başlamadan söyleyeyim: Sana tavsiye ettiğim şey defter. Çiviler değil :)',
+   'Son gün bize YearCompass diye bir defter verdiler. Eve varmadan bitirmemiz gerekiyordu. Grupta bunu bir tek ben başardım. Önce otobüste yazdım, sonra metroda. Son birkaç satırı da evimin kapısının önünde çömelip yazdım. İçeri girsem hile yapmış olacaktım.',
+   'Başardıklarımı, elime yüzüme bulaştırdıklarımı ve dileklerimi yazdım. Özgürlük. Kendim olabileceğim bir yer. İngilizce öğrenmek. E, kalemi elime almışken birkaç palmiye ve bir de okyanus.',
+   'Bir de kendime söz verdim: Sabah altıda kalkacak, şınav ve mekik çekecek, doğru dürüst kahvaltı edecektim. Mayıs 2022’de ABD’de göçmenler için bir gözaltı merkezindeyken bile elimden geldiğince sözümü tuttum.',
+   'O yıl aralıkta defteri yeniden okudum. Neredeyse her dileğim gerçekleşmişti. 2023’ün sonunda yeni YearCompass defterimin yarısına geldiğimde birden fark ettim ki…',
+   'İngilizce yazıyordum.'
+  ],
+  how:'Defterin çıktısını al ve elle doldur. Tek bir dileğine koca bir sayfa ayır. Sonra kendine daha yarın sabah tutabileceğin küçücük bir söz ver.',
+  pdf:'tr-TR-YearCompass-booklet-A4-printable.pdf',paper:'PDF’yi indir · A4',formats:'Diğer diller ve boyutlar',locale:'tr'
+ },
  en:{
   about:'Read the story',chapter:'Belarus · Winter 2021',heading:'Why the little dome?',
   paragraphs:[

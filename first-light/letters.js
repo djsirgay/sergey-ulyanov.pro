@@ -1,5 +1,17 @@
 // Only the address goes to the send-only service before the visitor submits a code.
 const letterWords={
+ tr:{
+  title:'Kendine bir mektup',cancelTitle:'Mektubun',cancel:'Gönderimi iptal et ve mektubu sil',
+  intro:'Gönderim tarihi: DATE. Önce e-posta adresini doğrula. Sergey, özel Google projesinde adresini görebilir ve mektubunu okuyabilir. Gmail hesabının Gönderilmiş klasöründe bir kopya kalabilir. Hassas bilgilerini paylaşma.',
+  request:'Bana kod gönder',confirm:'Bir yıl sonra gönder',code:'6 haneli kod',change:'Adresi değiştir veya yeni kod iste',
+  sent:'Gelen kutuna ve spam klasörüne bak. Kodu 15 dakika içinde gir. Gönderimi daha sonra iptal edebilmek için bu e-postayı sakla.',
+  scheduled:'Mektubunun gönderileceği tarih: DATE. İptal etmek için kodun gönderildiği e-postadaki bağlantıyı kullan.',
+  busy:'Bir saniye…',incorrect:'Kod eşleşmedi. Altı haneyi de kontrol et.',
+  invalid:'E-posta adresini ve mektubunu kontrol et.',limited:'Tekrar denemeden önce en az 90 saniye bekle. Günlük sınıra ulaştıysan yarın tekrar dene.',
+  expired:'Kodun süresi doldu. Yeni bir kod iste.',retry:'Onay alınamadı. Bağlantını kontrol edip tekrar dene.',
+  missing:'Önce birkaç kelime yaz.',calendarHelp:'İndirdiğin .ics dosyasını takvimine aktar. Dosyada mektubun da var.',
+  question:'Gönderimi iptal edip mektubunu silmek istiyor musun? Bu işlemi geri alamazsın.',cancelled:'Gönderim iptal edildi. Mektubun silindi.',gone:'Bu bağlantı artık geçerli değil.'
+ },
  it:{
   title:'Una lettera per te', cancelTitle:'La tua lettera', cancel:'Annulla l’invio ed elimina la lettera',
   intro:'Data di invio: DATE. Prima verifica il tuo indirizzo email. Sergey può vedere il tuo indirizzo e leggere la lettera nel suo progetto Google privato. Una copia potrebbe restare nella sua posta inviata su Gmail. Non inserire dati sensibili.',

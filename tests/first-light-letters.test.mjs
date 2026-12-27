@@ -12,7 +12,7 @@ function form(hash='#letter',lang='en'){
  const ctx={
   location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
-  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'}}, future:()=>tomorrowYear,
+  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'}}, future:()=>tomorrowYear,
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
   fetch:async(url,opt)=>{
    calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
@@ -74,6 +74,27 @@ test('A New Breath: Italian verification, scheduling and cancellation',async()=>
  const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'it');
  assert.match(undo.$('cancelInfo').text,/annullare l’invio/);
  assert.equal(undo.calls.length,0);
+});
+test('A New Breath: Turkish verification, scheduling and cancellation',async()=>{
+ const {$,calls,replies,submit}=form('#letter','tr');
+ assert.equal($('schedule').text,'Bana kod gönder');
+ assert.match($('explain').text,/26 Aralık 2027/);
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ $('message').value='İçimdeki dinginliği hatırla.';
+ await submit();
+ assert.equal(calls[0].body.lang,'tr');
+ assert.ok(!('note' in calls[0].body));
+ assert.equal($('schedule').text,'Bir yıl sonra gönder');
+ $('verify').value='123456';
+ await submit();
+ assert.equal(calls[1].body.note,$('message').value);
+ assert.match($('letterResult').text,/gönderileceği tarih: 26 Aralık 2027/);
+ const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'tr');
+ assert.match(undo.$('cancelInfo').text,/Gönderimi iptal/);
+ assert.equal(undo.calls.length,0);
+ undo.replies.push({status:'cancelled'});
+ await undo.$('cancelLetter').onclick();
+ assert.match(undo.$('cancelInfo').text,/Mektubun silindi/);
 });
 test('A New Breath: opening a cancellation link does not take action without a click',async()=>{
  const id='a'.repeat(32), token='b'.repeat(32);
