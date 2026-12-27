@@ -69,9 +69,18 @@ footer.solo{justify-content:flex-end}
 #letter textarea,#letter input{display:block;width:100%;margin:10px 0;border:1px solid #e9e1cd88;border-radius:12px;color:white;background:#081828cf;padding:12px;resize:vertical;font:16px/1.4 Arial,sans-serif}
 #letter ::placeholder{color:#d7e2e9}
 .delivery p{font-size:14px;line-height:1.5;color:#e4ebf1;margin:10px 0 16px}
-.delivery a,.delivery summary,#self{color:var(--gold);text-underline-offset:3px}
-.delivery summary{cursor:pointer;font-size:14px;padding:12px 0 4px}
-.delivery #mailHelp{border-left:2px solid var(--gold);padding-left:12px}
+.delivery #mailHelp,.delivery #letterResult{border-left:2px solid var(--gold);padding-left:12px}
+#letterResult{color:var(--gold);overflow-wrap:anywhere}
+#letter input:read-only{opacity:.83}
+#letter #verify{letter-spacing:.4em}
+#verify::placeholder{letter-spacing:normal}
+.delivery button:disabled{cursor:wait;opacity:.7}
+.keepsakes{margin-top:12px;gap:6px 22px}
+#done #closing{font-size:clamp(40px,5vw,74px);line-height:1.04}
+#done #farewell{font-size:16px;margin-bottom:18px}
+#done #again{color:var(--gold)}
+#withdraw #cancelInfo{font-size:17px}
+#letter #explain{font-size:14px;max-width:100%}
 .delivery .primary{font-size:15px;padding:12px 18px;min-height:48px}
 #closing{font-size:clamp(34px,4vw,68px)}
 .writing .wrap{background:#071828b8}

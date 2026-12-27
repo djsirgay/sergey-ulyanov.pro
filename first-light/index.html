@@ -9,12 +9,13 @@
 <meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Belarusian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="gift.css?v=shore1">
+<link rel="stylesheet" href="gift.css?v=year1">
 <script src="landscape.js?v=shore1" defer></script>
 <script src="story.js?v=story2" defer></script>
 <script src="soundscape.js?v=shore1" defer></script>
 <script src="card.js?v=shore1" defer></script>
-<script src="gift.js?v=shore1" defer></script>
+<script src="letters.js?v=year1" defer></script>
+<script src="gift.js?v=year1" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -44,25 +45,31 @@
 <section id="done" hidden>
 <div class="kicker" id="total"></div>
 <h2 id="closing"></h2><p id="farewell"></p>
-<form id="letter">
+<form id="letter" method="post" autocomplete="off">
 <label id="prompt" for="message"></label>
 <textarea id="message" maxlength="650" rows="3" required autocomplete="off"></textarea>
 <div class="delivery">
-<div class="actions"><button type="button" id="card" class="primary"></button><button type="button" class="link" id="reminder"></button></div>
+<div id="routing">
+<input id="address" type="email" autocomplete="email" required maxlength="180" autocapitalize="none" spellcheck="false">
+<p id="explain"></p>
+<input id="verify" hidden disabled type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="explain" required>
+</div>
+<p id="letterResult" role="status" hidden></p>
+<div class="actions">
+<button id="schedule" class="primary" type="submit" disabled></button>
+<button id="changeAddress" class="link" type="button" hidden></button>
+</div>
+<div class="actions keepsakes">
+<button type="button" id="card" class="link"></button>
+<button type="button" class="link" id="reminder"></button>
+</div>
 <p id="mailHelp" role="status" hidden></p>
-<details id="viaEmail">
-<summary id="emailLabel"></summary>
-<p><span id="autoNote"></span> <a id="privacy" href="https://www.followupthen.com/privacy" target="_blank" rel="noopener noreferrer"></a></p>
-<button class="link" id="draft" type="button"></button>
-<details id="manual">
-<summary id="manualLabel"></summary>
-<p id="instructions"></p>
-<input id="address" type="email" autocomplete="email" required maxlength="180">
-<button id="self" class="link" type="submit"></button>
-</details>
-</details>
 </div>
 </form>
+<div id="withdraw" class="delivery" hidden>
+<p id="cancelInfo" role="status"></p>
+<button id="cancelLetter" class="primary" type="button"></button>
+</div>
 <button id="again" class="link"></button>
 </section>
 </main>

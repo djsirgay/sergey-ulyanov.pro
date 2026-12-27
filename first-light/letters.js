@@ -1,0 +1,156 @@
+// Only the address goes to the send-only service before the visitor submits a code.
+const letterWords={
+ en:{
+  title:'A letter to yourself', cancelTitle:'Your letter', cancel:'Cancel delivery and delete',
+  intro:'Delivery: DATE. Verify your address first. Sergey can see your email and letter in his private Google project. His Gmail may keep a sent copy. Leave out sensitive details.',
+  request:'Email me a code', confirm:'Send in one year', code:'6-digit code', change:'Change email or resend',
+  sent:'Check your email, including spam. Enter the code within 15 minutes. Keep the email to cancel later.',
+  scheduled:'Scheduled for DATE. To cancel, use the link in your confirmation email.',
+  busy:'One moment…', incorrect:'That code didn’t match. Check the six digits.',
+  invalid:'Check your email address and message.', limited:'Please wait at least 90 seconds before trying again. If the daily limit is reached, try tomorrow.',
+  expired:'The code has expired. Request another one.', retry:'No confirmation received. Check your connection and try again.',
+  missing:'Write a few words first.',calendarHelp:'Import the downloaded .ics file into your calendar. It contains your note.',
+  question:'Delete this letter and stop delivery? This cannot be undone.',cancelled:'Cancelled. Your letter has been deleted.',gone:'This link is no longer active.'
+ },
+ ru:{
+  title:'Письмо себе', cancelTitle:'Твоё письмо', cancel:'Отменить отправку и удалить',
+  intro:'Дата отправки — DATE. Сначала подтверди адрес. Сергей видит адрес и письмо в своём закрытом проекте Google. В его Gmail может остаться копия. Не указывай конфиденциальные данные.',
+  request:'Получить код', confirm:'Отправить через год', code:'Код из 6 цифр', change:'Сменить адрес или повторить',
+  sent:'Проверь почту и папку «Спам». Введи код в течение 15 минут. Сохрани письмо со ссылкой для отмены.',
+  scheduled:'Отправка запланирована на DATE. Отменить её можно по ссылке в письме с кодом.',
+  busy:'Секунду…', incorrect:'Код не подошёл. Проверь все шесть цифр.',
+  invalid:'Проверь адрес и текст письма.',limited:'Подожди хотя бы 90 секунд перед повторным запросом. Если дневной лимит исчерпан, попробуй завтра.',
+  expired:'Код больше не действует. Запроси новый.',retry:'Подтверждение не получено. Проверь подключение и повтори попытку.',
+  missing:'Сначала напиши пару слов.',calendarHelp:'Добавь скачанный файл .ics в календарь. Внутри — твой текст.',
+  question:'Удалить письмо и отменить отправку? Восстановить письмо не получится.',cancelled:'Отправка отменена, письмо удалено.',gone:'Эта ссылка больше не действует.'
+ },
+ be:{
+  title:'Ліст сабе', cancelTitle:'Твой ліст', cancel:'Скасаваць адпраўку і выдаліць',
+  intro:'Дата адпраўкі — DATE. Спачатку пацвердзі адрас. Сяргей бачыць адрас і ліст у сваім прыватным праекце Google. У яго Gmail можа застацца копія. Не пішы нічога канфідэнцыйнага.',
+  request:'Атрымаць код', confirm:'Даслаць праз год', code:'Код з 6 лічбаў', change:'Змяніць адрас ці паўтарыць',
+  sent:'Правер пошту і папку «Спам». Увядзі код цягам 15 хвілін. Захавай ліст са спасылкай для скасавання.',
+  scheduled:'Адпраўка запланаваная на DATE. Скасаваць яе можна па спасылцы ў лісце з кодам.',
+  busy:'Хвілінку…', incorrect:'Код не падышоў. Правер усе шэсць лічбаў.',
+  invalid:'Правер адрас і тэкст ліста.',limited:'Пачакай хаця б 90 секунд перад паўторным запытам. Калі дзённы ліміт вычарпаны, паспрабуй заўтра.',
+  expired:'Код больш не дзейнічае. Запытай новы.',retry:'Пацвярджэнне не атрымана. Правер злучэнне і паспрабуй яшчэ раз.',
+  missing:'Спачатку напішы пару слоў.',calendarHelp:'Дадай спампаваны файл .ics у каляндар. У ім ёсць твой тэкст.',
+  question:'Выдаліць ліст і скасаваць адпраўку? Аднавіць ліст не атрымаецца.',cancelled:'Адпраўка скасаваная, ліст выдалены.',gone:'Гэтая спасылка больш не дзейнічае.'
+ }
+};
+const letterService='https://script.google.com/macros/s/AKfycbxvHe8mHk2ZGREox37vH_A_VesOGiQpzEtoDJ71EwodlhD_ncJlLmEERBJwhQSkXtiH/exec';
+async function postLetter(fields){
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000);
+ try{
+  const response=await fetch(letterService,{
+   method:'POST',body:new URLSearchParams(fields),credentials:'omit',
+   referrerPolicy:'no-referrer',signal:abort.signal
+  });
+  if(response.ok)return await response.json();
+ }catch{/* Never show, log or persist a request body on failure. */}
+ finally{clearTimeout(timer)}
+ return {status:'retry'};
+}
+function setupLetters(){
+ const form=$('letter'), address=$('address'), code=$('verify'), note=$('message');
+ // No cancellation secrets in query parameters, requests to the site or subsequent links.
+ const fragment=location.hash;
+ const cancelLink=fragment.startsWith('#cancel=');
+ const match=/^#cancel=([a-f0-9]{32})\.([a-f0-9]{32})$/.exec(fragment);
+ const direct=cancelLink||fragment==='#letter';
+ if(cancelLink)history.replaceState(null,'',location.pathname+location.search);
+ let mode=cancelLink?'cancel':'request',result=cancelLink?(match?'question':'gone'):'';
+ let busy=false,id='',due=0,entry=direct;
+ function render(){
+  const w=letterWords[lang], checking=mode==='confirm', done=mode==='scheduled', cancelling=mode==='cancel';
+  const day=due?new Date(due):future();
+  const date=lang==='be'?day.toLocaleDateString('en-GB').replaceAll('/','.'):
+   day.toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'}).replace(/\.$/,'');
+  const info=key=>(w[key]||w.retry).replace('DATE',date);
+  if(entry){
+   text('total','A New Breath');
+   text('closing',cancelling?w.cancelTitle:w.title);
+   text('again',copy[lang].start);
+  }
+  $('farewell').hidden=entry;
+  $('again').disabled=busy;
+  $('withdraw').hidden=!cancelling;
+  form.hidden=cancelling;
+  if(cancelling){
+   text('cancelInfo',info(busy?'busy':result));
+   text('cancelLetter',busy?w.busy:w.cancel);
+   $('cancelLetter').hidden=['cancelled','gone'].includes(result);
+   $('cancelLetter').disabled=busy;
+   return;
+  }
+  $('routing').hidden=done;
+  address.readOnly=busy||checking;
+  address.disabled=done;
+  note.readOnly=busy||done;
+  code.hidden=code.disabled=!checking;
+  code.readOnly=busy;
+  code.placeholder=w.code;
+  code.setAttribute('aria-label',w.code);
+  $('schedule').disabled=busy||done;
+  $('schedule').hidden=done;
+  $('changeAddress').hidden=!checking;
+  $('changeAddress').disabled=busy;
+  text('changeAddress',w.change);
+  text('explain',info(checking?'sent':'intro'));
+  text('schedule',busy?w.busy:w[mode]);
+  text('letterResult',result?info(result):'');
+  $('letterResult').hidden=!result;
+ }
+ function reset(){
+  id='';due=0;mode='request';result='';code.value='';
+ }
+ $('changeAddress').onclick=()=>{
+  if(busy)return;
+  reset();render();address.focus();
+ };
+ $('cancelLetter').onclick=async()=>{
+  if(!match||busy||mode!=='cancel'||['cancelled','gone'].includes(result))return;
+  busy=true;render();
+  const reply=await postLetter({action:'cancel',id:match[1],token:match[2]});
+  result=['cancelled','gone'].includes(reply?.status)?reply.status:'retry';
+  busy=false;render();
+ };
+
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(busy||!['request','confirm'].includes(mode)||!form.reportValidity())return;
+  const body=readNote();
+  if(!body)return;
+  const checking=mode==='confirm';
+  if(!checking){
+   id=crypto.randomUUID().replaceAll('-','');
+   address.value=address.value.trim();
+  }
+  if(checking&&!due)due=future().getTime();
+  const payload=checking?{action:mode,id,due,note:body,code:code.value}:
+   {action:mode,id,email:address.value,lang};
+  busy=true;result='';render();
+  const reply=await postLetter(payload);
+  busy=false;
+  if(!checking&&reply?.status==='code'){
+   mode='confirm';
+  }else if(checking&&reply?.status==='scheduled'&&Number.isSafeInteger(reply.due)){
+   due=reply.due;mode=result='scheduled';code.value='';address.value='';id='';
+  }else if(checking&&reply?.status==='expired'){
+   reset();result='expired';
+  }else{
+   result=['limited','invalid','incorrect'].includes(reply?.status)?reply.status:'retry';
+   // A lost response can still mean the code was sent. Keep this id usable.
+   if(!checking&&result==='retry')mode='confirm';
+   if(result==='incorrect')code.value='';
+  }
+  render();
+  if(mode==='confirm')code.focus();
+  else if(mode==='scheduled')$('letterResult').scrollIntoView({block:'nearest'});
+ };
+ function clear(){
+  if(location.hash==='#letter')history.replaceState(null,'',location.pathname+location.search);
+  entry=false;reset();form.reset();note.setCustomValidity('');
+  $('mailHelp').hidden=true;
+ }
+ return {direct,render,clear};
+}

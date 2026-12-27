@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {randomUUID} from 'node:crypto';
+
+const src=readFileSync(new URL('../first-light/letters.js',import.meta.url),'utf8');
+const tomorrowYear=new Date(2027,11,26,12);
+function form(hash='#letter'){
+ const calls=[], fields={}, replies=[];
+ const $=id=>fields[id]??={value:'',setAttribute(){},scrollIntoView(){},focus(){},reportValidity(){return true}};
+ const ctx={
+  location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
+  URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
+  lang:'en',copy:{en:{start:'Begin'}}, future:()=>tomorrowYear,
+  $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
+  fetch:async(url,opt)=>{
+   calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
+   const response=replies.shift();
+   if(!response)throw Error('offline');
+   return {ok:true,json:async()=>response};
+  }
+ };
+ runInNewContext(src+'\nsetupLetters().render()',ctx);
+ $('message').value='My private note';
+ $('address').value='test@example.org';
+ return {$,calls,replies,submit:()=>$('letter').onsubmit({preventDefault(){}})};
+}
+test('A New Breath: request contains no letter, failed confirmation never promises delivery',async()=>{
+ const {$,calls,replies,submit}=form();
+ replies.push({status:'code'},{status:'incorrect'},null,{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();
+ const id=calls[0].body.id;
+ assert.match(id,/^[a-f0-9]{32}$/);
+ assert.deepEqual(calls[0].body,{action:'request',id,email:'test@example.org',lang:'en'});
+ assert.equal(calls[0].credentials,'omit');
+ assert.equal($('verify').disabled,false);
+ $('verify').value='123456';
+ await submit();
+ assert.match($('letterResult').text,/didn’t match/);
+ $('verify').value='654321';
+ await submit();
+ assert.match($('letterResult').text,/No confirmation/);
+ await submit();
+ assert.deepEqual(calls[2].body,calls[3].body);
+ assert.deepEqual(calls[3].body,{action:'confirm',note:'My private note',id,code:'654321',due:String(tomorrowYear.getTime())});
+ assert.match($('letterResult').text,/Scheduled for/);
+ await submit();
+ assert.equal(calls.length,4);
+});
+test('A New Breath: opening a cancellation link does not take action without a click',async()=>{
+ const id='a'.repeat(32), token='b'.repeat(32);
+ const {$,calls,replies}=form('#cancel='+id+'.'+token);
+ assert.equal(calls.length,0);
+ assert.equal($('letter').hidden,true);
+ replies.push({status:'cancelled'});
+ await $('cancelLetter').onclick();
+ assert.deepEqual(calls[0].body,{action:'cancel',id,token});
+ assert.ok(!calls[0].url.includes(token));
+ assert.equal($('cancelLetter').hidden,true);
+});

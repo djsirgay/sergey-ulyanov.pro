@@ -44,34 +44,8 @@ const extra={
  ru:{sounds:['Тишина','Волны','Дождь','Гонг'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',reminder:'В календарь',subject:'Год назад у воды'}
 };
 const future=()=>{const d=new Date();const m=d.getMonth();d.setFullYear(d.getFullYear()+1);if(m!==d.getMonth())d.setDate(0);return d};
-const dateLabel=()=>lang==='be'?future().toLocaleDateString('en-GB').replaceAll('/','.'):future().toLocaleDateString(lang,{year:'numeric',month:'long',day:'numeric'});
 const preparation=8000;
-const deliveryCopy={
- en:{
-  autoNote:'Send from the inbox you want to hear back at. FollowUpThen stores your letter and emails it back in one year. First time? Confirm your address by email.',
-  privacy:'Privacy',draft:'Open email to FollowUpThen',manualLabel:'Use my own mail scheduler instead',
-  calendarHelp:'Import the downloaded .ics file into your calendar. It contains your note.',
-  instructions:'Enter your own address. In your mail app, choose “Schedule send” for DATE instead of sending now.',
-  self:'Open a draft to myself',mailHelp:'Press Send in your mail app. If it didn’t open, email your note to 1year@followupthen.com.',
-  missing:'Write a few words first.'
- },
- be:{
-  autoNote:'Дашлі ліст з той пошты, на якую хочаш яго атрымаць. FollowUpThen захавае яго і дашле табе праз год. Упершыню? Пацвердзі адрас у лісце ад сэрвісу.',
-  privacy:'Прыватнасць',draft:'Адкрыць ліст да FollowUpThen',manualLabel:'Запланаваць у сваёй пошце',
-  calendarHelp:'Дадай спампаваны файл .ics у каляндар. У ім ёсць твой тэкст.',
-  instructions:'Увядзі свой адрас. У пошце замест звычайнай адпраўкі заплануй яе на DATE.',
-  self:'Адкрыць ліст сабе',mailHelp:'У пошце націсні «Адправіць». Калі пошта не адкрылася, дашлі свой тэкст на 1year@followupthen.com.',
-  missing:'Спачатку напішы пару слоў.'
- },
- ru:{
-  autoNote:'Отправь письмо с той почты, на которую хочешь его получить. FollowUpThen сохранит его и пришлёт тебе через год. В первый раз подтверди адрес в письме от сервиса.',
-  privacy:'Конфиденциальность',draft:'Написать через FollowUpThen',manualLabel:'Запланировать в своей почте',
-  calendarHelp:'Добавь скачанный файл .ics в календарь. Внутри — твой текст.',
-  instructions:'Введи свой адрес. В почте выбери «Отложить отправку» и укажи дату: DATE',
-  self:'Открыть письмо себе',mailHelp:'В почте нажми «Отправить». Если она не открылась, отправь свой текст на 1year@followupthen.com.',
-  missing:'Сначала напиши пару слов.'
- }
-};
+const deliveryCopy=letterWords;
 let track=1;
 const requested=new URL(location.href).searchParams.get('lang');
 let lang=['en','ru','be'].includes(requested)?requested:'en';
@@ -165,12 +139,9 @@ function paint(){
  for(const id of ['prompt','reminder'])text(id,ex[id]);
  const delivery=deliveryCopy[lang];
  text('card',controls[lang][2]);
- text('emailLabel',{en:'Send through my email app',ru:'Отправить через свою почту',be:'Адправіць праз сваю пошту'}[lang]);
- for(const id of ['autoNote','privacy','draft','manualLabel','self'])text(id,delivery[id]);
- text('mailHelp',$('mailHelp').dataset.hint==='cardError'?controls[lang][3]:delivery[$('mailHelp').dataset.hint || 'mailHelp']);
+ text('mailHelp',$('mailHelp').dataset.hint==='cardError'?controls[lang][3]:delivery.calendarHelp);
  $('address').placeholder=ex.mail;$('address').setAttribute('aria-label',ex.mail);
  $('message').placeholder=ex.note;
- text('instructions',delivery.instructions.replace('DATE',dateLabel()));
  $('setup').hidden=state!=='setup';
  $('practice').hidden=!active;
  $('done').hidden=state!=='done';
@@ -191,6 +162,7 @@ function paint(){
  $('track').setAttribute('aria-label',ex.sound);
  ex.sounds.forEach((label,i)=>$('track').options[i].textContent=label);
  text('total',c.complete+' · '+minutes+(lang==='ru'?' мин':lang==='be'?' хв':' min'));
+ letters.render();
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));
  paintSound();
@@ -215,6 +187,7 @@ function finish(){
  paint();window.scrollTo(0,0);
 }
 function home(){
+ if(state==='done')letters.clear();
  // End session stops the ambience too. Keep the selection for the next Begin.
  preview=false;
  cancelAnimationFrame(raf);state='setup';held=0;
@@ -276,27 +249,8 @@ $('card').onclick=async()=>{
   $('mailHelp').hidden=false;
  }finally{$('card').disabled=false}
 };
-function composeNote(recipient,note){
- const enc=encodeURIComponent;
- const body=note.replace(/\r?\n/g,'\r\n');
- return 'mailto:'+enc(recipient).replace('%40','@')+'?subject='+enc(extra[lang].subject)+'&body='+enc(body);
-}
-$('draft').onclick=()=>{
- const note=readNote();
- if(!note)return;
- $('mailHelp').dataset.hint='mailHelp';
- text('mailHelp',deliveryCopy[lang].mailHelp);
- $('mailHelp').hidden=false;
- location.href=composeNote('1year@followupthen.com',note);
-};
-$('manual').ontoggle=()=>{
- if($('manual').open)$('mailHelp').hidden=true;
-};
-$('letter').onsubmit=e=>{
- e.preventDefault();
- const note=readNote();
- if(note&&$('manual').open)location.href=composeNote($('address').value.trim(),note);
-};
+const letters=setupLetters();
+if(letters.direct)state='done';
 $('reminder').onclick=()=>{
  const note=readNote();
  if(!note)return;
