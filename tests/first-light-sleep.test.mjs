@@ -5,7 +5,8 @@ import {runInNewContext} from 'node:vm';
 
 const read=file=>readFileSync(new URL('../first-light/'+file,import.meta.url),'utf8');
 const markup=read('index.html');
-const languages=[...markup.matchAll(/data-lang="(\w+)"/g)].map(m=>m[1]);
+const labels=Object.fromEntries([...markup.matchAll(/data-lang="(\w+)">([^<]+)<\/button>/g)].map(m=>[m[1],m[2]]));
+const languages=Object.keys(labels);
 const tracks=[...markup.matchAll(/<option value="(\d+)"/g)];
 
 // Use the page's actual controls and timers with a virtual night, no network.
@@ -15,7 +16,7 @@ function session(query=''){
  const node=()=>({
   children:[],dataset:{},classList:{toggle(){}},style:{setProperty(){}},focus(){},
   setAttribute(k,v){this[k]=v},append(child){this.children.push(child)},add(){},
-  querySelectorAll:()=>languages.map(lang=>({...node(),lang,dataset:{lang}}))
+  querySelectorAll:()=>languages.map(lang=>({...node(),lang,dataset:{lang},textContent:labels[lang]}))
  });
  const $=id=>fields[id]??=node();
  $('track').options=tracks.map(node);
@@ -38,6 +39,21 @@ function session(query=''){
   hide:hidden=>{document.hidden=hidden;events.visibilitychange()}
  };
 }
+
+test('A New Breath: mobile and desktop show BY and UA while shared links keep be and uk',()=>{
+ assert.deepEqual(labels,{it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});
+ for(const lang of languages){
+  const {$,context,location}=session('?lang='+lang+'&sleep=1&sound=bath');
+  assert.equal($('nav').dataset.current,labels[lang]);
+  assert.equal(context.document.documentElement.lang,lang);
+  for(const code of ['uk','be','en']){
+   context.changeLanguage(code);
+   assert.equal($('nav').dataset.current,labels[code]);
+   assert.equal(context.document.documentElement.lang,code);
+   assert.equal(location.search,'?lang='+code+'&sleep=1&sound=bath');
+  }
+ }
+});
 
 test('A New Breath: a course checkpoints partial time, credits only completion and restores the lake',()=>{
  const {$,context,calls,advance}=session('?lang=en&sleep=1&sound=bath');

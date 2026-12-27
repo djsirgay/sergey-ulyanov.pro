@@ -237,7 +237,8 @@ function paint(){
  languageNav.setAttribute('aria-label',languageLabel);
  languagePicker.setAttribute('aria-label',languageLabel);
  languagePicker.value=lang;
- languageNav.dataset.current=lang.toUpperCase();
+ // Use the same visible label on mobile; keep language tags in links and translations.
+ languageNav.dataset.current=languageButtons.find(b=>b.dataset.lang===lang).textContent.trim();
  const ex=extra[lang];
  document.title=['A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
@@ -324,7 +325,7 @@ for(const t of [1,3,5,10,15,20,30]){
 }
 $('sleep').onclick=()=>{sleepMode=!sleepMode;updatePreset();paint()};
 const languageNav=document.querySelector('nav');
-const languageButtons=languageNav.querySelectorAll('[data-lang]');
+const languageButtons=Array.from(languageNav.querySelectorAll('[data-lang]'));
 const languagePicker=document.createElement('select');
 function updatePreset(){
  const url=new URL(location.href);
