@@ -64,6 +64,12 @@ footer.solo{justify-content:flex-end}
 #setup #mode[aria-pressed=false]{text-decoration:line-through;text-decoration-color:#ffffff80}
 #about{font:italic clamp(17px,2vw,22px)/1.3 Georgia,serif;min-height:44px;text-align:left;color:var(--cream);text-decoration:underline dotted var(--gold) 1.8px;text-underline-offset:6px}
 #about:is(:hover,:focus-visible){color:var(--gold);text-decoration-style:solid}
+#yearLink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:italic clamp(17px,2vw,22px)/1.3 Georgia,serif;color:var(--gold);text-decoration:none}
+#yearLink svg{flex:none}
+#yearLink span{text-decoration:underline dotted 1.5px;text-underline-offset:6px}
+#yearLink:hover span{text-decoration-style:solid}
+#yearLink:before{content:"";height:18px;border-left:1px solid #fff5e652;margin-inline:6px}
+#about[hidden]~#yearLink,.writing #yearLink{display:none}
 .logo:has(#about:not([hidden])) img{transition:transform .5s}
 @media(prefers-reduced-motion:no-preference){.logo:has(#about:hover) img{transform:rotate(45deg)}}
 #sound{padding:0 10px 0 6px;gap:2px}
@@ -177,6 +183,30 @@ body:has(dialog[open]){overflow:hidden}
 #pdf:hover small,#formats:hover{text-decoration:underline}
 #formats{font-size:14px;text-underline-offset:4px;text-align:right;text-decoration:underline dotted}
 #formats::after{content:' ↗'}
+#story #formats{display:inline-block;max-width:none;margin-top:12px;text-align:left}
+#yearStory{text-align:right;text-decoration:none;font:23px/1.1 Georgia,serif}
+#yearStory small{display:block;color:#704617;font:600 13px/1.45 system-ui,sans-serif;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px}
+#yearStory:hover small{text-decoration-style:solid}
+@media(max-width:860px){
+ #yearLink{font-size:15px;gap:5px}
+ #yearLink:before{margin-inline:3px}
+}
+@media(max-width:600px){
+ #yearStory{font-size:19px}
+ #yearStory small{font-size:11px}
+ #yearLink svg{display:none}
+ #yearLink{font-size:14px}
+ #yearLink:before{margin-inline:2px}
+ .logo{min-width:0}
+}
+@media(max-width:450px){
+ header .logo{flex:1}
+ #yearLink{flex:none}
+ #yearLink:before{display:none}
+ #yearLink svg{display:block}
+ #yearLink{justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffda9275}
+ #yearLink span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
 @media(max-width:600px){
  #about{font-size:16px;text-underline-offset:4px}
  #about:lang(ru),#about:lang(be),#about:lang(es),#about:lang(it),#about:lang(tr),#about:lang(uk){font-size:15px}

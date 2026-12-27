@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2134">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Two Shores · 2026 / 2027 · A New Breath</title>
+<meta name="description" content="A free journal for the turn of the year. Write by the lake or print a booklet in seven languages.">
+<link rel="canonical" href="https://sergey-ulyanov.pro/first-light/year/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sergey-ulyanov.pro/first-light/year/">
+<meta property="og:title" content="Two Shores · 2026 / 2027">
+<meta property="og:description" content="A year journal from A New Breath. Twenty quiet questions, on paper or on screen.">
+<meta property="og:image" content="https://sergey-ulyanov.pro/first-light/year/two-shores.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two Shores, the 2026 / 2027 journal by A New Breath">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../star.svg">
+<link rel="stylesheet" href="journal.css?v=1">
+<script src="../landscape.js?v=shore1" defer></script>
+<script src="content.js?v=1" defer></script>
+<script src="strings.js?v=1" defer></script>
+<script src="journal.js?v=1" defer></script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas><div id="pulse" hidden></div>
+<header class="frame">
+  <a id="lake" href="../"><img src="../star.svg" width="35" height="35" alt="">A New <i>Breath</i></a>
+  <div class="tools">
+    <button id="share" class="round" aria-label="Share this journal"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button>
+    <label class="language">
+      <span id="selectedLang">English</span>
+      <select id="lang" aria-label="Language">
+        <option lang="it" value="it">Italiano</option>
+        <option lang="ru" value="ru">Русский</option>
+        <option lang="tr" value="tr">Türkçe</option>
+        <option lang="be" value="be">Беларуская</option>
+        <option lang="en" value="en" selected>English</option>
+        <option lang="uk" value="uk">Українська</option>
+        <option lang="es" value="es">Español</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main class="frame">
+  <section id="welcome" aria-labelledby="name">
+    <div class="story">
+      <div class="kicker">2026 <span class="compass">✦</span> 2027</div>
+      <h1 id="name" tabindex="-1">Two <i>Shores</i></h1>
+      <p data-word="lead"></p>
+    </div>
+    <figure>
+      <button class="mockup" id="peek" aria-haspopup="dialog" aria-label="Look inside">
+        <img id="cover" alt="" width="480" height="679">
+      </button>
+      <button id="look" class="under" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></svg>
+        <span data-word="peek"></span>
+      </button>
+    </figure>
+    <div class="choose">
+      <div class="tabs" role="group" aria-label="Choose a format" id="mode">
+        <button id="paper" aria-pressed="true" aria-controls="printPanel">
+          <svg viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h1"/></svg>
+          <span data-word="paper"></span>
+        </button>
+        <button id="screen" aria-pressed="false" aria-controls="screenPanel">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+          <span data-word="screen"></span>
+        </button>
+      </div>
+      <div id="printPanel">
+        <div id="sizes" role="group" aria-label="Paper size">
+          <button data-size="a4" aria-pressed="true">A4</button>
+          <button data-size="letter" aria-pressed="false">US Letter</button>
+          <button data-size="a5" aria-pressed="false">A5</button>
+          <button data-size="half" aria-pressed="false">Half Letter</button>
+        </div>
+        <p id="settings" class="note" aria-live="polite"></p>
+        <div class="actions">
+          <a id="download" href="pdf/en-a4.pdf" class="gold" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span data-word="download">Download PDF</span></a>
+          <button class="under" id="instructions" aria-haspopup="dialog" data-word="guide"></button>
+        </div>
+      </div>
+      <div id="screenPanel" hidden>
+        <p id="preface"></p><p class="note" data-word="digital"></p>
+        <button id="begin" class="gold"></button>
+      </div>
+    </div>
+    <div class="more">
+      <details id="inside"><summary><span data-word="contents"></span><small data-word="meta"></small></summary><div id="chapters"></div></details>
+      <a id="original" href="https://yearcompass.com/" rel="noopener noreferrer" target="_blank"><span data-word="original"></span> ↗</a>
+    </div>
+  </section>
+  <section id="desk" hidden>
+    <div class="workbar">
+      <button id="return" class="under">← <span data-word="home"></span></button>
+      <button class="under" id="export" data-word="save"></button>
+    </div>
+    <div class="sheet">
+      <div id="track"></div>
+      <p class="chapterTag" id="part"></p>
+      <h2 id="heading" tabindex="-1"></h2>
+      <p id="hint"></p>
+      <div id="pair">
+        <label for="one"></label><textarea id="one" rows="3" autocomplete="off" spellcheck="false"></textarea>
+        <label for="two"></label><textarea id="two" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      </div>
+      <div id="review" hidden></div>
+      <div class="actions">
+        <button id="previous" class="under">← <span data-word="prev"></span></button>
+        <button id="next" class="gold"></button>
+        <button id="printAnswers" class="gold" data-word="print" hidden></button>
+        <a id="letter" href="../#letter" class="under" target="_blank" rel="noopener noreferrer" hidden><span data-word="letter"></span> ↗</a>
+      </div>
+    </div>
+    <p class="note" data-word="digital"></p>
+  </section>
+  <noscript><p>Enable JavaScript for other languages and formats, or use the A4 download above.</p></noscript>
+</main>
+<dialog id="preview" aria-labelledby="showTitle">
+  <div class="row">
+    <button id="left" class="round">←</button>
+    <span id="showTitle" aria-live="polite"></span>
+    <button id="right" class="round">→</button>
+    <button class="round dismiss" autofocus>×</button>
+  </div>
+  <article id="page">
+    <img src="../star.svg" width="32" height="32" alt="">
+    <p class="chapterTag"></p><h2></h2><p class="intro"></p>
+    <p class="question"></p><p class="question"></p>
+    <button id="writeHere" class="gold" data-word="begin"></button>
+  </article>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <button class="round dismiss" autofocus>×</button>
+  <h2 id="guideTitle" data-word="guide"></h2>
+  <h3>A4 · US Letter</h3><p data-word="guide1"></p>
+  <h3>A5 · Half Letter</h3><p data-word="guide2"></p><p data-word="guide3"></p>
+</dialog>
+<dialog id="fallback">
+  <button class="round dismiss" autofocus>×</button>
+  <label for="url" data-word="copy"></label><input type="text" id="url" readonly>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

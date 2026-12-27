@@ -114,6 +114,15 @@ const stories={
  }
 };
 
+const yearLinks={
+ it:['Diario dell’anno','Due rive','Il mio nuovo diario'],
+ ru:['Дневник года','Два берега','Мой новый дневник'],
+ tr:['Yıl günlüğü','İki Kıyı','Yeni günlüğüm'],
+ be:['Дзённік года','Два берагі','Мой новы дзённік'],
+ en:['Year journal','Two Shores','My new journal'],
+ uk:['Щоденник року','Два береги','Мій новий щоденник'],
+ es:['Diario del año','Dos orillas','Mi nuevo diario']
+};
 function renderStory(language,closeLabel){
  const dialog=document.getElementById('story');
  if(dialog.lang===language)return;
@@ -130,4 +139,11 @@ function renderStory(language,closeLabel){
  }));
  document.getElementById('pdf').href='https://booklet.yearcompass.com/'+story.pdf;
  document.getElementById('formats').href='https://yearcompass.com/'+story.locale+'/';
+ const [label,title,intro]=yearLinks[language];
+ document.getElementById('yearLabel').textContent=label;
+ document.getElementById('yearTitle').textContent=title;
+ document.getElementById('yearIntro').textContent=intro+' ↗';
+ for (const id of ['yearLink','yearStory']) {
+  document.getElementById(id).href='year/?lang='+language;
+ }
 }

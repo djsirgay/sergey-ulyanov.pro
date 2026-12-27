@@ -70,6 +70,13 @@ test('A New Breath: offline navigation reuses one complete public shell without 
  for(const path of ['', '?lang=uk&sleep=1', 'index.html?lang=be', '?secret=test']){
   assert.equal((await request(scope+path,'navigate')).toString(),html);
  }
+ for(const path of ['year/?lang=be','year/index.html?lang=uk']){
+  assert.equal((await request(scope+path,'navigate')).toString(),read('year/index.html'));
+ }
+ for(const [,asset] of read('year/index.html').matchAll(/(?:src|href)="([^":]+\.(?:css|js|svg)(?:\?[^"]*)?)"/g)){
+  assert.ok(await request(new URL(asset,scope+'year/').href),'Missing journal asset: '+asset);
+ }
+ assert.equal(request(scope+'year/pdf/en-a4.pdf'),undefined);
  assert.equal(request(scope,'navigate','POST'),undefined);
  assert.equal(request(scope+'?token=abc'),undefined);
  assert.equal(request(scope+'api/letters','navigate'),undefined);

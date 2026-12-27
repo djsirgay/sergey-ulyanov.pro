@@ -25,11 +25,11 @@
 <link rel="icon" href="star.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="gift.css?v=letter1">
+<link rel="stylesheet" href="gift.css?v=shores1">
 <link rel="stylesheet" href="library.css?v=dome1">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=shore1" defer></script>
-<script src="story.js?v=uk1" defer></script>
+<script src="story.js?v=shores1" defer></script>
 <script src="soundscape.js?v=sleep1" defer></script>
 <script src="card.js?v=uk1" defer></script>
 <script src="letters.js?v=uk1" defer></script>
@@ -46,7 +46,14 @@
 <div class="wrap">
 <div id="lanterns" aria-hidden="true"></div>
 <header>
-<div class="logo"><img width="38" height="38" alt="" src="star.svg"><button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button></div>
+<div class="logo">
+<img width="38" height="38" alt="" src="star.svg">
+<button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button>
+<a id="yearLink" href="year/">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></svg>
+<span id="yearLabel">Year journal</span>
+</a>
+</div>
 <nav aria-label="Language">
   <button lang="it" title="Italiano" data-lang="it">IT</button>
   <button lang="ru" title="Русский" data-lang="ru">RU</button>
@@ -150,13 +157,14 @@
 <h2 id="heading"></h2>
 <div id="memory"></div>
 <p id="how"></p>
+<a id="formats" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer"></a>
 </article>
 <div class="booklet">
 <a id="pdf" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer">
 <svg width="27" height="32" viewBox="0 0 27 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 1h15l8 8v22H2zM17 1v8h8M13.5 12v12m-5-5 5 5 5-5"/></svg>
 <span>YearCompass <small id="paper"></small></span>
 </a>
-<a id="formats" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer"></a>
+<a id="yearStory" href="year/" target="_blank" rel="noopener noreferrer"><span id="yearTitle">Two Shores</span><small id="yearIntro">My new journal ↗</small></a>
 </div>
 </dialog>
 <dialog id="film" aria-labelledby="filmTitle">
