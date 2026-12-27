@@ -41,7 +41,7 @@ function session(query=''){
 }
 
 test('A New Breath: mobile and desktop show BY and UA while shared links keep be and uk',()=>{
- assert.deepEqual(labels,{it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});
+ assert.deepEqual(labels,{pl:'PL',lt:'LT',lv:'LV',et:'ET',ro:'RO',it:'IT',ru:'RU',tr:'TR',be:'BY',en:'EN',uk:'UA',es:'ES'});
  for(const lang of languages){
   const {$,context,location}=session('?lang='+lang+'&sleep=1&sound=bath');
   assert.equal($('nav').dataset.current,labels[lang]);
@@ -108,8 +108,8 @@ test('A New Breath: sleep is ten hours, survives hiding, pauses explicitly and e
  assert.ok(!calls.includes('chime'));
 });
 
-test('A New Breath: seven languages, separate ten-minute session, original pause and chime',()=>{
- assert.deepEqual(languages,['it','ru','tr','be','en','uk','es']);
+test('A New Breath: twelve languages, separate ten-minute session, original pause and chime',()=>{
+ assert.deepEqual(languages,['pl','lt','lv','et','ro','it','ru','tr','be','en','uk','es']);
  for(const lang of languages){
   const {$,calls,advance,hide,location}=session('?lang='+lang);
   assert.equal($('track').value,'1');

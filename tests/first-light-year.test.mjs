@@ -1,62 +1,44 @@
+import {readFileSync,readdirSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {runInNewContext, Script} from 'node:vm';
-
-const read = (file, encoding = 'utf8') => readFileSync(new URL('../first-light/year/' + file, import.meta.url), encoding);
-const html = read('index.html');
-const matches = pattern => [...html.matchAll(pattern)].map(m => m[1]);
-const languages = ['be', 'en', 'es', 'it', 'ru', 'tr', 'uk'];
-const sizes = matches(/data-size=["']([^"']+)["']/g);
-const yearBook = runInNewContext(read('content.js') + '\nyearBook');
-const yearUI = runInNewContext(read('strings.js') + '\nyearUI');
-const filled = value => typeof value === 'string' && value.trim().length > 0;
-
-test('Two Shores: the language picker, all ten question pairs and UI translations agree', () => {
-  assert.deepEqual(matches(/<option\b[^>]*\bvalue=["']([^"']+)["']/g).sort(), languages);
-  assert.deepEqual(Object.keys(yearBook).sort(), languages);
-  assert.deepEqual(Object.keys(yearUI).sort(), languages);
-  const keys = new Set([...Object.values(yearUI).flatMap(Object.keys), ...matches(/data-word=["']([^"']+)["']/g)]);
-  for (const lang of languages) {
-    for (const key of keys) assert.ok(filled(yearUI[lang][key]), lang + ': missing ' + key);
-    const {title, subtitle, intro, close, phases, chapters} = yearBook[lang];
-    assert.equal(phases.length, 3, lang);
-    assert.ok([title, subtitle, intro, close, ...phases].every(filled), lang);
-    assert.equal(chapters.length, 10, lang);
-    for (const [i, chapter] of chapters.entries()) {
-      assert.ok(chapter.length === 4 && chapter.every(filled), lang + ': chapter ' + (i + 1));
-      assert.notEqual(chapter[2], chapter[3], lang + ': duplicate prompt');
-    }
-  }
+const dir=new URL('../first-light/year/',import.meta.url);
+const read=file=>readFileSync(new URL(file,dir),'utf8');
+const markup=read('index.html');
+const languages=[...read('../index.html').matchAll(/data-lang="(\w+)"/g)].map(m=>m[1]);
+test('YearCompass: no digital workbook or user storage, printable edition with attribution',()=>{
+ assert.doesNotMatch(markup+read('journal.js'),/textarea|contenteditable|localStorage|sessionStorage|indexedDB|content\.js|Two Shores|digital/i);
+ assert.match(markup,/yearcompass\.com/);
+ assert.match(markup,/by-nc-sa\/4\.0/);
+ assert.match(markup,/id="download" download/);
 });
-
-test('Two Shores: offline format selection links each language to its cover and four printable files', () => {
-  assert.deepEqual([...sizes].sort(), ['a4', 'a5', 'half', 'letter']);
-  assert.equal(read('two-shores.jpg', null).readUInt16BE(), 0xffd8, 'share cover');
-  const app = new Script(read('journal.js'), {filename: 'journal.js'});
-  const element = () => ({setAttribute() {}, append() {}, prepend() {}, replaceChildren() {}});
-  for (const lang of languages) {
-    const fields = Object.fromEntries(matches(/\bid=["']([^"']+)["']/g).map(id => [id, element()]));
-    fields.lang.selectedOptions = [{textContent: lang}];
-    fields.desk.hidden = true;
-    const buttons = sizes.map(size => ({...element(), dataset: {size}}));
-    const document = {
-      documentElement: {}, createElement: element,
-      getElementById: id => fields[id],
-      querySelectorAll: selector => selector === '[data-size]' ? buttons : []
-    };
-    const location = {href: 'https://example.org/first-light/year/?lang=' + lang};
-    app.runInNewContext({yearBook, yearUI, document, location, URL, window: {addEventListener() {}}});
-    assert.equal(document.documentElement.lang, lang);
-    assert.equal(fields.cover.src, lang + '.jpg');
-    assert.equal(read(fields.cover.src, null).readUInt16BE(), 0xffd8, fields.cover.src);
-    for (const button of buttons) {
-      button.onclick();
-      const file = 'pdf/' + lang + '-' + button.dataset.size + '.pdf';
-      assert.equal(fields.download.href, file);
-      const data = read(file, null);
-      assert.equal(data.toString('ascii', 0, 5), '%PDF-', file);
-      assert.match(data.subarray(-1024).toString('ascii'), /%%EOF\s*$/, file);
-    }
+test('YearCompass: all twelve languages open the actual print files; Latvian uses the imposed A4 file',()=>{
+ const found=new Set();
+ function node(){return {addEventListener(type,fn){this[type]=fn},setAttribute(){},append(...args){this.children.push(...args)},children:[],replaceChildren(){this.children=[]},add(){}}}
+ const fields={},document={documentElement:{},getElementById:id=>fields[id]??=node(),createElement:node};
+ const window={};
+ const history={replaceState(){}};
+ const location={href:'https://example.org/first-light/year/?lang=bad'};
+ runInNewContext(read('strings.js')+read('journal.js'),{window,document,history,location,URL,Option:function(){}});
+ assert.equal(document.documentElement.lang,'en');
+ assert.deepEqual(Object.keys(window.YearPrint).sort(),languages.slice().sort());
+ for(const lang of languages){
+  fields.language.value=lang;
+  fields.language.change();
+  assert.equal(document.documentElement.lang,lang);
+  assert.equal(fields.cover.src,'2026-27/'+lang+'.jpg');
+  assert.ok(readFileSync(new URL(fields.cover.src,dir)).length>500);
+  assert.equal(fields.sizes.children.length,lang==='en'?4:lang==='lv'?1:2);
+  for(const label of fields.sizes.children){
+   const [radio,name]=label.children;radio.change();
+   const file=fields.download.href;
+   assert.ok(fields.lead.textContent&&fields.caption.textContent&&fields.help.textContent);
+   assert.ok(file.startsWith('2026-27/'+lang+'-')&&file.endsWith('-printable.pdf'));
+   assert.equal(readFileSync(new URL(file,dir)).subarray(0,5).toString(),'%PDF-');
+   if(lang==='lv'){assert.match(name,/A5/);assert.match(file,/-A4-printable.pdf$/)}
+   found.add(fields.download.download);
   }
+ }
+ assert.equal(found.size,25);
+ assert.deepEqual([...found].sort(),readdirSync(new URL('2026-27/',dir)).filter(f=>f.endsWith('.pdf')).sort());
 });

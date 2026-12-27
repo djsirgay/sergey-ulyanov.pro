@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e2237">
 <meta name="robots" content="noindex,follow">
 <title>A New Breath · A lakeside meditation</title>
-<meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Spanish, Italian, Turkish, Belarusian, Ukrainian and Russian.">
+<meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. Guided audio in twelve languages.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sergey-ulyanov.pro/first-light/">
@@ -27,20 +27,24 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=shores1">
+<link rel="stylesheet" href="gift.css?v=paper12b">
 <link rel="stylesheet" href="library.css?v=voices1">
+<link rel="stylesheet" href="contact.css?v=paper12b">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=shore1" defer></script>
-<script src="story.js?v=shores1" defer></script>
+<script src="story.js?v=paper12b" defer></script>
 <script src="soundscape.js?v=sleep1" defer></script>
-<script src="card.js?v=uk1" defer></script>
-<script src="letters.js?v=uk1" defer></script>
-<script src="gift.js?v=letter1" defer></script>
-<script src="library-copy.js?v=voices1" defer></script>
-<script src="journeys.js?v=dome1" defer></script>
-<script src="streams.js?v=voices1" defer></script>
+<script src="card.js?v=paper12b" defer></script>
+<script src="letters.js?v=paper12b" defer></script>
+<script src="contact.js?v=paper12b" defer></script>
+<script src="gift.js?v=paper12b" defer></script>
+<script src="library-copy.js?v=paper12b" defer></script>
+<script src="journeys.js?v=paper12b" defer></script>
+<script src="streams.js?v=paper12b" defer></script>
 <script src="sanctuary.js?v=dome1" defer></script>
-<script src="library.js?v=voices1" defer></script>
+<script src="library.js?v=paper12b" defer></script>
+<link rel="stylesheet" href="privacy.css?v=paper12b">
+<script src="privacy.js?v=paper12b" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -53,10 +57,15 @@
 <button id="about" aria-haspopup="dialog" aria-controls="story">Read the story</button>
 <a id="yearLink" href="year/">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2zm0 0v15"/></svg>
-<span id="yearLabel">Year journal</span>
+<span id="yearLabel">YearCompass</span>
 </a>
 </div>
 <nav aria-label="Language">
+  <button lang="pl" title="Polski" data-lang="pl">PL</button>
+  <button lang="lt" title="Lietuvių" data-lang="lt">LT</button>
+  <button lang="lv" title="Latviešu" data-lang="lv">LV</button>
+  <button lang="et" title="Eesti" data-lang="et">ET</button>
+  <button lang="ro" title="Română" data-lang="ro">RO</button>
   <button lang="it" title="Italiano" data-lang="it">IT</button>
   <button lang="ru" title="Русский" data-lang="ru">RU</button>
   <button lang="tr" title="Türkçe" data-lang="tr">TR</button>
@@ -125,6 +134,11 @@
 </main>
 <footer>
 <button class="link" id="special" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▷</span> <span id="filmLabel">A special message</span></button>
+<button id="directNote" type="button" aria-haspopup="dialog" aria-controls="film" aria-label="Write me a letter">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+</svg>
+</button>
 <div id="sound">
 <button id="listen" aria-label="Play waves">
 <svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg>
@@ -159,28 +173,43 @@
 <h2 id="heading"></h2>
 <div id="memory"></div>
 <p id="how"></p>
-<a id="formats" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer"></a>
+<a id="formats" href="year/" target="_blank" rel="noopener noreferrer"></a>
 </article>
 <div class="booklet">
-<a id="pdf" href="https://yearcompass.com/" target="_blank" rel="noopener noreferrer">
+<a id="pdf" href="year/" download rel="noopener noreferrer">
 <svg width="27" height="32" viewBox="0 0 27 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 1h15l8 8v22H2zM17 1v8h8M13.5 12v12m-5-5 5 5 5-5"/></svg>
 <span>YearCompass <small id="paper"></small></span>
 </a>
-<a id="yearStory" href="year/" target="_blank" rel="noopener noreferrer"><span id="yearTitle">Two Shores</span><small id="yearIntro">My new journal ↗</small></a>
+<a id="yearStory" href="year/" target="_blank" rel="noopener noreferrer"><span id="yearTitle">2026/27</span><small id="yearIntro">Print edition ↗</small></a>
 </div>
 </dialog>
 <dialog id="film" aria-labelledby="filmTitle">
 <form method="dialog"><h2 id="filmTitle">A special message</h2><button id="filmClose" autofocus aria-label="Close">×</button></form>
 <div id="player"></div>
-<div class="filmActions">
-<a id="writeMe" href="mailto:ulyanoow@gmail.com?subject=A%20New%20Breath">
+<div class="filmActions" id="filmActions">
+<button id="writeMe" type="button" aria-controls="postcard" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
 </svg>
 <span id="writeMeLabel">Write me a letter</span>
-</a>
+</button>
 <a id="filmLink" class="link" href="https://youtu.be/80HU_Bt5gn8" target="_blank" rel="noopener">Watch on YouTube</a>
 </div>
+<form id="postcard" hidden method="post" autocomplete="off" novalidate aria-labelledby="postcardPrompt" aria-describedby="postcardPrivacy">
+<label id="postcardPrompt" for="postcardMessage">Your message to Sergey</label>
+<textarea id="postcardMessage" rows="5" maxlength="4000" required></textarea>
+<label class="postcardChoice"><input type="checkbox" id="postcardAnonymous" checked><span id="postcardChoice">Send anonymously</span></label>
+<div id="postcardReply" hidden>
+<label id="postcardReplyLabel" for="postcardEmail">Email for a reply (optional)</label>
+<input id="postcardEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" disabled>
+</div>
+<input id="postcardHoney" type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+<p id="postcardPrivacy">FormSubmit forwards your message to Sergey. In anonymous mode, only the text is shared with him. Leave out identifying details.</p>
+<div class="postcardActions">
+<button type="submit" id="postcardSend" class="primary">Send message</button>
+<p id="postcardResult" role="status" aria-live="polite"></p>
+</div>
+</form>
 </dialog>
 </body>
 </html>

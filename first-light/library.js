@@ -177,7 +177,7 @@
   const body=el('span','dCoverText'),items=lessons(group.id);
   const lengths=items.map(i=>i.minutes||Math.ceil(i.seconds/60));
   const range=Math.min(...lengths)+'–'+Math.max(...lengths)+' '+w.min;
-  const days={en:'days',ru:'дней',be:'дзён',uk:'днів',it:'giorni',es:'días',tr:'gün'};
+  const days={en:'days',ru:'дней',be:'дзён',uk:'днів',it:'giorni',es:'días',tr:'gün',pl:'dni',ro:'zile',lt:items.length===14?'dienų':'dienos',lv:'dienas',et:'päeva'};
   const meta=items[0].file?languageName()+' · '+items.length+' · '+range:group.id==='sound'?w.free:
    group.id==='pause'||lead?range:items.length+' '+(group.id==='night'?w.nights:days[lang])+' · '+range;
   body.append(el('span','dMeta',meta),el('strong','',title(group)));
@@ -214,6 +214,10 @@
   if(item.group==='lake'){
    const voice=window.BreathVoices[item.language];
    block.append('A New Breath · '+voice.credit+' · ',external('Piper / '+voice.model,voice.source));
+   if(item.language==='lt')block.append(' · ',external('LIEPA · Vilnius University / MEL DYNAMICS','https://huggingface.co/datasets/meldynamics/liepa-tts'),
+    ' · Arūnas Smaliukas (svogunas/g2p-lt-lexicon) · ',external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
+   if(item.language==='et')block.append(' · ',external('Speech Corpus of Estonian News Sentences · University of Tartu','https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/'),
+    ' · ',external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
    if(item.language==='tr')block.append(' · ',external('Antalia (Patientdesk.ai)','https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus'),
     ' · Antalia Turkish single-speaker scripted speech · ozgurguler · ',
     external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
@@ -290,7 +294,9 @@
  function detail(item){
   const group=course(item.group);
   head(title(group));
-  const day=item.file||['sound','pause'].includes(group.id)?'':w.day+' '+(item.index+1)+' · ';
+  const number=item.index+1;
+  const label=lang==='lt'?number+' diena':lang==='lv'?number+'. diena':lang==='et'?number+'. päev':w.day+' '+number;
+  const day=item.file||['sound','pause'].includes(group.id)?'':label+' · ';
   const titleNode=el('h3','dTitle',name(item));titleNode.lang=item.language||lang;
   shelf.append(el('div','dMeta',day+sub(item)),titleNode);
   if(item.copy)practice(item);

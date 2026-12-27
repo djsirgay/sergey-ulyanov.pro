@@ -29,12 +29,10 @@ function form(hash='#letter',lang='en'){
 test('A New Breath: the video reply is separate from the standalone future letter',()=>{
  const html=readFileSync(new URL('../first-light/index.html',import.meta.url),'utf8');
  const film=html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)[0];
- const href=film.match(/<a id="writeMe" href="([^"]+)"/)[1];
  assert.ok(film.indexOf('id="writeMe"')>film.indexOf('id="player"'));
- const contact=new URL(href);
- assert.equal(contact.protocol,'mailto:');
- assert.equal(contact.pathname,'ulyanoow@gmail.com');
- assert.deepEqual([...contact.searchParams],[['subject','A New Breath']]);
+ assert.match(film,/<button id="writeMe"[^>]*aria-controls="postcard"/);
+ assert.match(film,/<form id="postcard" hidden/);
+ assert.doesNotMatch(film,/mailto:|id="(?:letter|address|message|verify)"/);
  const {$,calls}=form('#letter');
  assert.equal($('closing').text,'A letter to yourself');
  assert.equal($('letter').hidden,false);

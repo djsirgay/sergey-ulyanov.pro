@@ -30,7 +30,7 @@ test('A New Breath: only audio in the practice library, with the correct languag
  const recordings=media.flatMap(g=>g.lessons);
  assert.equal(new Set(recordings.map(i=>i.id)).size,recordings.length);
  assert.equal(new Set(recordings.map(i=>i.file)).size,recordings.length);
- const totals={en:10,ru:9,be:5,uk:5,it:7,tr:5,es:9};
+ const totals={en:10,ru:9,be:5,uk:5,it:7,tr:5,es:9,pl:5,lt:5,lv:5,et:5,ro:5};
  for(const lang of languages){
   const shelf=window.BreathInLanguage(recordings,lang);
   assert.equal(shelf.length,totals[lang]);

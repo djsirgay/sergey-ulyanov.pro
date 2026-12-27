@@ -1,5 +1,85 @@
 // The text is the public part of the New Year letter, without individual greetings.
 const stories={
+ pl:{
+  about:'Przeczytaj historię',chapter:'Białoruś · Zima 2021',heading:'Skąd tu ta mała kopuła?',
+  paragraphs:[
+   'Mińsk, 2021 rok. Bałem się, że za udział w protestach trafię do więzienia. Miałem depresję, brałem antydepresanty, bez końca wysyłałem CV za granicę. W odpowiedzi cisza. Medytacja pomogła mi znów poczuć grunt pod nogami.',
+   'Zanosiło się na to, że Nowy Rok powitam sam. I wtedy Instagram chyba po raz pierwszy w życiu podsunął mi coś sensownego. Tak trafiłem na warsztaty medytacyjne do domku pod kopułą, w lasach pod Witebskiem, tuż obok ruin białego kościoła.',
+   'Trzy dni. Narty, sauna, śnieg, kąpiele w dźwiękach. A ja stoję boso na gwoździach. Dwie i pół godziny. Tak, godziny. Prowadzący trzymał mnie za ręce i pytał, z jaką intencją tu przyjechałem. Ooo, a miałem taką, że ho, ho!',
+   'Zanim zaczniesz się o mnie martwić, wyjaśniam: polecam ci tylko zeszyt. Gwoździ nie :)',
+   'Ostatniego dnia rozdali nam zeszyty YearCompass. Mieliśmy je wypełnić, zanim wrócimy do domu. Z całej grupy tylko mnie się udało. Pisałem w autobusie, potem w metrze, a ostatnie zdania dopisałem, kucając pod drzwiami mieszkania. Gdybym wszedł do środka, to już by było oszustwo.',
+   'Zapisałem swoje sukcesy, porażki i marzenia. Wolność. Miejsce, gdzie mogę być sobą. Nauczyć się angielskiego. No i skoro już trzymam w ręku długopis, to jeszcze palmy i ocean.',
+   'Obiecałem też sobie, że będę wstawał o szóstej rano, robił pompki i brzuszki i jadł porządne śniadanie. Nawet w maju 2022 roku, w ośrodku detencyjnym dla imigrantów w USA, robiłem z tej listy tyle, ile mogłem.',
+   'W grudniu przeczytałem zeszyt jeszcze raz. Prawie wszystko się spełniło. A pod koniec 2023 roku, w połowie kolejnego zeszytu YearCompass, nagle zauważyłem, że…',
+   'Piszę po angielsku. No proszę!'
+  ],
+  how:'Wydrukuj zeszyt i pisz odręcznie. Poświęć jednemu marzeniu całą stronę. Potem złóż sobie jedną małą obietnicę, której możesz dotrzymać już jutro rano.',
+  pdf:'pl-PL-YearCompass-booklet-A4-printable.pdf',paper:'Pobierz PDF · A4',formats:'Inne języki i formaty'
+ },
+ lt:{
+  about:'Perskaityk istoriją',chapter:'Baltarusija · 2021 m. žiema',heading:'Iš kur čia tas mažasis kupolas?',
+  paragraphs:[
+   'Minskas, 2021-ieji. Bijojau, kad už dalyvavimą protestuose mane pasodins į kalėjimą. Sirgau depresija, vartojau antidepresantus, be paliovos siunčiau gyvenimo aprašymus į užsienį. Atsakymas – tyla. Meditacija padėjo vėl pajusti žemę po kojomis.',
+   'Naujuosius metus ketinau sutikti vienas. Ir štai „Instagram“ gal pirmą kartą gyvenime pasiūlė šį tą naudingo. Taip atsidūriau meditacijos stovykloje, namelyje po kupolu Vitebsko krašto miškuose, greta baltos bažnyčios griuvėsių.',
+   'Trys dienos. Slidės, pirtis, sniegas, garsų vonios. Ir aš basas stoviu ant vinių. Dvi su puse valandos. Taip taip, valandos. Stovyklos vadovas laikė mane už rankų ir klausė, su kokiu ketinimu čia atvažiavau. Oho, kad žinotum, su kokiu!',
+   'Kol dar nepradėjai dėl manęs nerimauti, patikslinsiu: tau siūlau tik sąsiuvinį. Be vinių :)',
+   'Paskutinę dieną mums išdalijo „YearCompass“ sąsiuvinius. Turėjome juos užpildyti, kol grįšime namo. Iš visos grupės spėjau tik aš. Rašiau autobuse, paskui metro, o paskutines eilutes užrašiau pritūpęs prie savo buto durų. Jei būčiau įėjęs vidun, tai jau būtų buvę nesąžininga.',
+   'Surašiau savo pergales, nesėkmes ir norus. Laisvė. Vieta, kur galiu būti savimi. Išmokti angliškai. Na, o jei jau rankoje rašiklis, tai dar palmės ir vandenynas.',
+   'Dar pažadėjau sau keltis šeštą ryto, daryti atsispaudimus, atsilenkimus ir gerai papusryčiauti. Net 2022-ųjų gegužę, būdamas imigrantų sulaikymo centre JAV, dariau iš to sąrašo viską, ką galėjau.',
+   'Tą gruodį vėl perskaičiau sąsiuvinį. Beveik viskas išsipildė. O 2023-iųjų pabaigoje, įpusėjęs kitą „YearCompass“ sąsiuvinį, staiga pastebėjau, kad…',
+   'Rašau angliškai. Štai ir prašom!'
+  ],
+  how:'Atsispausdink sąsiuvinį ir rašyk ranka. Vienam norui skirk visą puslapį. Tada duok sau mažą pažadą, kurį galėsi ištesėti jau rytoj ryte.',
+  pdf:'lt-LT-YearCompass-booklet-A4-printable.pdf',paper:'Atsisiųsti PDF · A4',formats:'Kitos kalbos ir formatai'
+ },
+ lv:{
+  about:'Izlasi stāstu',chapter:'Baltkrievija · 2021. gada ziema',heading:'No kurienes te tas mazais kupols?',
+  paragraphs:[
+   'Minska, 2021. gads. Baidījos, ka par piedalīšanos protestos mani ieliks cietumā. Man bija depresija, lietoju antidepresantus un bez mitas sūtīju savu CV uz ārzemēm. Atbildes vietā – klusums. Meditācija man palīdzēja atkal sajust zemi zem kājām.',
+   'Jauno gadu grasījos sagaidīt viens. Un tad Instagram laikam pirmo reizi mūžā ieteica man kaut ko prātīgu. Tā es nonācu meditācijas nometnē, namiņā zem kupola Vitebskas puses mežos, turpat pie baltas baznīcas drupām.',
+   'Trīs dienas. Slēpes, pirts, sniegs, skaņu peldes. Un es ar basām kājām stāvu uz naglām. Divarpus stundas. Jā, jā, stundas. Vadītājs turēja mani aiz rokām un jautāja, ar kādu nodomu esmu šurp atbraucis. O, ja tu zinātu, ar kādu!',
+   'Pirms tu sāc par mani uztraukties, precizēšu: tev es iesaku tikai burtnīcu. Bez naglām :)',
+   'Pēdējā dienā mums izdalīja YearCompass burtnīcas. Tās bija jāaizpilda, pirms pārnākam mājās. No visas grupas to paspēju tikai es. Rakstīju autobusā, tad metro, bet pēdējās rindiņas pierakstīju, notupies pie sava dzīvokļa durvīm. Iet iekšā būtu negodīgi.',
+   'Pierakstīju savas uzvaras, neveiksmes un vēlmes. Brīvība. Vieta, kur varu būt es pats. Iemācīties angļu valodu. Nu, un, ja reiz pildspalva rokā, tad vēl palmas un okeāns.',
+   'Apsolīju sev arī celties sešos no rīta, atspiesties, trenēt vēdera presi un kārtīgi pabrokastot. Pat 2022. gada maijā imigrantu aizturēšanas centrā ASV darīju no šī saraksta visu, ko varēju.',
+   'Tā gada decembrī pārlasīju burtnīcu. Gandrīz viss bija piepildījies. Un 2023. gada beigās, kad biju ticis līdz nākamās YearCompass burtnīcas vidum, pēkšņi pamanīju, ka…',
+   'Rakstu angliski. Re, kā!'
+  ],
+  how:'Izdrukā burtnīcu un raksti ar roku. Vienai vēlmei atvēli veselu lappusi. Tad dod sev nelielu solījumu, ko vari izpildīt jau rīt no rīta.',
+  pdf:'lv-LV-YearCompass-booklet-A4-printable.pdf',paper:'A5 · druka uz A4',formats:'Citas valodas un formāti'
+ },
+ et:{
+  about:'Loe lugu',chapter:'Valgevene · 2021. aasta talv',heading:'Kust see väike kuppel siia sai?',
+  paragraphs:[
+   'Minsk, 2021. Kartsin, et mind pannakse protestidel osalemise eest vangi. Mul oli depressioon, võtsin antidepressante ja saatsin muudkui oma CV-d välismaale. Vastuseks vaikus. Meditatsioon aitas mul jälle maad jalge all tunda.',
+   'Kavatsesin uue aasta üksi vastu võtta. Ja siis pakkus Instagram mulle vist esimest korda elus midagi asjalikku. Nii sattusingi meditatsioonilaagrisse, kupliga majakesse Viciebski kandi metsades, otse valge kiriku varemete kõrvale.',
+   'Kolm päeva. Suusad, saun, lumi, helivannid. Ja mina seisan paljajalu naelte peal. Kaks ja pool tundi. Jah, tundi. Juhendaja hoidis mul kätest kinni ja küsis, mis kavatsusega ma siia tulin. Oh, kui sa teaksid, millisega!',
+   'Enne kui sa minu pärast muretsema hakkad, täpsustan: sulle soovitan ainult töövihikut. Naelu mitte :)',
+   'Viimasel päeval jagati meile YearCompassi töövihikud. Pidime need enne kojujõudmist ära täitma. Kogu rühmast jõudsin seda teha ainult mina. Kirjutasin bussis, siis metroos ja viimased read panin kirja oma korteri ukse taga kükitades. Sisse minna oleks olnud sohitegemine.',
+   'Panin kirja oma võidud, läbikukkumised ja soovid. Vabadus. Koht, kus saan olla mina ise. Õppida selgeks inglise keel. Ja kui pastakas juba käes, siis ka palmid ja ookean.',
+   'Veel lubasin endale, et tõusen hommikul kell kuus, teen kätekõverdusi ja kõhulihaste harjutusi ning söön korralikult hommikust. Isegi 2022. aasta mais USA sisserändajate kinnipidamiskeskuses tegin sellest nimekirjast nii palju, kui sain.',
+   'Tol detsembril lugesin vihiku uuesti läbi. Peaaegu kõik oli täide läinud. Ja 2023. aasta lõpus, kui olin järgmise YearCompassi vihikuga poole peal, märkasin järsku, et…',
+   'Kirjutan inglise keeles. Vaat siis!'
+  ],
+  how:'Prindi töövihik välja ja kirjuta käsitsi. Pühenda ühele soovile terve lehekülg. Siis anna endale üks väike lubadus, mille saad juba homme hommikul täita.',
+  pdf:'et-EE-YearCompass-booklet-A4-printable.pdf',paper:'Laadi alla PDF · A4',formats:'Teised keeled ja formaadid'
+ },
+ ro:{
+  about:'Citește povestea',chapter:'Belarus · Iarna lui 2021',heading:'Cum a ajuns aici mica asta cupolă?',
+  paragraphs:[
+   'Minsk, 2021. Mi-era teamă că o să ajung la închisoare pentru că participasem la proteste. Eram în depresie, luam antidepresive și trimiteam CV-uri în străinătate pe bandă rulantă. Niciun răspuns. Meditația m-a ajutat să simt din nou pământul sub picioare.',
+   'Mă pregăteam să petrec Revelionul singur când, pentru prima oară în viață, Instagram mi-a sugerat ceva de folos. Așa am ajuns într-o tabără de meditație, într-o căsuță cu cupolă din pădurile de lângă Vitebsk, chiar lângă ruinele unei biserici albe.',
+   'Trei zile. Schi, saună, zăpadă, băi de sunet. Și eu, desculț, în picioare pe cuie. Două ore și jumătate. Da, da, ore. Ghidul mă ținea de mâini și mă întreba cu ce intenție venisem acolo. Ooo, de-ai ști cu ce intenție!',
+   'Înainte să începi să-ți faci griji pentru mine, vreau să fie clar: îți recomand doar caietul. Fără cuie :)',
+   'În ultima zi am primit fiecare câte un caiet YearCompass. Trebuia să-l completăm înainte să ajungem acasă. Din tot grupul, numai eu am reușit. Am scris în autobuz, apoi în metrou, iar ultimele rânduri le-am scris pe vine, în fața ușii apartamentului meu. Dacă intram, însemna că trișez.',
+   'Mi-am trecut în caiet reușitele, eșecurile și dorințele. Libertate. Un loc în care să pot fi eu însumi. Să învăț engleza. Și, dacă tot aveam pixul în mână, niște palmieri și un ocean.',
+   'Mi-am mai promis să mă trezesc la șase dimineața, să fac flotări și abdomene și să iau un mic dejun ca lumea. Chiar și în mai 2022, într-un centru de detenție pentru imigranți din SUA, am făcut tot ce am putut de pe lista asta.',
+   'În decembrie am recitit caietul. Aproape totul se împlinise. Iar la sfârșitul lui 2023, pe la jumătatea următorului caiet YearCompass, mi-am dat seama că…',
+   'Scriam în engleză. Uite-așa!'
+  ],
+  how:'Tipărește caietul și scrie de mână. Dedică o pagină întreagă unei singure dorințe. Apoi fă-ți o mică promisiune pe care să o poți ține chiar mâine dimineață.',
+  pdf:'ro-RO-YearCompass-booklet-A4-printable.pdf',paper:'Descarcă PDF · A4',formats:'Alte limbi și formate'
+ },
  uk:{
   about:'Прочитати історію',chapter:'Білорусь · Зима 2021 року',heading:'А звідки тут купол?',
   paragraphs:[
@@ -14,7 +94,7 @@ const stories={
    'Пишу англійською. Оооось таааак.'
   ],
   how:'Роздрукуй зошит і пиши від руки. Присвяти одному бажанню цілу сторінку. А тоді дай собі маленьку обіцянку, яку зможеш виконати вже завтра вранці.',
-  pdf:'uk-UA-YearCompass-booklet-A4-printable.pdf',paper:'Завантажити PDF · A4',formats:'Інші мови й формати',locale:'ua'
+  pdf:'uk-UA-YearCompass-booklet-A4-printable.pdf',paper:'Завантажити PDF · A4',formats:'Інші мови й формати'
  },
  tr:{
   about:'Hikâyeyi oku',chapter:'Belarus · 2021 kışı',heading:'Peki ya göl kıyısındaki o kubbe?',
@@ -30,7 +110,7 @@ const stories={
    'İngilizce yazıyordum.'
   ],
   how:'Defterin çıktısını al ve elle doldur. Tek bir dileğine koca bir sayfa ayır. Sonra kendine daha yarın sabah tutabileceğin küçücük bir söz ver.',
-  pdf:'tr-TR-YearCompass-booklet-A4-printable.pdf',paper:'PDF’yi indir · A4',formats:'Diğer diller ve boyutlar',locale:'tr'
+  pdf:'tr-TR-YearCompass-booklet-A4-printable.pdf',paper:'PDF’yi indir · A4',formats:'Diğer diller ve boyutlar'
  },
  en:{
   about:'Read the story',chapter:'Belarus · Winter 2021',heading:'Why the little dome?',
@@ -46,7 +126,7 @@ const stories={
    'I was writing in English.'
   ],
   how:'Print it out and write by hand. Give one wish a page. Then make yourself one small promise you can keep tomorrow morning.',
-  pdf:'en-US-YearCompass-booklet-US-letter-printable.pdf',paper:'Download PDF · US Letter',formats:'Other languages & sizes',locale:'en'
+  pdf:'en-US-YearCompass-booklet-US-letter-printable.pdf',paper:'Download PDF · US Letter',formats:'Other languages & sizes'
  },
  es:{
   about:'Leer la historia',chapter:'Bielorrusia · Invierno de 2021',heading:'¿Y ese domo junto al lago?',
@@ -62,7 +142,7 @@ const stories={
    '¡Estaba escribiendo en inglés!'
   ],
   how:'Imprime el cuaderno y escribe a mano. Dedícale una página entera a un deseo. Luego hazte una pequeña promesa que puedas cumplir mañana mismo al despertar.',
-  pdf:'es-ES-YearCompass-booklet-A4-printable.pdf',paper:'Descargar PDF · A4',formats:'Otros idiomas y formatos',locale:'es'
+  pdf:'es-ES-YearCompass-booklet-A4-printable.pdf',paper:'Descargar PDF · A4',formats:'Otros idiomas y formatos'
  },
  it:{
   about:'Leggi la storia',chapter:'Bielorussia · Inverno 2021',heading:'E quella cupola in riva al lago?',
@@ -78,7 +158,7 @@ const stories={
    'Stavo scrivendo in inglese.'
   ],
   how:'Stampa il quaderno e scrivi a mano. Dedica una pagina intera a un desiderio. Poi fatti una piccola promessa che potrai mantenere già domattina.',
-  pdf:'it-IT-YearCompass-booklet-A4-printable.pdf',paper:'Scarica il PDF · A4',formats:'Altre lingue e formati',locale:'it'
+  pdf:'it-IT-YearCompass-booklet-A4-printable.pdf',paper:'Scarica il PDF · A4',formats:'Altre lingue e formati'
  },
  ru:{
   about:'Прочитать историю',chapter:'Беларусь · Зима 2021',heading:'Откуда здесь купол?',
@@ -94,7 +174,7 @@ const stories={
    'Пишу по-английски. Воооот тааааак.'
   ],
   how:'Распечатай тетрадь и пиши от руки. Подари одному желанию хотя бы страницу. И дай себе одно маленькое обещание, которое сможешь выполнить уже завтра утром.',
-  pdf:'ru-RU-YearCompass-booklet-A4-printable.pdf',paper:'Скачать PDF · A4',formats:'Другие языки и форматы',locale:'ru'
+  pdf:'ru-RU-YearCompass-booklet-A4-printable.pdf',paper:'Скачать PDF · A4',formats:'Другие языки и форматы'
  },
  be:{
   about:'Прачытаць гісторыю',chapter:'Беларусь · Зіма 2021',heading:'Адкуль тут купал?',
@@ -110,18 +190,23 @@ const stories={
    'Пішу па-англійску. Воооось таааак.'
   ],
   how:'Раздрукуй сшытак і пішы ад рукі. Падары адной мары хаця б старонку. І дай сабе адно маленькае абяцанне, якое можна выканаць ужо заўтра раніцай.',
-  pdf:'be-BY-YearCompass-booklet-A4-printable.pdf',paper:'Спампаваць PDF · A4',formats:'Іншыя мовы і фарматы',locale:'by'
+  pdf:'be-BY-YearCompass-booklet-A4-printable.pdf',paper:'Спампаваць PDF · A4',formats:'Іншыя мовы і фарматы'
  }
 };
 
 const yearLinks={
- it:['Diario dell’anno','Due rive','Il mio nuovo diario'],
- ru:['Дневник года','Два берега','Мой новый дневник'],
- tr:['Yıl günlüğü','İki Kıyı','Yeni günlüğüm'],
- be:['Дзённік года','Два берагі','Мой новы дзённік'],
- en:['Year journal','Two Shores','My new journal'],
- uk:['Щоденник року','Два береги','Мій новий щоденник'],
- es:['Diario del año','Dos orillas','Mi nuevo diario']
+ it:'Versione da stampare',
+ ru:'Версия для печати',
+ tr:'Baskı sürümü',
+ be:'Версія для друку',
+ en:'Print edition',
+ uk:'Версія для друку',
+ es:'Edición para imprimir',
+ pl:'Wersja do druku',
+ lt:'Spausdinimui',
+ lv:'Drukas versija',
+ et:'Prinditav versioon',
+ ro:'Versiune de tipărit'
 };
 function renderStory(language,closeLabel){
  const dialog=document.getElementById('story');
@@ -137,13 +222,12 @@ function renderStory(language,closeLabel){
   p.textContent=line;
   return p;
  }));
- document.getElementById('pdf').href='https://booklet.yearcompass.com/'+story.pdf;
- document.getElementById('formats').href='https://yearcompass.com/'+story.locale+'/';
- const [label,title,intro]=yearLinks[language];
- document.getElementById('yearLabel').textContent=label;
- document.getElementById('yearTitle').textContent=title;
- document.getElementById('yearIntro').textContent=intro+' ↗';
- for (const id of ['yearLink','yearStory']) {
-  document.getElementById(id).href='year/?lang='+language;
+ document.getElementById('pdf').href='year/2026-27/'+story.pdf;
+ document.getElementById('yearLabel').textContent='YearCompass';
+ document.getElementById('yearTitle').textContent='2026/27';
+ document.getElementById('yearIntro').textContent=yearLinks[language]+' ↗';
+ for (const id of ['yearLink','yearStory','formats']) {
+  document.getElementById(id).href='./year/?lang='+language;
+  document.getElementById(id).title='YearCompass 2026/27';
  }
 }

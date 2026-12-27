@@ -5,6 +5,11 @@ async function saveBreathCard(note,lang){
  if(!c||!scene?.width||!scene.height||!card.toBlob||!('download' in link))throw Error('Card unavailable');
  const today=new Date(),next=future();
  const [written,revisit,brand='A New Breath']={
+  pl:['NAPISANO','PRZECZYTAJ ZNOWU','Nowy oddech'],
+  lt:['PARAŠYTA','PERSKAITYK VĖL','Naujas įkvėpimas'],
+  lv:['UZRAKSTĪTS','PĀRLASI','Jauna elpa'],
+  et:['KIRJUTATUD','LOE UUESTI','Uus hingamine'],
+  ro:['SCRISĂ PE','RECITEȘTE PE','Un nou suflu'],
   uk:['НАПИСАНО','ПЕРЕЧИТАЙ','Новий подих'],
   tr:['YAZILDIĞI TARİH','TEKRAR OKU'],
   en:['WRITTEN','READ AGAIN'],es:['ESCRITA EL','VOLVER A LEER EL'],it:['SCRITTA','DA RILEGGERE'],ru:['НАПИСАНО','ПЕРЕЧИТАТЬ'],be:['НАПІСАНА','ПЕРАЧЫТАЦЬ']
@@ -85,7 +90,7 @@ async function saveBreathCard(note,lang){
  const first=(top+bottom-body)/2+leading*.74;
  lines.forEach((line,i)=>c.fillText(line,short?width/2:margin,first+i*leading,measure));
  c.fillStyle=gold;c.textAlign='center';c.font='italic 41px '+serif;
- c.fillText(brand,width/2,card.height-74);
+ c.fillText(brand,width/2,card.height-74,320);
  c.fillRect(264,card.height-88,105,2);c.fillRect(711,card.height-88,105,2);
 
  const blob=await new Promise(resolve=>card.toBlob(resolve,'image/png'));

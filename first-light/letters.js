@@ -1,5 +1,65 @@
 // Only the address goes to the send-only service before the visitor submits a code.
 const letterWords={
+ pl:{
+  brand:'Nowy oddech',title:'List do siebie',cancelTitle:'Twój list',cancel:'Anuluj wysyłkę i usuń list',
+  intro:'Data wysyłki: DATE. Najpierw potwierdź swój adres e-mail. Sergey może zobaczyć twój adres i przeczytać list w swoim prywatnym projekcie Google. Kopia może zostać w jego wysłanych wiadomościach w Gmailu. Nie podawaj poufnych informacji.',
+  request:'Wyślij mi kod',confirm:'Wyślij za rok',code:'6-cyfrowy kod',change:'Zmień adres lub poproś o nowy kod',
+  sent:'Sprawdź skrzynkę odbiorczą i folder ze spamem. Wpisz kod w ciągu 15 minut. Zachowaj wiadomość z kodem. Znajdziesz w niej link do anulowania wysyłki.',
+  scheduled:'Planowana wysyłka: DATE. Aby ją anulować, użyj linku z wiadomości z kodem.',
+  busy:'Chwileczkę…',incorrect:'Kod się nie zgadza. Sprawdź wszystkie sześć cyfr.',
+  invalid:'Sprawdź adres e-mail i treść listu.',limited:'Odczekaj co najmniej 90 sekund i spróbuj ponownie. Jeśli dzienny limit został wyczerpany, spróbuj jutro.',
+  expired:'Kod stracił ważność. Poproś o nowy.',retry:'Brak potwierdzenia. Sprawdź połączenie i spróbuj ponownie.',
+  missing:'Najpierw napisz kilka słów.',calendarHelp:'Zaimportuj pobrany plik .ics do kalendarza. Zawiera treść twojego listu.',
+  question:'Anulować wysyłkę i usunąć list? Tej operacji nie da się cofnąć.',cancelled:'Wysyłka anulowana. List został usunięty.',gone:'Ten link już nie działa.'
+ },
+ lt:{
+  brand:'Naujas įkvėpimas',title:'Laiškas sau',cancelTitle:'Tavo laiškas',cancel:'Atšaukti siuntimą ir ištrinti laišką',
+  intro:'Siuntimo data: DATE. Pirmiausia patvirtink savo el. pašto adresą. Savo privačiame „Google“ projekte Sergejus gali matyti tavo el. pašto adresą ir perskaityti laišką. Kopija gali likti tarp jo išsiųstų laiškų „Gmail“ pašte. Nerašyk nieko konfidencialaus.',
+  request:'Gauti kodą',confirm:'Išsiųsti po metų',code:'6 skaitmenų kodas',change:'Keisti adresą arba prašyti naujo kodo',
+  sent:'Patikrink gautus laiškus ir šlamšto aplanką. Įvesk kodą per 15 minučių. Išsaugok laišką su kodu: jame rasi nuorodą siuntimui atšaukti.',
+  scheduled:'Numatyta siuntimo data: DATE. Jei norėsi atšaukti siuntimą, pasinaudok nuoroda laiške su kodu.',
+  busy:'Akimirką…',incorrect:'Kodas netinka. Patikrink visus šešis skaitmenis.',
+  invalid:'Patikrink el. pašto adresą ir laiško tekstą.',limited:'Palauk bent 90 sekundžių ir bandyk dar kartą. Jei pasiektas dienos limitas, bandyk rytoj.',
+  expired:'Kodas nebegalioja. Paprašyk naujo.',retry:'Patvirtinimo negavome. Patikrink ryšį ir bandyk dar kartą.',
+  missing:'Pirmiausia parašyk kelis žodžius.',calendarHelp:'Importuok atsisiųstą .ics failą į kalendorių. Jame yra tavo laiško tekstas.',
+  question:'Atšaukti siuntimą ir ištrinti laišką? Laiško atkurti nepavyks.',cancelled:'Siuntimas atšauktas. Laiškas ištrintas.',gone:'Ši nuoroda nebegalioja.'
+ },
+ lv:{
+  brand:'Jauna elpa',title:'Vēstule sev',cancelTitle:'Tava vēstule',cancel:'Atcelt sūtīšanu un dzēst vēstuli',
+  intro:'Nosūtīšanas datums: DATE. Vispirms apstiprini savu e-pasta adresi. Savā privātajā Google projektā Sergejs var redzēt tavu e-pasta adresi un izlasīt vēstuli. Kopija var palikt viņa Gmail nosūtīto vēstuļu mapē. Neraksti neko konfidenciālu.',
+  request:'Saņemt kodu',confirm:'Nosūtīt pēc gada',code:'6 ciparu kods',change:'Mainīt adresi vai pieprasīt jaunu kodu',
+  sent:'Pārbaudi iesūtni un surogātpasta mapi. Ievadi kodu 15 minūšu laikā. Saglabā e-pasta ziņojumu ar kodu. Tajā ir saite, lai vēlāk varētu atcelt sūtīšanu.',
+  scheduled:'Plānotais nosūtīšanas datums: DATE. Lai atceltu sūtīšanu, izmanto saiti e-pasta ziņojumā ar kodu.',
+  busy:'Mirkli…',incorrect:'Kods nesakrīt. Pārbaudi visus sešus ciparus.',
+  invalid:'Pārbaudi e-pasta adresi un vēstules tekstu.',limited:'Pagaidi vismaz 90 sekundes un mēģini vēlreiz. Ja sasniegts dienas limits, mēģini rīt.',
+  expired:'Koda derīguma termiņš ir beidzies. Pieprasi jaunu kodu.',retry:'Apstiprinājums nav saņemts. Pārbaudi savienojumu un mēģini vēlreiz.',
+  missing:'Vispirms uzraksti dažus vārdus.',calendarHelp:'Importē lejupielādēto .ics failu savā kalendārā. Tajā ir tavas vēstules teksts.',
+  question:'Atcelt sūtīšanu un dzēst vēstuli? To vairs nevarēs atjaunot.',cancelled:'Sūtīšana atcelta. Vēstule izdzēsta.',gone:'Šī saite vairs nedarbojas.'
+ },
+ et:{
+  brand:'Uus hingamine',title:'Kiri iseendale',cancelTitle:'Sinu kiri',cancel:'Tühista saatmine ja kustuta kiri',
+  intro:'Saatmiskuupäev: DATE. Esmalt kinnita oma e-posti aadress. Sergey näeb oma privaatses Google’i projektis sinu e-posti aadressi ja saab su kirja lugeda. Kirja koopia võib jääda tema Gmaili saadetud kirjade kausta. Ära lisa tundlikke andmeid.',
+  request:'Saada mulle kood',confirm:'Saada aasta pärast',code:'6-kohaline kood',change:'Muuda aadressi või küsi uut koodi',
+  sent:'Vaata oma postkasti ja rämpsposti kausta. Sisesta kood 15 minuti jooksul. Hoia koodiga e-kiri alles. Seal on link, mille kaudu saad saatmise hiljem tühistada.',
+  scheduled:'Kiri läheb teele kuupäeval DATE. Saatmise tühistamiseks kasuta koodiga e-kirjas olevat linki.',
+  busy:'Üks hetk…',incorrect:'Kood ei klapi. Kontrolli kõiki kuut numbrit.',
+  invalid:'Kontrolli oma e-posti aadressi ja kirja teksti.',limited:'Oota vähemalt 90 sekundit ja proovi uuesti. Kui päevane piir on täis, proovi homme.',
+  expired:'Kood on aegunud. Küsi uut koodi.',retry:'Kinnitust ei tulnud. Kontrolli ühendust ja proovi uuesti.',
+  missing:'Kirjuta kõigepealt paar sõna.',calendarHelp:'Impordi allalaaditud .ics-fail oma kalendrisse. Fail sisaldab su kirja teksti.',
+  question:'Kas tühistada saatmine ja kustutada kiri? Seda ei saa tagasi võtta.',cancelled:'Saatmine on tühistatud ja kiri kustutatud.',gone:'See link ei kehti enam.'
+ },
+ ro:{
+  brand:'Un nou suflu',title:'O scrisoare pentru tine',cancelTitle:'Scrisoarea ta',cancel:'Anulează trimiterea și șterge scrisoarea',
+  intro:'Data trimiterii: DATE. Mai întâi, confirmă adresa de e-mail. Sergey îți poate vedea adresa și îți poate citi scrisoarea în proiectul său privat de pe Google. E posibil să rămână o copie în mesajele trimise din Gmail. Nu include informații confidențiale.',
+  request:'Trimite-mi un cod',confirm:'Trimite peste un an',code:'Cod din 6 cifre',change:'Schimbă adresa sau cere un cod nou',
+  sent:'Verifică mesajele primite și dosarul Spam. Introdu codul în 15 minute. Păstrează e-mailul cu codul. Conține linkul de care ai nevoie dacă vrei să anulezi trimiterea.',
+  scheduled:'Trimiterea e programată pentru DATE. Ca să o anulezi, folosește linkul din e-mailul cu codul.',
+  busy:'O clipă…',incorrect:'Codul nu se potrivește. Verifică toate cele șase cifre.',
+  invalid:'Verifică adresa de e-mail și textul scrisorii.',limited:'Așteaptă cel puțin 90 de secunde și încearcă din nou. Dacă ai atins limita zilnică, încearcă mâine.',
+  expired:'Codul a expirat. Cere unul nou.',retry:'Nu am primit confirmarea. Verifică-ți conexiunea și încearcă din nou.',
+  missing:'Scrie mai întâi câteva cuvinte.',calendarHelp:'Importă în calendar fișierul .ics descărcat. Acesta conține textul scrisorii tale.',
+  question:'Anulezi trimiterea și ștergi scrisoarea? Nu o vei mai putea recupera.',cancelled:'Trimiterea a fost anulată. Scrisoarea a fost ștearsă.',gone:'Acest link nu mai este activ.'
+ },
  uk:{
   brand:'Новий подих',title:'Лист собі',cancelTitle:'Твій лист',cancel:'Скасувати надсилання й видалити лист',
   intro:'Дата надсилання — DATE. Спершу підтвердь свою електронну адресу. У своєму приватному проєкті Google Сергій може бачити твою адресу й читати твій лист. У його пошті Gmail може залишитися копія. Не вказуй конфіденційних даних.',

@@ -1,0 +1,7 @@
+.lakeConsent{font:14px/1.4 system-ui,sans-serif;color:#f9f4ea;background:#0b2134f5;border:1px solid #f1e4cd41;box-shadow:0 8px 35px #0003;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;border-radius:18px;max-width:680px;margin:0 auto 18px}
+.lakeConsent p{flex:1 1 260px;margin:0;text-wrap:pretty}
+.lakeConsent button{font:inherit;cursor:pointer;min-height:42px;color:inherit;border-radius:24px;border:1px solid #f1e4cd80;background:transparent;padding:8px 16px}
+.lakeConsent button:is(:hover,:focus-visible){color:#ffdc9a;border-color:currentColor}
+.wrap .lakeConsent{margin:14px auto 0}
+@media(max-width:570px){.lakeConsent{font-size:13px;text-align:center;gap:8px;padding:12px}.lakeConsent p{flex-basis:100%}.lakeConsent button{padding:6px 13px;min-height:40px}}
+body:has(#practice:not([hidden])) .lakeConsent,body.writing .lakeConsent{display:none}

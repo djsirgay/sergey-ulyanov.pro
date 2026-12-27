@@ -1,4 +1,59 @@
 const copy={
+ pl:{
+  eyebrow:'Medytacja nad jeziorem',title:'Nowy <i>oddech</i>',
+  intro:'Zatrzymaj się na chwilę nad wodą. Oddychaj w rytmie światła albo po prostu usiądź i słuchaj.',
+  length:'Minuty',start:'Zacznij',mode:'Rytm oddechu',guided:'Podążaj za światłem',free:'We własnym rytmie',
+  on:'Szum fal',off:'Bez dźwięku',unavailable:'Dźwięk niedostępny',
+  pause:'Wstrzymaj',resume:'Wznów',end:'Zakończ',hold:'Przerwa',holdNote:'Nie spiesz się. Jezioro poczeka.',
+  in:'Wdech',out:'Wydech',rest:'Po prostu bądź',again:'Jeszcze chwilę',
+  guidedNotes:['Rozluźnij ramiona. Oddychaj we własnym rytmie.','Gdzie najwyraźniej czujesz swój oddech?','Jeśli myśli gdzieś odpłyną, łagodnie skieruj uwagę z powrotem na światło.','Poczuj ziemię pod stopami.'],
+  freeNote:'Pozwól, by oddech sam znalazł swój rytm. Znów wsłuchaj się w to, co cię otacza.',
+  complete:'Twój czas nad wodą',closing:'Dobrze, że znów tu jesteś.',farewell:'Zwróć uwagę na jeden dźwięk w pobliżu. Zabierz ze sobą odrobinę tej ciszy.'
+ },
+ lt:{
+  eyebrow:'Meditacija prie ežero',title:'Naujas <i>įkvėpimas</i>',
+  intro:'Pabūk akimirką prie vandens. Kvėpuok šviesos ritmu arba tiesiog prisėsk ir klausykis.',
+  length:'Minutės',start:'Pradėti',mode:'Kvėpavimo ritmas',guided:'Sek šviesą',free:'Savo ritmu',
+  on:'Bangų ošimas',off:'Be garso',unavailable:'Garsas nepasiekiamas',
+  pause:'Pristabdyti',resume:'Tęsti',end:'Baigti',hold:'Pauzė',holdNote:'Neskubėk. Ežeras palauks.',
+  in:'Įkvėpk',out:'Iškvėpk',rest:'Tiesiog būk',again:'Dar akimirką',
+  guidedNotes:['Atpalaiduok pečius. Kvėpuok savo ritmu.','Kur aiškiausiai jauti savo kvėpavimą?','Jei mintys nuklys, ramiai vėl nukreipk dėmesį į šviesą.','Pajusk žemę po kojomis.'],
+  freeNote:'Leisk kvėpavimui atrasti savo ritmą. Vėl įsiklausyk į garsus aplink save.',
+  complete:'Tavo laikas prie vandens',closing:'Gera, kad sugrįžai.',farewell:'Įsiklausyk į vieną garsą šalia savęs. Pasiimk su savimi truputį šios tylos.'
+ },
+ lv:{
+  eyebrow:'Meditācija ezera krastā',title:'Jauna <i>elpa</i>',
+  intro:'Pakavējies brīdi pie ūdens. Elpo gaismas ritmā vai vienkārši apsēdies un klausies.',
+  length:'Minūtes',start:'Sākt',mode:'Elpošanas ritms',guided:'Seko gaismai',free:'Savā ritmā',
+  on:'Viļņu šalkas',off:'Bez skaņas',unavailable:'Skaņa nav pieejama',
+  pause:'Pauze',resume:'Turpināt',end:'Beigt',hold:'Pauze',holdNote:'Nesteidzies. Ezers pagaidīs.',
+  in:'Ieelpo',out:'Izelpo',rest:'Vienkārši esi',again:'Vēl mirkli',
+  guidedNotes:['Atslābini plecus. Elpo savā ritmā.','Kur tu visskaidrāk sajūti savu elpu?','Ja domas aizklīst, mierīgi pievērs uzmanību gaismai no jauna.','Sajūti zemi zem kājām.'],
+  freeNote:'Ļauj elpai atrast savu ritmu. Atkal ieklausies skaņās sev apkārt.',
+  complete:'Tavs laiks pie ūdens',closing:'Prieks, ka esi atpakaļ.',farewell:'Ieklausies kādā tuvumā dzirdamā skaņā. Paņem līdzi mazliet šī klusuma.'
+ },
+ et:{
+  eyebrow:'Meditatsioon järve ääres',title:'Uus <i>hingamine</i>',
+  intro:'Peatu hetkeks vee ääres. Hinga valguse rütmis või lihtsalt istu ja kuula.',
+  length:'Minutid',start:'Alusta',mode:'Hingamisrütm',guided:'Järgi valgust',free:'Omas rütmis',
+  on:'Lainete loksumine',off:'Heli väljas',unavailable:'Heli pole saadaval',
+  pause:'Paus',resume:'Jätka',end:'Lõpeta',hold:'Paus',holdNote:'Sul pole kiiret. Järv ootab.',
+  in:'Hinga sisse',out:'Hinga välja',rest:'Lihtsalt ole',again:'Veel üks hetk',
+  guidedNotes:['Lõdvesta õlad. Hinga omas rütmis.','Kus tunned oma hingamist kõige selgemini?','Kui mõtted lähevad uitama, too tähelepanu rahulikult tagasi valgusele.','Tunneta maad jalge all.'],
+  freeNote:'Lase hingamisel leida oma rütm. Kuula taas helisid enda ümber.',
+  complete:'Sinu aeg vee ääres',closing:'Tore, et oled tagasi.',farewell:'Kuula üht heli enda lähedal. Võta veidi seda vaikust endaga kaasa.'
+ },
+ ro:{
+  eyebrow:'Meditație pe malul lacului',title:'Un nou <i>suflu</i>',
+  intro:'Oprește-te o clipă pe malul apei. Respiră în ritmul luminii sau pur și simplu așază-te și ascultă.',
+  length:'Minute',start:'Începe',mode:'Ritmul respirației',guided:'Urmează lumina',free:'În ritmul tău',
+  on:'Sunetul valurilor',off:'Fără sunet',unavailable:'Sunet indisponibil',
+  pause:'Pauză',resume:'Continuă',end:'Încheie',hold:'Pauză',holdNote:'Nu te grăbi. Lacul te așteaptă.',
+  in:'Inspiră',out:'Expiră',rest:'Doar respiră',again:'Încă o clipă',
+  guidedNotes:['Relaxează-ți umerii. Respiră în ritmul tău.','Unde îți simți cel mai clar respirația?','Dacă îți zboară gândul, îndreaptă-ți din nou atenția, cu blândețe, spre lumină.','Simte pământul de sub tălpi.'],
+  freeNote:'Lasă respirația să-și găsească ritmul. Ascultă din nou sunetele din jur.',
+  complete:'Timpul tău pe malul apei',closing:'Bine ai revenit.',farewell:'Ascultă un sunet din apropiere. Ia cu tine puțin din liniștea asta.'
+ },
  uk:{
   eyebrow:'Медитація біля озера',title:'Новий <i>подих</i>',
   intro:'Побудь трохи біля води. Дихай у такт світлу або просто слухай.',
@@ -68,6 +123,11 @@ const copy={
 };
 const $=id=>document.getElementById(id);
 const filmCopy={
+ pl:['Wiadomość dla ciebie','Zamknij','Obejrzyj na YouTube','Napisz do mnie list'],
+ lt:['Žinutė tau','Uždaryti','Žiūrėti per „YouTube“','Parašyk man laišką'],
+ lv:['Īpaša ziņa tev','Aizvērt','Skatīties vietnē YouTube','Uzraksti man vēstuli'],
+ et:['Eriline sõnum sulle','Sulge','Vaata YouTube’is','Kirjuta mulle kiri'],
+ ro:['Un mesaj special','Închide','Vezi pe YouTube','Scrie-mi o scrisoare'],
  uk:['Особливе послання','Закрити','Дивитися на YouTube','Напиши мені листа'],
  tr:['Sana özel bir mesaj','Kapat','YouTube’da izle','Bana bir mektup yaz'],
  it:['Un messaggio speciale','Chiudi','Guarda su YouTube','Scrivimi una lettera'],
@@ -87,6 +147,11 @@ copy.be={
  complete:'Час ля вады',closing:'З вяртаннем.',farewell:'Прыслухайся да аднаго гуку побач. Вазьмі з сабой крыху гэтай цішыні.'
 };
 const extra={
+ pl:{sounds:['Cisza','Fale','Deszcz','Gong','Śpiew ptaków','Nocne świerszcze','Kąpiel w dźwiękach'],sound:'Dźwięki w tle',intention:'Twoja intencja',why:'Co cię tu dziś sprowadza? Pomyśl o jednym słowie.',prompt:'Co z tej chwili chcesz pamiętać za rok?',note:'W tej chwili czuję…',mail:'Twój adres e-mail',reminder:'Dodaj do kalendarza',subject:'Rok temu nad wodą'},
+ lt:{sounds:['Tyla','Bangos','Lietus','Gongas','Paukščių giesmės','Svirplių čirškimas','Garsų vonia'],sound:'Fono garsai',intention:'Tavo ketinimas',why:'Kas tave šiandien čia atvedė? Mintyse įvardyk tai vienu žodžiu.',prompt:'Ką iš šios akimirkos norėtum prisiminti po metų?',note:'Dabar jaučiu…',mail:'Tavo el. pašto adresas',reminder:'Įtraukti į kalendorių',subject:'Prieš metus prie vandens'},
+ lv:{sounds:['Klusums','Viļņi','Lietus','Gongs','Putnu dziesmas','Circeņi naktī','Skaņu pelde'],sound:'Fona skaņas',intention:'Tavs nodoms',why:'Kas tevi šodien šurp atveda? Pasaki to domās vienā vārdā.',prompt:'Ko no šī brīža tu gribētu atcerēties pēc gada?',note:'Šobrīd es jūtu…',mail:'Tava e-pasta adrese',reminder:'Pievienot kalendāram',subject:'Pirms gada pie ūdens'},
+ et:{sounds:['Vaikus','Lained','Vihm','Gong','Linnulaul','Kilgid öös','Helivann'],sound:'Taustahelid',intention:'Sinu kavatsus',why:'Mis sind täna siia tõi? Ütle see mõttes ühe sõnaga.',prompt:'Mida tahaksid sellest hetkest aasta pärast mäletada?',note:'Praegu tunnen…',mail:'Sinu e-posti aadress',reminder:'Lisa kalendrisse',subject:'Aasta tagasi vee ääres'},
+ ro:{sounds:['Liniște','Valuri','Ploaie','Gong','Cântec de păsări','Greieri în noapte','Baie de sunet'],sound:'Sunete de fundal',intention:'Intenția ta',why:'Ce te-a adus aici azi? Spune-ți în gând un singur cuvânt.',prompt:'Ce ai vrea să-ți amintești peste un an din clipa asta?',note:'Acum simt…',mail:'Adresa ta de e-mail',reminder:'Adaugă în calendar',subject:'Acum un an, pe malul apei'},
  uk:{sounds:['Тиша','Хвилі','Дощ','Гонг','Спів птахів','Нічні цвіркуни','Звукова ванна'],sound:'Звуки природи',intention:'Твій намір',why:'Заради чого ти тут сьогодні? Подумки назви це одним словом.',prompt:'Що з цієї миті тобі хочеться згадати за рік?',note:'Зараз я відчуваю…',mail:'Твоя електронна адреса',reminder:'Додати до календаря',subject:'Рік тому біля води'},
  tr:{sounds:['Sessizlik','Dalgalar','Yağmur','Gong','Kuş cıvıltıları','Cırcır böcekleri','Ses banyosu'],sound:'Ortam sesleri',intention:'Bir niyet belirle',why:'Bugün seni buraya ne getirdi? Tek bir kelime düşün.',prompt:'Bir yıl sonra bu andan neyi hatırlamak istersin?',note:'Şu an hissettiğim…',mail:'E-posta adresin',reminder:'Takvime ekle',subject:'Bir yıl önce, göl kıyısında'},
  it:{sounds:['Silenzio','Onde','Pioggia','Gong','Canto degli uccelli','Grilli notturni','Bagno sonoro'],sound:'Suoni di sottofondo',intention:'La tua intenzione',why:'Cosa ti porta qui oggi? Pensa a una sola parola.',prompt:'Tra un anno, cosa vorresti ricordare di questo momento?',note:'In questo momento sento…',mail:'Il tuo indirizzo email',reminder:'Aggiungi al calendario',subject:'Un anno fa, in riva al lago'},
@@ -96,6 +161,11 @@ const extra={
  ru:{sounds:['Тишина','Волны','Дождь','Гонг','Пение птиц','Ночные сверчки','Звуковая ванна'],sound:'Звук',intention:'Твоё намерение',why:'Для чего ты здесь сейчас? Подумай об этом. Хватит одного слова.',prompt:'Что из этого момента ты хочешь вспомнить через год?',note:'Прямо сейчас я чувствую…',mail:'Твоя почта',reminder:'В календарь',subject:'Год назад у воды'}
 };
 const sleepCopy={
+ pl:{label:'Sen · 10 godz.',title:'Dobranoc',note:'Oddychaj spokojnie. Dźwięk stopniowo ucichnie, bez dzwonka na koniec.'},
+ lt:{label:'Miegas · 10 val.',title:'Labanakt',note:'Kvėpuok savo ritmu. Garsas pamažu nutils, pabaigoje varpelis neskambės.'},
+ lv:{label:'Miegs · 10 h',title:'Ar labu nakti',note:'Elpo savā ritmā. Skaņa pamazām apklusīs, beigās zvaniņš neskanēs.'},
+ et:{label:'Uni · 10 h',title:'Head ööd',note:'Hinga omas rütmis. Heli vaibub tasapisi, lõpus kelluke ei helise.'},
+ ro:{label:'Somn · 10 h',title:'Noapte bună',note:'Respiră în ritmul tău. Sunetul se va stinge treptat, fără clopoțel la final.'},
  en:{label:'Sleep · 10 h',title:'Good night',note:'Let your breath settle. The session fades out gently, without a chime.'},
  es:{label:'Dormir · 10 h',title:'Buenas noches',note:'Respira a tu ritmo. El sonido se apagará poco a poco, sin campanada final.'},
  it:{label:'Sonno · 10 h',title:'Buonanotte',note:'Respira al tuo ritmo. Il suono svanirà dolcemente, senza un segnale finale.'},
@@ -127,6 +197,11 @@ function text(id,value){
 }
 let soundState='waiting', previousTrack=track, preview=true;
 const controls={
+ pl:['Odtwórz','Wycisz','Zapisz pocztówkę','Nie udało się zapisać pocztówki. Skopiuj tekst przed wyjściem.'],
+ lt:['Paleisti','Nutildyti','Išsaugoti atviruką','Atviruko išsaugoti nepavyko. Nukopijuok tekstą, kol dar neužvėrei puslapio.'],
+ lv:['Atskaņot','Izslēgt skaņu','Saglabāt pastkarti','Pastkarti neizdevās saglabāt. Pirms aizvēršanas nokopē tekstu.'],
+ et:['Esita','Vaigista','Salvesta postkaart','Postkaarti ei õnnestunud salvestada. Kopeeri tekst enne lahkumist.'],
+ ro:['Redă','Oprește sunetul','Salvează cartea poștală','Nu s-a putut salva cartea poștală. Copiază textul înainte să pleci.'],
  uk:['Увімкнути звук','Вимкнути звук','Зберегти листівку','Не вдалося зберегти листівку. Скопіюй текст перед виходом.'],
  tr:['Çal','Sesi kapat','Kartpostalı kaydet','Kartpostal kaydedilemedi. Ayrılmadan önce notunu kopyala.'],
  it:['Riproduci','Disattiva audio','Salva la cartolina','Non è stato possibile salvare la cartolina. Copia il testo prima di uscire.'],
@@ -233,14 +308,14 @@ function stopLoop(){
 function paint(){
  const c=copy[lang],active=state==='playing'||state==='paused';
  document.documentElement.lang=lang;
- const languageLabel={en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',uk:'Мова',ru:'Язык'}[lang];
+ const languageLabel={en:'Language',es:'Idioma',it:'Lingua',tr:'Dil',be:'Мова',uk:'Мова',ru:'Язык',pl:'Język',lt:'Kalba',lv:'Valoda',et:'Keel',ro:'Limbă'}[lang];
  languageNav.setAttribute('aria-label',languageLabel);
  languagePicker.setAttribute('aria-label',languageLabel);
  languagePicker.value=lang;
  // Use the same visible label on mobile; keep language tags in links and translations.
  languageNav.dataset.current=languageButtons.find(b=>b.dataset.lang===lang).textContent.trim();
  const ex=extra[lang];
- document.title=['A New Breath',c.eyebrow].join(' · ');
+ document.title=[deliveryCopy[lang].brand||'A New Breath',c.eyebrow].join(' · ');
  document.body.classList.toggle('writing',state==='done');
  for(const id of ['prompt','reminder'])text(id,ex[id]);
  const delivery=deliveryCopy[lang];
@@ -256,6 +331,9 @@ function paint(){
  const [label,close,external,writeMe]=filmCopy[lang];
  text('filmLabel',label);text('filmTitle',label);text('filmLink',external);
  text('writeMeLabel',writeMe);
+ $('directNote').hidden=active;
+ $('directNote').title=writeMe;
+ $('directNote').setAttribute('aria-label',writeMe);
  $('filmClose').setAttribute('aria-label',close);
  document.querySelector('footer').classList.toggle('solo',active);
  document.body.classList.toggle('paced',pace&&active&&!sleepMode);
@@ -282,6 +360,7 @@ function paint(){
  languageButtons.forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
  for(const b of $('times').children)b.setAttribute('aria-pressed',String(!sleepMode&&Number(b.value)===minutes));
  window.BreathLibrary?.paint(lang,state,journey?.item);
+ window.BreathContact?.paint(lang);
  if(active)frame();
 }
 function start(offset=0){
@@ -355,6 +434,10 @@ $('mode').onclick=()=>{pace=!pace;paint()};
 $('about').onclick=()=>{
  $('story').showModal();
  $('pages').scrollTop=0;
+};
+$('directNote').onclick=()=>{
+ lake.stop();
+ window.BreathContact.start();
 };
 $('special').onclick=()=>{
  lake.stop();

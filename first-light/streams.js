@@ -2,6 +2,51 @@
 // Audio is fetched only on selection or explicit offline download.
 window.BreathInLanguage=(items,lang)=>items.filter(i=>!i.language||i.language===lang);
 window.BreathVoices={
+  pl:{language:'Polski',title:'Głos nad jeziorem',credit:'Głos syntetyczny',model:'Gosia',
+   source:'https://huggingface.co/rhasspy/piper-voices/blob/main/pl/pl_PL/gosia/medium/MODEL_CARD',
+   tracks:[
+    ["pl-1","Poczuj oparcie",60,420712],
+    ["pl-2","Chwila dla ramion",90,630818],
+    ["pl-3","Wsłuchaj się w jezioro",120,840745],
+    ["pl-4","Życzenie dla nas obojga",180,1260768],
+    ["pl-5","Światło w oknie",240,1680784]
+   ]},
+  ro:{language:'Română',title:'O voce pe malul lacului',credit:'Voce sintetică',model:'Mihai',
+   source:'https://huggingface.co/rhasspy/piper-voices/blob/main/ro/ro_RO/mihai/medium/MODEL_CARD',
+   tracks:[
+    ["ro-1","Cu tălpile pe pământ",60,420721],
+    ["ro-2","O pauză pentru umeri",90,630822],
+    ["ro-3","Ascultă lacul",120,840735],
+    ["ro-4","Un gând bun pentru doi",180,1260767],
+    ["ro-5","O lumină la fereastră",240,1680790]
+   ]},
+  lt:{language:'Lietuvių',title:'Balsas prie ežero',credit:'Sintetinis balsas',model:'Reginute1',
+   source:'https://huggingface.co/rhasspy/piper-voices/blob/main/lt/lt_LT/reginute1/medium/MODEL_CARD',
+   tracks:[
+    ["lt-1","Atrama po kojomis",60,420715],
+    ["lt-2","Leisk pečiams pailsėti",90,630825],
+    ["lt-3","Įsiklausyk į ežerą",120,840743],
+    ["lt-4","Palinkėjimas dviem",180,1260763],
+    ["lt-5","Šviesa lange",240,1680780]
+   ]},
+  lv:{language:'Latviešu',title:'Balss pie ezera',credit:'Sintezēta balss',model:'Aivars',
+   source:'https://huggingface.co/rhasspy/piper-voices/blob/main/lv/lv_LV/aivars/medium/MODEL_CARD',
+   tracks:[
+    ["lv-1","Zeme zem kājām",60,420714],
+    ["lv-2","Atpūta pleciem",90,630816],
+    ["lv-3","Ieklausies ezerā",120,840738],
+    ["lv-4","Vēlējums diviem",180,1260761],
+    ["lv-5","Gaisma logā",240,1680779]
+   ]},
+  et:{language:'Eesti',title:'Hääl järve ääres',credit:'Sünteetiline hääl',model:'News · Mari',
+   source:'https://huggingface.co/rhasspy/piper-voices/blob/main/et/et_EE/news/medium/MODEL_CARD',
+   tracks:[
+    ["et-1","Jalad maas",60,420708],
+    ["et-2","Puhkus õlgadele",90,630817],
+    ["et-3","Kuula järve",120,840733],
+    ["et-4","Hea soov kahele",180,1260759],
+    ["et-5","Valgus aknas",240,1680779]
+   ]},
   en:{language:'English',title:'A voice by the lake',credit:'Synthetic voice',model:'LJSpeech',
    source:'https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD',
    tracks:[

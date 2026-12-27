@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>A New Breath</title>
+<script>
+// Measure only the blank frame, never scan the meditation page or either letter form.
+if(parent!==window){
+ const pages={lake:'https://sergey-ulyanov.pro/first-light/',paper:'https://sergey-ulyanov.pro/first-light/year/'};
+ const events=['page_view','meditation_start','library_open','practice_play','yearcompass_download'];
+ const languages=['pl','lt','lv','et','ro','it','ru','tr','be','en','uk','es'];
+ const id='G-RQBHK9BCRX';
+ let started=false;
+ window.dataLayer=[];
+ function gtag(){window.dataLayer.push(arguments)}
+ addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==parent)return;
+  const {name,page,language}=event.data||{};
+  if(!events.includes(name)||!languages.includes(language)||!Object.hasOwn(pages,page))return;
+  const info={page_location:pages[page],page_title:page==='paper'?'YearCompass':'A New Breath',page_referrer:'',site_language:language};
+  if(!started){
+   started=true;
+   gtag('js',new Date());
+   gtag('config',id,{...info,send_page_view:false,allow_google_signals:false,
+    allow_ad_personalization_signals:false,anonymize_ip:true});
+   const script=document.createElement('script');
+   script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+   document.head.append(script);
+  }
+  gtag('event',name,info);
+ });
+}
+</script>
+</html>
