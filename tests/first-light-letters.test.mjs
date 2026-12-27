@@ -6,13 +6,13 @@ import {randomUUID} from 'node:crypto';
 
 const src=readFileSync(new URL('../first-light/letters.js',import.meta.url),'utf8');
 const tomorrowYear=new Date(2027,11,26,12);
-function form(hash='#letter'){
+function form(hash='#letter',lang='en'){
  const calls=[], fields={}, replies=[];
  const $=id=>fields[id]??={value:'',setAttribute(){},scrollIntoView(){},focus(){},reportValidity(){return true}};
  const ctx={
   location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
-  lang:'en',copy:{en:{start:'Begin'}}, future:()=>tomorrowYear,
+  lang,copy:{en:{start:'Begin'},es:{start:'Empezar'}}, future:()=>tomorrowYear,
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
   fetch:async(url,opt)=>{
    calls.push({url,body:Object.fromEntries(opt.body),credentials:opt.credentials});
@@ -47,6 +47,19 @@ test('A New Breath: request contains no letter, failed confirmation never promis
  assert.match($('letterResult').text,/Scheduled for/);
  await submit();
  assert.equal(calls.length,4);
+});
+test('A New Breath: Spanish verification, date, confirmation and cancellation',async()=>{
+ const {$,calls,replies,submit}=form('#letter','es');
+ assert.equal($('schedule').text,'Recibir un código');
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();
+ assert.equal(calls[0].body.lang,'es');
+ assert.equal($('schedule').text,'Enviar dentro de un año');
+ $('verify').value='123456';
+ await submit();
+ assert.match($('letterResult').text,/Envío programado para el 26 de diciembre de 2027/);
+ const undo=form('#cancel='+'a'.repeat(32)+'.'+'b'.repeat(32),'es');
+ assert.match(undo.$('cancelInfo').text,/cancelar el envío/);
 });
 test('A New Breath: opening a cancellation link does not take action without a click',async()=>{
  const id='a'.repeat(32), token='b'.repeat(32);

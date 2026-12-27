@@ -16,6 +16,22 @@ const stories={
   how:'Print it out and write by hand. Give one wish a page. Then make yourself one small promise you can keep tomorrow morning.',
   pdf:'en-US-YearCompass-booklet-US-letter-printable.pdf',paper:'Download PDF · US Letter',formats:'Other languages & sizes',locale:'en'
  },
+ es:{
+  about:'Leer la historia',chapter:'Bielorrusia · Invierno de 2021',heading:'¿Y ese domo junto al lago?',
+  paragraphs:[
+   'Minsk, 2021. Tenía miedo de acabar en la cárcel por haber participado en las protestas. Tomaba antidepresivos y mandaba solicitudes de trabajo al extranjero. Ni una respuesta. Meditar me ayudó a volver a sentir el suelo bajo los pies.',
+   'Iba a pasar el Año Nuevo solo cuando, por una vez en la vida, Instagram me sugirió algo útil: un retiro en un domo junto a las ruinas de una iglesia blanca, en los bosques del norte de Bielorrusia.',
+   'Tres días de esquí, sauna, nieve, baños de sonido… y dos horas y media de pie, descalzo, sobre clavos. Sí, horas. Un guía me sostenía las manos y me preguntaba con qué intención había venido. ¡Ufff, si supieras!',
+   'Antes de que empieces a preocuparte por mí, aclaro: lo que te recomiendo es el cuaderno. Los clavos, no.',
+   'El último día nos dieron el YearCompass. Había que terminarlo antes de llegar a casa. Fui el único del grupo que lo logró. Escribí en el autobús, luego en el metro y, ya en cuclillas frente a la puerta de mi apartamento, terminé las últimas líneas. Entrar habría sido hacer trampa.',
+   'Anoté lo que me había salido bien, lo que había salido mal y lo que quería. Libertad. Un lugar donde pudiera ser yo mismo. Aprender inglés. Y ya que tenía el bolígrafo en la mano, unas palmeras y un océano.',
+   'También me prometí levantarme a las seis, hacer flexiones y abdominales y desayunar bien. Incluso en mayo de 2022, en un centro de detención de inmigrantes en Estados Unidos, seguí haciendo lo que pude.',
+   'Ese diciembre volví a leer el cuaderno. Casi todo se había cumplido. Y a finales de 2023, a mitad de mi siguiente YearCompass, me di cuenta de algo…',
+   '¡Estaba escribiendo en inglés!'
+  ],
+  how:'Imprime el cuaderno y escribe a mano. Dedícale una página entera a un deseo. Luego hazte una pequeña promesa que puedas cumplir mañana mismo al despertar.',
+  pdf:'es-ES-YearCompass-booklet-A4-printable.pdf',paper:'Descargar PDF · A4',formats:'Otros idiomas y formatos',locale:'es'
+ },
  ru:{
   about:'Прочитать историю',chapter:'Беларусь · Зима 2021',heading:'Откуда здесь купол?',
   paragraphs:[

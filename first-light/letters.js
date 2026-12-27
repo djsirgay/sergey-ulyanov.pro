@@ -1,5 +1,17 @@
 // Only the address goes to the send-only service before the visitor submits a code.
 const letterWords={
+ es:{
+  title:'Una carta para ti', cancelTitle:'Tu carta', cancel:'Cancelar el envío y eliminar la carta',
+  intro:'Fecha de envío: DATE. Primero verifica tu correo. Sergey puede ver tu dirección y tu carta en su proyecto privado de Google. Es posible que se guarde una copia en su Gmail. Evita incluir datos confidenciales.',
+  request:'Recibir un código', confirm:'Enviar dentro de un año', code:'Código de 6 dígitos', change:'Cambiar el correo o pedir otro código',
+  sent:'Revisa tu bandeja de entrada y la carpeta de spam. Introduce el código en los próximos 15 minutos. Guarda el correo por si quieres cancelar el envío.',
+  scheduled:'Envío programado para el DATE. Puedes cancelarlo con el enlace del correo que contiene el código.',
+  busy:'Un momento…', incorrect:'El código no coincide. Revisa los seis dígitos.',
+  invalid:'Revisa tu dirección de correo y el texto de la carta.', limited:'Espera al menos 90 segundos antes de volver a intentarlo. Si se alcanzó el límite diario, inténtalo mañana.',
+  expired:'El código ha caducado. Pide otro.', retry:'No recibimos la confirmación. Comprueba tu conexión y vuelve a intentarlo.',
+  missing:'Escribe primero unas palabras.',calendarHelp:'Importa el archivo .ics que descargaste a tu calendario. Incluye el texto de tu carta.',
+  question:'¿Quieres cancelar el envío y eliminar la carta? No podrás recuperarla.',cancelled:'Se canceló el envío y se eliminó la carta.',gone:'Este enlace ya no está activo.'
+ },
  en:{
   title:'A letter to yourself', cancelTitle:'Your letter', cancel:'Cancel delivery and delete',
   intro:'Delivery: DATE. Verify your address first. Sergey can see your email and letter in his private Google project. His Gmail may keep a sent copy. Leave out sensitive details.',
