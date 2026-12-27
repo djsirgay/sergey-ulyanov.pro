@@ -148,7 +148,7 @@ function paintSound(){
 }
 function syncSound(){
  const overnight=sleepMode&&state==='playing';
- if(state==='paused'||state==='done'||(state==='setup'&&!preview)||(document.hidden&&!overnight)||$('film').open||!track)lake.stop();
+ if(state==='paused'||state==='done'||(state==='setup'&&!preview)||(document.hidden&&!overnight)||$('film').open||$('library').open||!track)lake.stop();
  else lake.play(track,overnight?Math.max(0,duration()-elapsed())/1000:null);
 }
 function changeTrack(value){
@@ -167,7 +167,7 @@ $('listen').onclick=()=>{
 // A suspended context may not start on load. Any ordinary activation will
 // unlock it, without overriding an explicit mute or restarting a running bed.
 function unlockSound(event){
- if(event.target.closest('#special,#listen,#track')||document.hidden||$('film').open)return;
+ if(event.target.closest('#special,#listen,#track,#library,#explore')||document.hidden||$('film').open)return;
  if(track&&(state==='setup'||state==='playing'))lake.resume();
 }
 for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{passive:true});
@@ -183,10 +183,24 @@ async function wake(){
 function release(){
  if(lock){lock.release().catch(()=>{});lock=null}
 }
+// A course borrows the existing timer, then gives the visitor their own settings back.
+let journey=null;
+function beginJourney(item,offset=0){
+ if(state!=='setup')return;
+ journey={item,prior:{track,previousTrack,minutes,sleepMode,pace,preview}};
+ minutes=item.minutes;sleepMode=false;pace=item.paced;
+ track=item.track;if(track)previousTrack=track;
+ $('track').value=String(track);
+ start(offset>0?preparation+offset:0);
+ window.scrollTo(0,0);
+}
+function checkpoint(){
+ if(journey&&state!=='done')window.BreathLibrary.position(journey.item,elapsed()-preparation);
+}
 function frame(){
  const raw=elapsed()-(sleepMode?0:preparation);
  if(raw<0&&state==='playing'){
-  text('phase',extra[lang].intention);text('guide',extra[lang].why);
+  text('phase',extra[lang].intention);text('guide',journey?.item.copy[lang][1]||extra[lang].why);
   text('clock',String(Math.ceil(-raw/1000)));$('progress').value=0;
   $('pulse').style.setProperty('--breath','1');return;
  }
@@ -196,7 +210,7 @@ function frame(){
  // Leave the final partial cycle quiet instead of ending on an inhale.
  const paused=state==='paused',rest=sleepMode||!pace||n>=duration()-duration()%8000;
  text('phase',paused?c.hold:sleepMode?sleepCopy[lang].title:rest?c.rest:phase<.5?c.in:c.out);
- text('guide',paused?c.holdNote:sleepMode?sleepCopy[lang].note:rest?c.freeNote:c.guidedNotes[Math.floor(n/16000)%4]);
+ text('guide',paused?c.holdNote:sleepMode?sleepCopy[lang].note:journey?journey.item.copy[lang][1]:rest?c.freeNote:c.guidedNotes[Math.floor(n/16000)%4]);
  text('clock',formatClock(left));
  $('progress').value=n/duration();
  $('pulse').style.setProperty('--breath',rest?'1':String(1+.38*(1-Math.cos(phase*Math.PI*2))));
@@ -265,10 +279,11 @@ function paint(){
  paintSound();
  languageButtons.forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
  for(const b of $('times').children)b.setAttribute('aria-pressed',String(!sleepMode&&Number(b.value)===minutes));
+ window.BreathLibrary?.paint(lang,state,journey?.item);
  if(active)frame();
 }
-function start(){
- if(state==='setup')held=0;
+function start(offset=0){
+ if(state==='setup')held=typeof offset==='number'?offset:0;
  state='playing';started=now();
  syncSound();wake();paint();loop();
  $('pause').focus({preventScroll:true});
@@ -276,20 +291,31 @@ function start(){
 function pause(){
  if(state!=='playing')return;
  held=elapsed();state='paused';stopLoop();
+ checkpoint();
  lake.stop();release();paint();
 }
 function finish(){
  state='done';stopLoop();release();
+ if(journey)window.BreathLibrary.complete(journey.item);
  if(sleepMode)lake.stop();
  else lake.finish();
  paint();window.scrollTo(0,0);
 }
 function home(){
+ const lesson=journey?.item;
+ if(lesson){
+  checkpoint();
+  ({track,previousTrack,minutes,sleepMode,pace}=journey.prior);
+  $('track').value=String(track);
+  journey=null;
+  updatePreset();
+ }
  if(state==='done')letters.clear();
  // End session stops the ambience too. Keep the selection for the next Begin.
  preview=false;
  stopLoop();state='setup';held=0;
  release();syncSound();paint();$('start').focus({preventScroll:true});
+ if(lesson)window.BreathLibrary.returnTo(lesson);
 }
 for(const t of [1,3,5,10,15,20,30]){
  const b=document.createElement('button');b.value=t;b.textContent=t;
@@ -303,9 +329,9 @@ const languagePicker=document.createElement('select');
 function updatePreset(){
  const url=new URL(location.href);
  url.searchParams.set('lang',lang);
- if(sleepMode)url.searchParams.set('sleep','1');
+ if(journey?journey.prior.sleepMode:sleepMode)url.searchParams.set('sleep','1');
  else url.searchParams.delete('sleep');
- if(track===6)url.searchParams.set('sound','bath');
+ if((journey?journey.prior.track:track)===6)url.searchParams.set('sound','bath');
  else url.searchParams.delete('sound');
  if(url.href!==location.href)history.replaceState(null,'',url);
 }
@@ -320,7 +346,7 @@ for(const btn of languageButtons){
 }
 languagePicker.onchange=()=>changeLanguage(languagePicker.value);
 languageNav.append(languagePicker);
-$('start').onclick=start;
+$('start').onclick=()=>start();
 $('pause').onclick=()=>state==='paused'?start():pause();
 $('end').onclick=$('again').onclick=home;
 $('mode').onclick=()=>{pace=!pace;paint()};

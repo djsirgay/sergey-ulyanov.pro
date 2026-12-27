@@ -1,0 +1,110 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const read=(path,encoding='utf8')=>readFileSync(new URL('../first-light/'+path,import.meta.url),encoding);
+const scope='https://example.org/first-light/';
+
+test('A New Breath: standalone installation opens the meditation, with real PNG icons',()=>{
+ const manifest=JSON.parse(read('manifest.webmanifest'));
+ for(const field of ['scope','id','start_url'])assert.equal(new URL(manifest[field],scope).href,scope);
+ assert.equal(manifest.display,'standalone');
+ assert.equal(manifest.name,'A New Breath');
+ const html=read('index.html');
+ assert.match(html,/rel="manifest" href="manifest.webmanifest"/);
+ assert.match(html,/rel="apple-touch-icon" href="icon-180.png"/);
+ for(const item of [...manifest.icons,{src:'icon-180.png',sizes:'180x180'}]){
+  const data=read(item.src,null);
+  assert.equal(data.toString('ascii',1,4),'PNG');
+  assert.equal(data.readUInt32BE(16)+'x'+data.readUInt32BE(20),item.sizes);
+ }
+});
+
+test('A New Breath: offline navigation reuses one complete public shell without storing personal URLs',async()=>{
+ const events={},stored=new Map(),deleted=[];
+ const shell={
+  async addAll(requests){
+   for(const req of requests){
+    assert.ok(req.url.startsWith(scope));
+    assert.equal(req.credentials,'omit');
+    const path=req.url.slice(scope.length).split('?')[0]||'index.html';
+    stored.set(req.url,read(path,null));
+   }
+  },
+  async keys(){return [...stored.keys()].map(url=>({url}))}
+ };
+ let version;
+ const caches={
+  async open(name){version=name;return shell},
+  async match(url,options){assert.equal(options.cacheName,version);return stored.get(url)},
+  async keys(){return [version,'a-new-breath-shell-old','breath-ucla-v1','another-site']},
+  async delete(name){deleted.push(name)}
+ };
+ const self={
+  registration:{scope},clients:{claim(){}},skipWaiting(){},
+  addEventListener(name,callback){events[name]=callback}
+ };
+ runInNewContext(read('sw.js'),{self,caches,URL,Request,fetch:()=>assert.fail('offline')});
+ let promise,ready;
+ const waitUntil=value=>{promise=value};
+ const probe=async()=>{
+  events.message({waitUntil,data:'breath:ready',ports:[{postMessage(v){ready=v}}]});
+  await promise;return ready;
+ };
+ events.install({waitUntil});
+ await promise;
+ events.activate({waitUntil});
+ await promise;
+ assert.deepEqual(deleted,['a-new-breath-shell-old']);
+ assert.ok(await probe());
+ function request(url,mode='cors',method='GET'){
+  let response;
+  events.fetch({request:{url,mode,method},respondWith:p=>{response=p}});
+  return response;
+ }
+ const html=read('index.html');
+ for(const [,asset] of html.matchAll(/(?:src|href)="([^":]+\.(?:css|js|svg|png|webmanifest)(?:\?[^"]*)?)"/g)){
+  assert.ok(await request(scope+asset),'Missing shell asset: '+asset);
+ }
+ for(const path of ['', '?lang=uk&sleep=1', 'index.html?lang=be', '?secret=test']){
+  assert.equal((await request(scope+path,'navigate')).toString(),html);
+ }
+ assert.equal(request(scope,'navigate','POST'),undefined);
+ assert.equal(request(scope+'?token=abc'),undefined);
+ assert.equal(request(scope+'api/letters','navigate'),undefined);
+ assert.equal(request('https://example.org/','navigate'),undefined);
+ assert.equal(request('https://example.net/media.mp3'),undefined);
+ assert.ok(![...stored.keys()].some(url=>/lang=|secret=|token=/.test(url)));
+ stored.delete(scope);
+ assert.equal(await probe(),false);
+});
+
+test('A New Breath: installation requires an explicit action and reports absent offline support',async()=>{
+ const events={};
+ const window={matchMedia:()=>({matches:false}),addEventListener:(name,fn)=>{events[name]=fn},dispatchEvent(){}};
+ runInNewContext(read('install.js'),{window,navigator:{},setTimeout,clearTimeout,Event});
+ const api=window.BreathInstall;
+ assert.equal(await api.offlineReady(),false);
+ assert.equal(await api.prompt(),false);
+ let prompts=0;
+ events.beforeinstallprompt({preventDefault(){},prompt(){prompts++},userChoice:Promise.resolve({outcome:'accepted'})});
+ assert.ok(api.canPrompt());
+ assert.equal(prompts,0);
+ assert.ok(await api.prompt());
+ assert.equal(prompts,1);
+ assert.equal(api.canPrompt(),false);
+ events.appinstalled();
+ assert.ok(api.installed());
+});
+
+test('A New Breath: an offline relaunch can confirm a previously installed shell',async()=>{
+ const window={matchMedia:()=>({matches:true}),addEventListener(){},dispatchEvent(){}};
+ const registration={scope,active:{postMessage(name,[port]){port.postMessage(name==='breath:ready');port.close()}}};
+ const serviceWorker={register:async()=>{throw Error('network down')},getRegistration:async()=>registration,
+  ready:Promise.resolve(registration),addEventListener(){}};
+ runInNewContext(read('install.js'),{window,navigator:{serviceWorker},location:new URL(scope+'?lang=be'),
+  URL,MessageChannel,setTimeout,clearTimeout,Event});
+ assert.equal(await window.BreathInstall.offlineReady(),true);
+ assert.ok(window.BreathInstall.installed());
+});

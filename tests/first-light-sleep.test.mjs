@@ -33,11 +33,38 @@ function session(query=''){
   makeLakeAudio:()=>({play:(...args)=>calls.push(args),stop:()=>calls.push('stop'),finish:()=>calls.push('chime')})
  };
  runInNewContext(read('gift.js'),context);
- return {$,calls,location,
+ return {$,calls,location,context,
   advance:ms=>{time+=ms;if(tick&&(alarm===null||time>=alarm))tick()},
   hide:hidden=>{document.hidden=hidden;events.visibilitychange()}
  };
 }
+
+test('A New Breath: a course checkpoints partial time, credits only completion and restores the lake',()=>{
+ const {$,context,calls,advance}=session('?lang=en&sleep=1&sound=bath');
+ const events=[];
+ context.window.BreathLibrary={
+  paint(){}, complete:item=>events.push(['done',item.id]),
+  position:(item,offset)=>events.push(['time',offset]),
+  returnTo:item=>events.push(['return',item.id])
+ };
+ const item={id:'first-1',copy:{en:['Calm','Listen','What did you hear?']},minutes:1,track:2,paced:true};
+ context.beginJourney(item);
+ assert.equal($('guide').textContent,'Listen');
+ assert.equal($('track').value,'2');
+ advance(12500);
+ $('end').onclick();
+ assert.deepEqual(events,[['time',4500],['return','first-1']]);
+ assert.equal($('track').value,'6');
+ assert.equal($('sleep')['aria-pressed'],'true');
+ context.beginJourney(item,4500);
+ assert.equal($('clock').textContent,'00:56');
+ advance(55500);
+ assert.equal($('done').hidden,false);
+ assert.deepEqual(events.at(-1),['done','first-1']);
+ $('again').onclick();
+ assert.equal($('track').value,'6');
+ assert.equal(calls.at(-1),'stop');
+});
 
 test('A New Breath: sleep is ten hours, survives hiding, pauses explicitly and ends quietly',()=>{
  const {$,calls,advance,hide}=session('?lang=en&sleep=1&sound=bath');
