@@ -456,7 +456,7 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <img id="poster" src="shore.jpg?v=tide4" alt="">
 <canvas id="gl" aria-label="Long Beach 3D"></canvas>
 <div id="scrim"></div>
-<audio id="score" preload="auto" src="shore.m4a"></audio>
+<audio id="score" preload="none" src="shore.m4a"></audio>
 <header>
 <button id="brand" type="button" data-tip="home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 5 Q9 11 18 5 T35 5 M1 12 Q9 18 18 12 T35 12 M1 19 Q9 25 18 19 T35 19"/></svg>LONG BEACH</button>
 <nav id="modes" data-tip="view"><button id="flat" aria-haspopup="dialog" data-t="mapView"></button>
@@ -584,16 +584,138 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <script>
 const loadLabel=document.getElementById("loading");
 if(new URLSearchParams(location.search).get('lang')==='es')loadLabel.textContent='Long Beach · Preparando el recorrido…';
-const startMusic=document.getElementById('score');
-startMusic.volume=.67;startMusic.loop=true;
-if(!document.hidden&&!['#film','#compare','#marina'].includes(location.hash))startMusic.play().catch(()=>{});
+// The short score is decoded once. The audio thread can play the whole cue
+// even while the graphics thread is busy drawing buildings or changing views.
+const walkScore = (() => {
+ const media=document.getElementById('score')
+ media.volume=.67
+ const AudioEngine=window.AudioContext || window.webkitAudioContext
+ let ctx, cue, bed, voice, request=null, saved=0
+ let native=false, retry=null
+ const position=()=>{
+  if(!voice)return null
+  const t=voice.offset+Math.max(0,ctx.currentTime-voice.start)
+  if(!voice.loop)return Math.min(t,36)
+  return t<voice.end?t:voice.intro+(t-voice.end)%(voice.end-voice.intro)
+ }
+ function stop(){
+  if(native){media.pause();return}
+  if(!voice)return
+  saved=position()
+  const {source,gain}=voice, t=ctx.currentTime
+  voice=null
+  gain.gain.cancelScheduledValues(t)
+  gain.gain.setTargetAtTime(0,t,.006)
+  source.stop(t+.035)
+ }
+ function pause(){
+  request=null
+  stop()
+ }
+ function unlock(){
+  if(!native && ctx && ctx.state!=='running')ctx.resume().catch(()=>{})
+ }
+ function fail(e,req){
+  if(request!==req||e.name==='AbortError')return
+  pause()
+  retry?.()
+ }
+ function begin(){
+  const req=request
+  if(!req||document.hidden)return
+  const tour=req.tour, offset=tour?Math.min(35.999,req.time()):saved
+  if(native){
+   media.loop=!tour
+   // Only an explicit start/seek may reposition the player, never a frame.
+   if(tour&&(media.ended||Math.abs(media.currentTime-offset)>.06)){
+    try{media.currentTime=offset}catch{}
+   }
+   if(media.paused)media.play().catch(e=>fail(e,req))
+   return
+  }
+  if(!cue||ctx.state!=='running')return
+  if(voice && voice.loop===(!tour) && (!tour||Math.abs(position()-offset)<.06))return
+  stop()
+  const source=ctx.createBufferSource(), gain=ctx.createGain()
+  source.buffer=tour?cue:bed
+  source.loop=!tour
+  if(!tour){source.loopStart=blend;source.loopEnd=bed.duration}
+  const when=ctx.currentTime
+  gain.gain.setValueAtTime(0,when)
+  gain.gain.linearRampToValueAtTime(.67,when+.018)
+  source.connect(gain);gain.connect(ctx.destination)
+  const from=tour?offset:(saved>=bed.duration?0:saved)
+  voice={source,gain,loop:!tour,start:when,offset:from,end:bed.duration,intro:blend}
+  source.onended=()=>{source.disconnect();gain.disconnect()}
+  source.start(when,from)
+ }
+ function play(tour,time){
+  request={tour,time}
+  unlock()
+  begin()
+ }
+ // The final chord and the first are in the same key. Crossfade the last
+ // 1.75 s into the opening, then loop to the matching sample after the intro.
+ // The finite tour and all three movies retain the original ending.
+ const blend=1.75
+ function seamless(track){
+  const rate=track.sampleRate, size=Math.round(rate*blend)
+  const end=Math.min(track.length,Math.round(rate*35.6))
+  if(track.duration<35.9)throw new Error('Incomplete score')
+  const result=ctx.createBuffer(track.numberOfChannels,end,rate)
+  for(let channel=0;channel<track.numberOfChannels;channel++){
+   const input=track.getChannelData(channel), buf=result.getChannelData(channel)
+   buf.set(input.subarray(0,end))
+   for(let i=0;i<size;i++){
+    const theta=Math.PI*.5*i/(size-1)
+    buf[end-size+i]=input[end-size+i]*Math.cos(theta)+input[i]*Math.sin(theta)
+   }
+  }
+  return result
+ }
+ function useNative(){
+  native=true
+  if(ctx)ctx.close().catch(()=>{})
+  media.preload='auto'
+  begin()
+ }
+ async function load(){
+  try{
+   if(!AudioEngine || (location.protocol==='file:'&&!media.src.startsWith('data:')))return useNative()
+   ctx=new AudioEngine()
+   ctx.onstatechange=()=>{if(!native&&ctx.state==='running')begin()}
+   const signal=window.AbortSignal?.timeout?.(12000)
+   const response=await fetch(media.src,{signal})
+   if(!response.ok)throw new Error('Score unavailable')
+   const original=await ctx.decodeAudioData(await response.arrayBuffer())
+   bed=seamless(original)
+   cue=original
+   begin()
+  }catch{useNative()}
+ }
+ load()
+ return {
+  play,pause,unlock,
+  get time(){
+   if(!request?.tour)return null
+   if(native)return media.ended?36:media.paused||media.seeking||media.readyState<2?null:media.currentTime
+   return voice&&!voice.loop&&ctx.state==='running'?position():null
+  },
+  get automatic(){return native ? !media.paused : ctx?.state==='running'},
+  get canTryAutoplay(){return native || ctx?.state==='running'},
+  onBlocked(fn){retry=fn}
+ }
+})()
+
+const ambientStart=!document.hidden&&!['#film','#tour','#compare','#marina'].includes(location.hash)
+if(ambientStart&&walkScore.canTryAutoplay)walkScore.play(false)
 </script>
 <script src="city.js?v=tide4"></script>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-const world=window.W,canvas=$('gl'),score=$('score'),body=document.body;
+const world=window.W,canvas=$('gl'),score=walkScore,body=document.body;
 const map=$('map'),ctx=map.getContext('2d'),mapBack=document.createElement('canvas');
 const byStop=[12,17,23,29], stopNames=['Linden Avenue','Seaside Way','Shoreline Drive','Downtown Marina'];
 const captions=[
@@ -679,22 +801,20 @@ function translate(){
  const cat=$('category'),curr=cat.value;cat.replaceChildren(...cats.map(c=>new Option(c[es+1],c[0])));if(curr)cat.value=curr;
  $('comment').placeholder=tr('placeholder');controls();timeline(true);translatePlan();styleState();
 }
-function audioSync(force=false){
- const play=sound&&!modal&&!film&&(mode!=='tour'||playing)&&!document.hidden;
- if(!play){score.pause();return}
- score.loop=mode!=='tour';
- if(mode==='tour'&&(force||Math.abs(score.currentTime-clock)>.36))try{score.currentTime=Math.min(clock,35.99)}catch{}
- if(score.paused)score.play().catch(e=>{if(e.name!=='AbortError'&&sound){sound=false;controls();flash(tr('muteFail'))}});
+score.onBlocked(()=>{sound=false;controls();flash(tr('muteFail'))})
+function audioSync(){
+ if(!sound||film||document.hidden||(mode==='tour'&&(!playing||modal))){score.pause();return}
+ score.play(mode==='tour',()=>clock)
 }
 function playTo(v){
  playing=v&&mode==='tour';
  if(playing&&clock>=35.995)clock=0;
- start=now()-clock;dirty=true;timeline(true);controls();audioSync(true)
+ start=now()-clock;dirty=true;timeline(true);controls();audioSync()
 }
 function seekTo(v){
  clock=clamp(v,0,36);start=now()-clock;dirty=true;
  if(clock>=36)playing=false;
- timeline();controls();audioSync(true)
+ timeline();controls();audioSync()
 }
 function go(next,time=clock,auto=false,jump=false){
  if(next!=='aerial')epoch('proposal');
@@ -778,9 +898,13 @@ function tick(ms){
  if(modal||film||document.hidden||window.frameElement?.hidden||!canvas.clientWidth)return;
  elapsed+=dt;heldMove(dt);
  if(playing){
-   clock=clamp(now()-start,0,36);
+   // Follow the audio device. Never seek the decoder to catch a delayed frame.
+   // In silent mode and while the score is loading, use the monotonic clock.
+   const audioTime=sound?score.time:null
+   const stamp=now()
+   clock=clamp(audioTime===null?stamp-start:audioTime,0,36)
+   if(audioTime!==null)start=stamp-clock
    if(clock>=36){clock=36;playTo(false)}
-   else if(sound&&!score.paused&&Math.abs(score.currentTime-clock)>.4)audioSync();
    timeline()
  }
  const rate=playing?1/60:mode==='home'?1/9:1/18;
@@ -839,7 +963,6 @@ $('roam').onclick=()=>go('walk',12);
 $('brand').onclick=()=>go('home',0);
 $('play').onclick=()=>playTo(!playing);
 $('lang').onclick=()=>{es=1-es;translate()};
-$('sound').onclick=()=>{sound=!sound;controls();audioSync(true)};
 all('[data-modebtn]').forEach(b=>b.onclick=()=>{const m=b.dataset.modebtn;if(m!==mode)go(m,clock,false)});
 all('[data-stop]').forEach(b=>b.onclick=()=>go(mode==='walk'?'walk':'tour',byStop[Number(b.dataset.stop)],false,true));
 $('seek').onpointerdown=()=>{pausedWhileSeeking=playing;if(playing)playTo(false)};
@@ -976,17 +1099,23 @@ const editions={
 let prefMuted=false,usingCC='off',beforeVideo=null,editionChange=0,cueTime=null
 function arm(){
  if(sound||prefMuted||film||document.hidden||modal||(mode==='tour'&&!playing))return
- sound=true;score.loop=mode!=='tour';score.volume=.67;controls();if(mode==='tour')score.currentTime=clock
- score.play().catch(e=>{if(score.paused&&e.name!=='AbortError'){sound=false;controls()}})
+ sound=true;controls();audioSync()
 }
 function first(e){
- if(e.target.closest?.('#sound,#movie,#go'))return
+ if(e.target.closest?.('#sound,#movie,#go')||prefMuted||film||document.hidden||modal)return
+ score.unlock()
+ // A tour button starts its own cue. Do not also start the ambient loop
+ // on the pointerdown immediately before the button's click.
+ if(e.target.closest?.('#fly,#play,[data-modebtn="tour"]')||(e.code==='Space'&&mode==='home')){
+  if(e.type!=='pointerdown'&&!sound){sound=true;controls()}
+  return
+ }
  arm()
 }
 document.addEventListener('click',first,{capture:true})
 document.addEventListener('pointerdown',first,{capture:true})
 document.addEventListener('keydown',first,{capture:true})
-$('sound').onclick=()=>{prefMuted=sound;sound=!sound;controls();audioSync(true)}
+$('sound').onclick=()=>{prefMuted=sound;sound=!sound;controls();audioSync()}
 function showCC(){
  for(const t of cut.textTracks)t.mode=t.language===usingCC?'showing':'disabled'
  $('cc').value=usingCC
@@ -1071,7 +1200,10 @@ function deepLink(){
 }
 window.addEventListener('hashchange',deepLink)
 if(new URLSearchParams(location.search).get('lang')==='es')es=1
-requestAnimationFrame(()=>{deepLink();arm()})
+requestAnimationFrame(()=>{
+ deepLink()
+ if(score.automatic&&!['#compare','#marina'].includes(location.hash))arm()
+})
 
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
 const cmpAssets={"before": {"en": {"title": "Mapped conditions · Long Beach", "description": "Linden Avenue ends at East Seaside Way. Farther south, parking aisles and separate South Linden Avenue service roads cross the district. Marina Green Park and surface parking lie between Shoreline Drive and the marina. North is up. The scale bar represents 100 metres.", "src": "before-en.svg"}, "es": {"title": "Situación cartografiada · Long Beach", "description": "Linden Avenue termina en East Seaside Way. Más al sur hay pasillos de estacionamiento y vías de servicio de South Linden Avenue. Entre Shoreline Drive y la marina se encuentran Marina Green Park y un estacionamiento en superficie. El norte está arriba. La escala representa 100 metros.", "src": "before-es.svg"}}, "after": {"en": {"title": "One possible connection · Long Beach", "description": "The orange route illustrates a walk south across Shoreline Drive, then southwest along the waterfront. The March 2025 draft proposes a through street for people walking and driving. Hatching shows a possible park expansion above parking. These ideas come from different stages. North is up. The scale bar represents 100 metres.", "src": "after-en.svg"}, "es": {"title": "Una conexión posible · Long Beach", "description": "La ruta naranja ilustra un recorrido a pie hacia el sur que cruza Shoreline Drive y sigue hacia el suroeste junto al agua. El borrador de marzo de 2025 propone una calle de paso para peatones y vehículos. El rayado indica una posible ampliación del parque sobre el estacionamiento. Las ideas corresponden a distintas etapas. El norte está arriba. La escala representa 100 metros.", "src": "after-es.svg"}}};
@@ -1168,7 +1300,9 @@ window.addEventListener('hashchange',takeView)
 requestAnimationFrame(takeView)
 Object.assign(copy,{nearby:['Nearby imagery in Google Street View ↗','Imágenes cercanas en Google Street View ↗']})
 
-$('loading').remove();sound=!score.paused;translate();
+$('loading').remove();sound=ambientStart&&score.automatic;
+if(sound)audioSync()
+translate();
 if(!world||!world.frames||!world.draw){fallback();$('exampleBtn').hidden=true;return}
 try{initMap();render();requestAnimationFrame(tick)}catch(err){console.warn(err);fallback();return}
 function marinaExample(lang){
