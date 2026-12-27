@@ -72,87 +72,55 @@ const deliveryCopy={
   missing:'Сначала напиши пару слов.'
  }
 };
-let track=0,lastBell=0;
+let track=1;
 const requested=new URL(location.href).searchParams.get('lang');
 let lang=['en','ru','be'].includes(requested)?requested:'en';
-let state='setup',minutes=5,pace=true,sound=false,started=0,held=0,raf=0,lock=null;
-let audio,bed,noise,master;
+let state='setup',minutes=5,pace=true,started=0,held=0,raf=0,lock=null;
 const duration=()=>minutes*60000;
 const elapsed=()=>held+(state==='playing'?Math.max(0,performance.now()-started):0);
 function text(id,value){
  if($(id).textContent!==value)$(id).textContent=value;
 }
-// Generate a low, rolling shoreline locally. No remote tracks or autoplay.
-function enableAudio(){
- if(!audio){
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio)throw Error('No audio');
-  audio=new Audio();
-  master=audio.createGain();
-  master.gain.value=.35;
-  master.connect(audio.destination);
-  bed=audio.createGain();bed.gain.value=0;bed.connect(master);
-  const frames=audio.sampleRate*12;
-  const buffer=audio.createBuffer(2,frames,audio.sampleRate);
-  for(let channel=0;channel<2;channel++){
-   const data=buffer.getChannelData(channel);
-   let last=0;
-   for(let i=0;i<frames;i++){
-    const white=Math.random()*2-1;
-    last=track===2 ? .4*last+.14*white:.958*last+.042*white;
-    data[i]=last*Math.min(1,i/2048,(frames-i)/2048);
-   }
-  }
-  noise=audio.createBufferSource();noise.buffer=buffer;noise.loop=true;
-  if(track!==3){noise.connect(bed);noise.start()}
-  for(const [rate,amount] of (track===1?[[.094,.25],[.138,.12]]:[])){
-   const osc=audio.createOscillator(),depth=audio.createGain();
-   osc.frequency.value=rate;depth.gain.value=amount;
-   osc.connect(depth).connect(bed.gain);osc.start();
-  }
- }
- audio.resume().catch(audioError);
+let soundState='waiting', previousTrack=1, preview=true;
+const controls={
+ en:['Play','Mute','Save a postcard','Couldn’t save. Copy your note before leaving.'],
+ ru:['Включить','Выключить звук','Сохранить открытку','Не удалось сохранить. Скопируй текст перед выходом.'],
+ be:['Уключыць','Выключыць гук','Захаваць паштоўку','Не атрымалася захаваць. Скапіруй тэкст перад выхадам.']
+};
+const lake=makeLakeAudio(value=>{soundState=value;paintSound()});
+function paintSound(){
+ const live=soundState==='playing';
+ const control=$('listen'), labels=controls[lang];
+ $('sound').dataset.state=soundState;
+ $('sound').hidden=state==='done';
+ control.hidden=state==='paused'||state==='done';
+ control.title=soundState==='error'?copy[lang].unavailable:
+  live?labels[1]:labels[0]+' · '+extra[lang].sounds[track||previousTrack];
+ control.setAttribute('aria-label',control.title);
 }
-function waves(active){
- if(!audio)return;
- const now=audio.currentTime;
- master.gain.cancelScheduledValues(now);
- master.gain.setTargetAtTime(active ? .35:0,now,.08);
- bed.gain.setTargetAtTime(active ? .56:0,now,.4);
+function syncSound(){
+ if(state==='paused'||state==='done'||(state==='setup'&&!preview)||document.hidden||$('film').open||!track)lake.stop();
+ else lake.play(track);
 }
-function chime(){
- if(!sound||!audio)return;
- const now=audio.currentTime;
- for(const [tone,level] of (track===3?[[146.83,.28],[220,.11],[294,.14],[296,.07],[478,.06],[835,.018]]:[[293.66,.19],[587.6,.04],[882,.018]])){
-  const osc=audio.createOscillator(),gain=audio.createGain();
-  osc.frequency.value=tone;
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(level,now+.09);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+5);
-  osc.connect(gain).connect(master);osc.start(now);osc.stop(now+5.1);
- }
+function changeTrack(value){
+ preview=true;
+ if(value)previousTrack=value;
+ track=value;
+ $('track').value=String(track);
+ syncSound();
+ paintSound();
 }
-function quiet(){
- if(!audio)return;
- const a=audio;audio=null;
- a.close().catch(()=>{});
+$('listen').onclick=()=>{
+ if(soundState==='playing')changeTrack(0);
+ else changeTrack(track||previousTrack);
+};
+// A suspended context may not start on load. Any ordinary activation will
+// unlock it, without overriding an explicit mute or restarting a running bed.
+function unlockSound(event){
+ if(event.target.closest('#special,#listen,#track')||document.hidden||$('film').open)return;
+ if(track&&(state==='setup'||state==='playing'))lake.resume();
 }
-function audioError(){
- quiet();sound=false;paint();
- track=0;$('track').value='0';$('track').options[0].textContent=copy[lang].unavailable;
-}
-function playSound(bell){
- if(!sound)return;
- try{enableAudio();waves(true);if(bell)chime()}catch{audioError()}
-}
-let releaseTimer;
-function mute(delay=260){
- clearTimeout(releaseTimer);
- if(!audio)return;
- if(delay===260)waves(false);
- const context=audio;
- releaseTimer=setTimeout(()=>{if(context===audio&&(!sound||state!=='playing'))quiet()},delay);
-}
+for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{passive:true});
 async function wake(){
  if(lock||!navigator.wakeLock||document.hidden||state!=='playing')return;
  try{
@@ -172,7 +140,6 @@ function frame(){
   text('clock',String(Math.ceil(-raw/1000)));$('progress').value=0;
   $('pulse').style.setProperty('--breath','1');return;
  }
- if(track===3&&elapsed()-lastBell>=24000&&state==='playing'&&duration()-raw>6500){chime();lastBell=elapsed()}
  const n=Math.min(Math.max(raw,0),duration());
  if(n>=duration()){finish();return}
  const c=copy[lang],left=Math.ceil((duration()-n)/1000),phase=n%8000/8000;
@@ -197,8 +164,10 @@ function paint(){
  document.body.classList.toggle('writing',state==='done');
  for(const id of ['prompt','reminder'])text(id,ex[id]);
  const delivery=deliveryCopy[lang];
+ text('card',controls[lang][2]);
+ text('emailLabel',{en:'Send through my email app',ru:'Отправить через свою почту',be:'Адправіць праз сваю пошту'}[lang]);
  for(const id of ['autoNote','privacy','draft','manualLabel','self'])text(id,delivery[id]);
- text('mailHelp',delivery[$('mailHelp').dataset.hint || 'mailHelp']);
+ text('mailHelp',$('mailHelp').dataset.hint==='cardError'?controls[lang][3]:delivery[$('mailHelp').dataset.hint || 'mailHelp']);
  $('address').placeholder=ex.mail;$('address').setAttribute('aria-label',ex.mail);
  $('message').placeholder=ex.note;
  text('instructions',delivery.instructions.replace('DATE',dateLabel()));
@@ -224,35 +193,32 @@ function paint(){
  text('total',c.complete+' · '+minutes+(lang==='ru'?' мин':lang==='be'?' хв':' min'));
  $('progress').setAttribute('aria-label',c.complete);
  $('mode').setAttribute('aria-pressed',String(pace));
- $('sound').setAttribute('aria-pressed',String(sound));
+ paintSound();
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(lang===b.dataset.lang)));
  for(const b of $('times').children)b.setAttribute('aria-pressed',String(Number(b.value)===minutes));
  if(active)frame();
 }
 function start(){
- clearTimeout(releaseTimer);
- const fresh=state==='setup';
- if(fresh){held=0;lastBell=0}
+ if(state==='setup')held=0;
  state='playing';started=performance.now();
- playSound(fresh);wake();paint();loop();
+ syncSound();wake();paint();loop();
  $('pause').focus({preventScroll:true});
 }
 function pause(){
  if(state!=='playing')return;
  held=elapsed();state='paused';cancelAnimationFrame(raf);
- mute();release();paint();
+ lake.stop();release();paint();
 }
 function finish(){
  state='done';cancelAnimationFrame(raf);release();
- if(audio&&sound){
-  bed.gain.setTargetAtTime(0,audio.currentTime,.5);
-  chime();master.gain.setTargetAtTime(0,audio.currentTime+1.2,.8);mute(5400);
- }
+ lake.finish();
  paint();window.scrollTo(0,0);
 }
 function home(){
+ // End session stops the ambience too. Keep the selection for the next Begin.
+ preview=false;
  cancelAnimationFrame(raf);state='setup';held=0;
- mute();release();paint();$('start').focus({preventScroll:true});
+ release();syncSound();paint();$('start').focus({preventScroll:true});
 }
 for(const t of [1,3,5,10,15,20,30]){
  const b=document.createElement('button');b.value=t;b.textContent=t;
@@ -272,7 +238,7 @@ $('about').onclick=()=>{
  $('pages').scrollTop=0;
 };
 $('special').onclick=()=>{
- quiet();
+ lake.stop();
  const frame=document.createElement('iframe');
  frame.title=filmCopy[lang][0];
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -282,7 +248,7 @@ $('special').onclick=()=>{
  $('player').replaceChildren(frame);
  $('film').showModal();
 };
-$('film').onclose=()=>$('player').replaceChildren();
+$('film').onclose=()=>{$('player').replaceChildren();syncSound()};
 for(const modal of [$('film'),$('story')])modal.onclick=e=>{
  if(e.target!==modal)return;
  const r=modal.getBoundingClientRect();
@@ -297,6 +263,18 @@ function readNote(){
 $('message').oninput=()=>{
  $('message').setCustomValidity('');
  $('mailHelp').hidden=true;
+};
+$('card').onclick=async()=>{
+ const note=readNote();
+ if(!note)return;
+ $('mailHelp').hidden=true;
+ $('card').disabled=true;
+ try{await saveBreathCard(note,lang)}
+ catch{
+  $('mailHelp').dataset.hint='cardError';
+  text('mailHelp',controls[lang][3]);
+  $('mailHelp').hidden=false;
+ }finally{$('card').disabled=false}
 };
 function composeNote(recipient,note){
  const enc=encodeURIComponent;
@@ -333,15 +311,14 @@ $('reminder').onclick=()=>{
  text('mailHelp',deliveryCopy[lang].calendarHelp);
  $('mailHelp').hidden=false;
 };
-$('track').onchange=()=>{
- track=Number($('track').value);sound=track!==0;
- quiet();lastBell=elapsed();
- if(sound&&state==='playing')playSound(track===3);
- paint();
-};
+$('track').value=String(track);
+$('track').onchange=()=>changeTrack(Number($('track').value));
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden)pause();
- else if(state==='playing')wake();
+ if(document.hidden){
+  if(state==='playing')pause();
+  else lake.stop();
+ }else if(state==='setup')syncSound();
 });
-window.addEventListener('pagehide',()=>{pause();quiet();release();$('letter').reset()});
+window.addEventListener('pagehide',()=>{pause();lake.dispose();release();$('letter').reset()});
+window.addEventListener('pageshow',()=>{if(state==='setup')syncSound()});
 paint();

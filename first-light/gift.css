@@ -46,8 +46,10 @@ legend{margin-bottom:10px;padding:0;color:#f6e8cf;font-size:11px}
 #mode:before{content:"";width:14px;height:14px;border-radius:50%;border:1px solid currentColor;box-shadow:0 0 0 3px #ffffff22}
 #mode[aria-pressed=true]:before{background:var(--gold);box-shadow:inset 0 0 0 3px #173449;border-color:var(--gold)}
 #sound{border:1px solid #f0e3c955;border-radius:28px;padding:0 18px;background:#0d2037aa}
-#sound[aria-pressed=true],#mode[aria-pressed=true]{color:var(--gold)}
-#sound[aria-pressed=false] svg{opacity:.55}
+#sound[data-state=playing],#mode[aria-pressed=true]{color:var(--gold)}
+#listen{display:grid;place-items:center;width:40px;height:42px;color:var(--gold);font-size:21px;line-height:1}
+#sound[data-state=playing] #listen span,#sound:not([data-state=playing]) #listen svg{display:none}
+#sound[data-state=waiting] #listen span{border-radius:50%;background:var(--gold);color:var(--ink);font-size:18px;width:30px;line-height:30px}
 footer{gap:16px}
 footer.solo{justify-content:flex-end}
 #start span{font-size:20px;line-height:1}
@@ -56,10 +58,10 @@ footer.solo{justify-content:flex-end}
 #about:is(:hover,:focus-visible){color:var(--gold);text-decoration-style:solid}
 .logo:has(#about:not([hidden])) img{transition:transform .5s}
 @media(prefers-reduced-motion:no-preference){.logo:has(#about:hover) img{transform:rotate(45deg)}}
-#sound{padding:0 10px 0 14px}
+#sound{padding:0 10px 0 6px;gap:2px}
+#sound:has(#listen[hidden]){padding-left:14px}
 #track{font:inherit;cursor:pointer;background:transparent;color:var(--cream);border:0;padding:11px 0}
 #track option{background:#102739}
-#sound:has(select:not(:invalid)){color:var(--gold)}
 #title,:lang(ru) #title{font-size:clamp(44px,min(8.1vw,14vh),116px);letter-spacing:-.06em}
 #title:lang(be){font-size:clamp(42px,min(7vw,14vh),115px)}
 #letter{max-width:490px;margin:0 0 10px}
@@ -161,7 +163,7 @@ h1{font-size:clamp(53px,16.8vw,90px)}
 #mode,#sound,.link{font-size:13px}
 .actions{gap:8px 14px}
 .primary{padding:12px 20px;min-height:50px;gap:13px}
-#sound{padding:0 12px}
+#sound{padding:0 8px 0 2px}
 p{margin:8px 0 18px}
 fieldset{margin-bottom:18px}
 footer{flex-wrap:wrap;gap:4px 10px}

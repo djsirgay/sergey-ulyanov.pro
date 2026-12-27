@@ -162,16 +162,22 @@ const weather=(()=>{
  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2';
  document.getElementById('scene').after(layer);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let frame,timer,paint,delay;
+ // Keep a single clock across resizes; hidden tabs and reduced motion pause it.
+ let frame,timer,paint,delay,previous,elapsed=0;
+ let meteor,nextStar=1+Math.random();
  function tick(now){
-  paint(now/1000);
+  if(previous!==undefined)elapsed+=(now-previous)/1000;
+  previous=now;
+  paint(elapsed);
   timer=setTimeout(()=>{frame=requestAnimationFrame(tick)},delay);
  }
  function sync(){
   clearTimeout(timer);
   cancelAnimationFrame(frame);
-  layer.hidden=reduced.matches;
-  if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);
+  previous=undefined;
+  if(document.hidden)return;
+  if(reduced.matches)paint(0);
+  else frame=requestAnimationFrame(tick);
  }
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener('change',sync);
@@ -180,8 +186,11 @@ const weather=(()=>{
   const scale=Math.min(devicePixelRatio||1,1.5,1600/W,1400/H);
   layer.width=Math.round(W*scale);layer.height=Math.round(H*scale);
   ctx.scale(scale,scale);
-  const halo=ctx.createRadialGradient(X,Y,rad*.32,X,Y,rad*1.85);
+  const moon=document.createElement('canvas');
+  moon.width=moon.height=256;
+  const m=moon.getContext('2d'),halo=m.createRadialGradient(128,128,22,128,128,128);
   halo.addColorStop(0,'#fffbd6');halo.addColorStop(.5,'#ffda8f99');halo.addColorStop(1,'#ffba6900');
+  m.fillStyle=halo;m.fillRect(0,0,256,256);
   // Stretch a soft brush into overlapping, feathered strands of high cloud.
   const brush=document.createElement('canvas');
   brush.width=brush.height=96;
@@ -192,13 +201,82 @@ const weather=(()=>{
    x:i/7,y:horizon*(.19+.42*rand()),speed:2+3*rand(),
    strands:Array.from({length:6},()=>[rand()*.16,rand()*.018,.14+rand()*.34,.012+rand()*.032])
   }));
-  const waves=Array.from({length:mobile?72:138},()=>{
-   const depth=rand()**1.6,offset=rand()+rand()-1;
-   return {depth,offset,phase:rand()*Math.PI*2,speed:.8+rand(),width:.009+.032*rand()};
+  const waves=Array.from({length:mobile?110:195},(_,i)=>{
+   const depth=rand()**1.4,offset=rand()+rand()-1;
+   const glint=i%3!==0;
+   const x=X+size*(glint?offset*(.075+.16*depth):rand()*.44-.31);
+   return {depth,x,glint,phase:rand()*Math.PI*2,speed:1.1+rand()*1.4,width:.012+.04*rand()};
   });
-  const flakes=Array.from({length:Math.min(110,Math.ceil(W*H/9400))},()=>({
-   x:rand()*W,y:rand()*H,r:.58+rand()**2*1.46,phase:rand()*Math.PI*2
+  const flakes=Array.from({length:Math.min(mobile?90:165,Math.ceil(W*H/4800))},()=>({
+   x:rand()*W,y:rand()*H,r:.7+rand()**2*1.76,phase:rand()*Math.PI*2
   }));
+  // Coordinates are fractions of the sky so an in-flight star survives resize.
+  function shootingStar(t){
+   if(t<nextStar)return;
+   if(!meteor)meteor={
+    x:.55+Math.random()*.12,y:.08+Math.random()*.11,
+    dx:.12+Math.random()*.08,dy:.13+Math.random()*.1,
+    duration:1.05+Math.random()*.55
+   };
+   const p=(t-nextStar)/meteor.duration;
+   if(p>=1){
+    meteor=null;nextStar=t+8+Math.random()*19;
+    return;
+   }
+   const dx=-W*meteor.dx,dy=horizon*meteor.dy;
+   const x=W*meteor.x+p*dx,y=horizon*(meteor.y+(mobile ? .14 : 0))+p*dy;
+   const trail=Math.min(.48,p);
+   ctx.globalAlpha=Math.sin(p*Math.PI);
+   ctx.drawImage(brush,x-11,y-11,22,22);
+   ctx.fillStyle='#fffde2';
+   ctx.beginPath();ctx.arc(x,y,mobile?1.45:1.9,0,Math.PI*2);ctx.fill();
+   const tail=ctx.createLinearGradient(x,y,x-dx*trail,y-dy*trail);
+   tail.addColorStop(0,'#fff9da');tail.addColorStop(1,'#ffe4bc00');
+   ctx.strokeStyle=tail;ctx.lineWidth=mobile?1.3:1.8;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-dx*trail,y-dy*trail);ctx.stroke();
+  }
+  // Draw the sails once. Reuse thin, mirrored strips for the broken reflection.
+  const boat=document.createElement('canvas');
+  boat.width=boat.height=128;
+  const ink=boat.getContext('2d');
+  ink.scale(2,2);
+  ink.fillStyle='#392e35';ink.fillRect(32,3,1.6,54);
+  ink.fillStyle='#e89a59';
+  ink.beginPath();ink.moveTo(32,3);ink.lineTo(19,6);ink.lineTo(32,8);ink.fill();
+  const sail=ink.createLinearGradient(7,0,32,0);
+  sail.addColorStop(0,'#ffe2ac');sail.addColorStop(.65,'#fffef2');sail.addColorStop(1,'#ffedc9');
+  ink.fillStyle=sail;
+  ink.beginPath();ink.moveTo(30,7);ink.quadraticCurveTo(13,29,8,50);
+  ink.quadraticCurveTo(19,47,30,50);ink.fill();
+  ink.fillStyle='#fffff4';
+  ink.beginPath();ink.moveTo(35,15);ink.lineTo(55,49);
+  ink.quadraticCurveTo(44,46,35,50);ink.fill();
+  ink.fillStyle='#122839';
+  ink.beginPath();ink.moveTo(3,54);ink.quadraticCurveTo(34,57,62,52);
+  ink.lineTo(52,62);ink.lineTo(12,62);ink.fill();
+  ink.strokeStyle='#f6bc74';ink.lineWidth=1.5;ink.stroke();
+  function sailboat(t){
+   const side=size*(mobile ? .085 : .078);
+   const x=X+size*((mobile ? -.23 : -.132)+(mobile ? .094 : .052)*Math.sin(.068*t));
+   const y=horizon+size*(mobile ? .055 : .15)+side*.02*Math.sin(1.6*t);
+   ctx.save();ctx.translate(x,y);
+   ctx.fillStyle='#fff1c5';
+   for(let i=0;i<9;i++){
+    const age=(i/9+t*.19)%1;
+    ctx.globalAlpha=.52*(1-age);
+    ctx.fillRect(-side*(.37+age*1.5),side*age*.12,side*(.14+.23*age),1);
+   }
+   ctx.save();ctx.scale(1,-1);
+   for(let i=0;i<10;i++){
+    const shift=.065*side*Math.sin(2.1*t+i*1.7);
+    ctx.globalAlpha=.36-i*.028;
+    ctx.drawImage(boat,0,116-12*i,128,9,shift-side/2,-side*.057*(i+1),side,side*.04);
+   }
+   ctx.restore();
+   ctx.globalAlpha=1;ctx.rotate(.035*Math.sin(1.12*t));
+   ctx.drawImage(boat,-side/2,-side,side,side);
+   ctx.restore();
+  }
   paint=t=>{
    ctx.clearRect(0,0,W,H);
    for(const cloud of clouds){
@@ -207,25 +285,27 @@ const weather=(()=>{
     for(const [dx,dy,w,h] of cloud.strands)
      ctx.drawImage(brush,x+dx*size,cloud.y+dy*size,w*size,h*size);
    }
-   ctx.globalAlpha=.18+.12*Math.sin(.43*t);
-   ctx.fillStyle=halo;
-   ctx.fillRect(X-2*rad,Y-2*rad,4*rad,4*rad);
+   shootingStar(t);
+   const light=.5+.5*Math.sin(.59*t),radius=rad*(1.67+.55*light);
+   ctx.globalAlpha=.1+.39*light;
+   ctx.drawImage(moon,X-radius,Y-radius,2*radius,2*radius);
    // Moving flecks in the vertical reflection, clear of the cabin and shore.
-   ctx.fillStyle='#fff3bc';
-   for(const {depth,offset,phase,speed,width} of waves){
-    const a=phase+t*speed,light=.5+.5*Math.sin(a);
-    const y=horizon+size*(.005+.32*depth+.003*Math.cos(a));
-    const x=X+size*(offset*(.05+.14*depth)+.013*Math.sin(a*.55));
-    const w=size*width*(.22+light);
+   for(const {depth,x:origin,glint,phase,speed,width} of waves){
+    const a=phase+t*speed,crest=.5+.5*Math.sin(a);
+    const y=horizon+size*(.007+.32*depth+.005*Math.cos(a));
+    const x=origin+size*.019*Math.sin(a*.55);
+    const w=size*width*(.23+crest);
     if(y<horizon+.125*size+9&&x+w/2>X+.022*size)continue;
-    ctx.globalAlpha=.76*light*(1-depth)*(1-Math.abs(offset));
-    ctx.fillRect(x-w/2,y,w,1+light);
+    ctx.fillStyle=glint?'#ffefae':'#c7e6ff';
+    ctx.globalAlpha=(glint ? .65+.35*light : .42)*crest*(1-.78*depth);
+    ctx.fillRect(x-w/2,y,w,1+crest*1.55);
    }
+   sailboat(t);
    ctx.fillStyle='#fffaf0';
    for(const {x,y,r,phase} of flakes){
-    const drift=14*Math.sin(t*.32+phase)+t*3;
-    const px=(x+drift+20)%(W+40)-20,py=(y+t*(5+r*6))%(H+10)-5;
-    ctx.globalAlpha=(.34+.12*Math.sin(t*.65+phase))*Math.min(1,r);
+    const drift=20*Math.sin(t*.46+phase)+t*(3+r);
+    const px=(x+drift+20)%(W+40)-20,py=(y+t*(8+r*9))%(H+10)-5;
+    ctx.globalAlpha=(.57+.16*Math.sin(t*.8+phase))*Math.min(1,r);
     ctx.beginPath();ctx.arc(px,py,r,0,2*Math.PI);ctx.fill();
    }
   };

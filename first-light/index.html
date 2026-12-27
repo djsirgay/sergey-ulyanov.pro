@@ -9,10 +9,12 @@
 <meta name="description" content="A quiet lakeside meditation. Choose your time, follow the light or settle into silence. English, Belarusian and Russian.">
 <link rel="canonical" href="https://sergey-ulyanov.pro/first-light/">
 <link rel="icon" href="star.svg">
-<link rel="stylesheet" href="gift.css?v=story2">
-<script src="landscape.js?v=27b" defer></script>
+<link rel="stylesheet" href="gift.css?v=shore1">
+<script src="landscape.js?v=shore1" defer></script>
 <script src="story.js?v=story2" defer></script>
-<script src="gift.js?v=story3" defer></script>
+<script src="soundscape.js?v=shore1" defer></script>
+<script src="card.js?v=shore1" defer></script>
+<script src="gift.js?v=shore1" defer></script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -46,14 +48,18 @@
 <label id="prompt" for="message"></label>
 <textarea id="message" maxlength="650" rows="3" required autocomplete="off"></textarea>
 <div class="delivery">
-<p><span id="autoNote"></span> <a id="privacy" href="https://www.followupthen.com/privacy" target="_blank" rel="noopener noreferrer"></a></p>
-<div class="actions"><button class="primary" id="draft" type="button"></button><button type="button" class="link" id="reminder"></button></div>
+<div class="actions"><button type="button" id="card" class="primary"></button><button type="button" class="link" id="reminder"></button></div>
 <p id="mailHelp" role="status" hidden></p>
+<details id="viaEmail">
+<summary id="emailLabel"></summary>
+<p><span id="autoNote"></span> <a id="privacy" href="https://www.followupthen.com/privacy" target="_blank" rel="noopener noreferrer"></a></p>
+<button class="link" id="draft" type="button"></button>
 <details id="manual">
 <summary id="manualLabel"></summary>
 <p id="instructions"></p>
-<input id="address" type="email" autocomplete="email" maxlength="180" required>
+<input id="address" type="email" autocomplete="email" required maxlength="180">
 <button id="self" class="link" type="submit"></button>
+</details>
 </details>
 </div>
 </form>
@@ -62,7 +68,13 @@
 </main>
 <footer>
 <button class="link" id="special" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▷</span> <span id="filmLabel">A special message</span></button>
-<label id="sound"><svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg><select id="track"><option value="0">Silence</option><option value="1">Waves</option><option value="2">Rain</option><option value="3">Gong</option></select></label></footer>
+<div id="sound">
+<button id="listen" aria-label="Play waves">
+<svg aria-hidden="true" viewBox="0 0 26 24" width="23" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg>
+<span aria-hidden="true">▷</span>
+</button>
+<select id="track"><option value="0">Silence</option><option value="1" selected>Waves</option><option value="2">Rain</option><option value="3">Gong</option></select>
+</div></footer>
 </div>
 <dialog id="story" aria-labelledby="heading">
 <form method="dialog" class="storyTop">
