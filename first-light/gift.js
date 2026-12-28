@@ -216,6 +216,11 @@ function text(id,value){
  if($(id).textContent!==value)$(id).textContent=value;
 }
 let soundState='off', previousTrack=track, preview=true;
+const touchLabels={
+ en:'Touch',ru:'Коснись',be:'Дакраніся',uk:'Торкнися',
+ es:'Toca',it:'Tocca',tr:'Dokun',pl:'Dotknij',
+ et:'Puuduta',ro:'Atinge',lt:'Paliesk',lv:'Pieskaries'
+};
 const wavePrompts={
  en:'Touch the water to hear the waves…',
  ru:'Коснись воды, чтобы услышать волны…',
@@ -264,6 +269,7 @@ function paintSound(){
   live?labels[1]:labels[0]+' · '+extra[lang].sounds[track||previousTrack];
  control.setAttribute('aria-label',control.title);
  const cue=$('waterCue');
+ text('touchLabel',touchLabels[lang]);
  cue.hidden=state!=='setup';
  cue.disabled=cue.hidden||soundState!=='waiting'||!wantsSound();
  if(!cue.disabled)text('waterWords',track===1?wavePrompts[lang]:control.title);

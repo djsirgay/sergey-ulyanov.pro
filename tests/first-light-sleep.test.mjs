@@ -66,7 +66,9 @@ function session(query='',storage,installed=false,autoplay=true){
 
 test('A New Breath: the water cue is only offered for a blocked preview, in the current language',()=>{
  assert.match(markup,/<button type="button" id="waterCue" aria-describedby="waterWords" disabled hidden>/);
- assert.match(markup,/<span lang="en">Touch<\/span>\s*<\/button>\s*<span id="waterWords" hidden>/);
+ assert.match(markup,/<span id="touchLabel">Touch<\/span>\s*<\/button>\s*<span id="waterWords" hidden>/);
+ const labels={lv:'Pieskaries',lt:'Paliesk',ro:'Atinge',et:'Puuduta',pl:'Dotknij',it:'Tocca',
+  ru:'Коснись',tr:'Dokun',be:'Дакраніся',en:'Touch',uk:'Торкнися',es:'Toca'};
  assert.equal(session().$('waterCue').disabled,true);
  const prompts=new Set();
  for(const lang of languages){
@@ -74,8 +76,10 @@ test('A New Breath: the water cue is only offered for a blocked preview, in the 
   assert.deepEqual(calls,[[1,null]]);
   assert.equal($('waterCue').disabled,false);
   assert.equal($('waterCue').hidden,false);
+  assert.equal($('touchLabel').textContent,labels[lang]);
   prompts.add($('waterWords').textContent.trim());
   context.changeLanguage('ru');
+  assert.equal($('touchLabel').textContent,'Коснись');
   assert.match($('waterWords').textContent,/Коснись воды/);
   hide(true);
   assert.equal($('waterCue').disabled,true);
@@ -86,6 +90,7 @@ test('A New Breath: the water cue is only offered for a blocked preview, in the 
  }
  assert.equal(prompts.size,languages.length);
  const bath=session('?lang=en&sound=bath',null,false,false);
+ assert.equal(bath.$('touchLabel').textContent,'Touch');
  assert.match(bath.$('waterWords').textContent,/Sound bath/);
  assert.equal(session('#letter',null,false,false).$('waterCue').hidden,true);
 });
