@@ -456,7 +456,7 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <img id="poster" src="shore.jpg" alt="">
 <canvas id="gl" aria-label="Long Beach 3D"></canvas>
 <div id="scrim"></div>
-<audio id="score" preload="none" src="shore.m4a"></audio>
+<audio id="score" preload="none" src="shore.m4a?v=shore27"></audio>
 <header>
 <button id="brand" type="button" data-tip="home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 5 Q9 11 18 5 T35 5 M1 12 Q9 18 18 12 T35 12 M1 19 Q9 25 18 19 T35 19"/></svg>LONG BEACH</button>
 <nav id="modes" data-tip="view"><button id="flat" aria-haspopup="dialog" data-t="mapView"></button>
@@ -567,10 +567,10 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <select id="mix" data-tip="soundtrack" autocomplete="off">
 <option value="english" data-t="englishVoice" selected>English</option>
 <option value="spanish" data-t="spanishVoice">Español</option>
-<option value="music" data-t="musicOnly">Music only</option>
+<option value="music" data-t="musicOnly">Waves &amp; piano</option>
 </select></label>
 <select id="cc" data-tip="filmCC" autocomplete="off"><option value="off" data-t="noCC">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select>
-<a id="getFilm" href="film.mp4" download data-t="getFilm"></a>
+<a id="getFilm" href="film.mp4?v=shore27" download data-t="getFilm"></a>
 </nav>
 <button id="resumeCut" class="pill primary" hidden data-t="withSound"></button>
 <video id="cut" controls preload="metadata" poster="shore.jpg" playsinline>
@@ -590,7 +590,7 @@ const walkScore = (() => {
  const media=document.getElementById('score')
  media.volume=.67
  const AudioEngine=window.AudioContext || window.webkitAudioContext
- let ctx, cue, bed, voice, request=null, saved=0
+ let ctx, cue, loopEnd, voice, request=null, saved=0
  let native=false, retry=null
  const position=()=>{
   if(!voice)return null
@@ -604,7 +604,9 @@ const walkScore = (() => {
   saved=position()
   const {source,gain}=voice, t=ctx.currentTime
   voice=null
+  const current=gain.gain.value
   gain.gain.cancelScheduledValues(t)
+  gain.gain.setValueAtTime(current,t)
   gain.gain.setTargetAtTime(0,t,.006)
   source.stop(t+.035)
  }
@@ -637,41 +639,46 @@ const walkScore = (() => {
   if(voice && voice.loop===(!tour) && (!tour||Math.abs(position()-offset)<.06))return
   stop()
   const source=ctx.createBufferSource(), gain=ctx.createGain()
-  source.buffer=tour?cue:bed
+  source.buffer=cue
   source.loop=!tour
-  if(!tour){source.loopStart=blend;source.loopEnd=bed.duration}
+  if(!tour){source.loopStart=blend;source.loopEnd=loopEnd}
   const when=ctx.currentTime
   gain.gain.setValueAtTime(0,when)
-  gain.gain.linearRampToValueAtTime(.67,when+.018)
+  if(!tour)gain.gain.linearRampToValueAtTime(.67,when+.08)
   source.connect(gain);gain.connect(ctx.destination)
-  const from=tour?offset:(saved>=bed.duration?0:saved)
-  voice={source,gain,loop:!tour,start:when,offset:from,end:bed.duration,intro:blend}
+  const from=tour?offset:(saved>=loopEnd?0:saved)
+  voice={source,gain,loop:!tour,start:when,offset:from,end:loopEnd,intro:blend}
   source.onended=()=>{source.disconnect();gain.disconnect()}
-  source.start(when,from)
+  if(tour){
+   // The guided route ends at 36 s. Let the surf recede under the last frame.
+   const remaining=36-from
+   gain.gain.linearRampToValueAtTime(.67,when+Math.min(.08,remaining*.3))
+   gain.gain.setValueAtTime(.67,when+Math.max(remaining*.4,remaining-.65))
+   gain.gain.linearRampToValueAtTime(0,when+remaining)
+   source.start(when,from,remaining)
+  }else source.start(when,from)
  }
  function play(tour,time){
   request={tour,time}
   unlock()
   begin()
  }
- // The final chord and the first are in the same key. Crossfade the last
- // 1.75 s into the opening, then loop to the matching sample after the intro.
- // The finite tour and all three movies retain the original ending.
- const blend=1.75
+ // Keep the extended soundscape on the audio thread. Overlap just the
+ // water at the join to guard against AAC padding on different devices.
+ const blend=.35
  function seamless(track){
   const rate=track.sampleRate, size=Math.round(rate*blend)
-  const end=Math.min(track.length,Math.round(rate*35.6))
-  if(track.duration<35.9)throw new Error('Incomplete score')
-  const result=ctx.createBuffer(track.numberOfChannels,end,rate)
+  const end=Math.min(track.length,Math.round(rate*96))-Math.round(rate*.075)
+  if(track.duration<95.9)throw new Error('Incomplete score')
+  // Only the tail needs editing. The tour uses the untouched first 36 seconds.
   for(let channel=0;channel<track.numberOfChannels;channel++){
-   const input=track.getChannelData(channel), buf=result.getChannelData(channel)
-   buf.set(input.subarray(0,end))
+   const buf=track.getChannelData(channel)
    for(let i=0;i<size;i++){
     const theta=Math.PI*.5*i/(size-1)
-    buf[end-size+i]=input[end-size+i]*Math.cos(theta)+input[i]*Math.sin(theta)
+    buf[end-size+i]=buf[end-size+i]*Math.cos(theta)+buf[i]*Math.sin(theta)
    }
   }
-  return result
+  return end/rate
  }
  function useNative(){
   native=true
@@ -688,7 +695,7 @@ const walkScore = (() => {
    const response=await fetch(media.src,{signal})
    if(!response.ok)throw new Error('Score unavailable')
    const original=await ctx.decodeAudioData(await response.arrayBuffer())
-   bed=seamless(original)
+   loopEnd=seamless(original)
    cue=original
    begin()
   }catch{useNative()}
@@ -1100,11 +1107,11 @@ function fallback(){
  $('go').parentElement.style.display='flex';$('roam').hidden=true;controls()
 }
 const panel=$('movie'),cut=$('cut')
-Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Case study','Caso de estudio'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],englishVoice:['English','Inglés'],spanishVoice:['Español','Español'],musicOnly:['Music only','Solo música'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
+Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Case study','Caso de estudio'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],englishVoice:['English','Inglés'],spanishVoice:['Español','Español'],musicOnly:['Waves & piano','Olas y piano'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
 const editions={
- english:'film.mp4',
- spanish:'es-film.mp4',
- music:'music-film.mp4'
+ english:'film.mp4?v=shore27',
+ spanish:'es-film.mp4?v=shore27',
+ music:'music-film.mp4?v=shore27'
 }
 let prefMuted=false,usingCC='off',beforeVideo=null,editionChange=0,cueTime=null
 function arm(){

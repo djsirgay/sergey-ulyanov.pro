@@ -44,13 +44,20 @@ section,video{scroll-margin-top:14px}
 @media(max-width:830px){.links{gap:14px}.links .book{display:none}}@media(max-width:430px){.links{gap:10px}.links .language{padding:2px 7px}.bar .brand{gap:6px;font-size:15px}.bar{gap:6px}.bar .brand img{width:23px}.links .walk{font-size:13px}.hero .intro{max-width:32ch}.hero h1{font-size:clamp(43px,11vw,60px)}}
 @media(max-width:352px){.bar .brand img{display:none}.links .walk{font-size:12px}.bar .brand{font-size:14px}}
 @page{size:letter;margin:14mm}
-@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:11pt}.wrap{width:100%}header,footer{color:var(--ink);background:#fff}nav,.actions,.play,.links,.buttons,.bar img,.textlink,.cards i,.quiet,video{display:none!important}.poster[hidden]{display:block!important}.bar{padding:8pt 0}h1,.hero h1{font-size:40pt}.hero br{display:block}.hero,.two{grid-template-columns:.88fr 1.12fr;gap:22pt}.intro{margin:11pt 0;font-size:13pt}.hero{padding:16pt 0}.facts,.cards{grid-template-columns:repeat(3,1fr);gap:12pt}.facts{padding:13pt 0;font-size:10pt;border-block:1px solid #a9bdb4}.hero .label,.hero figcaption,.facts b,footer p{color:#254f50}.label{font-size:8.5pt;margin-bottom:7pt}h2{font-size:23pt}.two p{margin:10pt 0}.route{break-before:page;padding:10pt 0 20pt}.cards{margin-top:14pt;font-size:10pt}.cards h3{font-size:12pt}.guide{padding:15pt}.guide figure{order:-1}section{padding:24pt 0}footer{padding:14pt 0 0}footer p{font-size:9pt}.bar{flex-wrap:wrap}footer .bar{margin-top:8pt}.no{display:block}}
+#listen{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;border:1px solid #fffa;border-radius:100px;background:#062a31e8;color:var(--cream);font-size:13px;font-weight:650;padding:9px 14px;line-height:1.25}
+#listen[aria-pressed="true"],#listen:hover{background:var(--sea);color:var(--ink);border-color:var(--sea)}
+#listen:focus-visible{outline:3px solid white;outline-offset:2px}
+#cover[hidden]~#listen{display:none}
+#listen .pause,#listen[aria-pressed="true"] .wave{display:none}
+#listen[aria-pressed="true"] .pause{display:block}
+@media(max-width:530px){#listen{left:7px;top:7px;padding:7px 10px;font-size:12px}}
+@media print{#listen{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:11pt}.wrap{width:100%}header,footer{color:var(--ink);background:#fff}nav,.actions,.play,.links,.buttons,.bar img,.textlink,.cards i,.quiet,video{display:none!important}.poster[hidden]{display:block!important}.bar{padding:8pt 0}h1,.hero h1{font-size:40pt}.hero br{display:block}.hero,.two{grid-template-columns:.88fr 1.12fr;gap:22pt}.intro{margin:11pt 0;font-size:13pt}.hero{padding:16pt 0}.facts,.cards{grid-template-columns:repeat(3,1fr);gap:12pt}.facts{padding:13pt 0;font-size:10pt;border-block:1px solid #a9bdb4}.hero .label,.hero figcaption,.facts b,footer p{color:#254f50}.label{font-size:8.5pt;margin-bottom:7pt}h2{font-size:23pt}.two p{margin:10pt 0}.route{break-before:page;padding:10pt 0 20pt}.cards{margin-top:14pt;font-size:10pt}.cards h3{font-size:12pt}.guide{padding:15pt}.guide figure{order:-1}section{padding:24pt 0}footer{padding:14pt 0 0}footer p{font-size:9pt}.bar{flex-wrap:wrap}footer .bar{margin-top:8pt}.no{display:block}}
 </style></head>
 <body><header><div class="wrap"><div class="bar"><a class="brand" href="https://sergey-ulyanov.pro/"><img src="walk/bolt.svg" alt="">Sergéy Ulyanov</a><nav class="links"><a href="#aerial">Map</a><a href="#guide">Field guide</a><a class="book" href="/downloads/built-environment-public-engagement.pdf">Portfolio PDF ↗</a><a class="language" id="toggleLang" href="?lang=es" lang="es" aria-label="Español">ES</a><a class="walk" href="walk/#walk">Walk in 3D ↗</a></nav></div>
 <div class="hero"><div><span class="label">Long Beach, CA &nbsp; / &nbsp; Independent study</span>
 <h1>A walk <br>to water<em>.</em></h1><p class="intro">Could someone find the marina from Linden Avenue without asking for directions?</p>
 <div class="actions"><button class="cta" id="watch" aria-controls="film">▶ &nbsp; Watch 36s</button><a class="quiet" href="walk/#crossing">Try the crossing ↗</a></div></div>
-<figure id="player"><button class="poster" id="cover" aria-label="Play the 36-second film"><img src="dusk29.jpg" alt="A family on the proposed promenade at dusk, beside the marina"><span class="play"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#fffaf1"/><path d="M37 28L63 45L37 62Z" fill="#103440"/></svg></span></button><video id="film" controls playsinline preload="none" poster="dusk29.jpg" hidden src="walk/film.mp4"><track kind="captions" label="English" src="walk/en.vtt" srclang="en"><track kind="subtitles" label="Español" src="walk/es.vtt" srclang="es"></video>
+<figure id="player"><button class="poster" id="cover" aria-label="Play the 36-second film"><img src="dusk29.jpg" alt="A family on the proposed promenade at dusk, beside the marina"><span class="play"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#fffaf1"/><path d="M37 28L63 45L37 62Z" fill="#103440"/></svg></span></button><button id="listen" type="button" aria-controls="ambience" aria-pressed="false"><svg width="18" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="wave" d="M1 8v2M5 5v8M9 2v14M13 6v6M17 8v2"/><path class="pause" stroke-width="3" d="M6 4v10M12 4v10"/></svg><span>Waves &amp; piano</span></button><audio id="ambience" preload="none" loop src="walk/shore.m4a?v=shore27"></audio><video id="film" controls playsinline preload="none" poster="dusk29.jpg" hidden src="walk/film.mp4?v=shore27"><track kind="captions" label="English" src="walk/en.vtt" srclang="en"><track kind="subtitles" label="Español" src="walk/es.vtt" srclang="es"></video>
 <figcaption class="row"><span>Downtown Marina &nbsp; / &nbsp; Concept view</span><a id="trackSwitch" href="?lang=es#film" lang="es">Ver en español ↗</a></figcaption></figure></div>
 <div class="facts"><div><b>My role</b>Concept, art direction and interactive design</div><div><b>Source</b>Long Beach’s March 2025 shoreline draft</div><div><b>What I made</b>Film, 3D walk and bilingual workshop kit</div></div></div></header>
 <main><section class="wrap two" id="aerial"><div><span class="label">01 &nbsp; / &nbsp; The design decision</span><h2>Start where the street ends<em>.</em></h2><p>Linden Avenue ends at Seaside Way. The city’s draft proposes a new connection to the marina. A line on a map leaves a question for anyone on foot. Where do I cross?</p>
@@ -78,14 +85,30 @@ const get=id=>document.getElementById(id),film=get('film'),cover=get('cover'),wa
 const all=q=>[...document.querySelectorAll(q)],tr=(en,es)=>spanish?es:en;
 const sample=get('fold');
 const playText=tr('▶  Watch 36s','▶  Ver 36 s'),again=tr('▶  Watch again','▶  Ver de nuevo');
+const listen=get('listen'),ambience=get('ambience'),listenLabel=listen.querySelector('span');
+ambience.volume=.67;
+function showSound(on){
+ listen.setAttribute('aria-pressed',String(on));
+ listenLabel.textContent=on?tr('Pause sound','Pausar audio'):tr('Waves & piano','Olas y piano');
+}
+showSound(false);
+listen.onclick=async()=>{
+ if(!ambience.paused){ambience.pause();return}
+ film.pause();
+ try{await ambience.play()}catch(e){
+  if(e.name!=='AbortError')listenLabel.textContent=tr('Retry sound','Reintentar audio');
+ }
+};
+ambience.onplay=()=>showSound(true);
+ambience.onpause=()=>showSound(false);
 let activated=false;
 async function play(){
- activated=true;film.hidden=false;cover.hidden=true;
+ ambience.pause();activated=true;film.hidden=false;cover.hidden=true;
  if(!film.paused){film.pause();return}
  try{await film.play()}catch{watch.textContent=tr('▶  Play with sound','▶  Ver con sonido');film.focus({preventScroll:true})}
 }
 watch.onclick=cover.onclick=play;
-film.onplay=()=>watch.textContent=tr('Ⅱ  Pause film','Ⅱ  Pausar video');
+film.onplay=()=>{ambience.pause();watch.textContent=tr('Ⅱ  Pause film','Ⅱ  Pausar video')};
 film.onpause=()=>watch.textContent=tr('▶  Resume film','▶  Continuar');
 film.onended=()=>{cover.hidden=false;film.hidden=true;watch.textContent=again};
 function slide(n){
@@ -116,7 +139,7 @@ if(spanish){
  put('.hero .quiet','Prueba el cruce ↗');
  cover.setAttribute('aria-label','Ver el video de 36 segundos');
  cover.querySelector('img').alt='Una familia en el paseo propuesto junto a la marina al atardecer';
- film.src='walk/es-film.mp4';watch.textContent=playText;
+ film.src='walk/es-film.mp4?v=shore27';watch.textContent=playText;
  put('.hero figcaption span','Downtown Marina &nbsp; / &nbsp; Vista conceptual');
  get('trackSwitch').textContent='Watch in English ↗';get('trackSwitch').lang='en';get('trackSwitch').href='?lang=en#film';
  put('.facts div','<b>Mi trabajo</b>Concepto, dirección de arte y diseño interactivo','<b>Fuente</b>Borrador del plan costero de Long Beach de marzo de 2025','<b>Materiales</b>Video, recorrido 3D y guía bilingüe para el taller');
@@ -159,8 +182,9 @@ function sync(){
  }
 }
 window.addEventListener('hashchange',()=>{if(!handoff())sync()});
-window.addEventListener('pagehide',()=>film.pause());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause()});
+function pauseMedia(){ambience.pause();film.pause()}
+window.addEventListener('pagehide',pauseMedia);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMedia()});
 sync();
 
 </script></body></html>
