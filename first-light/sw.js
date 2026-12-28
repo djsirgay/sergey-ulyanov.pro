@@ -1,6 +1,6 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'nov36a';
+const version = prefix + 'quiet27d';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
@@ -9,8 +9,8 @@ const files = [
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
   'gift.css?v=lake27b', 'landscape.js?v=lake27b', 'season.js?v=nov36a', 'story.js?v=nov36a',
   'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=calm27c',
-  'gift.js?v=calm27c', 'install.js?v=dome1', 'library.css?v=lake27b',
-  'library-copy.js?v=shores26c', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
+  'gift.js?v=quiet27d', 'install.js?v=dome1', 'library.css?v=quiet27d',
+  'library-copy.js?v=quiet27d', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
   'sanctuary.js?v=calm27c', 'library.js?v=calm27c',
   'privacy.js?v=shores26c','privacy.css?v=shores26c','contact.css?v=letters27a','support-copy.js?v=quick27a','support.js?v=quick27a','contact.js?v=quick27a',
   'year/index.html', 'year/journal.css?v=calm27c', 'year/strings.js?v=nov36a', 'year/journal.js?v=nov36a'

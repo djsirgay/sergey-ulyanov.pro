@@ -1,6 +1,6 @@
 window.BreathWords = {
   en: {
-    explore: "Explore meditations",
+    explore: "All meditations",
     dome: "The Little Dome",
     courses: "Courses",
     mine: "My Sanctuary",
@@ -59,7 +59,7 @@ window.BreathWords = {
     noOffline: "Offline access not ready. Open in a supported browser online and try again."
   },
   ru: {
-    explore: "Выбрать медитацию",
+    explore: "Все медитации",
     dome: "Маленький купол",
     courses: "Курсы",
     mine: "Мой уголок",
@@ -118,7 +118,7 @@ window.BreathWords = {
     noOffline: "Офлайн-доступ пока не готов. Подключись к интернету, открой сайт в поддерживаемом браузере и попробуй ещё раз."
   },
   uk: {
-    explore: "Обрати медитацію",
+    explore: "Усі медитації",
     dome: "Маленький купол",
     courses: "Курси",
     mine: "Мій куточок",
@@ -177,7 +177,7 @@ window.BreathWords = {
     noOffline: "Офлайн-доступ ще не готовий. Під’єднайся до інтернету, відкрий сайт у сумісному браузері й спробуй знову."
   },
   be: {
-    explore: "Выбраць медытацыю",
+    explore: "Усе медытацыі",
     dome: "Маленькі купал",
     courses: "Курсы",
     mine: "Мой куток",
@@ -236,7 +236,7 @@ window.BreathWords = {
     noOffline: "Доступ без інтэрнэту пакуль не гатовы. Падлучыся да інтэрнэту, адкрый сайт у сумяшчальным браўзеры і паспрабуй яшчэ раз."
   },
   it: {
-    explore: "Esplora le meditazioni",
+    explore: "Tutte le meditazioni",
     dome: "La piccola cupola",
     courses: "Corsi",
     mine: "Il mio rifugio",
@@ -295,7 +295,7 @@ window.BreathWords = {
     noOffline: "L’accesso offline non è ancora pronto. Collegati a internet, apri il sito in un browser compatibile e riprova."
   },
   es: {
-    explore: "Explorar meditaciones",
+    explore: "Todas las meditaciones",
     dome: "La pequeña cúpula",
     courses: "Cursos",
     mine: "Mi refugio",
@@ -354,7 +354,7 @@ window.BreathWords = {
     noOffline: "El acceso sin conexión aún no está listo. Conéctate a internet, abre el sitio en un navegador compatible e inténtalo de nuevo."
   },
   tr: {
-    explore: "Meditasyonları keşfet",
+    explore: "Tüm meditasyonlar",
     dome: "Küçük Kubbe",
     courses: "Kurslar",
     mine: "Huzur köşem",
@@ -413,7 +413,7 @@ window.BreathWords = {
     noOffline: "Çevrimdışı erişim henüz hazır değil. İnternete bağlan, siteyi desteklenen bir tarayıcıda aç ve tekrar dene."
   },
   pl: {
-    explore: "Wybierz medytację",
+    explore: "Wszystkie medytacje",
     dome: "Mała kopuła",
     courses: "Kursy",
     mine: "Mój zakątek",
@@ -472,7 +472,7 @@ window.BreathWords = {
     noOffline: "Tryb offline nie jest jeszcze gotowy. Połącz się z internetem, otwórz stronę w obsługiwanej przeglądarce i spróbuj ponownie."
   },
   ro: {
-    explore: "Alege o meditație",
+    explore: "Toate meditațiile",
     dome: "Mica cupolă",
     courses: "Cursuri",
     mine: "Colțul meu de liniște",
@@ -531,7 +531,7 @@ window.BreathWords = {
     noOffline: "Accesul offline nu e gata încă. Conectează-te la internet, deschide site-ul într-un browser compatibil și încearcă din nou."
   },
   lt: {
-    explore: "Pasirink meditaciją",
+    explore: "Visos meditacijos",
     dome: "Mažasis kupolas",
     courses: "Kursai",
     mine: "Mano ramybės kampelis",
@@ -590,7 +590,7 @@ window.BreathWords = {
     noOffline: "Kol kas reikia interneto ryšio. Prisijunk prie interneto, atverk svetainę palaikomoje naršyklėje ir bandyk dar kartą."
   },
   lv: {
-    explore: "Izvēlies meditāciju",
+    explore: "Visas meditācijas",
     dome: "Mazais kupols",
     courses: "Kursi",
     mine: "Mans miera stūrītis",
@@ -649,7 +649,7 @@ window.BreathWords = {
     noOffline: "Piekļuve bezsaistē vēl nav pieejama. Izveido savienojumu ar internetu, atver vietni atbalstītā pārlūkā un mēģini vēlreiz."
   },
   et: {
-    explore: "Vali meditatsioon",
+    explore: "Kõik meditatsioonid",
     dome: "Väike kuppel",
     courses: "Kursused",
     mine: "Minu rahupaik",

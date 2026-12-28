@@ -9,6 +9,20 @@ const window={};
 for(const script of ['library-copy','journeys','streams'])runInNewContext(read(script+'.js'),{window});
 const {BreathJourneys:journeys,BreathWords:words,BreathStreams:media}=window;
 
+test('The lake and the setup heading share one localized, keyboard-accessible library button',()=>{
+ const html=read('index.html');
+ const setup=html.match(/<section id="setup">([\s\S]+?)<h1/)[1];
+ assert.equal(html.match(/aria-controls="library"/g).length,1);
+ assert.match(setup,/<button [^>]*id="explore"[^>]*aria-haspopup="dialog"[^>]*aria-controls="library"[^>]*>[\s\S]*id="domeHit" aria-hidden="true"[\s\S]*id="domeLink"[\s\S]*<\/button>/);
+ assert.doesNotMatch(html,/id="eyebrow"/);
+ assert.equal(words.en.explore,'All meditations');
+ assert.equal(words.ru.explore,'Все медитации');
+ const {$}=library();
+ assert.equal($('domeLink').textContent,words.pl.explore);
+ $('explore').onclick();
+ assert.equal($('library').open,true);
+});
+
 test('A New Breath: all course days have a title, an instruction and a reflection in every UI language',()=>{
  assert.deepEqual(Object.fromEntries(journeys.map(g=>[g.id,g.lessons.length])),
   {beginning:21,first:7,night:7,release:14,sound:3,pause:3});

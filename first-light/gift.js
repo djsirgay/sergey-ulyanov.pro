@@ -375,7 +375,7 @@ function paint(){
  document.querySelector('footer').classList.toggle('solo',active);
  document.body.classList.toggle('paced',pace&&active&&!sleepMode);
  document.body.classList.toggle('sleeping',sleepMode&&active);
- for(const id of ['eyebrow','length','mode','end','again','closing','farewell'])text(id,c[id]);
+ for(const id of ['length','mode','end','again','closing','farewell'])text(id,c[id]);
  if(typeof renderStory==='function')renderStory(lang,close);
  else $('about').hidden=true;
  $('title').innerHTML=c.title;
