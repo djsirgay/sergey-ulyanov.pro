@@ -60,7 +60,9 @@ async function checkout(request,env){
  const {success}=await env.CHECKOUT_LIMIT.limit({key:'breath:'+client});
  if(!success)return reply(429);
  const response=await fetch(api,{
-  method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+  // Workers at this compatibility date support manual, not error. Never
+  // forward Authorization on a redirect; the non-2xx check rejects it below.
+  method:'POST',redirect:'manual',signal:AbortSignal.timeout(10000),
   headers:{
    Authorization:'Bearer '+key,
    'Stripe-Version':'2025-06-30.basil',

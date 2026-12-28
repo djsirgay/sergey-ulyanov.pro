@@ -19,6 +19,7 @@ function setup(t){
   calls.push({target,options});
   const response=replies.shift();
   if(response===null)throw Error('timeout');
+  if(response instanceof Response)return response;
   return Response.json(response??session);
  });
  const post=(body=fields,origin=lake)=>worker.fetch(new Request(url,{
@@ -38,7 +39,7 @@ test('Monthly Worker creates a hosted Stripe subscription checkout, not a charge
  const {target,options}=calls[0];
  assert.equal(target,'https://api.stripe.com/v1/checkout/sessions');
  assert.equal(options.method,'POST');
- assert.equal(options.redirect,'error');
+ assert.equal(options.redirect,'manual');
  assert.equal(options.headers.Authorization,'Bearer '+key);
  assert.equal(options.headers['Idempotency-Key'],'breath-monthly-'+fields.id);
  const params=options.body;
@@ -76,7 +77,7 @@ test('Monthly Worker rejects forged fields, out-of-range amounts, unexpected ori
 
 test('Monthly Worker fails closed without exposing Stripe responses or private details',async t=>{
  const {post,replies}=setup(t);
- for(const bad of [null,{error:key},{...session,currency:'eur'},{...session,amount_subtotal:1235},
+ for(const bad of [null,Response.redirect('https://example.org/',307),{error:key},{...session,currency:'eur'},{...session,amount_subtotal:1235},
   {...session,mode:'payment'},{...session,status:'complete'},{...session,livemode:true},
   {...session,url:'https://checkout.stripe.com.example.org/c/pay/cs_test_fake'}]){
   replies.push(bad);
