@@ -1,10 +1,19 @@
 // The detailed woodcut is painted only on resize. Weather uses a lighter layer.
+let paintedBox;
 function dawn(){
- const canvas=document.getElementById('scene'), c=canvas.getContext('2d');
- const W=canvas.clientWidth||innerWidth,H=canvas.clientHeight||innerHeight, d=Math.min(devicePixelRatio||1,2,2300/W);
+ const canvas=document.getElementById('scene');
+ // Before the styles arrive the intrinsic 300 × 150 box is not the lake.
+ // Changing its backing store then would also change its layout size.
+ if(getComputedStyle(canvas).position==='static')return;
+ const W=canvas.clientWidth,H=canvas.clientHeight;
+ if(!W||!H)return;
+ const mobile=matchMedia('(max-width:760px)').matches;
+ const box=[W,H,devicePixelRatio,mobile].join(':');
+ if(box===paintedBox)return;
+ const c=canvas.getContext('2d'),d=Math.min(devicePixelRatio||1,2,2300/W);
  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
  c.scale(d,d);
- const mobile=matchMedia('(max-width:760px)').matches, X=W*(mobile ? .6 : .744), horizon=H*(mobile ? .355 : .622);
+ const X=W*(mobile ? .6 : .744), horizon=H*(mobile ? .355 : .622);
  const size=Math.min(W*(mobile ? .91 : .55),H*(mobile ? .54 : .96));
  const Y=horizon-.189*size;
  const pulse=document.getElementById('pulse');
@@ -161,6 +170,7 @@ function dawn(){
  }
  g.putImageData(pixels,0,0);c.fillStyle=c.createPattern(texture,'repeat');c.fillRect(0,0,W,H);
  weather({W,H,X,Y,horizon,rad,size,mobile,rand});
+ paintedBox=box;
 }
 
 const weather=(()=>{
@@ -182,7 +192,7 @@ const weather=(()=>{
   clearTimeout(timer);
   cancelAnimationFrame(frame);
   previous=undefined;
-  if(document.hidden)return;
+  if(document.hidden||!paint)return;
   if(reduced.matches)paint(0);
   else frame=requestAnimationFrame(tick);
  }
@@ -319,6 +329,15 @@ const weather=(()=>{
   sync();
  };
 })();
-dawn();
+// An installed app can settle on its real viewport without a window resize.
+// Observe the same box that positions the dome, the guide and the weather.
+if(typeof ResizeObserver!=='undefined'){
+ new ResizeObserver(dawn).observe(document.getElementById('scene'));
+}
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)paintedBox=undefined;
+ dawn();
+});
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(dawn,110)});
+dawn();

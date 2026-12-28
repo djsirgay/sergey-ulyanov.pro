@@ -3,5 +3,5 @@
 .lakeConsent button{font:inherit;cursor:pointer;min-height:42px;color:inherit;border-radius:24px;border:1px solid #f1e4cd80;background:transparent;padding:8px 16px}
 .lakeConsent button:is(:hover,:focus-visible){color:#ffdc9a;border-color:currentColor}
 .wrap .lakeConsent{margin:14px auto 0}
-@media(max-width:570px){.lakeConsent{font-size:13px;text-align:center;gap:8px;padding:12px}.lakeConsent p{flex-basis:100%}.lakeConsent button{padding:6px 13px;min-height:40px}}
+@media(max-width:570px){.lakeConsent{font-size:13px;text-align:center;gap:8px;padding:12px}.lakeConsent p{flex-basis:100%;font:inherit}.lakeConsent button{padding:6px 13px;min-height:40px}}
 body:has(#practice:not([hidden])) .lakeConsent,body.writing .lakeConsent{display:none}
