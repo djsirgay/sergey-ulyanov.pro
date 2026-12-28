@@ -456,7 +456,7 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <img id="poster" src="shore.jpg?v=tide4" alt="">
 <canvas id="gl" aria-label="Long Beach 3D"></canvas>
 <div id="scrim"></div>
-<audio id="score" preload="none" src="shore.m4a?v=shore27b"></audio>
+<audio id="score" preload="none" src="shore.m4a?v=surf27c"></audio>
 <header>
 <button id="brand" type="button" data-tip="home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 5 Q9 11 18 5 T35 5 M1 12 Q9 18 18 12 T35 12 M1 19 Q9 25 18 19 T35 19"/></svg>LONG BEACH</button>
 <nav id="modes" data-tip="view"><button id="flat" aria-haspopup="dialog" data-t="mapView"></button>
@@ -570,7 +570,7 @@ body.failed #welcome .actions #go{background:var(--sun);color:var(--sea);border:
 <option value="music" data-t="musicOnly">Waves &amp; piano</option>
 </select></label>
 <select id="cc" data-tip="filmCC" autocomplete="off"><option value="off" data-t="noCC">CC off</option><option value="en">CC EN</option><option value="es">CC ES</option></select>
-<a id="getFilm" href="film.mp4?v=shore27" download data-t="getFilm"></a>
+<a id="getFilm" href="film.mp4?v=surf27c" download data-t="getFilm"></a>
 </nav>
 <button id="resumeCut" class="pill primary" hidden data-t="withSound"></button>
 <video id="cut" controls preload="metadata" poster="shore.jpg?v=tide4" playsinline>
@@ -1099,9 +1099,9 @@ function fallback(){
 const panel=$('movie'),cut=$('cut')
 Object.assign(copy,{scope:['Independent study · March 2025 draft','Estudio independiente · Marzo de 2025'],deck:['Pitch deck','Presentación'],leaf:['Field guide','Guía de campo'],brief:['Project brief','Proyecto'],handoff:['Sources & delivery','Fuentes y entrega'],tryNote:['Try a note','Probar nota'],getFilm:['Save film ↓','Bajar video ↓'],go:['Play film · 36s','Ver video · 36 s'],roam:['Explore in 3D','Explorar en 3D'],backHome:['← Back','← Volver'],soundtrack:['Audio track','Pista de audio'],englishVoice:['English','Inglés'],spanishVoice:['Español','Español'],musicOnly:['Waves & piano','Olas y piano'],filmCC:['Subtitles','Subtítulos'],noCC:['CC off','CC no']})
 const editions={
- english:'film.mp4?v=shore27',
- spanish:'es-film.mp4?v=shore27',
- music:'music-film.mp4?v=shore27'
+ english:'film.mp4?v=surf27c',
+ spanish:'es-film.mp4?v=surf27c',
+ music:'music-film.mp4?v=surf27c'
 }
 let prefMuted=false,usingCC='off',beforeVideo=null,editionChange=0,cueTime=null
 function arm(){
