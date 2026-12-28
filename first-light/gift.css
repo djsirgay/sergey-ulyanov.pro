@@ -62,9 +62,9 @@ body.sleeping #phase{font-size:clamp(34px,6vw,80px)}
 #sound[data-state=waiting] #listen span{border-radius:50%;background:var(--gold);color:var(--ink);font-size:18px;width:30px;line-height:30px}
 /* Wait out normal audio startup. The cue never covers the rest of the lake. */
 #waterCue{
- display:flex;align-items:center;gap:10px;min-height:44px;width:fit-content;
- color:var(--cream);font:italic clamp(17px,1.4vw,21px)/1.25 Georgia,serif;
- text-align:left;text-wrap:balance;overflow-wrap:anywhere;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:48px;min-width:48px;width:fit-content;
+ color:var(--cream);font:italic 10px/1.2 Georgia,serif;letter-spacing:.05em;
  text-shadow:0 1px 3px #031322,0 0 8px #031322,0 0 16px #031322;
  opacity:0;visibility:hidden;pointer-events:none;
  transition:opacity .45s,visibility 0s .45s;
@@ -87,16 +87,13 @@ body:has(dialog[open]) #waterCue{visibility:hidden;transition:none}
 @media(min-width:761px){
  #waterCue{
   position:absolute;left:75%;top:calc(var(--shore,68svh) + clamp(42px,7svh,95px));
-  transform:translate(-50%,-50%);max-width:30vw;
+  transform:translate(-50%,-50%);
  }
 }
 @media(max-width:760px){
  /* Use the space already reserved for the water; leave the dome tappable. */
  .lakeHead{display:flex;flex-direction:column}
- #waterCue{
-  margin-top:auto;max-width:min(60vw,calc(var(--dome-x,75vw) - var(--left) - 32px));
-  font-size:clamp(15px,4.2vw,18px);gap:8px;
- }
+ #waterCue{margin-top:auto;align-self:flex-start}
 }
 footer{gap:16px}
 footer.solo{justify-content:flex-end}

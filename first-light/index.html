@@ -27,7 +27,7 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=ripple27f">
+<link rel="stylesheet" href="gift.css?v=touch27g">
 <link rel="stylesheet" href="library.css?v=quiet27d">
 <link rel="stylesheet" href="contact.css?v=letters27a">
 <script src="install.js?v=dome1" defer></script>
@@ -81,14 +81,15 @@
   <button lang="es" title="Español" data-lang="es">ES</button>
 </nav>
 </header>
-<button type="button" id="waterCue" disabled hidden>
+<button type="button" id="waterCue" aria-describedby="waterWords" disabled hidden>
  <svg aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.2">
   <circle cx="15" cy="6" r="2" fill="currentColor" stroke="none"/>
   <ellipse cx="15" cy="15" rx="6" ry="2"/>
   <ellipse cx="15" cy="15" rx="13" ry="5"/>
  </svg>
- <span id="waterWords"></span>
+ <span lang="en">Touch</span>
 </button>
+<span id="waterWords" hidden></span>
 </div>
 <main id="main">
 <noscript>Enable JavaScript to start your meditation.</noscript>

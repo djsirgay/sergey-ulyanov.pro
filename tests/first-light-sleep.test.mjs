@@ -65,7 +65,8 @@ function session(query='',storage,installed=false,autoplay=true){
 }
 
 test('A New Breath: the water cue is only offered for a blocked preview, in the current language',()=>{
- assert.match(markup,/<button type="button" id="waterCue" disabled hidden>/);
+ assert.match(markup,/<button type="button" id="waterCue" aria-describedby="waterWords" disabled hidden>/);
+ assert.match(markup,/<span lang="en">Touch<\/span>\s*<\/button>\s*<span id="waterWords" hidden>/);
  assert.equal(session().$('waterCue').disabled,true);
  const prompts=new Set();
  for(const lang of languages){
