@@ -35,8 +35,7 @@
   pencil:'M4 20l1-5L17 3l4 4-12 12Z M14 6l4 4',phone:'M6 3h12v18H6zM11 18h2',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
   book:'M4 4h5l3 2 3-2h5v14h-5l-3 2-3-2H4ZM12 6v14',
-  share:'M8 9H4v12h16V9h-4M12 15V2M8 6l4-4 4 4',
-  addHome:'M3 3h18v18H3zM12 7v10M7 12h10'
+  share:'M8 9H4v12h16V9h-4M12 15V2M8 6l4-4 4 4'
  };
  function icon(key){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

@@ -120,9 +120,10 @@ function findClass(node,cls){
  }
 }
 
-test('The install link opens the right three illustrated steps; checking a different device does not prompt',()=>{
+test('The install link separates iPad from iPhone and switches guides without prompting',()=>{
  for(const [userAgent,maxTouchPoints,expected] of [
-  ['iPhone',1,0],['Macintosh Safari',5,0],['Android',2,1],['Macintosh Safari',0,2],['Macintosh Chrome Safari',0,3]
+  ['iPhone',1,0],['iPad',1,1],['Macintosh Safari',5,1],['Android',2,2],
+  ['Macintosh Safari',0,3],['Macintosh Chrome Safari',0,4]
  ]){
   const {$,location,shelf}=library({},{
    navigator:{userAgent,maxTouchPoints},suffix:'?lang=pl#install',
@@ -132,25 +133,91 @@ test('The install link opens the right three illustrated steps; checking a diffe
   assert.equal(location.search,'?lang=pl');
   assert.ok($('library').open);
   const buttons=findClass(shelf,'installPlatforms').children;
+  assert.equal(buttons.length,5);
   assert.equal(buttons[expected]['aria-pressed'],'true');
-  for(const [i,device] of ['ios','android','mac','desktop'].entries()){
+  for(const [i,device] of ['ios','ipad','android','mac','desktop'].entries()){
    buttons[i].onclick();
    const rows=findClass(shelf,'installSteps').children;
    assert.equal(rows.length,3);
+   assert.equal(buttons.filter(b=>b['aria-pressed']==='true').length,1);
+   const apple=['ios','ipad','mac'].includes(device);
+   const links=findClass(shelf,'installGuide').children[1].children;
+   const reference=new URL(links.at(-1).href);
+   assert.equal(reference.host,apple?'support.apple.com':'support.google.com');
+   if(!apple)assert.equal(reference.searchParams.get('co'),'GENIE.Platform='+(device==='android'?'Android':'Desktop'));
    for(const [index,step] of rows.entries()){
-    assert.equal(step.children[0].textContent,words.pl.how[device+(index+1)]);
-    assert.equal(step.children[1]['aria-hidden'],'true');
-    assert.ok(findClass(step,'installTarget'));
+    const key=device==='ipad'&&index===2?'ios3':device+(index+1);
+    assert.equal(step.children[0].textContent,words.pl.how[key]);
+    assert.ok(step.children[0].textContent);
+    const frame=findClass(step,'installShot');
+    assert.equal(!!frame,!['ipad2','ios3','mac1','mac2'].includes(key),key);
+    if(!frame)continue;
+    const image=frame.children[0];
+    assert.equal(frame['aria-hidden'],'true');
+    assert.equal(image.referrerPolicy,'no-referrer');
+    assert.equal(image.loading,'lazy');
+    assert.equal(new URL(image.src).hostname,apple?(device==='mac'?'cdsassets.apple.com':'ipcdn-web.apple.com'):'developer.chrome.com');
+    image.onerror();
+    assert.equal(frame.hidden,true);
+    assert.equal(step.children[0].textContent,words.pl.how[key]);
    }
-   const example=rows[device==='ios'?1:2].children[2];
-   assert.equal(example.children.length,1);
-   example.open=true;example.ontoggle();
-   const image=example.children[1].children[0];
-   const hosts={ios:'ipcdn-web.apple.com',android:'web.dev',mac:'cdsassets.apple.com',desktop:'web.dev'};
-   assert.equal(new URL(image.src).hostname,hosts[device]);
-   assert.equal(image.referrerPolicy,'no-referrer');
   }
  }
+});
+
+test('All five guides work in every language with images unavailable',()=>{
+ const {$,context,shelf}=library({},{navigator:{userAgent:'iPhone'}});
+ for(const code of languages){
+  context.filmCopy[code]=['',''];
+  context.window.BreathLibrary.paint(code,'setup');
+  $('install').onclick();
+  const buttons=findClass(shelf,'installPlatforms').children;
+  for(const [index,id] of ['ios','ipad','android','mac','desktop'].entries()){
+   buttons[index].onclick();
+   const list=findClass(shelf,'installSteps');
+   for(const [n,step] of list.children.entries()){
+    const screenshot=findClass(step,'installShot');
+    if(screenshot)screenshot.children[0].onerror();
+    const key=id==='ipad'&&n===2?'ios3':id+(n+1);
+    assert.equal(step.children[0].textContent,words[code].how[key]);
+    assert.ok(step.children[0].textContent?.trim(),code+' '+key);
+   }
+  }
+ }
+});
+
+test('Safari and Chrome focus rings enclose the real controls, not an invented address bar',()=>{
+ assert.match(words.en.how.ios1,/three lines.*left.*Share/);
+ assert.match(words.ru.how.ios1,/три полоски слева.*Поделиться/);
+ assert.match(words.en.how.ipad2,/View More.*Add to Home Screen/);
+ assert.match(words.en.how.android3,/Install.*not.*Create shortcut/);
+ const {shelf}=library({},{suffix:'#install'});
+ const buttons=findClass(shelf,'installPlatforms').children;
+ // Independently measured centers in the source PNGs.
+ for(const [device,step,width,height,x,y] of [
+  [0,0,490,1008,151,920],[1,0,1210,814,834,200],[2,0,738,1600,695,124],
+  [3,2,2000,1600,1482,956],[4,2,1564,636,1438,550]
+ ]){
+  buttons[device].onclick();
+  const row=findClass(shelf,'installSteps').children[step];
+  const frame=findClass(row,'installShot'),image=frame.children[0];
+  Object.assign(image,{naturalWidth:width,naturalHeight:height});
+  image.onload();
+  const ring=findClass(frame,'installRing');
+  assert.ok(ring);
+  for(const [axis,size,ratio] of [['left','width',x/width],['top','height',y/height]]){
+   const control=parseFloat(image.style[axis])+ratio*parseFloat(image.style[size]);
+   const start=parseFloat(ring.style[axis]),end=start+parseFloat(ring.style[size]);
+   assert.ok(0<=start&&end<=100&&control>start&&control<end);
+  }
+ }
+ buttons[0].onclick();
+ const shot=findClass(shelf,'installShot');
+ Object.assign(shot.children[0],{naturalWidth:500,naturalHeight:600});
+ shot.children[0].onload();
+ assert.ok(shot.hidden);
+ assert.ok(!findClass(shot,'installRing'));
+ assert.equal(findClass(shelf,'installAlt').textContent,words.pl.how.iosAlt);
 });
 
 test('The audio offer waits until the recording ends and leaves the unfinished reflection alone',async()=>{

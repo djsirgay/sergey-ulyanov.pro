@@ -155,32 +155,28 @@
 .dInstall .dPrimary{margin-bottom:12px}
 #library .dInstall .dMeta{margin-top:20px}
 .installGuide{text-align:left;overflow-wrap:anywhere;line-height:1.4}
-.installPlatforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-bottom:8px}
-.installPlatform{border-radius:16px;background:#07182766;border:1px solid #ecf6ff36;min-height:44px;font:14px/1.2 system-ui,sans-serif;padding:6px}
+.installName{display:flex;align-items:center;gap:8px}
+.installPlatforms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-bottom:4px}
+.installPlatform{grid-column:span 2;border-radius:16px;background:#07182766;border:1px solid #ecf6ff36;min-height:44px;font:14px/1.2 system-ui,sans-serif;padding:6px}
+.installPlatform:nth-child(n+4){grid-column:span 3}
 .installPlatform[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
 .installSteps{margin:0;list-style:none;padding:0;counter-reset:step}
 .installSteps li{counter-increment:step;padding:14px 0 15px 36px;position:relative;border-bottom:1px solid #ffffff29}
 .installSteps li:before{content:counter(step);position:absolute;left:0;top:13px;color:var(--gold);width:24px;height:24px;border:1px solid #ffda9299;border-radius:50%;display:grid;place-items:center;font:600 14px/1 system-ui,sans-serif}
-.installSteps p{font-size:15px;max-width:none;margin:0 0 10px;line-height:1.45}
+.installSteps p{font-size:16px;max-width:none;margin:0;line-height:1.45}
+.installAlt{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#c3d6e4;margin-top:10px}
+.installAlt svg{color:var(--gold)}
 .installCopy{font-size:14px;color:#cadde7;margin-top:10px}
 .installCopy input{width:100%;box-sizing:border-box;font-size:16px;padding:8px}
 .installGuide .dLink{font-size:14px;text-decoration:underline dotted;text-underline-offset:4px}
-.installExample summary{cursor:pointer;color:var(--gold);font-size:14px;line-height:1.4;min-height:44px;padding:12px 0;margin-bottom:-10px}
-.installExample .dLink{display:block;margin:12px auto 0;max-width:100%}
-.installExample img{display:block;margin:auto;max-width:100%;height:auto}
-/* The highlighted parts are illustrations of browser controls, not extra buttons. */
-.installScreen{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#e8eff3;color:#152e40;border-radius:13px;padding:9px 10px;font:13px/1.3 system-ui,sans-serif}
-.installName,.installAddress,.installSetting,.installTarget{display:flex;align-items:center;gap:8px}
-.installTarget{background:white;border-radius:10px;box-shadow:0 0 0 2px #b46204;padding:6px 9px;font-weight:600;color:#0d497f;text-align:left}
-.installAddress{min-width:0;flex:1 1 6em}
-.installAddress span{padding:6px 8px;border-radius:18px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.installDots{font:bold 22px/.9 system-ui,sans-serif}
-.installParent,.installSetting,.step2 .installTarget{width:100%;justify-content:space-between}
-.step3 .installCompass{width:30px;height:30px;border-radius:8px}
-.step3 .installTarget{background:#0d5ac4;color:white;border-radius:18px}
-.installSetting{border-top:1px solid #112f4433;padding-top:6px}
-.installSetting i{display:block;border-radius:20px;background:#158649;width:35px;padding:2px;flex:none}
-.installSetting i:after{content:'';display:block;border-radius:50%;width:16px;height:16px;margin-left:auto;background:white}
+.installShot{
+ position:relative;overflow:hidden;isolation:isolate;
+ margin-top:10px;width:100%;max-width:410px;border-radius:10px;
+ background:#ffffff09;box-shadow:0 0 0 1px #ffffff26
+}
+.installShot img,.installRing{position:absolute;max-width:none;display:block;pointer-events:none}
+.installShot:not(.loaded) img{opacity:0}
+.installRing{border:3px solid #ffce65;border-radius:999px;box-shadow:0 0 0 2px #182e47,inset 0 0 0 1px #182e47}
 @media(max-width:760px){
  /* Keep the artwork above the title without an extra row of controls. */
  .wrap:has(#explore:not([hidden])) .lakeHead{min-height:calc(var(--shore) - var(--head-top) + 10px)}
