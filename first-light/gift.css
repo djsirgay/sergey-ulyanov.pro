@@ -289,10 +289,19 @@ main{padding-top:calc(34svh - 32px)}
  #directNote{width:44px;margin:auto}
 }
 @media(max-width:520px){
- footer{grid-template-columns:minmax(0,1fr) 44px;gap:6px}
- #sound{grid-column:1/-1;justify-self:stretch;margin:0}
- #track{max-width:100%}
+ /* Keep the envelope and sound selector on the same line even when the
+    selected track is longer than the available space. */
+ footer:not(.solo):has(#sound:not([hidden])){grid-template-columns:clamp(104px,30vw,150px) 44px minmax(0,1fr)}
+ #sound{margin:0}
+ footer.solo #sound{grid-column:1/-1}
+ #listen{flex:none}
+ #track{max-width:100%;text-overflow:ellipsis}
  #special{justify-self:start}
+ #filmLabel{min-width:0;text-wrap:balance}
+}
+@media(max-width:350px){
+ footer{column-gap:0}
+ #sound{padding-right:4px}
 }
 #shortStory,#shortFuture{display:none}
 #backLake{min-height:44px;font:italic 18px Georgia,serif;text-decoration:underline dotted;text-underline-offset:5px}

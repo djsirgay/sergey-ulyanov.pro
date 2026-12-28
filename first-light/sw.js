@@ -1,13 +1,13 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'quiet27d';
+const version = prefix + 'row27e';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
   'compass.svg', 'compass-16.png', 'compass-32.png',
   'icon-180.png?v=compass1', 'icon-192.png?v=compass1',
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
-  'gift.css?v=lake27b', 'landscape.js?v=lake27b', 'season.js?v=nov36a', 'story.js?v=nov36a',
+  'gift.css?v=row27e', 'landscape.js?v=lake27b', 'season.js?v=nov36a', 'story.js?v=nov36a',
   'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=calm27c',
   'gift.js?v=quiet27d', 'install.js?v=dome1', 'library.css?v=quiet27d',
   'library-copy.js?v=quiet27d', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
