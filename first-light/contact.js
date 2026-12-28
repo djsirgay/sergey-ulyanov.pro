@@ -217,5 +217,5 @@ window.BreathContact=(()=>{
   film.showModal();
   message.focus();
  }
- return {paint,start,deliver};
+ return {paint,start};
 })();

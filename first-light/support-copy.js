@@ -1,98 +1,98 @@
 window.BreathSupportWords={
  en:{
-  once:'Give once via Stripe ↗',monthly:'Give monthly',
-  summary:'Choose an amount in US dollars. FormSubmit sends it and your email to Sergey so he can prepare your link. This is only a request. Monthly payments start only if you subscribe through Stripe.',
-  amount:'Monthly amount (USD)',email:'Your email',send:'Request a link',
-  missing:'Enter an amount above zero with up to two decimal places.',invalid:'Check your email address.',
-  sending:'Sending…',sent:'Thank you! Your request was received. You haven’t subscribed yet.',
-  failed:'We couldn’t confirm your request. Please try again.',close:'Back'
+  once:'Once ↗',monthly:'Monthly',wallet:'Card or Apple Pay where available.',
+  summary:'Once you confirm in Stripe, you’ll be charged this amount in US dollars every month until you cancel.',
+  amount:'Monthly amount (USD)',send:'Continue to Stripe →',
+  missing:'Enter an amount with up to two decimal places.',
+  limit:'Stripe accepts amounts from 0.50 to 999,999.99 USD.',
+  sending:'Opening Stripe…',failed:'Couldn’t open Stripe. Please try again.',close:'Back'
  },
  ru:{
-  once:'Разово через Stripe ↗',monthly:'Поддерживать каждый месяц',
-  summary:'Выбери сумму в долларах. FormSubmit передаст её и твой email Сергею, чтобы он подготовил ссылку. Это только запрос. Ежемесячные списания начнутся, только если ты оформишь подписку в Stripe.',
-  amount:'Сумма в месяц (USD)',email:'Твой email',send:'Запросить ссылку',
-  missing:'Укажи сумму больше нуля, до двух знаков после запятой.',invalid:'Проверь email.',
-  sending:'Отправляю…',sent:'Спасибо! Запрос принят. Подписка пока не оформлена.',
-  failed:'Не удалось подтвердить отправку. Попробуй ещё раз.',close:'Назад'
+  once:'Разово ↗',monthly:'Ежемесячно',wallet:'Картой или через Apple Pay, если он доступен.',
+  summary:'Когда подтвердишь подписку в Stripe, эта сумма в долларах США будет списываться каждый месяц до отмены.',
+  amount:'Сумма в месяц (USD)',send:'Продолжить в Stripe →',
+  missing:'Укажи сумму с точностью до двух знаков после запятой.',
+  limit:'Stripe принимает суммы от 0,50 до 999 999,99 USD.',
+  sending:'Открываем Stripe…',failed:'Не удалось открыть Stripe. Попробуй ещё раз.',close:'Назад'
  },
  be:{
-  once:'Адзін раз праз Stripe ↗',monthly:'Падтрымліваць штомесяц',
-  summary:'Выберы суму ў доларах ЗША. FormSubmit перадасць яе і твой адрас электроннай пошты Сяргею, каб ён падрыхтаваў спасылку. Гэта толькі запыт. Штомесячныя плацяжы пачнуцца, толькі калі ты аформіш падпіску ў Stripe.',
-  amount:'Сума на месяц (USD)',email:'Твая электронная пошта',send:'Запытаць спасылку',
-  missing:'Укажы суму, большую за нуль, не больш за дзве лічбы пасля коскі.',invalid:'Правер адрас электроннай пошты.',
-  sending:'Дасылаю…',sent:'Дзякуй! Запыт прыняты. Падпіска пакуль не аформленая.',
-  failed:'Не ўдалося пацвердзіць адпраўку. Паспрабуй яшчэ раз.',close:'Назад'
+  once:'Адзін раз ↗',monthly:'Штомесяц',wallet:'Карткай або праз Apple Pay, калі ён даступны.',
+  summary:'Калі пацвердзіш падпіску ў Stripe, гэтая сума ў доларах ЗША будзе спісвацца штомесяц да адмены падпіскі.',
+  amount:'Сума на месяц (USD)',send:'Перайсці ў Stripe →',
+  missing:'Увядзі суму з не больш як дзвюма лічбамі пасля коскі.',
+  limit:'Stripe прымае сумы ад 0,50 да 999 999,99 USD.',
+  sending:'Адкрываем Stripe…',failed:'Не ўдалося адкрыць Stripe. Паспрабуй яшчэ раз.',close:'Назад'
  },
  uk:{
-  once:'Разово через Stripe ↗',monthly:'Підтримувати щомісяця',
-  summary:'Вибери суму в доларах США. FormSubmit передасть її та твою електронну адресу Сергію, щоб він підготував посилання. Це лише запит. Щомісячні списання почнуться, тільки якщо ти оформиш підписку в Stripe.',
-  amount:'Сума на місяць (USD)',email:'Твоя електронна адреса',send:'Запросити посилання',
-  missing:'Укажи суму, більшу за нуль, до двох знаків після коми.',invalid:'Перевір електронну адресу.',
-  sending:'Надсилаю…',sent:'Дякую! Запит прийнято. Підписку ще не оформлено.',
-  failed:'Не вдалося підтвердити надсилання. Спробуй ще раз.',close:'Назад'
+  once:'Разово ↗',monthly:'Щомісяця',wallet:'Карткою або через Apple Pay, якщо він доступний.',
+  summary:'Коли підтвердиш підписку в Stripe, ця сума в доларах США списуватиметься щомісяця до скасування підписки.',
+  amount:'Сума на місяць (USD)',send:'Перейти до Stripe →',
+  missing:'Введи суму, вказавши не більше двох цифр після коми.',
+  limit:'Stripe приймає суми від 0,50 до 999 999,99 USD.',
+  sending:'Відкриваємо Stripe…',failed:'Не вдалося відкрити Stripe. Спробуй ще раз.',close:'Назад'
  },
  it:{
-  once:'Una volta con Stripe ↗',monthly:'Sostienimi ogni mese',
-  summary:'Scegli un importo in dollari USA. FormSubmit lo comunica a Sergey insieme alla tua email per preparare il link. È solo una richiesta. Gli addebiti mensili iniziano solo se attivi l’abbonamento su Stripe.',
-  amount:'Importo mensile (USD)',email:'La tua email',send:'Richiedi il link',
-  missing:'Inserisci un importo maggiore di zero con al massimo due decimali.',invalid:'Controlla il tuo indirizzo email.',
-  sending:'Invio in corso…',sent:'Grazie! Richiesta ricevuta. Non hai ancora attivato l’abbonamento.',
-  failed:'Non è stato possibile confermare l’invio. Riprova.',close:'Indietro'
+  once:'Una volta ↗',monthly:'Ogni mese',wallet:'Carta o Apple Pay, se disponibile.',
+  summary:'Dopo la conferma su Stripe, questo importo in dollari USA ti verrà addebitato ogni mese finché non annulli l’abbonamento.',
+  amount:'Importo mensile (USD)',send:'Continua su Stripe →',
+  missing:'Inserisci un importo con al massimo due decimali.',
+  limit:'Stripe accetta importi da 0,50 a 999.999,99 USD.',
+  sending:'Apertura di Stripe…',failed:'Non è stato possibile aprire Stripe. Riprova.',close:'Indietro'
  },
  es:{
-  once:'Una vez con Stripe ↗',monthly:'Apoyarme cada mes',
-  summary:'Elige un importe en dólares estadounidenses. FormSubmit se lo enviará a Sergey junto con tu correo para que prepare el enlace. Es solo una solicitud. Los cobros mensuales empezarán solo si te suscribes en Stripe.',
-  amount:'Importe mensual (USD)',email:'Tu correo electrónico',send:'Solicitar el enlace',
-  missing:'Indica un importe mayor que cero con dos decimales como máximo.',invalid:'Revisa tu correo electrónico.',
-  sending:'Enviando…',sent:'¡Gracias! Solicitud recibida. Aún no hay ninguna suscripción activa.',
-  failed:'No se pudo confirmar el envío. Inténtalo de nuevo.',close:'Volver'
+  once:'Una vez ↗',monthly:'Cada mes',wallet:'Tarjeta o Apple Pay, si está disponible.',
+  summary:'Cuando confirmes en Stripe, se te cobrará este importe en dólares estadounidenses cada mes hasta que canceles la suscripción.',
+  amount:'Importe mensual (USD)',send:'Continuar en Stripe →',
+  missing:'Introduce un importe con un máximo de dos decimales.',
+  limit:'Stripe acepta importes de 0,50 a 999.999,99 USD.',
+  sending:'Abriendo Stripe…',failed:'No se pudo abrir Stripe. Inténtalo de nuevo.',close:'Volver'
  },
  tr:{
-  once:'Stripe ile tek seferlik destek ↗',monthly:'Her ay destek ol',
-  summary:'ABD doları cinsinden bir tutar seç. FormSubmit, bağlantıyı hazırlaması için bu tutarı ve e-posta adresini Sergey’e iletir. Bu yalnızca bir istek. Aylık ödemeler ancak Stripe üzerinden abone olursan başlar.',
-  amount:'Aylık tutar (USD)',email:'E-posta adresin',send:'Bağlantı iste',
-  missing:'Sıfırdan büyük, virgülden sonra en fazla iki basamaklı bir tutar gir.',invalid:'E-posta adresini kontrol et.',
-  sending:'Gönderiliyor…',sent:'Teşekkürler! İsteğin alındı. Aboneliğin henüz başlamadı.',
-  failed:'Gönderim doğrulanamadı. Tekrar dene.',close:'Geri'
+  once:'Tek seferlik ↗',monthly:'Her ay',wallet:'Kart veya kullanılabiliyorsa Apple Pay.',
+  summary:'Stripe üzerinden onayladıktan sonra, aboneliğini iptal edene kadar bu tutar her ay ABD doları olarak tahsil edilir.',
+  amount:'Aylık tutar (USD)',send:'Stripe ile devam et →',
+  missing:'Virgülden sonra en fazla iki basamak içeren bir tutar gir.',
+  limit:'Stripe, 0,50 ile 999.999,99 USD arasındaki tutarları kabul eder.',
+  sending:'Stripe açılıyor…',failed:'Stripe açılamadı. Tekrar dene.',close:'Geri'
  },
  pl:{
-  once:'Jednorazowo przez Stripe ↗',monthly:'Wspieraj co miesiąc',
-  summary:'Wybierz kwotę w dolarach USA. FormSubmit przekaże ją wraz z twoim adresem e-mail Siergiejowi, żeby mógł przygotować link. To tylko prośba o link. Comiesięczne opłaty zaczną się dopiero po aktywacji subskrypcji w Stripe.',
-  amount:'Kwota miesięczna (USD)',email:'Twój adres e-mail',send:'Poproś o link',
-  missing:'Podaj kwotę większą od zera, z maksymalnie dwiema cyframi po przecinku.',invalid:'Sprawdź adres e-mail.',
-  sending:'Wysyłam…',sent:'Dziękuję! Prośba dotarła. Subskrypcja nie jest jeszcze aktywna.',
-  failed:'Nie udało się potwierdzić wysyłki. Spróbuj ponownie.',close:'Wróć'
+  once:'Jednorazowo ↗',monthly:'Co miesiąc',wallet:'Kartą lub przez Apple Pay, jeśli ta opcja jest dostępna.',
+  summary:'Po potwierdzeniu w Stripe ta kwota w dolarach USA będzie pobierana co miesiąc aż do anulowania subskrypcji.',
+  amount:'Kwota miesięczna (USD)',send:'Przejdź do Stripe →',
+  missing:'Podaj kwotę z maksymalnie dwiema cyframi po przecinku.',
+  limit:'Stripe przyjmuje kwoty od 0,50 do 999 999,99 USD.',
+  sending:'Otwieranie Stripe…',failed:'Nie udało się otworzyć Stripe. Spróbuj ponownie.',close:'Wróć'
  },
  lt:{
-  once:'Vieną kartą per „Stripe“ ↗',monthly:'Paremti kas mėnesį',
-  summary:'Pasirink sumą JAV doleriais. „FormSubmit“ perduos ją ir tavo el. pašto adresą Sergejui, kad jis paruoštų nuorodą. Tai tik prašymas. Mėnesiniai mokėjimai prasidės tik užsisakius prenumeratą per „Stripe“.',
-  amount:'Suma per mėnesį (USD)',email:'Tavo el. paštas',send:'Paprašyti nuorodos',
-  missing:'Įvesk už nulį didesnę sumą su ne daugiau kaip dviem skaitmenimis po kablelio.',invalid:'Patikrink el. pašto adresą.',
-  sending:'Siunčiama…',sent:'Ačiū! Prašymas gautas. Prenumerata dar neužsakyta.',
-  failed:'Nepavyko patvirtinti išsiuntimo. Bandyk dar kartą.',close:'Atgal'
+  once:'Vieną kartą ↗',monthly:'Kas mėnesį',wallet:'Kortele arba per „Apple Pay“, jei ši parinktis pasiekiama.',
+  summary:'Patvirtinus prenumeratą „Stripe“ platformoje, ši suma JAV doleriais bus nuskaičiuojama kas mėnesį, kol prenumeratą atšauksi.',
+  amount:'Suma per mėnesį (USD)',send:'Tęsti per „Stripe“ →',
+  missing:'Įvesk sumą su ne daugiau kaip dviem skaitmenimis po kablelio.',
+  limit:'„Stripe“ priima sumas nuo 0,50 iki 999 999,99 USD.',
+  sending:'Atidaroma „Stripe“…',failed:'Nepavyko atidaryti „Stripe“. Bandyk dar kartą.',close:'Atgal'
  },
  lv:{
-  once:'Vienreiz ar Stripe ↗',monthly:'Atbalstīt katru mēnesi',
-  summary:'Izvēlies summu ASV dolāros. FormSubmit nosūtīs to un tavu e-pasta adresi Sergejam, lai viņš sagatavotu saiti. Tas ir tikai pieprasījums. Ikmēneša maksājumi sāksies tikai tad, ja noformēsi abonementu platformā Stripe.',
-  amount:'Summa mēnesī (USD)',email:'Tavs e-pasts',send:'Pieprasīt saiti',
-  missing:'Ievadi summu, kas lielāka par nulli, ar ne vairāk kā diviem cipariem aiz komata.',invalid:'Pārbaudi e-pasta adresi.',
-  sending:'Nosūta…',sent:'Paldies! Pieprasījums saņemts. Abonements vēl nav noformēts.',
-  failed:'Neizdevās apstiprināt nosūtīšanu. Mēģini vēlreiz.',close:'Atpakaļ'
+  once:'Vienreiz ↗',monthly:'Katru mēnesi',wallet:'Ar karti vai Apple Pay, ja šī iespēja ir pieejama.',
+  summary:'Kad apstiprināsi abonementu platformā Stripe, šī summa ASV dolāros tiks ieturēta katru mēnesi, līdz atcelsi abonementu.',
+  amount:'Summa mēnesī (USD)',send:'Turpināt ar Stripe →',
+  missing:'Ievadi summu ar ne vairāk kā diviem cipariem aiz komata.',
+  limit:'Stripe pieņem summas no 0,50 līdz 999 999,99 USD.',
+  sending:'Tiek atvērts Stripe…',failed:'Neizdevās atvērt Stripe. Mēģini vēlreiz.',close:'Atpakaļ'
  },
  et:{
-  once:'Üks kord Stripe’i kaudu ↗',monthly:'Toeta iga kuu',
-  summary:'Vali summa USA dollarites. FormSubmit edastab selle ja sinu e-posti aadressi Sergeile, et ta saaks sulle lingi luua. See on vaid lingi taotlus. Igakuised maksed algavad alles siis, kui vormistad Stripe’is tellimuse.',
-  amount:'Summa kuus (USD)',email:'Sinu e-posti aadress',send:'Küsi linki',
-  missing:'Sisesta nullist suurem summa kuni kahe komakohaga.',invalid:'Kontrolli e-posti aadressi.',
-  sending:'Saadan…',sent:'Aitäh! Taotlus on kätte saadud. Tellimust pole veel vormistatud.',
-  failed:'Saatmist ei õnnestunud kinnitada. Proovi uuesti.',close:'Tagasi'
+  once:'Üks kord ↗',monthly:'Iga kuu',wallet:'Kaardiga või Apple Payga, kui see on saadaval.',
+  summary:'Kui kinnitad tellimuse Stripe’is, võetakse see summa USA dollarites sinu kontolt iga kuu, kuni tellimuse tühistad.',
+  amount:'Summa kuus (USD)',send:'Jätka Stripe’is →',
+  missing:'Sisesta summa kuni kahe komakohaga.',
+  limit:'Stripe lubab makseid vahemikus 0,50–999 999,99 USD.',
+  sending:'Stripe avaneb…',failed:'Stripe’i ei õnnestunud avada. Proovi uuesti.',close:'Tagasi'
  },
  ro:{
-  once:'O singură dată prin Stripe ↗',monthly:'Susține-mă lunar',
-  summary:'Alege suma în dolari americani. FormSubmit îi trimite lui Sergey suma și adresa ta de e-mail ca să îți pregătească linkul. Este doar o cerere. Plățile lunare încep numai dacă activezi abonamentul prin Stripe.',
-  amount:'Suma lunară (USD)',email:'Adresa ta de e-mail',send:'Cere linkul',
-  missing:'Introdu o sumă mai mare decât zero, cu cel mult două zecimale.',invalid:'Verifică adresa de e-mail.',
-  sending:'Se trimite…',sent:'Mulțumesc! Cererea a fost primită. Abonamentul nu este încă activ.',
-  failed:'Nu am putut confirma trimiterea. Încearcă din nou.',close:'Înapoi'
+  once:'O singură dată ↗',monthly:'Lunar',wallet:'Cu cardul sau prin Apple Pay, dacă este disponibil.',
+  summary:'După ce confirmi abonamentul în Stripe, vei plăti această sumă în dolari americani în fiecare lună până când anulezi abonamentul.',
+  amount:'Suma lunară (USD)',send:'Continuă în Stripe →',
+  missing:'Introdu o sumă cu cel mult două zecimale.',
+  limit:'Stripe acceptă sume între 0,50 și 999.999,99 USD.',
+  sending:'Se deschide Stripe…',failed:'Nu s-a putut deschide Stripe. Încearcă din nou.',close:'Înapoi'
  }
 };

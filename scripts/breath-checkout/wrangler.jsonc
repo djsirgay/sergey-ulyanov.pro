@@ -1,0 +1,14 @@
+{
+  "name": "a-new-breath-checkout",
+  "main": "index.mjs",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    {
+      "name": "CHECKOUT_LIMIT",
+      "namespace_id": "2746219",
+      "simple": { "limit": 8, "period": 60 }
+    }
+  ]
+}

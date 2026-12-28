@@ -27,7 +27,7 @@
 <link rel="icon" href="compass.svg" sizes="any" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="gift.css?v=heart27a">
+<link rel="stylesheet" href="gift.css?v=quick27a">
 <link rel="stylesheet" href="library.css?v=voices1">
 <link rel="stylesheet" href="contact.css?v=letters27a">
 <script src="install.js?v=dome1" defer></script>
@@ -37,9 +37,9 @@
 <script src="card.js?v=shores26c" defer></script>
 <script src="future-copy.js?v=shores26c" defer></script>
 <script src="letters.js?v=return27a" defer></script>
-<script src="support-copy.js?v=heart27a" defer></script>
-<script src="contact.js?v=heart27a" defer></script>
-<script src="support.js?v=heart27a" defer></script>
+<script src="support-copy.js?v=quick27a" defer></script>
+<script src="contact.js?v=quick27a" defer></script>
+<script src="support.js?v=quick27a" defer></script>
 <script src="gift.js?v=return27a" defer></script>
 <script src="library-copy.js?v=shores26c" defer></script>
 <script src="journeys.js?v=shores26c" defer></script>
@@ -216,17 +216,15 @@
 <section id="support" hidden aria-labelledby="thanksLabel">
 <div class="supportOptions">
 <a id="giveOnce" href="https://buy.stripe.com/7sYfZh6T89hbdyj0I4aAw30" target="_blank" rel="noopener noreferrer"></a>
-<button id="giveMonthly" type="button" aria-controls="monthlyForm" aria-expanded="false"></button>
+<button id="giveMonthly" hidden type="button" aria-controls="monthlyForm" aria-expanded="false"></button>
 </div>
-<form id="monthlyForm" method="post" hidden novalidate autocomplete="off" aria-labelledby="giveMonthly" aria-describedby="monthlySummary">
+<p id="walletNote"></p>
+<form id="monthlyForm" data-checkout="" method="post" hidden novalidate autocomplete="off" aria-labelledby="giveMonthly">
+<label for="monthlyAmount" id="amountLabel"></label>
+<input id="monthlyAmount" type="text" required maxlength="16" inputmode="decimal" enterkeyhint="go" dir="ltr" aria-describedby="monthlySummary monthlyResult">
 <p id="monthlySummary"></p>
-<div class="monthlyFields">
-<label><span id="amountLabel"></span><input id="monthlyAmount" type="text" required maxlength="16" inputmode="decimal" dir="ltr"></label>
-<label><span id="monthlyEmailLabel"></span><input id="monthlyEmail" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false"></label>
-</div>
-<input id="monthlyHoney" type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 <div class="actions">
-<button type="submit" id="monthlySubmit" class="primary"></button>
+<button type="submit" id="monthlySubmit" class="primary" aria-describedby="monthlySummary"></button>
 <button type="button" id="monthlyBack" class="link"></button>
 </div>
 <p role="status" id="monthlyResult" aria-live="polite"></p>

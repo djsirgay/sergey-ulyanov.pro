@@ -10,8 +10,9 @@ const fields={message:'Hello from the lake',email:'reply@example.org',Updates:'N
  _url:'https://sergey-ulyanov.pro/first-light/',_captcha:'false'};
 
 // The isolated context has a recording stub, never access to the real delivery service.
-function form(){
- const calls=[],replies=[],window={},elements={};
+const worker='https://a-new-breath-checkout.sample.workers.dev/checkout';
+function form(endpointURL=worker){
+ const calls=[],replies=[],events={},routes=[],window={addEventListener(k,f){events[k]=f}},elements={};
  for(const [,tag,id] of html.matchAll(/(<[^>]+ id="([^"]+)"[^>]*>)/g)){
   elements[id]={
    value:'',textContent:'',validity:{valid:true},maxLength:Number(tag.match(/maxlength="(\d+)"/)?.[1]),
@@ -28,9 +29,12 @@ function form(){
  $('film').open=true;
  $('message').value='Private future letter';
  $('address').value='owner@example.org';
- $('monthlyForm').reset=()=>{$('monthlyEmail').value=$('monthlyAmount').value=''};
+ $('monthlyForm').dataset={checkout:endpointURL};
+ $('monthlyForm').reset=()=>{$('monthlyAmount').value=''};
+ const location=new URL(fields._url+'?secret=private#cancel=secret');
+ location.assign=url=>routes.push(url);
  runInNewContext([script,read('first-light/support-copy.js'),read('first-light/support.js')].join('\n'),{
-  window,document:{getElementById:$},location:new URL(fields._url+'?secret=private#cancel=secret'),
+  window,document:{getElementById:$},location,URLSearchParams,crypto:globalThis.crypto,
   AbortController,FormData,setTimeout,clearTimeout,
   fetch:async (url,init)=>{
    calls.push({url,...init,body:Object.fromEntries(init.body)});
@@ -42,7 +46,7 @@ function form(){
  const submit=()=>card.submit({preventDefault(){}});
  const paint=lang=>{window.BreathContact.paint(lang);window.BreathSupport.paint(lang)};
  paint('en');
- return {$,calls,replies,card,note,email,writer,updates,anonymous,result,paint,submit,open:()=>$('writeMe').click()};
+ return {$,calls,replies,events,routes,card,note,email,writer,updates,anonymous,result,paint,submit,open:()=>$('writeMe').click()};
 }
 
 test('Gratitude is opt-in, under the film only, with no suggested amount in any locale',()=>{
@@ -51,11 +55,12 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
  assert.ok($('support').hidden&&$('monthlyForm').hidden);
  for(const [,lang] of html.matchAll(/data-lang="(\w+)"/g)){
   paint(lang);
-  for(const id of ['thanksLabel','thanksText','giveOnce','giveMonthly','monthlySummary','monthlyBack','amountLabel','monthlyEmailLabel','monthlySubmit']){
+  for(const id of ['thanksLabel','thanksText','giveOnce','giveMonthly','monthlySummary','monthlyBack','amountLabel','walletNote','monthlySubmit']){
    assert.ok($(id).textContent?.trim(),lang+' '+id);
    assert.doesNotMatch($(id).textContent,/\d|☕|\btea\b|ча[её]м/iu);
   }
-  assert.match($('monthlySummary').textContent,/FormSubmit/);
+  assert.match($('walletNote').textContent,/Apple Pay/);
+  assert.doesNotMatch($('monthlySummary').textContent,/FormSubmit/);
   assert.match($('monthlySummary').textContent,/Stripe/);
  }
  $('thanksToggle').click();
@@ -67,32 +72,68 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
  assert.equal(calls.length,0);
 });
 
-test('A monthly request carries only the chosen amount, email and locale, never a card or subscription',async()=>{
- const {$,paint,calls,replies}=form();
+test('Monthly support only opens for a configured Worker and never asks for an email',()=>{
+ const markup=html.match(/<form id="monthlyForm"[\s\S]*?<\/form>/)[0];
+ assert.doesNotMatch(markup,/email|_honey|type="hidden"/i);
+ assert.equal(markup.match(/<input /g).length,1);
+ for(const endpoint of ['','https://other.test/checkout',worker+'.other.test']){
+  const {$,calls}=form(endpoint);
+  $('thanksToggle').click();
+  assert.equal($('giveMonthly').hidden,true);
+  assert.equal($('giveOnce').hidden,false);
+  $('giveMonthly').click();
+  assert.ok($('monthlyForm').hidden&&!calls.length);
+ }
+});
+
+test('Monthly checkout: only exact USD cents, UI language and a retry-safe ID go to the Worker',async()=>{
+ const {$,paint,calls,replies,routes}=form();
  paint('ru');
  const submit=()=>$('monthlyForm').submit({preventDefault(){}});
- const amount=$('monthlyAmount'),email=$('monthlyEmail');
+ const amount=$('monthlyAmount');
  $('thanksToggle').click();$('giveMonthly').click();
- email.value='support@example.org';
- for(const bad of ['','0,00','-1','1.234','1e4','1,2,3','USD']){amount.value=bad;await submit()}
+ for(const bad of ['','0,00','-1','1.234','1e4','1,2,3','USD','0.49','1000000','99,999.99']){
+  amount.value=bad;await submit();
+  assert.ok($('monthlyResult').textContent);
+ }
  assert.equal(calls.length,0);
  amount.value='12,5';
- replies.push({success:false},{success:true});
+ const url='https://checkout.stripe.com/c/pay/cs_live_example#info';
+ replies.push(null,{url});
  await submit();
  assert.equal(amount.value,'12,5');
- assert.match($('monthlyResult').textContent,/Не удалось/);
+ assert.ok($('monthlyResult').textContent);
  const pending=submit();await submit();await pending;
  assert.equal(calls.length,2);
- const {url,body}=calls[1];
- assert.equal(url,endpoint);
- assert.deepEqual(Object.keys(body).sort(),['Language','Monthly USD','_captcha','_subject','_template','_url','email','message']);
- assert.equal(body.Language,'ru');
- assert.equal(body.email,'support@example.org');
- assert.equal(body['Monthly USD'],'12.50');
- assert.equal(body._subject,'A New Breath | Monthly support request');
- assert.match(body.message,/not an authorization/);
- assert.match($('monthlyResult').textContent,/не оформлена/);
- assert.ok(!email.value&&!amount.value);
+ const req=calls[1];
+ assert.equal(req.url,worker);
+ assert.equal(req.referrerPolicy,'no-referrer');
+ assert.equal(req.credentials,'omit');
+ assert.equal(req.redirect,'error');
+ assert.deepEqual(req.body,calls[0].body);
+ assert.match(req.body.id,/^[a-f0-9-]{36}$/);
+ assert.deepEqual(req.body,{lang:'ru',cents:'1250',id:req.body.id});
+ assert.deepEqual(routes,[url]);
+});
+
+test('Monthly checkout rejects wrong hosts, test URLs and stale replies after closing',async()=>{
+ const {$,calls,replies,routes}=form();
+ const submit=()=>$('monthlyForm').submit({preventDefault(){}});
+ $('thanksToggle').click();$('giveMonthly').click();
+ const amount=$('monthlyAmount');
+ for(const url of ['https://checkout.stripe.com.attacker.test/c/pay/cs_live_1','https://checkout.stripe.com/c/pay/cs_test_1','https://user@checkout.stripe.com/c/pay/cs_live_1']){
+  amount.value='.50';replies.push({url});await submit();
+  assert.equal(calls.at(-1).body.cents,'50');
+  assert.ok(!$('monthlySubmit').disabled);
+ }
+ amount.value='999999.99';
+ replies.push({url:'https://checkout.stripe.com/c/pay/cs_live_example'});
+ const pending=submit();
+ $('monthlyBack').click();
+ await pending;
+ assert.notEqual(calls[0].body.id,calls.at(-1).body.id);
+ assert.equal(calls.at(-1).body.cents,'99999999');
+ assert.deepEqual(routes,[]);
 });
 
 test('The video reply opens on demand, stops playback and changes language without losing the draft',()=>{

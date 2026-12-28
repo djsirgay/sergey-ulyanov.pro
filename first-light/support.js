@@ -16,14 +16,18 @@ const thankYouCopy={
 window.BreathSupport=(()=>{
  const $=id=>document.getElementById(id);
  const film=$('film'),toggle=$('thanksToggle'),panel=$('support'),monthly=$('giveMonthly');
- const form=$('monthlyForm'),email=$('monthlyEmail'),amount=$('monthlyAmount'),send=$('monthlySubmit');
- const result=$('monthlyResult');
- let words,lang,state='';
+ const form=$('monthlyForm'),amount=$('monthlyAmount'),send=$('monthlySubmit'),result=$('monthlyResult');
+ // Release switch in versioned markup only. Never accept an endpoint from a
+ // URL parameter, local storage or a third-party script configuration.
+ const endpoint=form.dataset.checkout;
+ const available=/^https:\/\/a-new-breath-checkout\.[a-z0-9-]+\.workers\.dev\/checkout$/.test(endpoint);
+ let words,lang,state='',attempt=null,pending=null;
 
  function render(){
   const busy=state==='sending';
-  amount.readOnly=email.readOnly=busy;
-  send.disabled=busy||state==='sent';
+  amount.readOnly=busy;
+  amount.setAttribute('aria-invalid',String(state==='missing'||state==='limit'));
+  send.disabled=busy;
   send.textContent=busy?words.sending:words.send;
   result.textContent=!busy&&state?words[state]:'';
  }
@@ -34,21 +38,28 @@ window.BreathSupport=(()=>{
   $('thanksText').textContent=message;
   $('thanksLabel').textContent=label;
   $('giveOnce').textContent=words.once;
+  $('walletNote').textContent=words.wallet;
+  monthly.hidden=!available;
   monthly.textContent=words.monthly;
   $('monthlySummary').textContent=words.summary;
   $('amountLabel').textContent=words.amount;
-  $('monthlyEmailLabel').textContent=words.email;
   $('monthlyBack').textContent='← '+words.close;
   toggle.hidden=$('thanksText').hidden=false;
   render();
  }
+ function stop(){
+  pending?.abort();
+  pending=null;
+  state='';
+  render();
+ }
  function monthlyOpen(show){
+  show=show&&available;
   form.hidden=!show;
   monthly.setAttribute('aria-expanded',String(show));
-  if(show){
-   amount.focus({preventScroll:true});
-   form.scrollIntoView({block:'nearest'});
-  }
+  if(!show){stop();return}
+  amount.focus({preventScroll:true});
+  form.scrollIntoView({block:'nearest'});
  }
  function showOptions(show){
   panel.hidden=!show;
@@ -58,40 +69,55 @@ window.BreathSupport=(()=>{
  }
  toggle.addEventListener('click',()=>showOptions(panel.hidden));
  monthly.addEventListener('click',()=>monthlyOpen(form.hidden));
+ $('giveOnce').addEventListener('click',()=>monthlyOpen(false));
  $('monthlyBack').addEventListener('click',()=>{monthlyOpen(false);monthly.focus()});
  $('writeMe').addEventListener('click',()=>showOptions(false));
- film.addEventListener('close',()=>{
-  showOptions(false);
-  if(state!=='sending'){form.reset();state='';render()}
- });
+ film.addEventListener('close',()=>{showOptions(false);form.reset()});
  form.addEventListener('input',()=>{
-  if(state&&state!=='sending'){state='';render()}
+  if(!pending){state='';render()}
  });
- // Requests are not subscriptions. No card collection, implied consent or mailing lists.
+ window.addEventListener('pagehide',()=>{stop();attempt=null});
+ // Returning from Checkout should not automatically start the video or a new payment.
+ window.addEventListener('DOMContentLoaded',()=>{
+  if(!available||location.hash!=='#support')return;
+  history.replaceState(null,'',location.pathname+location.search);
+  $('player').hidden=true;
+  film.showModal();
+  showOptions(true);
+  monthly.focus();
+ });
+
  form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!film.open||$('filmActions').hidden||panel.hidden||form.hidden||send.disabled||$('monthlyHoney').value)return;
+  if(!available||!film.open||$('filmActions').hidden||panel.hidden||form.hidden||pending)return;
   const value=amount.value.trim().replace(',','.');
-  if(!/^(?:\d+|\d*\.\d{1,2})$/.test(value)||value.length>amount.maxLength||!/[1-9]/.test(value)){
-   state='missing';render();amount.focus();return;
+  const valid=/^(?:\d+|\d*\.\d{1,2})$/.test(value)&&value.length<=amount.maxLength;
+  const [whole,fraction='']=value.split('.');
+  const cents=Number(whole+fraction.padEnd(2,'0'));
+  if(!valid||cents<50||cents>99999999){
+   state=valid?'limit':'missing';render();amount.focus();return;
   }
-  const address=email.value.trim();
-  if(!address||!email.validity.valid||address.length>email.maxLength){
-   state='invalid';render();email.focus();return;
-  }
-  const [whole,cents='']=value.split('.');
-  const body=new FormData();
-  body.append('_subject','A New Breath | Monthly support request');
-  body.append('message','Please send me a Stripe link for monthly support of Sergey’s video. This is a request only, not an authorization to charge.');
-  body.append('Monthly USD',(whole.replace(/^0+/,'')||'0')+'.'+cents.padEnd(2,'0'));
-  body.append('email',address);
-  body.append('Language',lang);
+  const controller=pending=new AbortController();
   state='sending';render();
-  const ok=await window.BreathContact.deliver(body);
-  if(ok||!film.open)form.reset();
-  state=!film.open?'':ok?'sent':'failed';
-  render();
-  if(!form.hidden)result.scrollIntoView({block:'nearest'});
+  const timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   // Reuse the same id on an ambiguous network failure, not after an edit.
+   if(attempt?.cents!==cents||attempt.lang!==lang)attempt={cents,lang,id:crypto.randomUUID()};
+   const response=await fetch(endpoint,{
+    method:'POST',body:new URLSearchParams(attempt),signal:controller.signal,
+    credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
+   });
+   if(!response.ok)throw Error();
+   const {url}=await response.json();
+   if(pending!==controller||!film.open||form.hidden)return;
+   if(typeof url!=='string'||!/^https:\/\/checkout\.stripe\.com\/c\/pay\/cs_live_[\w]+(?:[?#]|$)/.test(url))throw Error();
+   // Navigate in this tab so that mobile browsers do not block a popup.
+   location.assign(url);
+  }catch{
+   if(pending!==controller)return;
+   pending=null;state='failed';render();
+   result.scrollIntoView({block:'nearest'});
+  }finally{clearTimeout(timer)}
  });
  return {paint};
 })();

@@ -1,0 +1,19 @@
+{
+  "name": "a-new-breath-checkout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "STRIPE_RESTRICTED_KEY": {
+        "description": "Use a restricted Stripe key with Checkout Sessions write access. Enter it only here as an encrypted secret. Do not use a full-access key."
+      }
+    }
+  }
+}
