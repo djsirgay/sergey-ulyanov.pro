@@ -102,6 +102,34 @@ test('A New Breath: offline navigation reuses one complete public shell without 
  assert.equal(await probe(),false);
 });
 
+test('Only on-demand edition covers enter the offline cache; no decade-wide PDF downloads or query strings',async()=>{
+ const events={},stored=new Map();
+ const self={registration:{scope},addEventListener(name,fn){events[name]=fn}};
+ const caches={
+  async open(){return {put:async(k,v)=>stored.set(k,v)}},
+  async match(k){return stored.get(k)}
+ };
+ let calls=0;
+ const fetch=async()=>{
+  calls++;
+  return new Response('cover',{headers:{'Content-Type':'image/jpeg'}});
+ };
+ runInNewContext(read('sw.js'),{self,caches,URL,fetch});
+ function request(path){
+  let response;
+  events.fetch({request:{method:'GET',url:scope+path},respondWith:p=>{response=p}});
+  return response;
+ }
+ const cover='year/editions/2036/ru.jpg';
+ assert.equal(await (await request(cover)).text(),'cover');
+ assert.equal(await (await request(cover)).text(),'cover');
+ assert.equal(calls,1);
+ assert.deepEqual([...stored.keys()],[scope+cover]);
+ for(const path of [cover+'?token=test','year/editions/2037/en.jpg','year/editions/2036/pdf/ru-half.pdf']){
+  assert.equal(request(path),undefined);
+ }
+});
+
 test('A New Breath: installation requires an explicit action and reports absent offline support',async()=>{
  const events={};
  const window={matchMedia:()=>({matches:false}),addEventListener:(name,fn)=>{events[name]=fn},dispatchEvent(){}};

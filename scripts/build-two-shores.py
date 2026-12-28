@@ -3,7 +3,12 @@
 
 Run with reportlab 4.4.9 and PyMuPDF 1.26.4. Sources are the publisher's
 unmodified printable editions supplied alongside this adaptation.
+
+No arguments: rebuild the original 2026 / 2027 release at its legacy URLs.
+--years 2027 2036: build the next ten A New Breath print seasons (inclusive).
 """
+import argparse
+from concurrent.futures import ProcessPoolExecutor
 import re
 import unicodedata
 import fitz
@@ -23,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 YEAR = HERE.parent / "first-light" / "year"
 FONTS = HERE / "two-shores-fonts"
 URL = "sergey-ulyanov.pro/first-light/year/"
-EDITION = "2026 / 2027"
+SOURCE_YEAR = 2026
 BRAND = "A New Breath"
 SERIF, SANS = "Libertine", "Rubik"
 
@@ -248,7 +253,7 @@ def front(c, book, w, h):
     label(c, x, h*.776, book["title"], SERIF, 82*scale, INK, "center")
     label(c, x, h*.72, book["subtitle"], SANS, 16*scale, SLATE, "center")
     lake(c, x, h*.407, min(.835*w, .62*h))
-    label(c, x, h*.206, EDITION, SANS, 16*scale, GOLD, "center", 2.4*scale)
+    label(c, x, h*.206, book["edition"], SANS, 16*scale, GOLD, "center", 2.4*scale)
     for side in (-1, 1):
         segment(c, x+side*86*scale, .213*h, x+side*133*scale, .213*h, HONEY)
     # Keep the two shores together, including on the narrow Half Letter cover.
@@ -361,7 +366,7 @@ def book_page(c, book, w, h, n, rows, lang):
     if lang == "tr":
         phase = phase.replace("i", "İ")
     line(phase.upper(), 47, 11, SANS, GOLD, tracking=1.4, span=width-80)
-    line("2026" if n<=12 else "2027", 47, 12, SANS, SLATE, "right", w-margin, tracking=1.3)
+    line(str(book["year"] + (n>12)), 47, 12, SANS, SLATE, "right", w-margin, tracking=1.3)
     segment(c, margin, h-60, w-margin, h-60, RULE)
     line(book["title"], 804, 14, SERIF, SLATE, span=width*.25)
     for j in range(2,21):
@@ -489,9 +494,13 @@ def book_page(c, book, w, h, n, rows, lang):
         for i,(_,_,_,v) in enumerate(tail):
             line(v,419+i*step,14,align="center",x=w/2)
         segment(c,margin,h-660,w-margin,h-660,RULE)
+        # Always identify the actual source, not a hypothetical later publisher edition.
+        source="YearCompass 2026 / 2027  ·  Invisible University International"
+        original=book["year"]==SOURCE_YEAR
+        change="adapted layout" if original else "layout and dates adapted"
         for i,(v,link) in enumerate([
-            ("YearCompass 2026 / 2027  ·  Invisible University International",ORIGIN),
-            ("A New Breath  ·  adapted layout by Sergey Ulyanov  ·  CC BY-NC-SA 4.0",LICENSE),
+            (source if original else "Based on "+source,ORIGIN),
+            (f"A New Breath  ·  {change} by Sergey Ulyanov  ·  CC BY-NC-SA 4.0",LICENSE),
             ("yearcompass.com   /   creativecommons.org/licenses/by-nc-sa/4.0/",LICENSE),
             (URL,"https://"+URL),
         ]):
@@ -517,9 +526,14 @@ def build(book, pages, lang, size, directory):
     destination = directory / f"{lang}-{size}.pdf"
     c = Canvas(str(destination), pagesize=paper, lang=lang, invariant=1,
                initialFontName=SERIF, pageCompression=1)
-    c.setTitle(f'{book["title"]} | YearCompass {EDITION}')
-    c.setAuthor("YearCompass · Invisible University International")
-    c.setSubject("Adapted layout by Sergey Ulyanov · CC BY-NC-SA 4.0 · " + LICENSE)
+    if book["year"]==SOURCE_YEAR:
+        c.setTitle(f'{book["title"]} | YearCompass {book["edition"]}')
+        c.setAuthor("YearCompass · Invisible University International")
+        c.setSubject("Adapted layout by Sergey Ulyanov · CC BY-NC-SA 4.0 · " + LICENSE)
+    else:
+        c.setTitle(f'{book["title"]} {book["edition"]} | {BRAND}')
+        c.setAuthor("Sergey Ulyanov · YearCompass · Invisible University International")
+        c.setSubject("Layout and dates adapted from YearCompass 2026 / 2027 · CC BY-NC-SA 4.0 · " + LICENSE)
     c.setCreator(BRAND)
     for spread in FOLIOS if folded else [(p,) for p in range(1, 21)]:
         for side, leaf in enumerate(spread):
@@ -537,11 +551,12 @@ def build(book, pages, lang, size, directory):
     c.save()
 
 
-def check_edition(path, pages):
+def check_edition(path, pages, year=SOURCE_YEAR):
     """Check every printed prompt on its own leaf after final PDF encoding."""
     with fitz.open(path) as doc:
         folded=path.stem.endswith(("-a5","-half"))
         assert len(doc)==(10 if folded else 20)
+        assert f"{year} / {year+1}" in doc.metadata["title"]
         for page in doc:
             leaves=FOLIOS[page.number] if folded else (page.number+1,)
             width=page.rect.width/len(leaves)
@@ -553,10 +568,15 @@ def check_edition(path, pages):
                     assert any(l.get("uri")==target and l["from"].intersects(box)
                                for box in page.search_for(token) for l in links), (path,token)
             for side,n in enumerate(leaves):
-                if n==1:
-                    continue
                 area=fitz.Rect(side*width,0,(side+1)*width,page.rect.height)
                 printed="".join(page.get_text(clip=area).split())
+                if n==1:
+                    assert f"{year}/{year+1}" in printed, (path,"Cover")
+                    continue
+                header=fitz.Rect(area.x0+width*.75,0,area.x1,area.height*.08)
+                assert "".join(page.get_text(clip=header).split())==str(year+(n>12)), (path,n,"Year")
+                if n==20:
+                    assert "YearCompass2026/2027" in printed, (path,"Source credit")
                 for y,_,_,text in pages[n]:
                     if y<90 and n not in (2,3,13):
                         continue  # replaced the running header with the shore title
@@ -569,19 +589,41 @@ def check_edition(path, pages):
                         raise ValueError((path,page.number+1,"Outside page or across fold"))
 
 
+def build_language(lang, book, first, last):
+    source=read_copy(lang)
+    shores=book["phases"][0]+"  /  "+book["phases"][-1]
+    for year in range(first,last+1):
+        legacy=year==SOURCE_YEAR
+        output=YEAR if legacy else YEAR / "editions" / str(year)
+        directory=output / "pdf"
+        directory.mkdir(parents=True,exist_ok=True)
+        book.update(year=year,edition=f"{year} / {year+1}",
+                    intro=("YearCompass  ·  " if legacy else "")+shores)
+        # The only date within the source prompts is the page 13 year.
+        # Replace both dates in one pass so 2026→2027 is not incremented twice.
+        pages={n:[(y,x,size,re.sub(r"(?<!\d)202[67](?!\d)",
+                  lambda m:str(year+int(m[0])-SOURCE_YEAR),text))
+                  for y,x,size,text in rows] for n,rows in source.items()}
+        for size in FORMATS:
+            build(book, pages, lang, size, directory)
+            check_edition(directory / f"{lang}-{size}.pdf",pages,year)
+        with fitz.open(directory / (lang+"-a4.pdf")) as doc:
+            doc[0].get_pixmap(matrix=fitz.Matrix(1.25,1.25)).save(str(output / (lang+".jpg")), jpg_quality=91)
+    print(f"Built {lang} ({first}–{last}): {', '.join(FORMATS)}",flush=True)
+
+
 if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--years",type=int,nargs=2,metavar=("FIRST","LAST"),
+                        default=(SOURCE_YEAR,SOURCE_YEAR))
+    first,last=parser.parse_args().years
+    if not SOURCE_YEAR<=first<=last<9999:
+        parser.error("Expected an inclusive range of starting years from 2026 onwards")
     source = (YEAR / "content.js").read_text(encoding="utf-8")
     books = json.loads(source[source.index("{"):source.rindex("}") + 1])
     for lang,(title,subtitle,behind,ahead) in NEW_EDITIONS.items():
         books[lang] = dict(title=title,subtitle=subtitle,phases=[behind,ahead])
-    directory=YEAR / "pdf"
-    directory.mkdir(exist_ok=True)
-    for lang,book in books.items():
-        book["intro"] = "YearCompass  ·  " + book["phases"][0] + "  /  " + book["phases"][-1]
-        pages=read_copy(lang)
-        for size in FORMATS:
-            build(book, pages, lang, size, directory)
-            check_edition(directory / f"{lang}-{size}.pdf",pages)
-        with fitz.open(directory / (lang+"-a4.pdf")) as doc:
-            doc[0].get_pixmap(matrix=fitz.Matrix(1.25,1.25)).save(str(YEAR / (lang+".jpg")), jpg_quality=91)
-        print(f"Built {lang}: {', '.join(FORMATS)}",flush=True)
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        jobs=[pool.submit(build_language,lang,book,first,last) for lang,book in books.items()]
+        for job in jobs:
+            job.result()

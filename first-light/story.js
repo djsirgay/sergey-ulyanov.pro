@@ -12,7 +12,7 @@ const stories={
    'By the end of the year I’d moved to Los Angeles. Palm trees, ocean, room to be myself. And at the end of 2023, halfway through another YearCompass, I noticed something.',
    'I was writing in English.'
   ],
-  how:'Print the booklet and take a pen. Imagine two shores, 2026 and 2027. What do you want to bring across? What’s one small promise you can keep tomorrow morning?',
+  how:'Print the booklet and take a pen. Imagine two shores, {past} and {next}. What do you want to bring across? What’s one small promise you can keep tomorrow morning?',
   yearIntro:'Choose your booklet and see how to print it'
  },
  ru:{
@@ -28,7 +28,7 @@ const stories={
    'К концу года я переехал в Лос-Анджелес. Пальмы, океан и свобода быть собой. А в конце 2023-го, на середине очередной тетради YearCompass, вдруг заметил, что…',
    'Пишу по-английски. Вооот так.'
   ],
-  how:'Распечатай тетрадь и возьми ручку. Представь два берега: 2026-й и 2027-й. Что тебе хочется взять с собой на тот берег? Какое маленькое обещание себе ты сможешь выполнить уже завтра утром?',
+  how:'Распечатай тетрадь и возьми ручку. Представь два берега: {past}-й и {next}-й. Что тебе хочется взять с собой на тот берег? Какое маленькое обещание себе ты сможешь выполнить уже завтра утром?',
   yearIntro:'Выбрать тетрадь и узнать, как её распечатать'
  },
  be:{
@@ -44,7 +44,7 @@ const stories={
    'Да канца года я пераехаў у Лос-Анджэлес. Пальмы, акіян і свабода быць сабой. А напрыканцы 2023-га на сярэдзіне чарговага сшытка YearCompass раптам заўважыў, што…',
    'Пішу па-англійску. Вось так!'
   ],
-  how:'Раздрукуй сшытак і вазьмі ручку. Уяві два берагі: 2026-ы і 2027-ы. Што хочацца ўзяць з сабой на той бераг? Якое маленькае абяцанне сабе ты можаш выканаць ужо заўтра раніцай?',
+  how:'Раздрукуй сшытак і вазьмі ручку. Уяві два берагі: {past} і {next}. Што хочацца ўзяць з сабой на той бераг? Якое маленькае абяцанне сабе ты можаш выканаць ужо заўтра раніцай?',
   yearIntro:'Выбраць сшытак і даведацца, як яго раздрукаваць'
  },
  uk:{
@@ -60,7 +60,7 @@ const stories={
    'До кінця року я переїхав до Лос-Анджелеса. Пальми, океан і свобода бути собою. А наприкінці 2023-го, на середині чергового зошита YearCompass, раптом помітив, що…',
    'Пишу англійською. Ось так!'
   ],
-  how:'Роздрукуй зошит і візьми ручку. Уяви два береги: 2026-й і 2027-й. Що тобі хочеться взяти із собою на той берег? Яку маленьку обіцянку собі ти можеш виконати вже завтра вранці?',
+  how:'Роздрукуй зошит і візьми ручку. Уяви два береги: {past}-й і {next}-й. Що тобі хочеться взяти із собою на той берег? Яку маленьку обіцянку собі ти можеш виконати вже завтра вранці?',
   yearIntro:'Вибрати зошит і дізнатися, як його роздрукувати'
  },
  pl:{
@@ -76,7 +76,7 @@ const stories={
    'Pod koniec roku mieszkałem już w Los Angeles. Palmy, ocean i swoboda bycia sobą. A pod koniec 2023 roku, w połowie kolejnego zeszytu YearCompass, nagle zauważyłem, że…',
    'Piszę po angielsku. No proszę!'
   ],
-  how:'Wydrukuj zeszyt i weź długopis. Wyobraź sobie dwa brzegi: 2026 i 2027. Co chcesz zabrać ze sobą na drugi brzeg? Jakiej małej obietnicy złożonej sobie możesz dotrzymać już jutro rano?',
+  how:'Wydrukuj zeszyt i weź długopis. Wyobraź sobie dwa brzegi: {past} i {next}. Co chcesz zabrać ze sobą na drugi brzeg? Jakiej małej obietnicy złożonej sobie możesz dotrzymać już jutro rano?',
   yearIntro:'Wybierz zeszyt i sprawdź, jak go wydrukować'
  },
  lt:{
@@ -92,7 +92,7 @@ const stories={
    'Metų pabaigoje jau gyvenau Los Andžele. Palmės, vandenynas ir laisvė būti savimi. O 2023-iųjų pabaigoje, įpusėjęs kitą „YearCompass“ sąsiuvinį, staiga pastebėjau, kad…',
    'Rašau angliškai. Štai ir prašom!'
   ],
-  how:'Atsispausdink sąsiuvinį ir pasiimk rašiklį. Įsivaizduok du krantus – 2026-uosius ir 2027-uosius. Ką nori pasiimti į kitą krantą? Kokį mažą pažadą sau gali ištesėti jau rytoj ryte?',
+  how:'Atsispausdink sąsiuvinį ir pasiimk rašiklį. Įsivaizduok du krantus – {past}-uosius ir {next}-uosius. Ką nori pasiimti į kitą krantą? Kokį mažą pažadą sau gali ištesėti jau rytoj ryte?',
   yearIntro:'Pasirink sąsiuvinį ir sužinok, kaip jį atsispausdinti'
  },
  lv:{
@@ -108,7 +108,7 @@ const stories={
    'Gada beigās es jau dzīvoju Losandželosā. Palmas, okeāns un brīvība būt pašam. Un 2023. gada beigās, ticis līdz nākamās YearCompass burtnīcas vidum, pēkšņi pamanīju, ka…',
    'Rakstu angliski. Re, kā!'
   ],
-  how:'Izdrukā burtnīcu un paņem pildspalvu. Iztēlojies divus krastus – 2026. un 2027. gadu. Ko tu gribi paņemt līdzi uz otru krastu? Kādu mazu solījumu sev vari izpildīt jau rīt no rīta?',
+  how:'Izdrukā burtnīcu un paņem pildspalvu. Iztēlojies divus krastus – {past}. un {next}. gadu. Ko tu gribi paņemt līdzi uz otru krastu? Kādu mazu solījumu sev vari izpildīt jau rīt no rīta?',
   yearIntro:'Izvēlies burtnīcu un uzzini, kā to izdrukāt'
  },
  et:{
@@ -124,7 +124,7 @@ const stories={
    'Aasta lõpuks olin kolinud Los Angelesse. Palmid, ookean ja vabadus olla mina ise. 2023. aasta lõpus, kui olin järgmise YearCompassi vihikuga poole peal, märkasin järsku, et…',
    'Kirjutan inglise keeles. Vaat siis!'
   ],
-  how:'Prindi töövihik välja ja võta pastakas. Kujutle kaht kallast: 2026 ja 2027. Mida tahad teisele kaldale kaasa võtta? Millise väikese lubaduse saad endale anda ja juba homme hommikul täita?',
+  how:'Prindi töövihik välja ja võta pastakas. Kujutle kaht kallast: {past} ja {next}. Mida tahad teisele kaldale kaasa võtta? Millise väikese lubaduse saad endale anda ja juba homme hommikul täita?',
   yearIntro:'Vali töövihik ja vaata, kuidas seda printida'
  },
  ro:{
@@ -140,7 +140,7 @@ const stories={
    'Până la sfârșitul anului mă mutasem în Los Angeles. Palmieri, ocean și libertatea de a fi eu însumi. Iar la sfârșitul lui 2023, pe la jumătatea următorului caiet YearCompass, mi-am dat seama că…',
    'Scriam în engleză. Uite-așa!'
   ],
-  how:'Tipărește caietul și ia un pix. Imaginează-ți două maluri: 2026 și 2027. Ce vrei să iei cu tine pe malul celălalt? Ce poți să-ți promiți azi, oricât de mărunt, și să faci chiar mâine dimineață?',
+  how:'Tipărește caietul și ia un pix. Imaginează-ți două maluri: {past} și {next}. Ce vrei să iei cu tine pe malul celălalt? Ce poți să-ți promiți azi, oricât de mărunt, și să faci chiar mâine dimineață?',
   yearIntro:'Alege caietul și vezi cum să-l tipărești'
  },
  tr:{
@@ -156,7 +156,7 @@ const stories={
    'Yıl sonuna gelindiğinde Los Angeles’a taşınmıştım. Palmiyeler, okyanus ve kendim olma özgürlüğü. 2023’ün sonunda bir sonraki YearCompass defterimin yarısına geldiğimde birden fark ettim:',
    'İngilizce yazıyordum.'
   ],
-  how:'Defterin çıktısını al ve bir kalem kap. İki kıyı hayal et: 2026 ve 2027. Öteki kıyıya yanında ne götürmek istersin? Kendine bugün hangi küçük sözü verip yarın sabah tutabilirsin?',
+  how:'Defterin çıktısını al ve bir kalem kap. İki kıyı hayal et: {past} ve {next}. Öteki kıyıya yanında ne götürmek istersin? Kendine bugün hangi küçük sözü verip yarın sabah tutabilirsin?',
   yearIntro:'Defterini seç ve nasıl çıktı alacağını öğren'
  },
  it:{
@@ -172,7 +172,7 @@ const stories={
    'Alla fine dell’anno mi ero trasferito a Los Angeles. Le palme, l’oceano e la libertà di essere me stesso. E alla fine del 2023, a metà del mio nuovo YearCompass, mi sono accorto che…',
    'Stavo scrivendo in inglese.'
   ],
-  how:'Stampa il quaderno e prendi una penna. Immagina due rive: il 2026 e il 2027. Cosa vuoi portare con te sull’altra riva? Quale piccola promessa puoi farti oggi e mantenere già domattina?',
+  how:'Stampa il quaderno e prendi una penna. Immagina due rive: il {past} e il {next}. Cosa vuoi portare con te sull’altra riva? Quale piccola promessa puoi farti oggi e mantenere già domattina?',
   yearIntro:'Scegli il quaderno e scopri come stamparlo'
  },
  es:{
@@ -188,10 +188,21 @@ const stories={
    'Para finales de año ya me había mudado a Los Ángeles. Palmeras, océano y la libertad de ser yo mismo. Y a finales de 2023, a mitad de mi siguiente YearCompass, me di cuenta de que…',
    '¡Estaba escribiendo en inglés!'
   ],
-  how:'Imprime el cuaderno y toma un bolígrafo. Imagina dos orillas: 2026 y 2027. ¿Qué quieres llevarte a la otra orilla? ¿Qué pequeña promesa puedes hacerte hoy y cumplir mañana al despertar?',
+  how:'Imprime el cuaderno y toma un bolígrafo. Imagina dos orillas: {past} y {next}. ¿Qué quieres llevarte a la otra orilla? ¿Qué pequeña promesa puedes hacerte hoy y cumplir mañana al despertar?',
   yearIntro:'Elige tu cuaderno y descubre cómo imprimirlo'
  }
 };
+
+function renderStorySeason(language){
+ const season=window.LakeSeason.current;
+ document.getElementById('how').textContent=season.format(stories[language].how);
+ document.getElementById('yearTitle').textContent='YearCompass · '+season.label;
+ document.getElementById('yearStory').href='./year/?lang='+language+window.LakeSeason.suffix;
+}
+window.LakeSeason.onChange(()=>{
+ const language=document.getElementById('story').lang;
+ if(stories[language])renderStorySeason(language);
+});
 
 function renderStory(language,closeLabel){
  const dialog=document.getElementById('story');
@@ -200,7 +211,7 @@ function renderStory(language,closeLabel){
  dialog.lang=language;
  document.getElementById('longStory').textContent=story.about;
  document.getElementById('about').setAttribute('aria-label',story.about);
- for(const key of ['chapter','heading','how','yearIntro']){
+ for(const key of ['chapter','heading','yearIntro']){
   document.getElementById(key).textContent=story[key];
  }
  document.getElementById('close').setAttribute('aria-label',closeLabel);
@@ -209,6 +220,5 @@ function renderStory(language,closeLabel){
   p.textContent=line;
   return p;
  }));
- document.getElementById('yearTitle').textContent='YearCompass · 2026 / 2027';
- document.getElementById('yearStory').href='./year/?lang='+language;
+ renderStorySeason(language);
 }

@@ -1,21 +1,22 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'calm27c';
+const version = prefix + 'nov36a';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
   'compass.svg', 'compass-16.png', 'compass-32.png',
   'icon-180.png?v=compass1', 'icon-192.png?v=compass1',
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
-  'gift.css?v=lake27b', 'landscape.js?v=lake27b', 'story.js?v=lake27b',
+  'gift.css?v=lake27b', 'landscape.js?v=lake27b', 'season.js?v=nov36a', 'story.js?v=nov36a',
   'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=calm27c',
   'gift.js?v=calm27c', 'install.js?v=dome1', 'library.css?v=lake27b',
   'library-copy.js?v=shores26c', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
   'sanctuary.js?v=calm27c', 'library.js?v=calm27c',
   'privacy.js?v=shores26c','privacy.css?v=shores26c','contact.css?v=letters27a','support-copy.js?v=quick27a','support.js?v=quick27a','contact.js?v=quick27a',
-  'year/index.html', 'year/journal.css?v=calm27c', 'year/strings.js?v=calm27c', 'year/journal.js?v=calm27c',
-  ...['en','ru','it','es','tr','be','uk','lt','lv','et','pl','ro'].map(lang=>'year/'+lang+'.jpg')
+  'year/index.html', 'year/journal.css?v=calm27c', 'year/strings.js?v=nov36a', 'year/journal.js?v=nov36a'
 ].map(path => new URL(path, base).href);
+// Only the covers actually viewed on this device, never the full decade of books.
+const coverPath=/^year\/(?:editions\/(?:202[7-9]|203[0-6])\/)?(?:en|ru|it|es|tr|be|uk|lt|lv|et|pl|ro)\.jpg$/;
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -40,15 +41,25 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(base)) return;
   // Only the static shell: no user queries, letters, video, external media or unrelated pages.
   let key = request.url;
+  const cover = coverPath.test(key.slice(base.length));
   if (request.mode === 'navigate') {
     const page = key.split(/[?#]/, 1)[0];
     if (page === base || page === base + 'index.html') key = base;
     else if (page === base + 'year/' || page === base + 'year/index.html') key = base + 'year/index.html';
     else return;
-  } else if (!files.includes(key)) return;
+  } else if (!files.includes(key) && !cover) return;
   event.respondWith((async () => {
     const cached = await caches.match(key, {cacheName: version}).catch(() => null);
-    return cached || fetch(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (cover && response.status === 200 && !response.redirected &&
+        response.headers.get('content-type')?.startsWith('image/jpeg')) {
+      try {
+        const cache = await caches.open(version);
+        await cache.put(key, response.clone());
+      } catch { /* A full cache must not prevent viewing the cover. */ }
+    }
+    return response;
   })());
 });
 
