@@ -296,7 +296,6 @@ function beginJourney(item,offset=0){
  track=item.track;if(track)previousTrack=track;
  $('track').value=String(track);
  start(offset>0?preparation+offset:0);
- window.scrollTo(0,0);
 }
 function checkpoint(){
  if(journey&&state!=='done')window.BreathLibrary.position(journey.item,elapsed()-preparation);
@@ -402,9 +401,11 @@ function paint(){
  if(active)frame();
 }
 function start(offset=0){
- if(state==='setup')held=typeof offset==='number'?offset:0;
+ const entering=state==='setup';
+ if(entering)held=typeof offset==='number'?offset:0;
  state='playing';started=now();
  syncSound();wake();paint();loop();
+ if(entering)window.scrollTo(0,0);
  $('pause').focus({preventScroll:true});
 }
 function pause(){
@@ -420,7 +421,7 @@ function finish(){
  else lake.finish();
  paint();window.scrollTo(0,0);
 }
-function home(){
+function home(toLake=false){
  if(state==='done'&&letters.unsent?.()&&!window.confirm(window.LakeShortcuts[lang][2]))return;
  const lesson=journey?.item;
  if(lesson){
@@ -437,7 +438,7 @@ function home(){
  stopLoop();state='setup';held=0;
  release();syncSound();paint();$('start').focus({preventScroll:true});
  window.scrollTo(0,0);
- if(lesson)window.BreathLibrary.returnTo(lesson);
+ if(lesson&&!toLake)window.BreathLibrary.returnTo(lesson);
 }
 for(const t of [1,3,5,10,15,20,30]){
  const b=document.createElement('button');b.value=t;b.textContent=t;
@@ -470,8 +471,8 @@ languagePicker.onchange=()=>changeLanguage(languagePicker.value);
 languageNav.append(languagePicker);
 $('start').onclick=()=>start();
 $('pause').onclick=()=>state==='paused'?start():pause();
-$('end').onclick=$('again').onclick=home;
-$('backLake').onclick=()=>{if(!$('again').disabled)home()};
+$('end').onclick=$('again').onclick=()=>home();
+$('backLake').onclick=()=>{if(!$('again').disabled)home(true)};
 $('mode').onclick=()=>{pace=!pace;paint()};
 $('about').onclick=()=>{
  $('story').showModal();

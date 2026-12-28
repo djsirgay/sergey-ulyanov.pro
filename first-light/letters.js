@@ -179,7 +179,7 @@ function setupLetters(){
  const direct=cancelLink||fragment==='#letter';
  if(cancelLink)history.replaceState(null,'',location.pathname+location.search);
  let mode=cancelLink?'cancel':'request',result=cancelLink?(match?'question':'gone'):'';
- let busy=false,id='',due=0,entry=direct,years=1,submitted='';
+ let busy=false,id='',due=0,entry=direct,years=1,submitted='',letterLang='';
  const intervals=[1,5,10],fields=[$('intent'),$('promise'),note];
  // A trip to webmail can freeze the page in the back/forward cache. Browsers
  // may clear autocomplete=off fields. Keep only a temporary, in-memory copy
@@ -201,12 +201,23 @@ function setupLetters(){
  const target=()=>due?new Date(due):future(years);
  function compose(){
   if(submitted)return submitted;
-  const f=window.BreathFutureWords[lang];
+  // Keep the headings and character budget in the language of the code
+  // request, even if the visitor switches the interface while checking mail.
+  const f=window.BreathFutureWords[letterLang||lang];
   const [intent,promise,body]=fields.map(field=>field.value.trim());
   return [intent&&f.intent+': '+intent,promise&&f.promise+': '+promise,body].filter(Boolean).join('\n\n');
  }
+ function unsent(){return ['request','confirm'].includes(mode)&&!!compose().trim()}
+ function warnBeforeLeaving(event){
+  if(!unsent())return;
+  event.preventDefault();
+  event.returnValue=true;
+ }
  function updateCount(){
   const size=compose().length,f=window.BreathFutureWords[lang];
+  // Protect a draft on browser Back, reload or close without storing it.
+  if(size&&['request','confirm'].includes(mode))window.addEventListener('beforeunload',warnBeforeLeaving);
+  else window.removeEventListener?.('beforeunload',warnBeforeLeaving);
   text('letterCount',size+' / 650');
   text('letterHint',size>650?f.tooLong:f.missing);
   $('letterCount').setAttribute('data-over',String(size>650));
@@ -284,7 +295,7 @@ function setupLetters(){
   $('letterResult').hidden=!result;
  }
  function reset(){
-  id='';due=0;submitted='';mode='request';result='';code.value='';
+  id='';due=0;submitted='';letterLang='';mode='request';result='';code.value='';
  }
  $('changeAddress').onclick=()=>{
   if(busy)return;
@@ -307,8 +318,9 @@ function setupLetters(){
   if(!checking){
    id=crypto.randomUUID().replaceAll('-','');
    address.value=address.value.trim();
+   letterLang=lang;
+   due=future(years).getTime();
   }
-  if(!checking)due=future(years).getTime();
   const payload=checking?{action:mode,id,years,due,note:body,code:code.value}:
    {action:mode,id,years,email:address.value,lang};
   busy=true;result='';render();
@@ -327,6 +339,7 @@ function setupLetters(){
    if(!checking&&result==='retry')mode='confirm';
    if(result==='incorrect')code.value='';
   }
+  if(mode==='request')letterLang='';
   render();
   if(mode==='confirm')code.focus();
   else if(mode==='scheduled'||mode==='mismatch')$('letterResult').scrollIntoView({block:'nearest'});
@@ -338,6 +351,6 @@ function setupLetters(){
  }
  return {direct,render,clear,compose,read,target,
   get standalone(){return entry&&mode!=='cancel'},
-  unsent:()=>['request','confirm'].includes(mode)&&!!compose().trim(),
+  unsent,
   open(){entry=true}};
 }

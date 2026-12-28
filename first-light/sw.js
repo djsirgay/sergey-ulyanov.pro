@@ -1,6 +1,6 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'lake27b';
+const version = prefix + 'calm27c';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
@@ -8,12 +8,12 @@ const files = [
   'icon-180.png?v=compass1', 'icon-192.png?v=compass1',
   'icon-512.png?v=compass1', 'icon-maskable.png?v=compass1',
   'gift.css?v=lake27b', 'landscape.js?v=lake27b', 'story.js?v=lake27b',
-  'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=lake27b',
-  'gift.js?v=lake27b', 'install.js?v=dome1', 'library.css?v=lake27b',
+  'soundscape.js?v=sleep1', 'card.js?v=shores26c', 'future-copy.js?v=shores26c', 'letters.js?v=calm27c',
+  'gift.js?v=calm27c', 'install.js?v=dome1', 'library.css?v=lake27b',
   'library-copy.js?v=shores26c', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
-  'sanctuary.js?v=dome1', 'library.js?v=lake27b',
+  'sanctuary.js?v=calm27c', 'library.js?v=calm27c',
   'privacy.js?v=shores26c','privacy.css?v=shores26c','contact.css?v=letters27a','support-copy.js?v=quick27a','support.js?v=quick27a','contact.js?v=quick27a',
-  'year/index.html', 'year/journal.css?v=lake27b', 'year/strings.js?v=shores26c', 'year/journal.js?v=langs27a',
+  'year/index.html', 'year/journal.css?v=calm27c', 'year/strings.js?v=calm27c', 'year/journal.js?v=calm27c',
   ...['en','ru','it','es','tr','be','uk','lt','lv','et','pl','ro'].map(lang=>'year/'+lang+'.jpg')
 ].map(path => new URL(path, base).href);
 

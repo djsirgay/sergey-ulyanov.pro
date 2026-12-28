@@ -251,9 +251,10 @@ def front(c, book, w, h):
     label(c, x, h*.206, EDITION, SANS, 16*scale, GOLD, "center", 2.4*scale)
     for side in (-1, 1):
         segment(c, x+side*86*scale, .213*h, x+side*133*scale, .213*h, HONEY)
-    intro = lines(book["intro"], SERIF, 18*scale, .62*w)
-    for i, line in enumerate(intro):
-        label(c, x, h*.128-i*22*scale, line, SERIF, 18*scale, SLATE, "center")
+    # Keep the two shores together, including on the narrow Half Letter cover.
+    intro = book["intro"]
+    size = min(18*scale, .82*w/pdfmetrics.stringWidth(intro, SERIF, 1))
+    label(c, x, h*.128, intro, SERIF, size, SLATE, "center")
 
 
 
@@ -426,16 +427,33 @@ def book_page(c, book, w, h, n, rows, lang):
     elif n in (6,7,9,16,17,18):
         parts=sections(rows)
         for part,(title,body) in enumerate(parts):
-            top=112+part*350
+            top=101+part*346
             line(title,top,31)
             prompts=groups(body)
             if len(prompts)!=(3 if n==9 else 6):
                 raise ValueError(("Prompts",lang,n,prompts))
-            step=99 if n==9 else 105
-            for i,value in enumerate(prompts):
-                y=top+37+step*i
-                end=para(value,y,17.5)
-                space(end+9,y+step-30)
+            # Leave a separate writing line for each answer in every triplet.
+            # Budget for wrapped translations before spacing the rules.
+            counts=[3 if n in (16,17) or (n==7 and i in (1,2)) or (n==9 and i==0)
+                    else 2 for i in range(len(prompts))]
+            y=top+35
+            bottom=top+(316 if n==9 else 662)
+            gap=23
+            for size in (17,16,15.5):
+                text_height=sum(len(lines(v,SERIF,size,width))*size*1.25 for v in prompts)
+                available=bottom-y-text_height-7*len(prompts)-gap*(len(prompts)-1)
+                pitch=available/(sum(counts)-len(prompts))
+                if pitch>=23:
+                    break
+            else:
+                raise ValueError(("Tight writing lines",lang,n,pitch))
+            for value,count in zip(prompts,counts):
+                y=para(value,y,size)+7
+                for j in range(count):
+                    segment(c,margin,h-y,margin+width,h-y,RULE,.58)
+                    if j+1<count:
+                        y+=pitch
+                y+=gap
     elif n in (12,19):
         split=568 if n==12 else 648
         parts=sections([r for r in rows if r[0]<split])
@@ -479,7 +497,13 @@ def book_page(c, book, w, h, n, rows, lang):
         ]):
             y=689+i*21
             line(v,y,11,SANS,GOLD if i==0 else SLATE,"center",w/2)
-            c.linkURL(link,(margin,h-y-4,w-margin,h-y+14))
+            if i==2:
+                left=(w-pdfmetrics.stringWidth(v,SANS,11))/2
+                split=left+pdfmetrics.stringWidth("yearcompass.com   /",SANS,11)
+                c.linkURL(ORIGIN,(left,h-y-4,split,h-y+14),relative=1)
+                c.linkURL(LICENSE,(split,h-y-4,w-left,h-y+14),relative=1)
+            else:
+                c.linkURL(link,(margin,h-y-4,w-margin,h-y+14),relative=1)
     c.restoreState()
 
 
@@ -521,6 +545,13 @@ def check_edition(path, pages):
         for page in doc:
             leaves=FOLIOS[page.number] if folded else (page.number+1,)
             width=page.rect.width/len(leaves)
+            if 20 in leaves:
+                links=page.get_links()
+                assert len(links)==5 and all(l["from"].x1<=width for l in links)
+                for token,target in (("yearcompass.com",ORIGIN),("creativecommons.org",LICENSE),
+                                     (URL,"https://"+URL)):
+                    assert any(l.get("uri")==target and l["from"].intersects(box)
+                               for box in page.search_for(token) for l in links), (path,token)
             for side,n in enumerate(leaves):
                 if n==1:
                     continue

@@ -10,7 +10,8 @@ function form(hash='#letter',lang='en'){
  const calls=[], fields={}, replies=[], events={};
  const $=id=>fields[id]??={value:'',setAttribute(k,v){this[k]=v},setCustomValidity(v){this.error=v},scrollIntoView(){},focus(){},reportValidity(){return true}};
  const ctx={
-  window:{addEventListener:(type,fn)=>{events[type]=fn}},location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
+  window:{addEventListener:(type,fn)=>{events[type]=fn},removeEventListener(type,fn){if(events[type]===fn)delete events[type]}},
+  location:{hash,pathname:'/first-light/',search:''},history:{replaceState(){}},
   URLSearchParams, AbortController, setTimeout, clearTimeout, crypto:{randomUUID},
   lang,copy:{en:{start:'Begin'},es:{start:'Empezar'},it:{start:'Inizia'},tr:{start:'Başla'},uk:{start:'Почати'}}, future:(years=1)=>new Date(2026+years,11,26,12),
   $, text:(id,val)=>$(id).text=val, readNote:()=>$('message').value,
@@ -27,6 +28,40 @@ function form(hash='#letter',lang='en'){
  $('letter').reset=()=>{for(const id of ['intent','promise','message','address','verify'])$(id).value=''};
  return {$,calls,replies,ctx,events,submit:()=>$('letter').onsubmit({preventDefault(){}})};
 }
+test('Future letters: warn on accidental browser navigation only while a draft is unsent',async()=>{
+ const {$,ctx,events,replies,submit}=form();
+ assert.equal(events.beforeunload,undefined);
+ $('message').oninput();
+ const event={preventDefault(){this.prevented=true}};
+ events.beforeunload(event);
+ assert.equal(event.prevented,true);
+ runInNewContext('api.clear()',ctx);
+ assert.equal(events.beforeunload,undefined);
+ $('message').value='One more note';
+ $('message').oninput();
+ $('address').value='test@example.org';
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();
+ assert.equal(typeof events.beforeunload,'function');
+ $('verify').value='123456';
+ await submit();
+ assert.equal(events.beforeunload,undefined);
+});
+test('Future letters: changing UI language while verifying does not rewrite the letter or exceed its limit',async()=>{
+ const {$,ctx,calls,replies,submit}=form();
+ $('message').value='';
+ $('intent').value='a'.repeat(650-'My intention: '.length);
+ replies.push({status:'code'},{status:'scheduled',due:tomorrowYear.getTime()});
+ await submit();
+ ctx.lang='ru';
+ runInNewContext('api.render()',ctx);
+ assert.equal($('intentLabel').text,ctx.window.BreathFutureWords.ru.intent);
+ assert.equal($('letterCount').text,'650 / 650');
+ $('verify').value='123456';
+ await submit();
+ assert.equal(calls[1].body.note,'My intention: '+$('intent').value);
+ assert.equal(runInNewContext('api.read()',ctx),calls[1].body.note);
+});
 test('Future letters: returning from webmail preserves a frozen draft and verification challenge, not the code',async()=>{
  const {$,events,submit,calls,replies}=form();
  $('years5').onclick();

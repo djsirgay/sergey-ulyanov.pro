@@ -4,7 +4,8 @@
  const picker=byId('language');
  const sizes=byId('sizes');
  const labels={a4:'A4',a5:'A5',letter:'US Letter',half:'Half Letter'};
- const requested=new URL(location.href).searchParams.get('lang');
+ const initial=new URL(location.href).searchParams;
+ const requested=initial.get('lang');
  // Mirror the language bar at the lake, independently of translation file order.
  for(const code of ['lv','lt','ro','et','pl','it','ru','tr','be','en','uk','es']){
   const option=new Option(copy[code].name,code);
@@ -12,14 +13,16 @@
   picker.add(option);
  }
  picker.value=Object.hasOwn(copy,requested)?requested:'en';
- let selected;
+ let selected=Object.hasOwn(labels,initial.get('size'))?initial.get('size'):null;
 
  function choose(size){
   const lang=picker.value;
   const text=copy[lang];
   const folded=size==='a5'||size==='half';
   const us=size==='letter'||size==='half';
-  byId('help').textContent=(folded?text.fold:text.full).replace('{sheet}',us?'US Letter':'A4');
+  const sheet=us?'US Letter':'A4';
+  byId('paper').textContent=text.paper[folded?1:0]+' ('+sheet+')';
+  byId('help').textContent=(folded?text.fold:text.full).replace('{sheet}',sheet);
   byId('download').href='pdf/'+lang+'-'+size+'.pdf';
   byId('download').download='Two-Shores-YearCompass-2026-2027-'+lang+'-'+size+'.pdf';
   byId('selected').textContent=labels[size];
@@ -61,6 +64,9 @@
  sizes.addEventListener('change',event=>{
   selected=event.target.value;
   choose(selected);
+  const url=new URL(location.href);
+  url.searchParams.set('size',selected);
+  history.replaceState(null,'',url);
  });
  picker.addEventListener('change',()=>{
   const url=new URL(location.href);

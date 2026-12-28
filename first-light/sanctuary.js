@@ -2,28 +2,35 @@
 function createSanctuary(onError) {
  const key='breath.sanctuary.v1', cacheName='breath-recordings-v1';
  const initial=()=>({hearts:{},completed:{},listening:{},journal:[]});
- let data=initial();
+ // A background tab can resume before its storage event arrives. Refresh
+ // before each edit so saving a playhead doesn't overwrite newer notes.
+ let data=initial(),snapshot=null;
  function load(){
   try{
-   const stored=JSON.parse(localStorage.getItem(key));
+   const raw=localStorage.getItem(key);
+   if(raw===snapshot)return;
+   const stored=raw===null?initial():JSON.parse(raw);
    if(stored&&Array.isArray(stored.journal))data={...initial(),...stored};
+   snapshot=raw;
   }catch{ /* Still allow practice when storage is disabled. */ }
  }
  load();
- window.addEventListener('storage',e=>{if(e.key===key){if(e.newValue)load();else data=initial()}});
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)load()});
  let warned=false;
  function commit(){
-  try{localStorage.setItem(key,JSON.stringify(data));return true}
+  try{const raw=JSON.stringify(data);localStorage.setItem(key,raw);snapshot=raw;return true}
   catch{if(!warned)onError();warned=true;return false}
  }
  function position(item,ms){
   if(!Number.isFinite(ms)||ms<0)return;
+  load();
   const old=data.listening[item.id];
   if(ms<500&&!old)return;
   data.listening[item.id]={ms:Math.floor(ms),time:Date.now()};
   commit();
  }
  function complete(item,finished=true){
+  load();
   if(finished){
    data.completed[item.id]=Date.now();
    delete data.listening[item.id];
@@ -33,17 +40,23 @@ function createSanctuary(onError) {
  function note(id,value){
   const entry={id,body:value.trim().slice(0,650),time:Date.now()};
   if(!entry.body)return false;
+  load();
   data.journal.unshift(entry);
   if(commit())return true;
   data.journal.shift();
   return false;
  }
  function forget(entry){
+  load();
   const before=data.journal;
-  data.journal=before.filter(n=>n!==entry);
+  // The open confirmation may refer to a note from the previous snapshot.
+  const index=before.findIndex(n=>n.id===entry.id&&n.time===entry.time&&n.body===entry.body);
+  if(index<0)return;
+  data.journal=before.filter((_,i)=>i!==index);
   if(!commit())data.journal=before;
  }
  function favorite(item){
+  load();
   if(data.hearts[item.id])delete data.hearts[item.id];
   else data.hearts[item.id]=Date.now();
   commit();

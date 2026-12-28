@@ -13,6 +13,8 @@
  const lessons=id=>visible().filter(item=>item.group===id);
  let w=window.BreathWords[lang],view='browse',stack=[],current='',ready=false,cleanup=null;
  let noticeTimer,activeNote='',pending=new Set();
+ // Keep unsaved reflections only in this tab, never in persistent storage.
+ const drafts=new Map();
  const db=createSanctuary(()=>alertUser(w.failed));
  const name=item=>item.name||item.copy[lang][0];
  const title=g=>g.title||g.titles[lang];
@@ -143,7 +145,7 @@
   symbol(b,label,on);return b;
  }
  function storeButton(item,mini=false){
-  const has=saved(item),busy=pending.has(item.id);
+  const has=saved(item),busy=!!scan||pending.has(item.id);
   const label=busy?w.loading:has?w.remove:w.save+(item.bytes?' · '+size(item.bytes):'');
   const b=btn(mini?'':label,async()=>{
    if(pending.has(item.id))return;
@@ -249,16 +251,21 @@
   const audio=el('audio'),issue=el('p','dIntro',w.error);
   issue.hidden=true;audio.controls=true;audio.preload='metadata';
   audio.lang=item.language;audio.setAttribute('aria-label',item.name);
-  let disposed=false,objectUrl='',lastSave=0;
+  let disposed=false,objectUrl='',lastSave=0,lastPosition;
   function remember(){
-   if(!disposed&&!audio.ended&&audio.currentTime>0)db.position(item,1000*audio.currentTime);
+   if(disposed||audio.ended||lastPosition===undefined||lastPosition===audio.currentTime)return;
+   lastPosition=audio.currentTime;
+   db.position(item,1000*lastPosition);
   }
   audio.onloadedmetadata=()=>{
+   if(disposed)return;
    if(pos(item)&&pos(item)<audio.duration*1000)audio.currentTime=pos(item)/1000;
+   lastPosition=audio.currentTime;
   };
   audio.ontimeupdate=()=>{if(Date.now()-lastSave>5000){remember();lastSave=Date.now()}};
-  audio.onpause=remember;
+  audio.onpause=audio.onseeked=remember;
   audio.onended=()=>{
+   if(disposed)return;
    db.complete(item);
    shelf.querySelector('.mark')?.replaceWith(markButton(item));
    alertUser(w.done);
@@ -268,8 +275,17 @@
    if(disposed)return;
    audio.src=blob?(objectUrl=URL.createObjectURL(blob)):item.file;
   };
-  if(saved(item))db.read(item).then(setSource).catch(()=>setSource(null));
-  else setSource(null);
+  // On a cold offline launch the recording index may still be loading.
+  function loadSource(){
+   if(disposed)return;
+   if(!saved(item))return setSource(null);
+   db.read(item).then(blob=>{
+    if(!disposed&&!blob)refreshDownload(item);
+    setSource(blob);
+   }).catch(()=>setSource(null));
+  }
+  if(scan)scan.then(loadSource);
+  else loadSource();
   cleanup=()=>{
    remember();disposed=true;audio.pause();audio.removeAttribute('src');audio.load();
    if(objectUrl)URL.revokeObjectURL(objectUrl);
@@ -311,14 +327,19 @@
   const box=el('div','dReflect'),input=el('textarea'),status=el('small');
   const prompt=item.copy?.[lang][2]||w.reflection;
   input.rows=2;input.maxLength=650;input.placeholder=prompt;
+  input.value=drafts.get(item.id)||'';
   input.setAttribute('aria-label',prompt);input.autocomplete='off';
   const save=btn(w.write,()=>{
    if(!input.value.trim()){input.focus();return}
-   if(db.note(item.id,input.value)){input.value='';status.textContent=w.saved}
+   if(db.note(item.id,input.value)){drafts.delete(item.id);input.value='';status.textContent=w.saved}
    else status.textContent=w.failed;
   },'dLink','pencil');
   status.setAttribute('role','status');
-  input.oninput=()=>{status.textContent=''};
+  input.oninput=()=>{
+   if(input.value)drafts.set(item.id,input.value);
+   else drafts.delete(item.id);
+   status.textContent='';
+  };
   box.append(el('div','dMeta',w.question),input,save,status);shelf.append(box);
  }
 
@@ -419,10 +440,20 @@
   ready=await install.offlineReady();
   if(dialog.open&&view==='install')render(0,false);
  }
- db.scan(list).then(()=>{if(dialog.open&&view!=='detail')render(shelf.scrollTop,false)});
+ let scan=db.scan(list);
+ scan.then(()=>{
+  scan=null;
+  if(!dialog.open)return;
+  if(view==='detail')refreshDownload(get(current));
+  else render(shelf.scrollTop,false);
+ });
  window.addEventListener('breathinstallchange',refresh);
  window.addEventListener('online',refresh);
- window.addEventListener('pagehide',()=>{if(dialog.open)dialog.close()});
+ window.addEventListener('pagehide',()=>{
+  // The queued dialog close event may not run before the page is frozen.
+  if(cleanup){cleanup();cleanup=null}
+  if(dialog.open)dialog.close();
+ });
  window.addEventListener('storage',()=>{lights();if(dialog.open&&view==='mine')render(shelf.scrollTop,false)});
  window.BreathLibrary={
   get inPractice(){return dialog.open&&view==='detail'},

@@ -217,6 +217,11 @@ test('A New Breath: a course checkpoints partial time, credits only completion a
  assert.deepEqual(events.at(-1),['done','first-1']);
  assert.equal(calls.at(-1),'chime');
  $('again').onclick();
+ assert.deepEqual(events.at(-1),['return','first-1']);
+ context.beginJourney(item);
+ advance(68000);
+ $('backLake').onclick();
+ assert.deepEqual(events.at(-1),['done','first-1'],'back to lake does not reopen the course');
  assert.equal($('track').value,'6');
  assert.deepEqual(calls.at(-1),[6,null]);
  $('listen').onclick();
@@ -230,6 +235,15 @@ test('A New Breath: a course checkpoints partial time, credits only completion a
  context.beginJourney(item);$('end').onclick();
  assert.equal($('track').value,'6');
  assert.equal(calls.at(-1),'stop');
+});
+
+test('Starting from a scrolled phone resets the viewport once, not on resume',()=>{
+ const {$,context}=session('?lang=ru');
+ const scroll=[];
+ context.window.scrollTo=(x,y)=>scroll.push([x,y]);
+ $('start').onclick();
+ $('pause').onclick();$('pause').onclick();
+ assert.deepEqual(scroll,[[0,0]]);
 });
 
 test('A New Breath: sleep is ten hours, survives hiding, pauses explicitly and ends quietly',()=>{

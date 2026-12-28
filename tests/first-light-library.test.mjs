@@ -58,32 +58,41 @@ test('A New Breath: old audio bookmarks still address the same lessons after swi
  }
 });
 
-test('A New Breath: my library keeps every language, while the catalog and its resume row stay local',async()=>{
+function library(overrides={}){
  const node=()=>({
   children:[],style:{},append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},
   replaceChildren(){this.children=[]},classList:{add(){}},focus(){},setAttribute(k,v){this[k]=v},
-  addEventListener(){},showModal(){this.open=true},close(){this.open=false}
+  addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return null}
  });
  const fields={},$=id=>fields[id]??=node(),shelf=$('shelf');
- const document={createElement:node,createElementNS:node};
+ const events={},sources=[];
+ const document={createElement:tag=>tag==='audio'?{
+  ...node(),pause(){},removeAttribute(){},load(){},set src(url){sources.push(url)}
+ }:node(),createElementNS:node};
  const [ru,pl]=['ru','pl'].map(code=>media[0].lessons.find(i=>i.language===code));
  const db={
   data:{journal:[],hearts:{[ru.id]:1},completed:{[ru.id]:1},
    listening:{[ru.id]:{time:2,ms:13000},[pl.id]:{time:1,ms:5000}}},
   files:new Map([[ru.id,ru.bytes],['first-1',500]]),scan:async()=>{},
-  read:async()=>({id:'first-1',minutes:journeys.find(g=>g.id==='first').lessons[0].minutes,copy:{en:['old']}})
+  read:async()=>({id:'first-1',minutes:journeys.find(g=>g.id==='first').lessons[0].minutes,copy:{en:['old']}}),
+  ...overrides
  };
- let started;
- const context={window:{...window,addEventListener(){},BreathInstall:{offlineReady:async()=>true}},
+ const context={window:{...window,addEventListener(k,fn){events[k]=fn},BreathInstall:{offlineReady:async()=>true}},
   lang:'pl',document,$,text:(id,v)=>{$(id).textContent=v},createSanctuary:()=>db,
-  state:'setup',syncSound(){},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},beginJourney:item=>{started=item}};
+  state:'setup',syncSound(){},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},URL:{createObjectURL:()=>'blob:saved'},
+  beginJourney:item=>{events.started=item}};
  runInNewContext(read('library.js'),context);
- await Promise.resolve();
  const rows=()=>shelf.children.filter(e=>e.className==='dRow').map(row=>row.children[0]);
  const info=row=>row.children[1].children.map(n=>n.textContent);
+ const tabs=()=>shelf.children.filter(e=>e.className==='dTab');
+ return {$,shelf,db,ru,pl,rows,info,tabs,events,sources};
+}
+
+test('A New Breath: my library keeps every language, while the catalog and its resume row stay local',async()=>{
+ const {$,ru,pl,rows,info,tabs}=library();
+ await Promise.resolve();
  $('explore').onclick();
  assert.equal(info(rows()[0])[0],pl.name);
- const tabs=()=>shelf.children.filter(e=>e.className==='dTab');
  for(const [i,count] of [2,1,2,1,0].entries()){
   $('mine').onclick();
   const tab=tabs()[i];
@@ -96,9 +105,63 @@ test('A New Breath: my library keeps every language, while the catalog and its r
   assert.ok(info(russian)[1].includes('Русский'));
   assert.ok(!info(russian)[1].includes('Polski'));
  }
+});
+
+test('A New Breath: navigating back preserves unsaved reflection drafts only until successfully saved',async()=>{
+ const {$,db,shelf,ru,rows,info,tabs,events}=library();
+ await Promise.resolve();
+ $('explore').onclick();
+ const reflection=()=>shelf.children.find(e=>e.className==='dReflect').children;
+ const back=()=>shelf.children.find(e=>e.className==='dTrail').children[0].onclick();
  $('mine').onclick();tabs()[2].onclick();
  rows().find(row=>info(row)[0]!==ru.name).onclick();
+ const draft=reflection()[1];
+ draft.value='Not ready yet';draft.oninput();
+ back();
+ rows().find(row=>info(row)[0]!==ru.name).onclick();
+ assert.equal(reflection()[1].value,draft.value);
+ assert.equal(db.data.journal.length,0);
+ db.note=()=>false;
+ reflection()[2].onclick();
+ back();
+ rows().find(row=>info(row)[0]!==ru.name).onclick();
+ assert.equal(reflection()[1].value,draft.value);
+ db.note=()=>true;
+ reflection()[2].onclick();
+ back();
+ rows().find(row=>info(row)[0]!==ru.name).onclick();
+ assert.equal(reflection()[1].value,'');
  await shelf.children.find(e=>e.className==='dActions').children[0].onclick();
- assert.equal(started.id,'first-1');
- assert.ok(started.copy.pl[1]);
+ assert.equal(events.started.id,'first-1');
+ assert.ok(events.started.copy.pl[1]);
+});
+
+test('A New Breath: a rewind to zero and final playhead position survive leaving the page',async()=>{
+ const {$,db,shelf,pl,rows,events}=library();
+ await Promise.resolve();
+ db.position=(item,ms)=>{db.data.listening[item.id]={ms,time:5}};
+ $('explore').onclick();
+ rows()[0].onclick();
+ const audio=shelf.children.find(e=>e.onloadedmetadata);
+ audio.duration=60;audio.onloadedmetadata();
+ assert.equal(audio.currentTime,5);
+ audio.currentTime=0;audio.onpause();
+ assert.equal(db.data.listening[pl.id].ms,0);
+ audio.currentTime=12.5;events.pagehide();
+ assert.equal(db.data.listening[pl.id].ms,12500);
+});
+
+test('A New Breath: opening a saved recording before the offline index is ready never requests a remote stream',async()=>{
+ let finishScan;
+ const {$,rows,db,pl,sources}=library({
+  scan:()=>new Promise(resolve=>{finishScan=resolve}),
+  read:async()=>new Blob(['recording'])
+ });
+ $('explore').onclick();
+ rows()[0].onclick();
+ assert.deepEqual(sources,[]);
+ db.files.set(pl.id,pl.bytes);
+ finishScan();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(sources,['blob:saved']);
 });

@@ -93,6 +93,21 @@ test('A New Breath: only explicitly forgotten notes disappear, and failed writes
  assert.equal(storage.requests.length,0);
 });
 
+test('A New Breath: a stale tab cannot erase or revive a note while saving playback',()=>{
+ const storage=device(), writer=storage.open(), player=storage.open();
+ writer.note(plan.id,'Keep me');
+ const entry=writer.data.journal[0];
+ player.position(recording,12000);
+ assert.equal(storage.open().data.journal[0].body,'Keep me');
+ player.note(plan.id,'Newer note');
+ writer.forget(entry);
+ player.position(recording,14000);
+ const next=storage.open().data;
+ assert.equal(next.journal.length,1);
+ assert.equal(next.journal[0].body,'Newer note');
+ assert.equal(next.listening[recording.id].ms,14000);
+});
+
 test('A New Breath: timed sessions cache a self-contained plan without user data or network',async()=>{
  const storage=device(), first=storage.open();
  first.note(plan.id,'Private note');

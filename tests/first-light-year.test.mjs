@@ -87,6 +87,8 @@ test('All twelve locales show the lake cover, four guide steps and settings for 
    const file=fields.download.href;
    assert.equal(file,'pdf/'+lang+'-'+size+'.pdf');
    assert.equal(fields.caption.textContent,text.download);
+   assert.match(fields.paper.textContent,folded?/^20 .*· 5 /:/^20 .*· 10 /);
+   assert.ok(fields.paper.textContent.endsWith(us?'(US Letter)':'(A4)'));
    assert.equal(fields.help.textContent,(folded?text.fold:text.full).replace('{sheet}',us?'US Letter':'A4'));
    assert.ok(fields.help.textContent.includes(us?'US Letter':'A4'));
    assert.equal(fields.selected.textContent,({a4:'A4',a5:'A5',letter:'US Letter',half:'Half Letter'})[size]);
@@ -114,6 +116,7 @@ test('Language switching preserves an explicit format, the guide anchor and the 
  select('half');
  for(const lang of languages){
   setLanguage(lang);
+  assert.equal(new URL(location.href).searchParams.get('size'),'half');
   assert.equal(new URL(location.href).searchParams.get('lang'),lang);
   assert.equal(new URL(location.href).hash,'#guide');
   assert.equal(fields.download.href,'pdf/'+lang+'-half.pdf');
@@ -121,6 +124,14 @@ test('Language switching preserves an explicit format, the guide anchor and the 
   assert.equal(fields.cover.src,lang+'.jpg');
   assert.match(fields.help.textContent,/US Letter/);
  }
+});
+
+test('A shared print link reopens the chosen size and rejects non-format values',()=>{
+ const {fields,radios}=openPage('ru&size=half');
+ assert.equal(fields.download.href,'pdf/ru-half.pdf');
+ assert.equal(fields.paper.textContent,'20 страниц · 5 листов (US Letter)');
+ assert.deepEqual(radios.filter(r=>r.checked).map(r=>r.value),['half']);
+ assert.equal(openPage('ru&size=constructor').fields.download.href,'pdf/ru-a4.pdf');
 });
 
 test('All twelve covers and 48 lake edition PDFs exist',()=>{

@@ -21,11 +21,11 @@
 <link rel="icon" href="../icon-192.png?v=compass1" sizes="192x192" type="image/png">
 <link rel="icon" href="../compass.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-180.png?v=compass1" sizes="180x180">
-<link rel="stylesheet" href="journal.css?v=lake27b">
+<link rel="stylesheet" href="journal.css?v=calm27c">
 <link rel="stylesheet" href="../privacy.css?v=shores26c">
 <script src="../landscape.js?v=lake27b" defer></script>
-<script src="strings.js?v=shores26c" defer></script>
-<script src="journal.js?v=langs27a" defer></script>
+<script src="strings.js?v=calm27c" defer></script>
+<script src="journal.js?v=calm27c" defer></script>
 <script src="../privacy.js?v=shores26c" defer></script>
 </head>
 <body>
@@ -49,7 +49,10 @@
     <label><input type="radio" name="size" value="half"><span>Half Letter</span></label>
    </div>
   </fieldset>
-  <p id="help" aria-live="polite">Print double-sided on US Letter paper. Flip on the long edge.</p>
+  <p id="printing" aria-live="polite" aria-atomic="true">
+   <strong id="paper">20 pages · 10 sheets (US Letter)</strong>
+   <span id="help">Print double-sided on US Letter paper. Flip on the long edge.</span>
+  </p>
   <a id="download" download href="pdf/en-letter.pdf">
    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
    <span id="caption">Download PDF</span><span id="selected">US Letter</span>
