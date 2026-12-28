@@ -337,6 +337,7 @@ function setupLetters(){
   $('mailHelp').hidden=true;
  }
  return {direct,render,clear,compose,read,target,
+  get standalone(){return entry&&mode!=='cancel'},
   unsent:()=>['request','confirm'].includes(mode)&&!!compose().trim(),
   open(){entry=true}};
 }

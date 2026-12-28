@@ -56,12 +56,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
  body{padding:0 6vw}
  body::before{background:linear-gradient(#0718284d,#071828eb 40%,#071828de)}
  header{padding:16px 0}
- #home{font-size:18px;gap:7px}
+ #home{font-size:18px;gap:7px;min-width:0;overflow-wrap:anywhere}
  #home img{width:28px;height:28px}
  select{max-width:43%;font-size:13px}
  main{flex-direction:column;gap:22px;padding:4px 0 8px}
  .paper{width:min(28vw,16svh,120px)}
- section{width:min(100%,460px);text-align:center}
+ section{width:min(100%,460px);text-align:center;overflow-wrap:anywhere}
  h1{font-size:clamp(42px,13vw,60px);margin:6px 0}
  .year{font-size:12px}
  #lead{font-size:18px;margin:12px 0}
@@ -72,5 +72,8 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap
  footer{font-size:12px}
 }
 @media(max-width:490px){
- #sizes{display:grid;grid-template-columns:1fr 1fr}
+ #sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ label span{padding-inline:6px;gap:5px;white-space:normal;height:100%}
+ #download{gap:7px;padding-inline:10px}
+ #selected{padding-inline-start:8px}
 }

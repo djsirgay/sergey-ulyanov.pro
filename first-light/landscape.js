@@ -1,10 +1,10 @@
 // The detailed woodcut is painted only on resize. Weather uses a lighter layer.
 function dawn(){
  const canvas=document.getElementById('scene'), c=canvas.getContext('2d');
- const W=innerWidth,H=innerHeight, d=Math.min(devicePixelRatio||1,2,2300/W);
+ const W=canvas.clientWidth||innerWidth,H=canvas.clientHeight||innerHeight, d=Math.min(devicePixelRatio||1,2,2300/W);
  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
  c.scale(d,d);
- const mobile=W<=760, X=W*(mobile ? .6 : .744), horizon=H*(mobile ? .355 : .622);
+ const mobile=matchMedia('(max-width:760px)').matches, X=W*(mobile ? .6 : .744), horizon=H*(mobile ? .355 : .622);
  const size=Math.min(W*(mobile ? .91 : .55),H*(mobile ? .54 : .96));
  const Y=horizon-.189*size;
  const pulse=document.getElementById('pulse');
@@ -114,6 +114,13 @@ function dawn(){
   pine(x,shore+1,size*(.05+rand()*.18)*Math.min(1,(x-X)/size*3),'#0b2736');
  }
  const house=X+.203*size,base=shore-.024*size,R=size*.054;
+ // Share the painted coordinates, including the phone's actual canvas height.
+ const wrap=document.querySelector('.wrap');
+ if(wrap){
+  wrap.style.setProperty('--lake',size+'px');
+  wrap.style.setProperty('--dome-x',house+'px');
+  wrap.style.setProperty('--shore',base+'px');
+ }
  glow(house,base,R*2,'255,168,60',.29);
  c.save();c.beginPath();c.rect(house-R,base-R,2*R,R+1);c.clip();
  disk(house,base,R,grad(base-R,base,[[0,'#ffeaab'],[1,'#f08a41']]));
@@ -159,7 +166,7 @@ function dawn(){
 const weather=(()=>{
  const layer=document.createElement('canvas'),ctx=layer.getContext('2d');
  layer.setAttribute('aria-hidden','true');
- layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2';
+ layer.style.cssText='position:var(--scene-pin,fixed);inset:0;width:100%;height:var(--scene-height,100%);pointer-events:none;z-index:-2';
  document.getElementById('scene').after(layer);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  // Keep a single clock across resizes; hidden tabs and reduced motion pause it.

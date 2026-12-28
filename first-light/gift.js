@@ -231,19 +231,28 @@ const controls={
  be:['Уключыць','Выключыць гук','Захаваць паштоўку','Не атрымалася захаваць. Скапіруй тэкст перад выхадам.']
 };
 const lake=makeLakeAudio(value=>{soundState=value;paintSound()});
+// A letter opened from the lake shares the completion page, but not the
+// end-of-session silence. Browsing a collection isn't a lesson either.
+function atLake(){
+ return state==='setup'||(state==='done'&&letters.standalone);
+}
+function wantsSound(){
+ if(!track||(document.hidden&&!(sleepMode&&state==='playing')))return false;
+ return state==='playing'||(atLake()&&preview&&!window.BreathLibrary?.inPractice);
+}
 function paintSound(){
  const live=soundState==='playing';
  const control=$('listen'), labels=controls[lang];
  $('sound').dataset.state=soundState;
- $('sound').hidden=state==='done';
- control.hidden=state==='paused'||state==='done';
+ $('sound').hidden=state==='done'&&!letters.standalone;
+ control.hidden=state==='paused'||$('sound').hidden;
  control.title=soundState==='error'?copy[lang].unavailable:
   live?labels[1]:labels[0]+' · '+extra[lang].sounds[track||previousTrack];
  control.setAttribute('aria-label',control.title);
 }
 function syncSound(){
  const overnight=sleepMode&&state==='playing';
- if(state==='paused'||state==='done'||(state==='setup'&&!preview)||(document.hidden&&!overnight)||$('film').open||$('library').open||!track)lake.stop();
+ if(!wantsSound())lake.stop();
  else lake.play(track,overnight?Math.max(0,duration()-elapsed())/1000:null);
 }
 function changeTrack(value){
@@ -262,8 +271,8 @@ $('listen').onclick=()=>{
 // A suspended context may not start on load. Any ordinary activation will
 // unlock it, without overriding an explicit mute or restarting a running bed.
 function unlockSound(event){
- if(event.target.closest('#special,#listen,#track,#library,#explore')||document.hidden||$('film').open)return;
- if(track&&(state==='setup'||state==='playing'))lake.resume();
+ if(event.target.closest('#listen,#track')||document.hidden)return;
+ if(wantsSound())lake.resume();
 }
 for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{passive:true});
 async function wake(){
@@ -416,16 +425,18 @@ function home(){
  const lesson=journey?.item;
  if(lesson){
   checkpoint();
-  ({track,previousTrack,minutes,sleepMode,pace}=journey.prior);
+  ({track,previousTrack,minutes,sleepMode,pace,preview}=journey.prior);
   $('track').value=String(track);
   journey=null;
   updatePreset();
+ }else if(!atLake()){
+  // Ending an ordinary timer still stops the background, including sleep.
+  preview=false;
  }
  if(state==='done')letters.clear();
- // End session stops the ambience too. Keep the selection for the next Begin.
- preview=false;
  stopLoop();state='setup';held=0;
  release();syncSound();paint();$('start').focus({preventScroll:true});
+ window.scrollTo(0,0);
  if(lesson)window.BreathLibrary.returnTo(lesson);
 }
 for(const t of [1,3,5,10,15,20,30]){
@@ -466,12 +477,8 @@ $('about').onclick=()=>{
  $('story').showModal();
  $('pages').scrollTop=0;
 };
-$('directNote').onclick=()=>{
- lake.stop();
- window.BreathContact.start();
-};
+$('directNote').onclick=()=>window.BreathContact.start();
 $('special').onclick=()=>{
- lake.stop();
  const frame=document.createElement('iframe');
  frame.title=filmCopy[lang][0];
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -481,7 +488,7 @@ $('special').onclick=()=>{
  $('player').replaceChildren(frame);
  $('film').showModal();
 };
-$('film').onclose=()=>{$('player').replaceChildren();syncSound()};
+$('film').onclose=()=>{$('player').replaceChildren()};
 for(const modal of [$('film'),$('story')])modal.onclick=e=>{
  if(e.target!==modal)return;
  const r=modal.getBoundingClientRect();
@@ -507,7 +514,7 @@ $('futureLink').onclick=event=>{
  event.preventDefault();
  if(state!=='setup')return;
  history.replaceState(null,'',location.pathname+location.search+'#letter');
- letters.open();state='done';syncSound();paint();
+ letters.open();state='done';paint();
  window.scrollTo(0,0);$('closing').focus({preventScroll:true});
 };
 $('reminder').onclick=()=>{
@@ -533,8 +540,8 @@ document.addEventListener('visibilitychange',()=>{
  }else if(document.hidden){
   if(state==='playing')pause();
   else lake.stop();
- }else if(state==='setup')syncSound();
+ }else if(atLake())syncSound();
 });
 window.addEventListener('pagehide',()=>{pause();lake.dispose();release()});
-window.addEventListener('pageshow',()=>{if(state==='setup')syncSound()});
+window.addEventListener('pageshow',()=>{if(atLake())syncSound()});
 paint();

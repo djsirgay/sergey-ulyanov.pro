@@ -76,7 +76,7 @@ test('A New Breath: my library keeps every language, while the catalog and its r
  let started;
  const context={window:{...window,addEventListener(){},BreathInstall:{offlineReady:async()=>true}},
   lang:'pl',document,$,text:(id,v)=>{$(id).textContent=v},createSanctuary:()=>db,
-  state:'setup',lake:{stop(){}},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},beginJourney:item=>{started=item}};
+  state:'setup',syncSound(){},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},beginJourney:item=>{started=item}};
  runInNewContext(read('library.js'),context);
  await Promise.resolve();
  const rows=()=>shelf.children.filter(e=>e.className==='dRow').map(row=>row.children[0]);
