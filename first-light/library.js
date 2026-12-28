@@ -34,7 +34,9 @@
   play:'M6 4v16l13-8Z',check:'m4 12 5 5 11-11',
   pencil:'M4 20l1-5L17 3l4 4-12 12Z M14 6l4 4',phone:'M6 3h12v18H6zM11 18h2',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
-  book:'M4 4h5l3 2 3-2h5v14h-5l-3 2-3-2H4ZM12 6v14'
+  book:'M4 4h5l3 2 3-2h5v14h-5l-3 2-3-2H4ZM12 6v14',
+  share:'M8 9H4v12h16V9h-4M12 15V2M8 6l4-4 4 4',
+  addHome:'M3 3h18v18H3zM12 7v10M7 12h10'
  };
  function icon(key){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -55,6 +57,7 @@
  function external(label,url){
   const a=el('a','dLink',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
  }
+ const guide=window.createInstallGuide({el,btn,icon,external});
  function alertUser(msg){
   clearTimeout(noticeTimer);
   if(!dialog.open){text('noteStatus',msg);return}
@@ -77,7 +80,9 @@
   $('explore').hidden=stage!=='setup';
   text('domeLink',w.explore);$('explore').title=w.dome;
   text('domeName',w.dome);$('closeDome').setAttribute('aria-label',filmCopy[code][1]);
-  text('browse',w.courses);text('mine',w.mine);text('install',w.install);
+  text('browse',w.courses);text('mine',w.mine);
+  // Direct letter and cancellation links share #done but have no farewell.
+  guide.paint(code,stage==='done'&&!$('farewell').hidden,filmCopy[code][1]);
   $('lanterns').hidden=stage!=='setup';
   $('keepNote').hidden=stage!=='done'||$('letter').hidden;
   text('saveNote',w.write);
@@ -264,9 +269,13 @@
   };
   audio.ontimeupdate=()=>{if(Date.now()-lastSave>5000){remember();lastSave=Date.now()}};
   audio.onpause=audio.onseeked=remember;
+  const afterAudio=el('div','afterAudioInstall');
+  afterAudio.hidden=true;
+  audio.onplay=()=>{afterAudio.hidden=true};
   audio.onended=()=>{
    if(disposed)return;
    db.complete(item);
+   guide.offer(afterAudio);
    shelf.querySelector('.mark')?.replaceWith(markButton(item));
    alertUser(w.done);
   };
@@ -292,7 +301,7 @@
   };
   if(item.group==='ucla')shelf.append(el('p','dIntro',item.credit));
   else shelf.append(el('p','dIntro',item.credit+' · '+extra[lang].sounds[1]));
-  shelf.append(audio,issue);
+  shelf.append(audio,issue,afterAudio);
  }
  function practice(item){
   const offset=pos(item);
@@ -393,16 +402,6 @@
   else for(const item of items)shelf.append(row(item,{group:true}));
   shelf.append(el('p','dCredit',w.local));
  }
- function installPage(){
-  const box=el('div','dInstall'),badge=el('img');
-  badge.src='icon-192.png?v=compass1';badge.alt='';
-  box.append(badge,el('h3','dTitle','A New Breath'),el('p','dIntro',w.about));
-  if(install.installed())box.append(el('p','dMeta',w.installed));
-  else if(install.canPrompt())box.append(btn(w.get,()=>install.prompt(),'dPrimary','phone'));
-  else box.append(el('p','dInstructions',w.how));
-  box.append(el('p','dMeta',ready?w.ready:w.noOffline),el('p','dCredit',w.local));
-  shelf.append(box);
- }
  function render(y=0,focus=true){
   if(cleanup){cleanup();cleanup=null}
   const active=view==='install'?'install':view==='mine'||stack[0]?.[0]==='mine'?'mine':'browse';
@@ -410,15 +409,15 @@
   shelf.replaceChildren();
   if(view==='browse')browse();
   else if(view==='mine')mine();
-  else if(view==='install')installPage();
+  else if(view==='install')shelf.append(guide.page(ready));
   else if(view==='group')showCourse(course(current));
   else if(view==='detail')detail(get(current));
   else personal();
   if(focus&&dialog.open)shelf.focus({preventScroll:true});
   shelf.scrollTop=y;
  }
- function open(group){
-  $('notice').hidden=true;stack=[];view='browse';current='';
+ function open(group,section='browse'){
+  $('notice').hidden=true;stack=[];view=section;current='';
   if(group){stack.push(['browse','',0]);view='group';current=group}
   render();dialog.showModal();shelf.scrollTop=0;
  }
@@ -438,7 +437,7 @@
  for(const id of ['browse','mine','install'])$(id).onclick=()=>jump(id,'',false);
  async function refresh(){
   ready=await install.offlineReady();
-  if(dialog.open&&view==='install')render(0,false);
+  if(dialog.open&&view==='install')render(shelf.scrollTop,false);
  }
  let scan=db.scan(list);
  scan.then(()=>{
@@ -460,4 +459,9 @@
   paint,position:db.position,complete:db.complete,returnTo:item=>open(item.group)
  };
  refresh();paint(lang,state);
+ // A handoff from a messenger opens the steps, never the system prompt.
+ if(state==='setup'&&location.hash==='#install'){
+  history.replaceState(null,'',location.pathname+location.search);
+  open(null,'install');
+ }
 })();

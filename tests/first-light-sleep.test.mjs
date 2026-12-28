@@ -168,6 +168,28 @@ test('A New Breath: story, video and direct postcard leave the same background r
  assert.deepEqual(calls,[[1,null]]);
 });
 
+test('Install help follows timer completion, never playback or a direct letter, and keeps a draft intact',()=>{
+ const {$,context,advance}=session('?lang=ru');
+ const {window,document}=context;
+ document.createElementNS=document.createElement;
+ context.createSanctuary=()=>({data:{completed:{}},scan:async()=>{}});
+ Object.assign(window.BreathInstall,{offlineReady:async()=>true,canPrompt:()=>false});
+ for(const file of ['library-copy','install-guide','journeys','streams','library'])runInNewContext(read(file+'.js'),context);
+ assert.ok($('afterInstall').hidden);
+ $('futureLink').onclick({preventDefault(){}});
+ assert.ok($('afterInstall').hidden);
+ $('backLake').onclick();
+ $('times').children[0].onclick();$('start').onclick();
+ assert.ok($('afterInstall').hidden);
+ advance(68000);
+ assert.equal($('afterInstall').hidden,false);
+ $('message').value='Only for me';
+ $('afterInstall').children[0].onclick();
+ assert.ok($('installHelp').open);
+ $('closeInstall').onclick();
+ assert.equal($('message').value,'Only for me');
+});
+
 test('A New Breath: only the selected lesson silences the lake, and leaving it respects mute',async()=>{
  const {$,calls,context,hide}=session('?lang=ru');
  const {document,window}=context;
@@ -180,7 +202,7 @@ test('A New Breath: only the selected lesson silences the lake, and leaving it r
   data:{completed:{},listening:{},hearts:{},journal:[]},files:new Map(),scan:async()=>{}
  });
  window.BreathInstall.offlineReady=async()=>true;
- for(const file of ['library-copy','journeys','streams','library'])runInNewContext(read(file+'.js'),context);
+ for(const file of ['library-copy','install-guide','journeys','streams','library'])runInNewContext(read(file+'.js'),context);
  await Promise.resolve();
  const find=cls=>$('shelf').children.find(node=>node.className===cls);
  const group=id=>find('dGrid').children.find(node=>node.className==='dCover art-'+id).onclick();

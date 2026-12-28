@@ -28,7 +28,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=compass1" sizes="180x180">
 <link rel="stylesheet" href="gift.css?v=touch27g">
-<link rel="stylesheet" href="library.css?v=quiet27d">
+<link rel="stylesheet" href="library.css?v=home27a">
 <link rel="stylesheet" href="contact.css?v=letters27a">
 <script src="install.js?v=dome1" defer></script>
 <script src="landscape.js?v=lake27c" defer></script>
@@ -42,11 +42,12 @@
 <script src="contact.js?v=quick27a" defer></script>
 <script src="support.js?v=quick27a" defer></script>
 <script src="gift.js?v=touch12a" defer></script>
-<script src="library-copy.js?v=quiet27d" defer></script>
+<script src="library-copy.js?v=home27a" defer></script>
+<script src="install-guide.js?v=home27a" defer></script>
 <script src="journeys.js?v=shores26c" defer></script>
 <script src="streams.js?v=shores26c" defer></script>
 <script src="sanctuary.js?v=calm27c" defer></script>
-<script src="library.js?v=calm27c" defer></script>
+<script src="library.js?v=home27a" defer></script>
 <link rel="stylesheet" href="privacy.css?v=lake27c">
 <script src="privacy.js?v=shores26c" defer></script>
 </head>
@@ -125,6 +126,7 @@
 <section id="done" hidden>
 <div class="kicker" id="total"></div>
 <h2 id="closing" tabindex="-1"></h2><p id="farewell"></p>
+<div id="afterInstall" hidden></div>
 <form id="letter" method="post" autocomplete="off">
 <div class="futureFields">
 <div><label id="intentLabel" for="intent"></label>
@@ -201,6 +203,13 @@
   <div id="sections"><button id="browse"></button><button id="mine"></button><button id="install"></button></div>
   <div id="shelf" tabindex="-1"></div>
   <div id="notice" role="status" hidden></div>
+</dialog>
+<dialog id="installHelp" aria-labelledby="installHeading">
+ <div class="domeHead">
+  <h2 id="installHeading"></h2>
+  <button type="button" id="closeInstall" autofocus>×</button>
+ </div>
+ <div id="installBody" tabindex="0"></div>
 </dialog>
 <dialog id="story" aria-labelledby="heading">
 <form method="dialog" class="storyTop">

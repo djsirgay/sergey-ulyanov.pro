@@ -27,7 +27,13 @@ test('A New Breath: all course days have a title, an instruction and a reflectio
  assert.deepEqual(Object.fromEntries(journeys.map(g=>[g.id,g.lessons.length])),
   {beginning:21,first:7,night:7,release:14,sound:3,pause:3});
  for(const lang of languages){
-  for(const key of Object.keys(words.en))assert.ok(words[lang][key]?.trim(),lang+' '+key);
+  for(const key of Object.keys(words.en)){
+   if(key==='how'){
+    assert.deepEqual(Object.keys(words[lang].how).sort(),Object.keys(words.en.how).sort());
+    for(const value of Object.values(words[lang].how))assert.ok(value.trim(),lang+' install');
+    assert.match(words[lang].how.browser,/\{browser\}/);
+   }else assert.ok(words[lang][key]?.trim(),lang+' '+key);
+  }
   for(const g of journeys){
    assert.ok(g.titles[lang]);
    for(const item of g.lessons){
@@ -72,7 +78,7 @@ test('A New Breath: old audio bookmarks still address the same lessons after swi
  }
 });
 
-function library(overrides={}){
+function library(overrides={},device={}){
  const node=()=>({
   children:[],style:{},append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},
   replaceChildren(){this.children=[]},classList:{add(){}},focus(){},setAttribute(k,v){this[k]=v},
@@ -91,16 +97,100 @@ function library(overrides={}){
   read:async()=>({id:'first-1',minutes:journeys.find(g=>g.id==='first').lessons[0].minutes,copy:{en:['old']}}),
   ...overrides
  };
- const context={window:{...window,addEventListener(k,fn){events[k]=fn},BreathInstall:{offlineReady:async()=>true}},
-  lang:'pl',document,$,text:(id,v)=>{$(id).textContent=v},createSanctuary:()=>db,
-  state:'setup',syncSound(){},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},URL:{createObjectURL:()=>'blob:saved'},
+ const location=new URL('https://example.org/first-light/'+(device.suffix||''));
+ const context={navigator:device.navigator||{},window:{...window,addEventListener(k,fn){events[k]=fn},BreathInstall:{offlineReady:async()=>true,installed:()=>false,canPrompt:()=>false,...device.install}},
+  lang:'pl',document,$,location,history:{replaceState(a,b,u){location.href=new URL(u,location).href}},setTimeout(){},clearTimeout(){},
+  text:(id,v)=>{$(id).textContent=v},createSanctuary:()=>db,
+  state:'setup',syncSound(){},extra:{pl:{sounds:[]}},filmCopy:{pl:['','']},URL:class extends URL{static createObjectURL(){return 'blob:saved'}},
   beginJourney:item=>{events.started=item}};
+ runInNewContext(read('install-guide.js'),context);
  runInNewContext(read('library.js'),context);
  const rows=()=>shelf.children.filter(e=>e.className==='dRow').map(row=>row.children[0]);
  const info=row=>row.children[1].children.map(n=>n.textContent);
  const tabs=()=>shelf.children.filter(e=>e.className==='dTab');
- return {$,shelf,db,ru,pl,rows,info,tabs,events,sources};
+ return {$,shelf,db,ru,pl,rows,info,tabs,events,sources,location,context};
 }
+
+function findClass(node,cls){
+ if(!node?.children)return;
+ if(node.className===cls)return node;
+ for(const child of node.children){
+  const match=findClass(child,cls);
+  if(match)return match;
+ }
+}
+
+test('The install link opens the right three illustrated steps; checking a different device does not prompt',()=>{
+ for(const [userAgent,maxTouchPoints,expected] of [
+  ['iPhone',1,0],['Macintosh Safari',5,0],['Android',2,1],['Macintosh Safari',0,2],['Macintosh Chrome Safari',0,3]
+ ]){
+  const {$,location,shelf}=library({},{
+   navigator:{userAgent,maxTouchPoints},suffix:'?lang=pl#install',
+   install:{canPrompt:()=>true,prompt:()=>assert.fail('unexpected prompt')}
+  });
+  assert.equal(location.hash,'');
+  assert.equal(location.search,'?lang=pl');
+  assert.ok($('library').open);
+  const buttons=findClass(shelf,'installPlatforms').children;
+  assert.equal(buttons[expected]['aria-pressed'],'true');
+  for(const [i,device] of ['ios','android','mac','desktop'].entries()){
+   buttons[i].onclick();
+   const rows=findClass(shelf,'installSteps').children;
+   assert.equal(rows.length,3);
+   for(const [index,step] of rows.entries()){
+    assert.equal(step.children[0].textContent,words.pl.how[device+(index+1)]);
+    assert.equal(step.children[1]['aria-hidden'],'true');
+    assert.ok(findClass(step,'installTarget'));
+   }
+   const example=rows[device==='ios'?1:2].children[2];
+   assert.equal(example.children.length,1);
+   example.open=true;example.ontoggle();
+   const image=example.children[1].children[0];
+   const hosts={ios:'ipcdn-web.apple.com',android:'web.dev',mac:'cdsassets.apple.com',desktop:'web.dev'};
+   assert.equal(new URL(image.src).hostname,hosts[device]);
+   assert.equal(image.referrerPolicy,'no-referrer');
+  }
+ }
+});
+
+test('The audio offer waits until the recording ends and leaves the unfinished reflection alone',async()=>{
+ let copied;
+ const {$,shelf,rows}=library({complete(){}},{
+  navigator:{userAgent:'iPhone Instagram',clipboard:{writeText:text=>{copied=text}}},
+  suffix:'?private=omit#cancel=omit'
+ });
+ await Promise.resolve();
+ $('explore').onclick();rows()[0].onclick();
+ const recording=shelf.children.find(e=>e.onended);
+ const host=findClass(shelf,'afterAudioInstall');
+ const draft=findClass(shelf,'dReflect').children[1];
+ draft.value='My draft';
+ assert.ok(host.hidden);
+ recording.onended();
+ assert.equal(host.hidden,false);
+ assert.ok(!$('installHelp').open);
+ host.children[0].onclick();
+ assert.ok($('installHelp').open);
+ await findClass($('installBody'),'installCopy').children[2].onclick();
+ assert.equal(copied,'https://example.org/first-light/?lang=pl#install');
+ $('closeInstall').onclick();
+ assert.equal($('installHelp').open,false);
+ assert.equal(findClass(shelf,'dReflect').children[1].value,'My draft');
+ recording.onplay();
+ assert.ok(host.hidden);
+});
+
+test('On supported devices, a single deliberate click can launch native install; standalone sessions have no offer',()=>{
+ let asked=0;
+ for(const installed of [true,false]){
+  const {$,context}=library({},{install:{installed:()=>installed,canPrompt:()=>true,prompt:()=>asked++}});
+  context.window.BreathLibrary.paint('pl','done');
+  assert.equal($('afterInstall').hidden,installed);
+  assert.equal(asked,0);
+  if(!installed)$('afterInstall').children[0].onclick();
+ }
+ assert.equal(asked,1);
+});
 
 test('A New Breath: my library keeps every language, while the catalog and its resume row stay local',async()=>{
  const {$,ru,pl,rows,info,tabs}=library();
