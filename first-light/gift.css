@@ -60,6 +60,44 @@ body.sleeping #phase{font-size:clamp(34px,6vw,80px)}
 #listen{display:grid;place-items:center;width:40px;height:42px;color:var(--gold);font-size:21px;line-height:1}
 #sound[data-state=playing] #listen span,#sound:not([data-state=playing]) #listen svg{display:none}
 #sound[data-state=waiting] #listen span{border-radius:50%;background:var(--gold);color:var(--ink);font-size:18px;width:30px;line-height:30px}
+/* Wait out normal audio startup. The cue never covers the rest of the lake. */
+#waterCue{
+ display:flex;align-items:center;gap:10px;min-height:44px;width:fit-content;
+ color:var(--cream);font:italic clamp(17px,1.4vw,21px)/1.25 Georgia,serif;
+ text-align:left;text-wrap:balance;overflow-wrap:anywhere;
+ text-shadow:0 1px 3px #031322,0 0 8px #031322,0 0 16px #031322;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .45s,visibility 0s .45s;
+}
+#waterCue:enabled{
+ opacity:1;visibility:visible;pointer-events:auto;transition-delay:.6s;
+}
+@starting-style{#waterCue:enabled{opacity:0;visibility:hidden}}
+body:has(dialog[open]) #waterCue{visibility:hidden;transition:none}
+#waterCue svg{flex:none;color:var(--gold);filter:drop-shadow(0 1px 3px #031322)}
+#waterCue:is(:hover,:focus-visible){color:var(--gold)}
+#waterCue ellipse:last-child{opacity:.7;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ #waterCue:enabled ellipse:last-child{animation:waterRing 2.3s ease-out .6s 2}
+ @keyframes waterRing{0%{transform:scale(.55);opacity:0}28%{opacity:1}100%{transform:scale(1.16);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+ #waterCue{transition-duration:0s;transition-delay:0s}
+}
+@media(min-width:761px){
+ #waterCue{
+  position:absolute;left:75%;top:calc(var(--shore,68svh) + clamp(42px,7svh,95px));
+  transform:translate(-50%,-50%);max-width:30vw;
+ }
+}
+@media(max-width:760px){
+ /* Use the space already reserved for the water; leave the dome tappable. */
+ .lakeHead{display:flex;flex-direction:column}
+ #waterCue{
+  margin-top:auto;max-width:min(60vw,calc(var(--dome-x,75vw) - var(--left) - 32px));
+  font-size:clamp(15px,4.2vw,18px);gap:8px;
+ }
+}
 footer{gap:16px}
 footer.solo{justify-content:flex-end}
 #start span{font-size:20px;line-height:1}

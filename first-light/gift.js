@@ -215,7 +215,21 @@ function formatClock(seconds){
 function text(id,value){
  if($(id).textContent!==value)$(id).textContent=value;
 }
-let soundState='waiting', previousTrack=track, preview=true;
+let soundState='off', previousTrack=track, preview=true;
+const wavePrompts={
+ en:'Touch the water to hear the waves…',
+ ru:'Коснись воды, чтобы услышать волны…',
+ be:'Дакраніся да вады, каб пачуць хвалі…',
+ uk:'Торкнися води, щоб почути хвилі…',
+ es:'Toca el agua para oír las olas…',
+ it:'Tocca l’acqua per sentire le onde…',
+ tr:'Dalgaları duymak için suya dokun…',
+ pl:'Dotknij wody, by usłyszeć fale…',
+ et:'Puuduta vett, et kuulda laineid…',
+ ro:'Atinge apa ca să auzi valurile…',
+ lt:'Paliesk vandenį, kad išgirstum bangas…',
+ lv:'Pieskaries ūdenim, lai dzirdētu viļņus…'
+};
 const controls={
  pl:['Odtwórz','Wycisz','Zapisz pocztówkę','Nie udało się zapisać pocztówki. Skopiuj tekst przed wyjściem.'],
  lt:['Paleisti','Nutildyti','Išsaugoti atviruką','Atviruko išsaugoti nepavyko. Nukopijuok tekstą, kol dar neužvėrei puslapio.'],
@@ -249,6 +263,10 @@ function paintSound(){
  control.title=soundState==='error'?copy[lang].unavailable:
   live?labels[1]:labels[0]+' · '+extra[lang].sounds[track||previousTrack];
  control.setAttribute('aria-label',control.title);
+ const cue=$('waterCue');
+ cue.hidden=state!=='setup';
+ cue.disabled=cue.hidden||soundState!=='waiting'||!wantsSound();
+ if(!cue.disabled)text('waterWords',track===1?wavePrompts[lang]:control.title);
 }
 function syncSound(){
  const overnight=sleepMode&&state==='playing';
@@ -268,10 +286,11 @@ $('listen').onclick=()=>{
  if(soundState==='playing')changeTrack(0);
  else changeTrack(track||previousTrack);
 };
-// A suspended context may not start on load. Any ordinary activation will
-// unlock it, without overriding an explicit mute or restarting a running bed.
+// The water button and the lake both resume, never toggle. Phones may send
+// touchend followed by click; only the footer's explicit toggle should mute.
 function unlockSound(event){
- if(event.target.closest('#listen,#track')||document.hidden)return;
+ if(event.target.closest('#listen')||document.hidden)return;
+ if(event.type==='keydown'&&event.key!=='Enter'&&event.key!==' ')return;
  if(wantsSound())lake.resume();
 }
 for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlockSound,{passive:true});
@@ -544,5 +563,7 @@ document.addEventListener('visibilitychange',()=>{
  }else if(atLake())syncSound();
 });
 window.addEventListener('pagehide',()=>{pause();lake.dispose();release()});
-window.addEventListener('pageshow',()=>{if(atLake())syncSound()});
+window.addEventListener('pageshow',event=>{if(event.persisted&&atLake())syncSound()});
 paint();
+// Be ready for the first tap even while other page assets are loading.
+if(atLake())syncSound();

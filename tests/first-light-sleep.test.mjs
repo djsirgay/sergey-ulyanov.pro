@@ -27,7 +27,7 @@ const tracks=[...markup.matchAll(/<option value="(\d+)"/g)];
 const source=['future-copy','letters','gift'].map(name=>read(name+'.js')).join('\n');
 
 // Use the page's actual controls and timers with a virtual night, no network.
-function session(query='',storage,installed=false){
+function session(query='',storage,installed=false,autoplay=true){
  let time=0,tick=null,alarm=null;
  const fields={},events={},calls=[],onShow=[];
  const node=()=>({
@@ -52,17 +52,60 @@ function session(query='',storage,installed=false){
   requestAnimationFrame:fn=>{tick=fn},cancelAnimationFrame:()=>{tick=null},
   setTimeout:(fn,ms)=>{tick=fn;alarm=time+ms},clearTimeout:()=>{tick=null;alarm=null},
   makeLakeAudio:report=>({
-   play(...args){calls.push(args);report('playing')},stop(){calls.push('stop');report('off')},
-   finish:()=>calls.push('chime'),resume:()=>calls.push('resume')
+   play(...args){calls.push(args);report(autoplay?'playing':'waiting')},stop(){calls.push('stop');report('off')},
+   finish:()=>calls.push('chime'),resume(){calls.push('resume');autoplay=true;report('playing')}
   })
  };
  runInNewContext(source,context);
  for(const fn of onShow)fn({persisted:false});
- return {$,calls,location,context,
+ return {$,calls,location,context,events,
   advance:ms=>{time+=ms;if(tick&&(alarm===null||time>=alarm))tick()},
   hide:hidden=>{document.hidden=hidden;events.visibilitychange()}
  };
 }
+
+test('A New Breath: the water cue is only offered for a blocked preview, in the current language',()=>{
+ assert.match(markup,/<button type="button" id="waterCue" disabled hidden>/);
+ assert.equal(session().$('waterCue').disabled,true);
+ const prompts=new Set();
+ for(const lang of languages){
+  const {$,calls,context,hide}=session('?lang='+lang,null,false,false);
+  assert.deepEqual(calls,[[1,null]]);
+  assert.equal($('waterCue').disabled,false);
+  assert.equal($('waterCue').hidden,false);
+  prompts.add($('waterWords').textContent.trim());
+  context.changeLanguage('ru');
+  assert.match($('waterWords').textContent,/Коснись воды/);
+  hide(true);
+  assert.equal($('waterCue').disabled,true);
+  hide(false);
+  assert.equal($('waterCue').disabled,false);
+  $('start').onclick();
+  assert.equal($('waterCue').hidden,true);
+ }
+ assert.equal(prompts.size,languages.length);
+ const bath=session('?lang=en&sound=bath',null,false,false);
+ assert.match(bath.$('waterWords').textContent,/Sound bath/);
+ assert.equal(session('#letter',null,false,false).$('waterCue').hidden,true);
+});
+
+test('A New Breath: one gesture starts the lake, not a timer, and a follow-up click cannot undo it',()=>{
+ for(const id of ['waterCue','scene','track']){
+  const {$,events,calls}=session('',null,false,false);
+  const fire=type=>events[type]({type,target:{closest:selector=>selector.includes('#'+id)}});
+  fire('touchend');
+  assert.equal($('sound').dataset.state,'playing');
+  assert.equal($('waterCue').disabled,true);
+  fire('click');
+  assert.equal($('sound').dataset.state,'playing');
+  assert.equal($('setup').hidden,false);
+  assert.equal($('track').value,'1');
+  $('listen').onclick();
+  fire('touchend');fire('click');
+  assert.equal(calls.at(-1),'stop');
+  assert.equal($('waterCue').disabled,true);
+ }
+});
 
 test('A New Breath: the standalone letter keeps the selected sound across navigation and tab changes',()=>{
  const {$,calls,location,hide,advance}=session('?lang=ru&sound=bath');
