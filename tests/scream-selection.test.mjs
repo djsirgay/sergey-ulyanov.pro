@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
+const summary='I designed five posters for SCREAM 7. Complex LA exhibited “IN PROGRESS” in February 2026.';
 const selected=/Of my five entries, “IN PROGRESS” was the one selected for the exhibition/;
 const official=/href="https:\/\/www\.complex\.com\/pop-culture\/a\/complexstaff3\/scream-7-complex-la-event"/;
 
@@ -11,7 +12,11 @@ test('SCREAM case distinguishes the five works created from one selected gallery
  const html=read('case-studies/scream-7-complex/index.html');
  assert.match(html,/<h1>SCREAM 7<\/h1>/);
  assert.match(html,/I designed five posters for SCREAM 7/);
- assert.match(html,/“IN PROGRESS” was one of the winning posters exhibited at Complex LA in February 2026/);
+ assert.ok(html.includes('<p class="deck">'+summary+'</p>'));
+ assert.match(html,/Complex selected “IN PROGRESS” for its February 2026 exhibition in Los Angeles\./);
+ assert.ok(html.includes('alt="IN PROGRESS / Exhibited at Complex LA"'));
+ assert.ok(html.includes('alt="Sergéy Ulyanov beside “IN PROGRESS” at Complex LA"'));
+ assert.doesNotMatch(html,/\b(?:winner|winning|won)\b/i);
  assert.match(html,selected);
  assert.match(html,/directed the artwork and designed all five posters/);
  assert.match(html,/Paramount Pictures and Complex presented the SCREAM 7 showcase/);
@@ -27,14 +32,27 @@ test('case metadata and work summaries do not claim that all five pieces were se
   const meta=html.match(new RegExp('<meta (?:name|property)="'+name+'" content="([^"]+)"'))?.[1];
   assert.ok(meta?.includes('IN PROGRESS'));
   assert.match(meta,/five posters/);
-  assert.match(meta,/“IN PROGRESS” was one of the winning posters/);
+  assert.equal(meta,summary);
  }
  const page=read('work/index.html');
- assert.match(page,/I designed five posters for SCREAM 7\. “IN PROGRESS” was one of the winning posters exhibited at Complex LA/);
+ assert.equal(page.split('<h3>SCREAM 7</h3><p>'+summary+'</p><span class="card-outcome">Key art · Complex LA exhibition</span>').length-1,3);
  assert.doesNotMatch(page,/Five suspense-driven (?:visual )?directions selected/);
  const evidence=read('evidence/index.html');
  assert.match(evidence,selected);
  assert.doesNotMatch(evidence,/Exhibited visual series/);
+});
+
+test('the project source and both home cards consistently identify the exhibited poster',()=>{
+ const data=JSON.parse(read('scripts/site-content.json'));
+ const project=data.case_plans.find(item=>item.id==='scream7_complex');
+ assert.equal(project.card_summary,summary);
+ assert.match(project.scope_note,selected);
+ assert.equal(project.images[0].caption,'IN PROGRESS / Exhibited at Complex LA');
+ assert.doesNotMatch(JSON.stringify(project),/\b(?:winner|winning|won)\b/i);
+ for(const file of ['index.html','site-fragments/03-work.html']){
+  assert.ok(read(file).includes('<h3>SCREAM 7</h3><p>'+summary+'</p>'),file);
+ }
+ assert.match(read('site-fragments/06-contact-tail.html'),/My poster “IN PROGRESS” was one of the winning works exhibited at Complex LA in February 2026/);
 });
 
 test('award page distinguishes the fog design from the work on display and preserves the evidence',()=>{
