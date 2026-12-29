@@ -33,3 +33,13 @@
 @media (max-width: 370px) {
   .personal-nav .nav-inner, .press-page .personal-nav .nav-inner { width: 96%; }
 }
+/* Keep the résumé beside the signature on phones, above the five section links. */
+@media (max-width: 760px) {
+  .personal-nav .nav-inner, .press-page .personal-nav .nav-inner { position: relative; padding-top: 9px; }
+  .personal-nav .nav-links > a.nav-cta, .press-page .personal-nav .nav-links > a.nav-cta {
+    position: absolute; top: 4px; right: 0; padding-inline: 6px; color: #b8ff35;
+  }
+}
+@media (max-width: 369px) {
+  .personal-nav .nav-links > a, .press-page .personal-nav .nav-links > a { font-size: 10px; padding-inline: 0; }
+}

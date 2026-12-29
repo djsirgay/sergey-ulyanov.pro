@@ -185,3 +185,22 @@ html{scroll-padding-top:100px}
   inset: 13% 0 auto; height: 46%; object-fit: contain;
   filter: drop-shadow(0 8px 8px #0006);
 }
+
+/* Frame the portrait cards away from embedded title lettering in the original landscape covers. */
+.community-rail .community-new_breath .community-image {
+  top: -28%;
+  height: 130%;
+  object-position: center;
+}
+.community-rail .community-long_beach .community-image {
+  object-position: 55% center;
+}
+@media (max-width: 480px) {
+  .hero-actions .btn { min-height: 44px; padding-inline: clamp(6px, 2.6vw, 12px); }
+}
+@media (max-width: 350px) {
+  .hero-actions { gap: 5px; }
+  .hero-actions .btn { padding-inline: 6px; font-size: 11px; }
+}
+/* Preserve the label's white lettering on the dark block and keep its wordmark visible. */
+img[src$="/nostalgai-label-mark.png"] { filter: invert(1); opacity: 1; }

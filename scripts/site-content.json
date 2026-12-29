@@ -10,11 +10,11 @@
   ],
   "home_case_priority": [
     "mcdonalds_mchappy_day",
+    "long_beach",
     "volkswagen_tiguan",
-    "fanta_winter",
     "scream7_complex",
-    "video_editing",
-    "web_design",
+    "new_breath",
+    "fanta_winter",
     "calpoly_aws_ehs",
     "cornetto_together_apart"
   ],
@@ -312,47 +312,135 @@
     },
     {
       "id": "nostalgai_music_releases",
-      "title": "Music Releases — Artwork, Prepress & Vinyl",
-      "brand": "Nostalgai Recordz / Independent release work",
+      "title": "Vinyl Sleeve Design — VIA GRA and RAY",
+      "brand": "Nostalgai Recordz / Art direction and packaging",
       "route": "/case-studies/release-to-commerce/",
-      "card_summary": "Independent release creative, production and prepress, including the t.A.T.u. anniversary cover study.",
-      "task": "Make the release journey coherent from creative development and production files to a product an audience can discover and buy.",
-      "role": "Creative direction, cover artwork, prepress, release planning and production coordination.",
+      "card_summary": "I designed ten vinyl sleeves for Nostalgai Recordz, the label I founded in Los Angeles. Seven form a VIA GRA retrospective. Three give RAY a different look for each edition.",
+      "task": "Help listeners tell each edition apart, even when a record sleeve appears as a small image on a phone.",
+      "role": "I designed the covers and sleeves, prepared the print files and built the online store.",
+      "actions": [
+        {
+          "href": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-ii#credits",
+          "label": "VIA GRA design credit"
+        },
+        {
+          "href": "https://www.nostalgairecordz.com/releases/ray-candy-melt-pink#credits",
+          "label": "RAY design credit"
+        }
+      ],
       "stages": [
         {
-          "title": "Prepare the release",
-          "text": "Connected source material, production coordination, metadata and partner communication."
+          "title": "Seven covers from 25 portraits",
+          "text": "For VIA GRA’s 25th anniversary in 2025, I arranged 25 portraits in a grid. Amber, blue, red and violet distinguish the four chapters of Selected Works. Inverting the tones gave the three Re-production remix volumes their own identity."
         },
         {
-          "title": "Develop the visual identity",
-          "text": "Directed cover art, prepress and launch content. An independent t.A.T.u. anniversary study compared 20 alternatives before developing the selected vinyl packaging."
+          "title": "One album, three editions",
+          "text": "For the 2026 RAY anniversary campaign, I kept the title in the same place across three portraits. The sleeve colors distinguish the Original, Deluxe and Collector’s editions at a glance.",
+          "links": [
+            {
+              "href": "https://www.nostalgairecordz.com/releases/ray-dreamwash-blue#credits",
+              "label": "See the Dreamwash Blue Deluxe Edition"
+            }
+          ]
+        },
+        {
+          "title": "From sleeve to storefront",
+          "text": "I prepared artwork for print and designed the online store. Each edition has its own product page, artwork and design credit.",
+          "links": [
+            {
+              "href": "https://www.nostalgairecordz.com/#site-credit",
+              "label": "Explore the store and site credits"
+            }
+          ]
+        },
+        {
+          "title": "A separate concept study for t.A.T.u.",
+          "text": "I developed 20 anniversary cover options, used fan feedback to choose a direction and adapted it to a vinyl sleeve. This concept sits outside the ten Nostalgai Recordz designs.",
+          "visual": {
+            "src": "/assets/work-2026/nostalgai_music_releases-1.webp",
+            "dimensions": [
+              1600,
+              887
+            ],
+            "caption": "t.A.T.u. · Selected sleeve concept"
+          },
+          "links": [
+            {
+              "href": "/assets/work-2026/nostalgai_music_releases-2.webp",
+              "label": "Photography study"
+            },
+            {
+              "href": "/assets/work-2026/nostalgai_music_releases-3.webp",
+              "label": "Composition study"
+            },
+            {
+              "href": "/assets/work-2026/nostalgai_music_releases-4.webp",
+              "label": "Image treatment"
+            }
+          ]
         }
       ],
-      "result": "Coordinated 500+ release and content assets across music projects.",
-      "scope_note": "The t.A.T.u. anniversary packaging is an independent visual-development concept. Universal Music Group is the original label group.",
-      "hero": "/assets/work-2026/nostalgai_music_releases-hero.webp",
-      "hero_caption": "Selected anniversary cover / vinyl packaging concept",
-      "preview": "/assets/work-2026/nostalgai_music_releases-hero.webp",
+      "result": "Ten sleeve designs across two anniversary collections.",
+      "scope_note": "The label credits the design to Sergey Ulyanov. On RAY, Sergéy is also my recording name.",
+      "hero": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
+      "hero_dimensions": [
+        1254,
+        1254
+      ],
+      "hero_caption": "VIA GRA · Selected Works, Chapter II. The blue sleeve and vinyl mockup.",
+      "preview": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
       "images": [
         {
-          "src": "/assets/work-2026/nostalgai_music_releases-1.webp",
-          "caption": "Selected / cover and vinyl"
+          "src": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
+          "title": "VIA GRA · Selected Works, Chapter II",
+          "caption": "The blue chapter of a four-volume retrospective.",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "framing": "native",
+          "href": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-ii#credits",
+          "action": "View design credit"
         },
         {
-          "src": "/assets/work-2026/nostalgai_music_releases-2.webp",
-          "caption": "Alternative / photography"
+          "src": "/assets/work-2026/vinyl-via-gra-reproduction-ii.webp",
+          "title": "VIA GRA · Re-production, Vol. II",
+          "caption": "I reversed the tones to distinguish the remix series.",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "framing": "native",
+          "href": "https://www.nostalgairecordz.com/releases/reprodukciya-vol-ii#credits",
+          "action": "View design credit"
         },
         {
-          "src": "/assets/work-2026/nostalgai_music_releases-3.webp",
-          "caption": "Alternative / composition"
+          "src": "/assets/work-2026/vinyl-ray-ocean-grey.webp",
+          "title": "RAY · Ocean Grey",
+          "caption": "Original Edition. A city at night fills the silhouette.",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "framing": "native",
+          "href": "https://www.nostalgairecordz.com/releases/ray-ocean-grey#credits",
+          "action": "View design credit"
         },
         {
-          "src": "/assets/work-2026/nostalgai_music_releases-4.webp",
-          "caption": "Alternative / image treatment"
+          "src": "/assets/work-2026/vinyl-ray-candy-melt-pink.webp",
+          "title": "RAY · Candy Melt Pink",
+          "caption": "Collector’s Edition. The portrait fills the sleeve in pink.",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "framing": "native",
+          "href": "https://www.nostalgairecordz.com/releases/ray-candy-melt-pink#credits",
+          "action": "View design credit"
         }
       ],
-      "logo": "/assets/work-2026/nostalgai_music_releases-logo.png",
-      "preview_caption": "Selected anniversary cover / vinyl packaging concept"
+      "logo": "/assets/work-2026/nostalgai-label-mark.png",
+      "preview_caption": "VIA GRA · Selected Works, Chapter II"
     },
     {
       "id": "sony_entertainment",
@@ -1013,7 +1101,7 @@
         }
       ],
       "result": "Selected for the international exhibition and catalogue.",
-      "scope_note": "Museo MAGMA’s selection notice named exhibitions in Italy, Argentina and Cuba and inclusion in the catalogue and archive. The international jury selected 200 posters from more than 500 submissions.",
+      "scope_note": "The jury selected 200 posters from more than 500 entries. The catalogue credits my poster to Sergey Ulyanov (USA) on pages 96–97.",
       "hero": "/assets/work-2026/case-art/16_collodi.webp",
       "preview": "/assets/work-2026/case-art/16_collodi.webp",
       "hero_caption": "Verify You Are Human — poster, detail and exhibition",
@@ -1034,16 +1122,502 @@
           "framing": "poster"
         }
       ],
-      "source": {
-        "href": "https://www.museomagma.com/evento/pinocchio-una-metafora-contemporanea/",
-        "label": "Exhibition and catalogue at Museo MAGMA"
-      },
+      "sources": [
+        {
+          "href": "https://iicbuenosaires.esteri.it/wp-content/uploads/2026/11/Catalogo-200-manifesti-e-artisti-coinvolti_compressed.pdf#page=49",
+          "label": "View my poster in the official catalogue (PDF, page 49)"
+        },
+        {
+          "href": "https://www.museomagma.com/evento/pinocchio-una-metafora-contemporanea/",
+          "label": "Exhibition and catalogue at Museo MAGMA"
+        }
+      ],
       "logo": "/assets/sergey-bolt-circle.svg",
       "preview_caption": "Verify You Are Human — poster, detail and exhibition",
       "hero_full": "/assets/work-2026/case-art/16_collodi.webp",
       "hero_dimensions": [
         1900,
         1069
+      ]
+    },
+    {
+      "id": "long_beach",
+      "route": "/case-studies/long-beach/",
+      "title": "A Walk to Water — Long Beach in 3D",
+      "brand": "Long Beach · Public engagement",
+      "short": "A Walk to Water",
+      "outcome": "3D walkthrough · 36-second film · English and Spanish",
+      "modified": "2026-12-28",
+      "hero": "/assets/work-2026/long-beach-marina.webp",
+      "hero_dimensions": [
+        1600,
+        900
+      ],
+      "hero_caption": "The proposed walk to the Long Beach marina at dusk. Map data © OpenStreetMap contributors.",
+      "preview": "/assets/work-2026/long-beach-marina.webp",
+      "logo": "/long-beach/walk/bolt.svg",
+      "card_summary": "Where would you need a sign? I turned a proposed route to the Long Beach waterfront into a 3D walk that people can explore and annotate.",
+      "task": "Linden Avenue ends at Seaside Way. The city’s plan sketches a link to the marina. What would a pedestrian see at the crossing?",
+      "role": "I combined two phases of the shoreline plan in a 3D model, directed a short film and designed a workshop with a printed field guide.",
+      "actions": [
+        {
+          "label": "Explore the project",
+          "href": "/long-beach/"
+        },
+        {
+          "label": "Walk in 3D",
+          "href": "https://sergey-ulyanov.pro/long-beach/walk/#walk"
+        },
+        {
+          "label": "Watch the 36-second film",
+          "href": "/long-beach/#film"
+        },
+        {
+          "label": "Bilingual field guide (PDF)",
+          "href": "/long-beach/field-guide.pdf"
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/work-2026/long-beach-proposal.webp",
+          "title": "From above",
+          "caption": "Slide between the mapped streets and the proposed connection.",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "framing": "native",
+          "action": "Compare maps",
+          "href": "/long-beach/#aerial"
+        },
+        {
+          "src": "/assets/work-2026/long-beach-street.webp",
+          "title": "At eye level",
+          "caption": "Start on Linden Avenue and look for the way to the water.",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "framing": "native",
+          "action": "Walk in 3D",
+          "href": "https://sergey-ulyanov.pro/long-beach/walk/#walk"
+        },
+        {
+          "src": "/assets/work-2026/long-beach-crossing.webp",
+          "title": "At the crossing",
+          "caption": "Turn the camera left and right before stepping off the curb.",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "framing": "native",
+          "action": "Visit the crossing",
+          "href": "https://sergey-ulyanov.pro/long-beach/walk/#crossing"
+        },
+        {
+          "src": "/long-beach/guide2.png",
+          "title": "On paper",
+          "caption": "At each of the three stops, mark the first place the route becomes unclear.",
+          "dimensions": [
+            640,
+            495
+          ],
+          "framing": "native",
+          "action": "Bilingual field guide (PDF)",
+          "href": "/long-beach/field-guide.pdf"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Put the viewer on the sidewalk",
+          "text": "I opened the film with the route on a map, then brought the camera down to walking height. The 3D version lets a visitor stop, look around and compare the same place at dusk.",
+          "links": [
+            {
+              "label": "Watch the 36-second film",
+              "href": "/long-beach/#film"
+            },
+            {
+              "label": "Ver en español",
+              "href": "/long-beach/?lang=es#film"
+            }
+          ]
+        },
+        {
+          "title": "Keep each comment with its view",
+          "text": "A note saves the camera angle that prompted the question. A reviewer can return to the same spot and see what the participant saw.",
+          "links": [
+            {
+              "label": "See a sample note",
+              "href": "https://sergey-ulyanov.pro/long-beach/walk/#note"
+            }
+          ]
+        },
+        {
+          "title": "Bring the route into a meeting",
+          "text": "I designed a ten-minute exercise for a facilitator and a participant. They can use the same three stops in the model or on the printed map.",
+          "links": [
+            {
+              "label": "Workshop brief",
+              "href": "/long-beach/walk/project/"
+            },
+            {
+              "label": "English guide (PDF)",
+              "href": "/long-beach/field-guide-en.pdf"
+            },
+            {
+              "label": "Guía en español (PDF)",
+              "href": "/long-beach/field-guide-es.pdf"
+            }
+          ]
+        }
+      ],
+      "result": "One route to watch, walk or mark on paper.",
+      "scope_note": "This wayfinding concept draws on the March 2025 Downtown Shoreline Vision Plan draft. The model illustrates a proposal. Street geometry, buildings and crossings are approximate.",
+      "sources": [
+        {
+          "label": "City plan, page 22",
+          "href": "https://www.longbeach.gov/globalassets/lbcd/media-library/documents/planning/downtown-waterfront/comms-draft-downtown-shoreline-vision-plan---draft-vision-concept-1#page=22"
+        },
+        {
+          "label": "Map data © OpenStreetMap contributors",
+          "href": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "label": "Public engagement portfolio (PDF)",
+          "href": "/downloads/built-environment-public-engagement.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "new_breath",
+      "route": "/case-studies/a-new-breath/",
+      "title": "A New Breath — Guided Meditation in 12 Languages",
+      "brand": "Meditation · Interaction and sound",
+      "short": "A New Breath",
+      "outcome": "Five practices · 12 languages · 60 voice tracks",
+      "modified": "2026-12-28",
+      "hero": "/assets/work-2026/first-light-start.webp",
+      "hero_dimensions": [
+        1280,
+        720
+      ],
+      "hero_caption": "A lakeside timer with a language picker, sound controls and a breathing guide.",
+      "preview": "/first-light/a-new-breath.jpg",
+      "logo": "/first-light/star.svg",
+      "card_summary": "I turned a holiday greeting into a moment by the lake, with five guided practices in twelve languages.",
+      "task": "Give friends a way to pause for a minute as soon as they open the card.",
+      "role": "I designed the timer and breathing cues, built the web experience and paced 60 synthetic voice tracks around the pauses in each practice.",
+      "actions": [
+        {
+          "label": "Start a session",
+          "href": "/first-light/"
+        },
+        {
+          "label": "Abrir en español",
+          "href": "/first-light/?lang=es"
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/work-2026/first-light-breathe.webp",
+          "title": "A cue in place of the headline",
+          "caption": "Once the session starts, the view stays still and the guide takes over.",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "framing": "native",
+          "action": "Start a session",
+          "href": "/first-light/"
+        },
+        {
+          "src": "/assets/work-2026/first-light-courses.webp",
+          "title": "A way back tomorrow",
+          "caption": "A returning listener can resume a guided series where they left off.",
+          "dimensions": [
+            837,
+            325
+          ],
+          "framing": "native",
+          "action": "Explore the lake",
+          "href": "/first-light/"
+        },
+        {
+          "src": "/assets/work-2026/first-light-enPlayer.webp",
+          "title": "Here, on solid ground",
+          "caption": "One minute in English. Listen for the space between cues.",
+          "dimensions": [
+            852,
+            333
+          ],
+          "framing": "native",
+          "action": "Listen in English",
+          "href": "/first-light/audio/lake-en-1.mp3"
+        },
+        {
+          "src": "/assets/work-2026/first-light-esPlayer.webp",
+          "title": "Los pies en la tierra",
+          "caption": "The Spanish reading fits the same minute with different pauses.",
+          "dimensions": [
+            852,
+            333
+          ],
+          "framing": "native",
+          "action": "Escuchar en español",
+          "href": "/first-light/audio/lake-es-1.mp3"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Start with one tap",
+          "text": "I put the duration and start button beside the lake. When the session begins, a short breathing cue takes the place of the title. The timer stays visible."
+        },
+        {
+          "title": "Time the silences",
+          "text": "The spoken instructions take different amounts of time in each language. I generated the voices with Piper and adjusted the pauses so listeners still have time to follow each cue."
+        },
+        {
+          "title": "Let the listener set the pace",
+          "text": "Listeners can adjust the soundscape, save a practice for offline use or return to a multi-day series."
+        }
+      ],
+      "result": "Five practices in 12 languages, with 60 guided recordings.",
+      "scope_note": "I made A New Breath as a gift for friends and colleagues. The live site includes the breathing timer, a multilingual audio library and longer guided series.",
+      "sources": [
+        {
+          "label": "Start a session",
+          "href": "/first-light/"
+        }
+      ],
+      "preview_caption": "A sailboat and a lit tent on the lake at sunset."
+    },
+    {
+      "id": "art_estel",
+      "route": "/case-studies/art-estel/",
+      "title": "Art Estel — Labels and Packaging",
+      "brand": "Art Estel · Meso Mediane",
+      "short": "Packaging at 5 mL",
+      "outcome": "Seven products · 12 label revisions · Print and motion",
+      "modified": "2026-12-28",
+      "hero": "/assets/work-2026/art-estel-meso.webp",
+      "hero_dimensions": [
+        1724,
+        1330
+      ],
+      "hero_caption": "Meso Mediane packaging mockups for the vial, carton and mask formats.",
+      "preview": "/assets/work-2026/art-estel-meso.webp",
+      "logo": "/assets/work-2026/art-estel-mark.webp",
+      "card_summary": "I gave seven products a shared identity and enlarged the type on 12 labels without changing the 65 × 22 mm format.",
+      "task": "Help someone distinguish similar products at a glance, even when the label wraps around a 5 mL vial.",
+      "role": "I designed the wordmarks, labels and cartons, checked the dielines, compared print suppliers and animated the ArtPeel product spot.",
+      "hero_full": "/assets/work-2026/art-estel-meso.webp",
+      "actions": [
+        {
+          "label": "Open the packaging spreads (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=2"
+        },
+        {
+          "label": "Watch the ArtPeel spot",
+          "href": "/case-studies/video-editing/#artpeel"
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/work-2026/art-estel-vials.webp",
+          "title": "Meso Mediane",
+          "caption": "The blue wordmark stays in place. The product name gets the space it needs.",
+          "dimensions": [
+            800,
+            432
+          ],
+          "framing": "native",
+          "full": "/assets/work-2026/art-estel-vials.webp"
+        },
+        {
+          "src": "/assets/work-2026/art-estel-labels.webp",
+          "title": "Art Estel",
+          "caption": "Black and white cartons separate the lines. Color bands distinguish individual formulas.",
+          "dimensions": [
+            836,
+            471
+          ],
+          "framing": "native",
+          "full": "/assets/work-2026/art-estel-labels.webp"
+        },
+        {
+          "src": "/assets/work-2026/art-estel-artpeel.webp",
+          "title": "ArtPeel",
+          "caption": "I carried the packaging colors and lettering into the product animation.",
+          "dimensions": [
+            862,
+            665
+          ],
+          "framing": "native",
+          "action": "Watch the ArtPeel spot",
+          "href": "/case-studies/video-editing/#artpeel"
+        },
+        {
+          "src": "/assets/work-2026/art-estel-plasma.webp",
+          "title": "Plasma Therapy",
+          "caption": "A single dark panel sets the name apart from the blue carton.",
+          "dimensions": [
+            724,
+            543
+          ],
+          "framing": "native",
+          "full": "/assets/work-2026/art-estel-plasma.webp"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Set a hierarchy across seven products",
+          "text": "For Meso Mediane, I built one system for five products in 5 mL vials, the Balance Fleece mask and Amino Complex. I kept the wordmark consistent from the smallest vial to the largest carton."
+        },
+        {
+          "title": "Make the type larger on the same label",
+          "text": "After feedback on two other collections, I revised 12 labels. I kept both versions by date so the team could compare them at the actual print size."
+        },
+        {
+          "title": "Check the fold before printing",
+          "text": "I reviewed the Amino Complex carton dieline to see where the name and DNA illustration would land after folding.",
+          "links": [
+            {
+              "label": "View the dieline (PDF)",
+              "href": "/downloads/graphic-digital-design.pdf#page=2"
+            }
+          ]
+        }
+      ],
+      "result": "Larger type on 12 labels within the same 65 × 22 mm area.",
+      "scope_note": "Product mockups show the packaging designs. The portfolio spread includes the original carton dieline and production notes.",
+      "sources": [
+        {
+          "label": "Watch the ArtPeel spot",
+          "href": "/case-studies/video-editing/#artpeel"
+        },
+        {
+          "label": "More packaging work (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "frandesa",
+      "route": "/case-studies/frandesa/",
+      "title": "Frandesa — Field App, Catalog and Exhibitions",
+      "brand": "Frandesa · Agricultural communications",
+      "short": "From the Field to the Booth",
+      "outcome": "Mobile app · Print production · Exhibition design",
+      "modified": "2026-12-28",
+      "hero": "/assets/work-2026/frandesa-app.webp",
+      "hero_dimensions": [
+        1536,
+        1024
+      ],
+      "hero_caption": "English mockup of the field app I designed and built for Frandesa.",
+      "preview": "/assets/work-2026/frandesa-app.webp",
+      "logo": "/assets/work-2026/frandesa-mark.png",
+      "card_summary": "I built a mobile app for agronomists, redesigned the product catalog and planned trade show booths in three cities.",
+      "task": "Help growers find the right information in a field, in a printed guide and during a conversation at a trade show.",
+      "role": "I designed and built the app, worked with Mastak Studio on the catalog layouts, selected print suppliers and coordinated booth installation.",
+      "hero_full": "/assets/work-2026/frandesa-app.webp",
+      "actions": [
+        {
+          "label": "Explore the field app (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=8"
+        },
+        {
+          "label": "See the catalog (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=9"
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/work-2026/frandesa-catalog.webp",
+          "title": "A spread for each crop",
+          "caption": "A grower can compare more products at the same type size.",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "framing": "native",
+          "action": "See the catalog (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=9"
+        },
+        {
+          "src": "/assets/work-2026/frandesa-stand.webp",
+          "title": "Two levels, one footprint",
+          "caption": "In this booth concept, meetings move upstairs and the reception desk stays open.",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "framing": "native",
+          "action": "Explore the booth (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=6"
+        },
+        {
+          "src": "/assets/work-2026/frandesa-card.webp",
+          "title": "A card worth keeping",
+          "caption": "The thank-you card becomes a phone stand. The personal note fits on the back.",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "framing": "native",
+          "action": "View four gift designs (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=10"
+        },
+        {
+          "src": "/assets/work-2026/frandesa-calendar.webp",
+          "title": "Wish Tree",
+          "caption": "Each day adds one stitch. At the end of the month, the ribbon ties to the tree.",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "framing": "native",
+          "action": "See the calendars (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf#page=11"
+        }
+      ],
+      "stages": [
+        {
+          "title": "Keep the field journal close",
+          "text": "Growers could record symptoms, look up a product guide and call a nearby distributor within the app. I built it without outside developers.",
+          "links": [
+            {
+              "label": "See the app screens (PDF)",
+              "href": "/downloads/graphic-digital-design.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "title": "Grow the catalog without shrinking the type",
+          "text": "I reviewed nearly 100 catalogs and gave each crop a two-page spread. I compared printers and stocks to bring the production cost down while keeping the photographs clear.",
+          "links": [
+            {
+              "label": "See the catalog (PDF)",
+              "href": "/downloads/graphic-digital-design.pdf#page=9"
+            }
+          ]
+        },
+        {
+          "title": "Move meetings upstairs",
+          "text": "I designed booths for Krasnodar, St. Petersburg and Lipetsk. Tall signs and backlit crop photographs helped visitors spot Frandesa from the aisle. My two-story concept added meeting space within the same footprint."
+        }
+      ],
+      "result": "The larger catalog cost less to print. Demand led to reprints.",
+      "scope_note": "The English mockups show my work at Frandesa, a BASF partner. The BASF branding and two-story booth are design concepts.",
+      "sources": [
+        {
+          "label": "See the corporate film case",
+          "href": "/case-studies/battle-for-the-harvest/"
+        },
+        {
+          "label": "Open the design portfolio (PDF)",
+          "href": "/downloads/graphic-digital-design.pdf"
+        }
       ]
     }
   ],
@@ -1091,6 +1665,10 @@
       "kind": "Exhibition selection",
       "sources": [
         {
+          "href": "https://iicbuenosaires.esteri.it/wp-content/uploads/2026/11/Catalogo-200-manifesti-e-artisti-coinvolti_compressed.pdf#page=49",
+          "label": "View my poster in the official catalogue (PDF, page 49)"
+        },
+        {
           "href": "https://www.museomagma.com/evento/pinocchio-una-metafora-contemporanea/",
           "label": "Exhibition and catalogue at Museo MAGMA"
         },
@@ -1110,7 +1688,7 @@
         1715
       ],
       "story_heading": "Pinocchio on a smartphone",
-      "story": "A wooden hand holds a phone. Pinocchio’s growing nose reaches toward its human-verification checkbox. I designed the image and type for the bicentenary exhibition. The open-book artwork comes from my post about the selection."
+      "story": "I used Pinocchio’s growing nose as a pointer aimed at a phone’s “I’m human” checkbox. The catalogue lists my poster under Sergey Ulyanov (USA) on pages 96–97."
     },
     {
       "id": "aws",
