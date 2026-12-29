@@ -204,3 +204,32 @@ html{scroll-padding-top:100px}
 }
 /* Preserve the label's white lettering on the dark block and keep its wordmark visible. */
 img[src$="/nostalgai-label-mark.png"] { filter: invert(1); opacity: 1; }
+
+/* Album artwork stays square. Put links beside captions, never on the artwork. */
+.case-card a[href="/case-studies/release-to-commerce/"] .card-art { background: #101510; }
+.case-card a[href="/case-studies/release-to-commerce/"] .card-art > img[src*="/sleeves/"] {
+  object-fit: contain; transform: none; padding-block: 8px;
+}
+.sleeve-set { padding-block: clamp(28px,4vw,68px); border-top: 1px solid var(--line); }
+.sleeve-set header { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 38px; margin-bottom: 30px; }
+.sleeve-set h2 { font-size: clamp(32px,4vw,64px); font-weight: 700; letter-spacing: -.055em; line-height: 1.03; margin: 14px 0 0; text-wrap: balance; }
+.sleeve-set header p { color: var(--muted); font-size: clamp(15px,1.35vw,19px); line-height: 1.55; margin: 0; max-width: 48ch; }
+.sleeve-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.8vw,30px); }
+.sleeve-row.count-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.sleeve-row figure { min-width: 0; margin: 0; }
+.sleeve-row figure > a { display: block; }
+.sleeve-set .sleeve-row img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+.sleeve-row figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 14px; padding:14px 0 0; align-items:baseline; }
+.sleeve-row strong { font-size: 15px; line-height:1.4; }
+.sleeve-row figcaption a { font: 12px/1.6 var(--mono); color:var(--lime); }
+.sleeve-row a:hover, .sleeve-row a:focus-visible { outline: 1px solid var(--lime); outline-offset: 4px; }
+@media (max-width: 850px) {
+  .sleeve-set header { grid-template-columns: minmax(0,1fr); gap: 14px; margin-bottom:22px; }
+  .sleeve-set header p { max-width: 60ch; }
+  .sleeve-row.count-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 630px) {
+  .sleeve-row { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .sleeve-row figcaption { padding-top: 10px; }
+  .sleeve-row.count-4 { gap: 20px 14px; }
+}

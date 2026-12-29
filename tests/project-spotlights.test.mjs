@@ -91,3 +91,18 @@ test('both Collodi references lead to the direct catalogue spread', () => {
     assert.match(page,/96–97/);
   }
 });
+
+test('complete original album art, separate Vera concept series and no mockup thumbnails', () => {
+  const html=pageFor('nostalgai_music_releases');
+  for(const anchor of ['ray','via-gra','vera-brezhneva','remixes']) assert.ok(html.includes('id="'+anchor+'"'));
+  const items=cases.get('nostalgai_music_releases').sleeve_series.flatMap(group=>group.items);
+  assert.equal(new Set(items.map(i=>i.src)).size, 13);
+  assert.equal(new Set(items.map(i=>i.credit).filter(Boolean)).size, 10);
+  for(const item of items) {
+    assert.ok(html.includes('src="'+item.src+'"'));
+    assert.ok(html.includes('href="'+item.src+'"'));
+    assert.ok(html.includes('width="'+item.size+'" height="'+item.size+'"'));
+    assert.ok(statSync(new URL('..'+item.src,import.meta.url)).size>100000);
+  }
+  assert.doesNotMatch(html+read('work/index.html'),/vinyl-ray-|vinyl-via-gra-|releases\/mockups/);
+});

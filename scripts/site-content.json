@@ -13,10 +13,10 @@
     "long_beach",
     "volkswagen_tiguan",
     "scream7_complex",
+    "collodi_poster",
     "new_breath",
     "fanta_winter",
-    "calpoly_aws_ehs",
-    "cornetto_together_apart"
+    "calpoly_aws_ehs"
   ],
   "case_plans": [
     {
@@ -312,41 +312,35 @@
     },
     {
       "id": "nostalgai_music_releases",
-      "title": "Vinyl Sleeve Design — VIA GRA and RAY",
-      "brand": "Nostalgai Recordz / Art direction and packaging",
+      "title": "Album cover design — RAY, Vera Brezhneva and VIA GRA",
+      "brand": "Sergéy Studio / Music and packaging",
       "route": "/case-studies/release-to-commerce/",
-      "card_summary": "I designed ten vinyl sleeves for Nostalgai Recordz, the label I founded in Los Angeles. Seven form a VIA GRA retrospective. Three give RAY a different look for each edition.",
-      "task": "Help listeners tell each edition apart, even when a record sleeve appears as a small image on a phone.",
-      "role": "I designed the covers and sleeves, prepared the print files and built the online store.",
+      "card_summary": "I designed ten vinyl covers for Nostalgai Recordz, the label I founded in Los Angeles. A separate series explores three covers for Vera Brezhneva’s greatest hits.",
+      "task": "Make each edition easy to recognize at record size and in a small store thumbnail.",
+      "role": "I created the artwork, prepared the vinyl sleeves for print and built the label’s online store.",
       "actions": [
         {
-          "href": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-ii#credits",
-          "label": "VIA GRA design credit"
+          "href": "#ray",
+          "label": "RAY"
         },
         {
-          "href": "https://www.nostalgairecordz.com/releases/ray-candy-melt-pink#credits",
-          "label": "RAY design credit"
+          "href": "#vera-brezhneva",
+          "label": "Vera Brezhneva"
+        },
+        {
+          "href": "#via-gra",
+          "label": "VIA GRA"
         }
       ],
       "stages": [
         {
-          "title": "Seven covers from 25 portraits",
-          "text": "For VIA GRA’s 25th anniversary in 2025, I arranged 25 portraits in a grid. Amber, blue, red and violet distinguish the four chapters of Selected Works. Inverting the tones gave the three Re-production remix volumes their own identity."
-        },
-        {
-          "title": "One album, three editions",
-          "text": "For the 2026 RAY anniversary campaign, I kept the title in the same place across three portraits. The sleeve colors distinguish the Original, Deluxe and Collector’s editions at a glance.",
-          "links": [
-            {
-              "href": "https://www.nostalgairecordz.com/releases/ray-dreamwash-blue#credits",
-              "label": "See the Dreamwash Blue Deluxe Edition"
-            }
-          ]
-        },
-        {
           "title": "From sleeve to storefront",
           "text": "I prepared artwork for print and designed the online store. Each edition has its own product page, artwork and design credit.",
           "links": [
+            {
+              "href": "https://www.nostalgairecordz.com/releases/ray-dreamwash-blue#credits",
+              "label": "View the Deluxe Edition credit"
+            },
             {
               "href": "https://www.nostalgairecordz.com/#site-credit",
               "label": "Explore the store and site credits"
@@ -380,67 +374,145 @@
           ]
         }
       ],
-      "result": "Ten sleeve designs across two anniversary collections.",
-      "scope_note": "The label credits the design to Sergey Ulyanov. On RAY, Sergéy is also my recording name.",
-      "hero": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
+      "result": "Seven VIA GRA covers and three RAY editions.",
+      "scope_note": "The label credits the cover design to Sergey Ulyanov. Sergéy is also my recording name. The Vera Brezhneva and t.A.T.u. studies are separate portfolio concepts.",
+      "hero": "/assets/sleeves/ray-ocean-grey.jpg",
       "hero_dimensions": [
-        1254,
-        1254
+        2048,
+        2048
       ],
-      "hero_caption": "VIA GRA · Selected Works, Chapter II. The blue sleeve and vinyl mockup.",
-      "preview": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
-      "images": [
-        {
-          "src": "/assets/work-2026/vinyl-via-gra-selected-ii.webp",
-          "title": "VIA GRA · Selected Works, Chapter II",
-          "caption": "The blue chapter of a four-volume retrospective.",
-          "dimensions": [
-            1254,
-            1254
-          ],
-          "framing": "native",
-          "href": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-ii#credits",
-          "action": "View design credit"
-        },
-        {
-          "src": "/assets/work-2026/vinyl-via-gra-reproduction-ii.webp",
-          "title": "VIA GRA · Re-production, Vol. II",
-          "caption": "I reversed the tones to distinguish the remix series.",
-          "dimensions": [
-            1254,
-            1254
-          ],
-          "framing": "native",
-          "href": "https://www.nostalgairecordz.com/releases/reprodukciya-vol-ii#credits",
-          "action": "View design credit"
-        },
-        {
-          "src": "/assets/work-2026/vinyl-ray-ocean-grey.webp",
-          "title": "RAY · Ocean Grey",
-          "caption": "Original Edition. A city at night fills the silhouette.",
-          "dimensions": [
-            1254,
-            1254
-          ],
-          "framing": "native",
-          "href": "https://www.nostalgairecordz.com/releases/ray-ocean-grey#credits",
-          "action": "View design credit"
-        },
-        {
-          "src": "/assets/work-2026/vinyl-ray-candy-melt-pink.webp",
-          "title": "RAY · Candy Melt Pink",
-          "caption": "Collector’s Edition. The portrait fills the sleeve in pink.",
-          "dimensions": [
-            1254,
-            1254
-          ],
-          "framing": "native",
-          "href": "https://www.nostalgairecordz.com/releases/ray-candy-melt-pink#credits",
-          "action": "View design credit"
-        }
-      ],
+      "hero_caption": "Sergéy’s portrait over a city at night on the grey RAY cover",
+      "preview": "/assets/sleeves/ray-ocean-grey.jpg",
+      "images": [],
       "logo": "/assets/work-2026/nostalgai-label-mark.png",
-      "preview_caption": "VIA GRA · Selected Works, Chapter II"
+      "preview_caption": "Sergéy’s portrait over a city at night on the grey RAY cover",
+      "short": "Album cover design",
+      "outcome": "RAY · Vera Brezhneva · VIA GRA",
+      "sleeve_series": [
+        {
+          "anchor": "ray",
+          "meta": "Nostalgai Recordz · 10th anniversary",
+          "title": "RAY",
+          "description": "I kept the lettering in the same position across all three editions. A city at night, a double exposure and a layer of pink paint give each portrait its own identity.",
+          "items": [
+            {
+              "src": "/assets/sleeves/ray-ocean-grey.jpg",
+              "label": "Ocean Grey · Original",
+              "alt": "Sergéy’s portrait over a city at night on the grey RAY cover",
+              "size": 2048,
+              "credit": "https://www.nostalgairecordz.com/releases/ray-ocean-grey#credits"
+            },
+            {
+              "src": "/assets/sleeves/ray-dreamwash-blue.jpg",
+              "label": "Dreamwash Blue · Deluxe",
+              "alt": "A translucent second portrait on the blue RAY cover",
+              "size": 2048,
+              "credit": "https://www.nostalgairecordz.com/releases/ray-dreamwash-blue#credits"
+            },
+            {
+              "src": "/assets/sleeves/ray-candy-melt-pink.jpg",
+              "label": "Candy Melt Pink · Collector’s",
+              "alt": "A portrait under dripping pink paint on the RAY collector’s cover",
+              "size": 2048,
+              "credit": "https://www.nostalgairecordz.com/releases/ray-candy-melt-pink#credits"
+            }
+          ]
+        },
+        {
+          "anchor": "vera-brezhneva",
+          "meta": "Cover concept · Greatest hits",
+          "title": "Vera Brezhneva",
+          "description": "A transparent V frames each portrait. The background shifts from pale grey to black across the three parts, while the pink costumes tie the series together.",
+          "items": [
+            {
+              "src": "/assets/sleeves/vera-brezhneva-i.jpg",
+              "label": "Part I",
+              "alt": "Vera Brezhneva framed by a white V against pale grey",
+              "size": 1000,
+              "credit": ""
+            },
+            {
+              "src": "/assets/sleeves/vera-brezhneva-ii.jpg",
+              "label": "Part II",
+              "alt": "Vera Brezhneva framed by a white V against warm beige",
+              "size": 1000,
+              "credit": ""
+            },
+            {
+              "src": "/assets/sleeves/vera-brezhneva-iii.jpg",
+              "label": "Part III",
+              "alt": "Vera Brezhneva framed by a white V against black",
+              "size": 1000,
+              "credit": ""
+            }
+          ]
+        },
+        {
+          "anchor": "via-gra",
+          "meta": "Nostalgai Recordz · 25th anniversary",
+          "title": "VIA GRA — Selected Works",
+          "description": "I arranged 25 portraits in a grid and gave each chapter its own color. The silver monogram stays in place as the portraits change behind it.",
+          "items": [
+            {
+              "src": "/assets/sleeves/via-gra-selected-i.jpg",
+              "label": "Chapter I",
+              "alt": "VIA GRA photo grid in amber",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-i#credits"
+            },
+            {
+              "src": "/assets/sleeves/via-gra-selected-ii.jpg",
+              "label": "Chapter II",
+              "alt": "VIA GRA photo grid in blue",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-ii#credits"
+            },
+            {
+              "src": "/assets/sleeves/via-gra-selected-iii.jpg",
+              "label": "Chapter III",
+              "alt": "VIA GRA photo grid in red",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-iii#credits"
+            },
+            {
+              "src": "/assets/sleeves/via-gra-selected-iv.jpg",
+              "label": "Chapter IV",
+              "alt": "VIA GRA photo grid in violet",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/izbrannoe-glava-iv#credits"
+            }
+          ]
+        },
+        {
+          "anchor": "remixes",
+          "meta": "Nostalgai Recordz · Remix series",
+          "title": "VIA GRA — Re-production",
+          "description": "I reversed the tones in the photographs so listeners can spot the remix volumes alongside the original collection.",
+          "items": [
+            {
+              "src": "/assets/sleeves/via-gra-reproduction-i.jpg",
+              "label": "Volume I",
+              "alt": "VIA GRA remix cover with inverted portraits, volume I",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/reprodukciya-vol-i#credits"
+            },
+            {
+              "src": "/assets/sleeves/via-gra-reproduction-ii.jpg",
+              "label": "Volume II",
+              "alt": "VIA GRA remix cover with inverted portraits, volume II",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/reprodukciya-vol-ii#credits"
+            },
+            {
+              "src": "/assets/sleeves/via-gra-reproduction-iii.jpg",
+              "label": "Volume III",
+              "alt": "VIA GRA remix cover with inverted portraits, volume III",
+              "size": 1103,
+              "credit": "https://www.nostalgairecordz.com/releases/reprodukciya-vol-iii#credits"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "sony_entertainment",
