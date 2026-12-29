@@ -18,7 +18,7 @@ function handoff(){
 }
 handoff();
 </script>
-<meta name="description" content="An independent wayfinding study of a proposed connection from Linden Avenue to the Long Beach waterfront. Film, interactive map and bilingual field guide by Sergéy Ulyanov.">
+<meta name="description" content="Explore a proposed walk from Linden Avenue to the Long Beach waterfront through a short film, a 3D map and a bilingual field guide by Sergéy Ulyanov.">
 <link rel="icon" href="walk/bolt.svg">
 <style>
 @font-face{font-family:DM;src:url(walk/dm.woff2);font-weight:100 950;font-display:swap}
@@ -54,7 +54,7 @@ section,video{scroll-margin-top:14px}
 @media print{#listen{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:11pt}.wrap{width:100%}header,footer{color:var(--ink);background:#fff}nav,.actions,.play,.links,.buttons,.bar img,.textlink,.cards i,.quiet,video{display:none!important}.poster[hidden]{display:block!important}.bar{padding:8pt 0}h1,.hero h1{font-size:40pt}.hero br{display:block}.hero,.two{grid-template-columns:.88fr 1.12fr;gap:22pt}.intro{margin:11pt 0;font-size:13pt}.hero{padding:16pt 0}.facts,.cards{grid-template-columns:repeat(3,1fr);gap:12pt}.facts{padding:13pt 0;font-size:10pt;border-block:1px solid #a9bdb4}.hero .label,.hero figcaption,.facts b,footer p{color:#254f50}.label{font-size:8.5pt;margin-bottom:7pt}h2{font-size:23pt}.two p{margin:10pt 0}.route{break-before:page;padding:10pt 0 20pt}.cards{margin-top:14pt;font-size:10pt}.cards h3{font-size:12pt}.guide{padding:15pt}.guide figure{order:-1}section{padding:24pt 0}footer{padding:14pt 0 0}footer p{font-size:9pt}.bar{flex-wrap:wrap}footer .bar{margin-top:8pt}.no{display:block}}
 </style></head>
 <body><header><div class="wrap"><div class="bar"><a class="brand" href="https://sergey-ulyanov.pro/"><img src="walk/bolt.svg" alt="">Sergéy Ulyanov</a><nav class="links"><a href="#aerial">Map</a><a href="#guide">Field guide</a><a class="book" href="/downloads/built-environment-public-engagement.pdf">Portfolio PDF ↗</a><a class="language" id="toggleLang" href="?lang=es" lang="es" aria-label="Español">ES</a><a class="walk" href="walk/#walk">Walk in 3D ↗</a></nav></div>
-<div class="hero"><div><span class="label">Long Beach, CA &nbsp; / &nbsp; Independent study</span>
+<div class="hero"><div><span class="label">Long Beach, CA &nbsp; / &nbsp; Wayfinding concept</span>
 <h1>A walk <br>to water<em>.</em></h1><p class="intro">Could someone find the marina from Linden Avenue without asking for directions?</p>
 <div class="actions"><button class="cta" id="watch" aria-controls="film">▶ &nbsp; Watch 36s</button><a class="quiet" href="walk/#crossing">Try the crossing ↗</a></div></div>
 <figure id="player"><button class="poster" id="cover" aria-label="Play the 36-second film"><img src="dusk29.jpg" alt="A family on the proposed promenade at dusk, beside the marina"><span class="play"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#fffaf1"/><path d="M37 28L63 45L37 62Z" fill="#103440"/></svg></span></button><button id="listen" type="button" aria-controls="ambience" aria-pressed="false"><svg width="18" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="wave" d="M1 8v2M5 5v8M9 2v14M13 6v6M17 8v2"/><path class="pause" stroke-width="3" d="M6 4v10M12 4v10"/></svg><span>Waves &amp; piano</span></button><audio id="ambience" preload="none" loop src="walk/shore.m4a?v=surf27c"></audio><video id="film" controls playsinline preload="none" poster="dusk29.jpg" hidden src="walk/film.mp4?v=surf27c"><track kind="captions" label="English" src="walk/en.vtt" srclang="en"><track kind="subtitles" label="Español" src="walk/es.vtt" srclang="es"></video>
@@ -133,7 +133,7 @@ if(spanish){
  const put=(selector,...values)=>all(selector).forEach((e,i)=>{if(values[i])e.innerHTML=values[i]});
  put('.links a','Mapa','Guía','Portafolio PDF ↗','EN','Recorrido 3D ↗');
  get('toggleLang').lang='en';get('toggleLang').setAttribute('aria-label','English');
- put('.hero .label','Long Beach, CA &nbsp; / &nbsp; Estudio independiente');
+ put('.hero .label','Long Beach, CA &nbsp; / &nbsp; Propuesta de orientación peatonal');
  put('h1','Hacia <br>el mar<em>.</em>');
  put('.intro','¿Se puede llegar a la marina desde Linden Avenue sin preguntar por el camino?');
  put('.hero .quiet','Prueba el cruce ↗');

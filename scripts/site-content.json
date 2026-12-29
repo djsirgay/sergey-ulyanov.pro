@@ -253,31 +253,31 @@
     },
     {
       "id": "scream7_complex",
-      "title": "SCREAM 7 — Paramount Pictures × Complex Art Competition",
+      "title": "SCREAM 7 — Paramount Pictures × Complex",
       "brand": "Paramount Pictures / Complex",
       "route": "/case-studies/scream-7-complex/",
-      "card_summary": "A five-work poster series; “IN PROGRESS” selected for the official Complex Los Angeles exhibition.",
-      "task": "Create key art for the SCREAM 7 competition that fans would recognize before they saw the title.",
-      "role": "Concept development, visual storytelling, art direction and design for an independent competition entry.",
+      "card_summary": "I designed five posters for SCREAM 7. “IN PROGRESS” was one of the winning posters exhibited at Complex LA.",
+      "task": "Make fans recognize SCREAM before they see the title.",
+      "role": "I developed the concepts, directed the artwork and designed all five posters.",
       "stages": [
         {
-          "title": "Turn the mask into an idea",
-          "text": "Built five posters around familiar SCREAM motifs: the phone, surveillance, identity and the feeling of being watched. Created a five-work competition series with a common typographic treatment."
+          "title": "Five ways to suggest Ghostface",
+          "text": "I used the same typography across five designs and changed the source of the threat in each one. In one poster, the mask takes shape in a bank of fog."
         },
         {
-          "title": "Choose what the viewer sees first",
-          "text": "Made the mask emerge from a fog bank in one design. For IN PROGRESS, used a phone-list concept to turn the franchise’s recurring call into a threat before the viewer sees a face."
+          "title": "Leave two names unchecked",
+          "text": "For “IN PROGRESS,” I turned a phone’s to-do list into a threat. Eight names are checked off. Only Gale and Sidney remain. The viewer can work out who’s next without ever seeing the killer."
         }
       ],
-      "result": "Official competition winner; “IN PROGRESS” was selected for the Complex Los Angeles exhibition in February 2026.",
-      "scope_note": "Competition entry: one selected work from the original five-work series. Paramount and Complex identify the competition context.",
+      "result": "“IN PROGRESS” was one of the winning posters exhibited at Complex LA in February 2026.",
+      "scope_note": "Paramount Pictures and Complex presented the SCREAM 7 showcase. Of my five entries, “IN PROGRESS” was the one selected for the exhibition.",
       "hero": "/assets/work-2026/scream7_complex-hero.webp",
       "hero_caption": "Cloud Ghostface / landscape adaptation of original poster",
       "preview": "/assets/work-2026/scream7_complex-hero.webp",
       "images": [
         {
           "src": "/assets/work-2026/scream-0.webp",
-          "caption": "Selected / IN PROGRESS"
+          "caption": "Winning poster / IN PROGRESS"
         },
         {
           "src": "/assets/work-2026/scream-1.webp",
@@ -297,15 +297,15 @@
         },
         {
           "src": "/assets/work-2026/recognition/scream-exhibition.webp",
-          "caption": "At the Complex LA exhibition with IN PROGRESS, the poster selected from my five entries.",
-          "title": "The selected work at Complex LA"
+          "caption": "With “IN PROGRESS” at Complex LA, February 2026.",
+          "title": "The winning poster on display"
         }
       ],
       "logo": "/assets/work-2026/scream7_complex-logo.svg",
       "sources": [
         {
           "href": "https://www.complex.com/pop-culture/a/complexstaff3/scream-7-complex-la-event",
-          "label": "Read the official Complex event recap"
+          "label": "Explore the event on Complex"
         }
       ],
       "preview_caption": "Cloud Ghostface / landscape adaptation of original poster"
@@ -801,8 +801,14 @@
         },
         {
           "title": "Chakravision",
-          "text": "Designed a portfolio concept for editor and producer Charles Kramer. The homepage organizes reel, credits and editorial work so viewers can move quickly from a first impression to project details.",
-          "anchor": "chakravision"
+          "text": "I designed a portfolio concept for Charles Kramer, ACE, a two-time Emmy nominee for his editing on The Voice. Visitors can explore his production and editing credits and watch clips from the shows.",
+          "anchor": "chakravision",
+          "links": [
+            {
+              "href": "/chakravision/",
+              "label": "Explore the website concept"
+            }
+          ]
         },
         {
           "title": "DJ Sir Gay",
@@ -816,7 +822,7 @@
         }
       ],
       "result": "Three live websites and one editor portfolio concept.",
-      "scope_note": "Nostalgai Recordz, Louis Colaianni’s site and DJ Sir Gay are live. See the Chakravision concept here in the portfolio.",
+      "scope_note": "Nostalgai Recordz, Louis Colaianni’s site and DJ Sir Gay are live. The Chakravision preview shows how viewers can explore Charles Kramer’s work by project.",
       "hero": "/assets/work-2026/web-nostalgai.webp",
       "hero_caption": "Nostalgai Recordz storefront",
       "preview": "/assets/work-2026/web-nostalgai.webp",
@@ -838,7 +844,7 @@
         {
           "src": "/assets/work-2026/web-chakravision.webp",
           "caption": "Credits, editorial work and project navigation.",
-          "href": "#chakravision",
+          "href": "/chakravision/",
           "title": "Chakravision",
           "action": "See the concept"
         },
@@ -1045,19 +1051,19 @@
     {
       "id": "complex",
       "year": "2026",
-      "title": "SCREAM 7 Art Competition",
+      "title": "SCREAM 7",
       "issuer": "Paramount Pictures × Complex",
-      "description": "Competition winner. IN PROGRESS was exhibited at Complex LA.",
+      "description": "My poster “IN PROGRESS” was one of the winning works exhibited at Complex LA in February 2026.",
       "href": "/recognition/complex/",
       "image": "/assets/portfolio/award-scream.jpg",
       "alt": "Sergéy Ulyanov and director Kevin Williamson",
       "inset": "/assets/work-2026/recognition-scream-fog.webp",
       "inset_alt": "Ghostface in the fog, a separate key-art concept from the SCREAM 7 series",
-      "kind": "Competition winner",
+      "kind": "Winning poster",
       "sources": [
         {
           "href": "https://www.complex.com/pop-culture/a/complexstaff3/scream-7-complex-la-event",
-          "label": "Read the official Complex event recap"
+          "label": "Explore the event on Complex"
         },
         {
           "href": "/case-studies/scream-7-complex/",
@@ -1071,7 +1077,7 @@
         1680
       ],
       "story_heading": "IN PROGRESS",
-      "story": "I created five poster concepts for SCREAM 7. The official competition selected IN PROGRESS, which appeared at Complex LA. The image of Ghostface in the fog is another concept from the same series."
+      "story": "I submitted five designs. In “IN PROGRESS,” a phone’s to-do list has just two names left unchecked, Gale and Sidney. Paramount Pictures and Complex exhibited this poster at Complex LA. The image of Ghostface in the fog is a separate design from the series."
     },
     {
       "id": "collodi",
