@@ -218,9 +218,9 @@ community_cards=[
 route='/work-with-me/'
 brief=(ROOT/'scripts/project-inquiry.html').read_text()
 brief_head=head('Work with me','Discuss a creative project, a job opportunity, an interview, a speaking invitation or a collaboration with Sergéy Ulyanov.',route)
-brief_head=brief_head.replace('</head>','<link rel="stylesheet" href="/work-with-me/brief.css?v=1"></head>')
+brief_head=brief_head.replace('</head>','<link rel="stylesheet" href="/work-with-me/brief.css?v=2"></head>')
 (ROOT/'work-with-me').mkdir(exist_ok=True)
-(ROOT/'work-with-me/index.html').write_text(mark_outbound(brief_head+nav(route)+brief+footer(direct=False)))
+(ROOT/'work-with-me/index.html').write_text(mark_outbound(brief_head+nav(route)+brief+footer(direct=False).replace('/site.js?v=20261230-nav','/site.js?v=20261230-recovery')))
 # Preserve the original contact anchor on the homepage and direct email access.
 contact='''<section class="contact-section" id="contact" aria-labelledby="project-title">
 <div class="wrap contact-grid"><div><div class="eyebrow">Los Angeles · Pacific time</div>

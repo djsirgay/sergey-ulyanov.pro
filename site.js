@@ -136,23 +136,63 @@
   const form=document.getElementById('inquiry');
   if(form){
     const status=document.getElementById('inquiry-status');
+    const recovery=document.getElementById('inquiry-recovery');
+    const fields={inquiry_type:'Inquiry',name:'Name',email:'Email',organization:'Organization',service:'Service',budget:'Budget',role:'Role',compensation:'Pay range',format:'Format',date:'Date'};
+    const clearRecovery=()=>{
+      if(!recovery)return;
+      recovery.hidden=true;
+      recovery.querySelector('textarea').value='';
+      recovery.querySelector('span').textContent='';
+    };
+    const refreshRecovery=()=>{
+      if(!recovery||recovery.hidden)return;
+      const data=new FormData(form);
+      const lines=Object.entries(fields).filter(([key])=>data.get(key)).map(([key,label])=>label+': '+data.get(key));
+      recovery.querySelector('textarea').value=[...lines,'',data.get('message')].join('\n');
+      recovery.querySelector('span').textContent='';
+    };
+    if(recovery){
+      form.addEventListener('input',refreshRecovery);
+      form.addEventListener('change',refreshRecovery);
+      window.addEventListener('hashchange',refreshRecovery);
+      form.addEventListener('reset',clearRecovery);
+      recovery.querySelector('button').addEventListener('click',async()=>{
+        const text=recovery.querySelector('textarea');
+        const info=recovery.querySelector('span');
+        try{
+          await navigator.clipboard.writeText(text.value);
+          info.textContent='Copied. Paste into your email and send.';
+        }catch{
+          text.focus();text.select();
+          info.textContent='Text selected. Use Copy on your device.';
+        }
+      });
+    }
     form.addEventListener('focusin',()=>track('inquiry_start'),{once:true});
     form.addEventListener('submit',async event=>{
       event.preventDefault();if(!form.reportValidity())return;
       const data=new FormData(form);if(String(data.get('_honey')||''))return;
       const button=form.querySelector('button[type=submit]');button.disabled=true;
+      clearRecovery();
       if(status)status.textContent='Sending…';
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),10000);
       data.append('_subject',`Website inquiry: ${String(data.get('inquiry_type')||'New opportunity')} — ${String(data.get('name')||'Visitor')}`);
       data.append('_template','table');data.append('_captcha','false');
       try{
-        const response=await fetch('https://formsubmit.co/ajax/5fbc3aa60c7f89f0edb8afa14702e228',{method:'POST',headers:{Accept:'application/json'},body:data});
+        const response=await fetch('https://formsubmit.co/ajax/5fbc3aa60c7f89f0edb8afa14702e228',{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,credentials:'omit',redirect:'error'});
         if(!response.ok)throw new Error('Submission failed');
         const result=await response.json();
         if(result.success!==true&&result.success!=='true')throw new Error('Submission was not confirmed');
         form.reset();if(status)status.textContent='Thank you — your inquiry has been sent.';track('inquiry_sent',{inquiry_type:String(data.get('inquiry_type')||'')});
       }catch(error){
-        if(status)status.innerHTML='The secure form could not send. Please <a href="mailto:ulyanoow@gmail.com">email Sergéy directly</a>.';
-      }finally{button.disabled=false}
+        if(status)status.textContent='Delivery could not be confirmed. Your message is still here.';
+        if(recovery){
+          recovery.hidden=false;
+          refreshRecovery();
+          status?.scrollIntoView({block:'nearest'});
+        }
+      }finally{clearTimeout(timer);button.disabled=false}
     });
   }
 })();

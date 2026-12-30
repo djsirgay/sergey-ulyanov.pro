@@ -41,3 +41,10 @@
  .write-direct{gap:7px 16px}
  .write-direct a{font-size:14px}
 }
+
+#inquiry-recovery{padding:18px;border:1px solid var(--line);border-radius:16px;background:#101611;overflow-wrap:anywhere}
+#inquiry-recovery p{margin:0 0 12px}
+#inquiry-recovery a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+#inquiry-recovery textarea{display:block;margin-bottom:14px;background:#080a08}
+#inquiry-recovery button{background:var(--lime);color:#080a08;min-height:44px;cursor:pointer}
+#inquiry-recovery span{display:block;font-size:14px;margin-top:8px}
