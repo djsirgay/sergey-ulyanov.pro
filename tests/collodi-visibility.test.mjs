@@ -13,9 +13,9 @@ function gallery(page, id) {
   if (page === 'work/index.html') {
     return workCards(read(page)).filter(card => card.categories.includes(id)).map(card => card.markup).join('');
   }
-  const html = read(page).split('id="rail-' + id + '"')[1];
+  const html = read(page).split('class="experience-grid"')[1];
   assert.ok(html, page + ' ' + id);
-  return html.split('<div class="rail-footer">')[0];
+  return html.split('</details>')[0];
 }
 
 test('the featured cases distinguish the Complex LA exhibition from the Museo MAGMA jury selection', () => {

@@ -206,7 +206,15 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   assert.equal(declarations('.speaking-eyebrow')['font-weight'],'400');
   assert.ok(parseFloat(declarations('.speaking-theme-list summary')['min-height'])>=44);
   const nav=html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)||[];
-  assert.equal(nav.length,1,'Speaking has only the shared main navigation');
+  assert.equal(nav.length,2,'Shared navigation followed by a section index');
+  assert.match(nav[1],/class="speaker-index" aria-label="Speaking and media sections"/);
+  assert.equal(declarations('.speaker-index').position,'sticky');
+  assert.equal(declarations('.speaker-index').top,'var(--speaker-header)');
+  assert.match(nav[1],/<a href="#bio">Bio<\/a>/);
+  const index=nav[1].split('<details class="speaker-contents">')[1];
+  assert.deepEqual([...index.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),
+    ['interviews','themes','bio','authored-research','articles','public-work','creative-cultural-work','media-archive','music','projects','contact']);
+  assert.match(css,/\.speaker-index-row > a \{justify-content:center;min-width:44px/);
   assert.match(nav[0],/class="personal-nav[^"]*" aria-label="Primary"/);
   assert.match(nav[0],/href="\/press\/" aria-current="page"/);
   assert.doesNotMatch(html,/speaking-jumps|<style>[^<]*wordmark/);
@@ -214,12 +222,14 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   const shared=readFileSync(new URL('styles-portfolio-navigation.css',root),'utf8');
   assert.match(shared,/\.personal-nav \.nav-links > a\s*[,{}][^{]*\{[^}]*min-height:\s*44px/);
   const hero=html.match(/<section class="speaking-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1]||'';
-  assert.match(hero,/<a class="btn primary" href="#contact">Invite me to speak/);
+  assert.match(hero,/<a class="btn primary" href="\/work-with-me\/#speaking">Invite me to speak/);
   assert.match(hero,/<a class="speaking-link" href="#articles">Browse the media library/);
   assert.equal(declarations('.speaking-actions').display,'flex');
   assert.equal(declarations('.speaking-link')['min-height'],'44px');
   const contact=html.split('id="contact"')[1].split('</section>')[0];
-  assert.match(contact,/href="mailto:ulyanoow@gmail\.com\?subject=Speaking%20and%20media%20inquiry"/);
+  assert.match(contact,/href="mailto:ulyanoow@gmail\.com">ulyanoow@gmail\.com<\/a>/);
+  assert.equal((html.match(/href="mailto:/g)||[]).length,1,'Only the visible address opens a mail app');
+  assert.equal((html.match(/href="\/work-with-me\/#speaking"/g)||[]).length,3,'Hero, speaker bio and contact all open the speaking form');
   assert.ok(contact.includes('href="/work-with-me/#speaking"'));
   for(const [,hash] of html.matchAll(/<a\b[^>]*href="(#[^"]+)"/g))assert.ok(html.includes('id="'+hash.slice(1)+'"'),hash);
   assert.match(css,/prefers-reduced-motion\s*:\s*reduce/);
@@ -258,4 +268,15 @@ test('phone photos retain complete frames, including wide phones below 761px', (
   assert.equal(declarations('.press-page .press-card-media img')['object-fit'],'contain');
   assert.equal(declarations('.press-page .press-card:hover .press-card-media img').transform,'none','Touch and mobile hover must not reintroduce edge cropping');
   assert.equal(declarations('.speaking-portrait img')['object-fit'],'contain','Mobile hero portrait keeps its full frame');
+});
+
+test('speaker kit offers an introduction for organizers with copy and select fallback',()=>{
+  const intro=html.match(/<p id="speaker-short-bio"[^>]*>([\s\S]+?)<\/p>/)?.[1];
+  assert.ok(intro && textContent(intro).split(' ').length<85);
+  assert.match(intro,/Sergey Studio/);
+  assert.match(intro,/NostalgAI Recordz/);
+  assert.match(html,/button hidden type="button" id="copy-bio" aria-controls="speaker-short-bio"/);
+  const script=readFileSync(new URL('press/sections.js',root),'utf8');
+  assert.ok(script.includes("navigator.clipboard.writeText(bio.textContent.trim())"));
+  assert.ok(script.includes('selection.selectAllChildren(bio)'));
 });

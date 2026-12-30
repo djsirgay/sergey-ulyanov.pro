@@ -1,72 +1,67 @@
 (() => {
-  const rail = document.getElementById('award-timeline')
-  if (!rail) return
-  const choices = [...rail.querySelectorAll('[data-year]')]
-  const panels = choices.map(link => document.getElementById('moment-' + link.dataset.year))
-  const tools = rail.parentElement.querySelector('.chronology-tools')
-  if (!choices.length || !tools || !panels.every(Boolean)) return
+  const grid = document.getElementById('award-timeline')
+  const dialog = grid?.parentElement.querySelector('.award-viewer')
+  if (typeof dialog?.showModal !== 'function') return
 
-  const picker = tools.querySelector('select')
-  const number = tools.querySelector('.chronology-count b')
-  const status = tools.querySelector('[role=status]')
+  const choices = [...grid.querySelectorAll('[data-year]')]
+  const panels = choices.map(choice => document.getElementById('moment-' + choice.dataset.year))
+  if (!choices.length || !panels.every(Boolean)) return
+
+  const picker = dialog.querySelector('select')
+  const number = dialog.querySelector('.chronology-count b')
+  const status = dialog.querySelector('[role=status]')
+  const pages = dialog.querySelector('.moments')
+  const close = dialog.querySelector('.award-close')
+  const arrows = dialog.querySelectorAll('[data-delta]')
   let current = 0
 
-  // Only scroll the strip. Changing a year must never pull the page away from
-  // the reader or scroll on load, even when opening a link to a different section.
-  function reveal(center) {
-    const bounds = rail.getBoundingClientRect()
-    const active = choices[current].getBoundingClientRect()
-    const visible = active.left >= bounds.left - 1 && active.right <= bounds.right + 1
-    if (!center && visible) return
-    rail.scrollLeft += (active.left + active.right - bounds.left - bounds.right) / 2
-  }
-
-  function select(i, source) {
-    current = (i + choices.length) % choices.length
-    choices.forEach((choice, k) => {
-      choice.setAttribute('aria-selected', String(current === k))
-      choice.tabIndex = current === k ? 0 : -1
-      panels[k].hidden = current !== k
-    })
-    const active = choices[current]
-    picker.value = active.dataset.year
-    number.textContent = String(current + 1).padStart(2, '0')
-    if (source === 'tab') active.focus({preventScroll: true})
-    if (source === 'button' || source === 'picker') {
-      status.textContent = [active.querySelector('span').textContent, panels[current].querySelector('h3').textContent,
-        (current + 1) + ' of ' + choices.length].join(', ')
+  function select(index) {
+    if (index < 0 || index >= choices.length) return
+    panels[current].hidden = true
+    current = index
+    const panel = panels[index]
+    panel.hidden = false
+    const image = panel.querySelector('img')
+    if (image) image.loading = 'eager'
+    const heading = panel.querySelector('h3')
+    dialog.setAttribute('aria-labelledby', heading.id)
+    picker.value = choices[index].dataset.year
+    number.textContent = String(index + 1).padStart(2, '0')
+    status.textContent = [panel.querySelector('.eyebrow').textContent, heading.textContent,
+      (index + 1) + ' of ' + choices.length].join(', ')
+    pages.scrollTop = 0
+    for (const arrow of arrows) {
+      const next = index + Number(arrow.dataset.delta)
+      arrow.disabled = next < 0 || next >= choices.length
     }
-    reveal(source === 'start' || source === 'picker')
+    if (dialog.open && !dialog.contains(document.activeElement)) close.focus({preventScroll:true})
   }
 
-  rail.setAttribute('role', 'tablist')
   choices.forEach((choice, i) => {
-    choice.setAttribute('role', 'tab')
-    choice.setAttribute('aria-controls', panels[i].id)
-    panels[i].setAttribute('role', 'tabpanel')
-    panels[i].setAttribute('aria-labelledby', choice.id)
+    choice.setAttribute('aria-haspopup', 'dialog')
     choice.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      select(i, 'tab')
-    })
-    choice.addEventListener('keydown', e => {
-      const next = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:choices.length-1, ' ':i}[e.key]
-      if (typeof next === 'number') {
-        e.preventDefault()
-        select(next, 'tab')
-      }
+      select(i)
+      dialog.showModal()
     })
   })
-  for (const button of tools.querySelectorAll('[data-delta]')) {
-    button.addEventListener('click', () => select(current + Number(button.dataset.delta), 'button'))
+  for (const arrow of arrows) {
+    arrow.addEventListener('click', () => select(current + Number(arrow.dataset.delta)))
   }
-  picker.addEventListener('change', () => select(picker.selectedIndex, 'picker'))
-  tools.hidden = false
-  select(Math.max(0, panels.findIndex(panel => !panel.hidden)), 'start')
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => reveal(true)).observe(rail)
-  } else {
-    window.addEventListener('resize', () => reveal(true))
-  }
+  picker.addEventListener('change', () => select(picker.selectedIndex))
+  close.addEventListener('click', () => dialog.close())
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close()
+  })
+  dialog.addEventListener('keydown', e => {
+    if (e.target === picker || e.ctrlKey || e.metaKey || e.altKey) return
+    const next = {ArrowRight:current+1, ArrowLeft:current-1, Home:0, End:choices.length-1}[e.key]
+    if (typeof next === 'number') {
+      e.preventDefault()
+      select(next)
+    }
+  })
 })()

@@ -60,7 +60,7 @@ h2 span,.subhead span{color:var(--lime)}
 #contact h2 {font-size:clamp(39px,4.35vw,64px)}
 #contact .contact-grid>div>p {max-width:36ch;text-wrap:pretty}
 .contact-options {display:grid;align-content:center}
-.contact-options a {display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #394839;padding:18px 0;font-size:clamp(21px,2.2vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.2}
+.contact-options a {display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #394839;padding:18px 0;}
 .contact-options a:first-child {border-top:1px solid #394839}
 .contact-options a span,.contact-options a:is(:hover,:focus-visible) {color:var(--lime)}
 @media(max-width:900px){
@@ -69,4 +69,23 @@ h2 span,.subhead span{color:var(--lime)}
 }
 @media(max-width:580px){
   .service-link {margin-top:24px}
+}
+
+.area[href="/work/#events"] .visual img{object-position:center top}
+.service-link .text-link,.contact-options a{
+  font-size:clamp(21px,2.2vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.2
+}
+.service-link .text-link{padding:10px 0;min-height:48px}
+.contact-section .contact-actions{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.contact-section .direct-mail:hover{color:var(--lime)}
+@media(max-width:620px){
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .area{border-radius:13px;min-width:0}
+  .area-body{padding:clamp(10px,3vw,16px)}
+  .area .visual{aspect-ratio:1.28}
+  .area .subhead{gap:4px;align-items:flex-start}
+  .area h3{font-size:clamp(16px,4.4vw,22px);line-height:1.14;letter-spacing:-.045em;text-wrap:balance}
+  .area .subhead span{font-size:17px}
+  .area-body p{font-size:14px;line-height:1.41;margin-top:9px;letter-spacing:-.012em}
+  .service-link{margin-top:18px}
 }

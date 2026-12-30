@@ -63,3 +63,13 @@
   .personal-nav .nav-inner, .press-page .personal-nav .nav-inner {gap:4px}
   .personal-nav .wordmark, .press-page .personal-nav .wordmark {width:26px}
 }
+
+/* Direct contact stays visible even without a configured mail client. */
+.footer .footer-inner{align-items:center;flex-wrap:wrap;gap:12px 24px}
+.footer .direct-mail,.detail-footer .direct-mail,.contact-actions .direct-mail{
+  display:inline-block;color:#f5f7f4;font:600 16px/1.45 Manrope,sans-serif;
+  user-select:all;-webkit-user-select:all;text-transform:none;letter-spacing:0;
+  border-bottom:1px solid #66815e;padding-block:6px
+}
+.footer .direct-mail:is(:hover,:focus-visible),.detail-footer .direct-mail:is(:hover,:focus-visible){color:#b8ff35}
+a,button,summary,a *,button *,summary *{font-variant-emoji:text}

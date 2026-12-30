@@ -31,6 +31,8 @@ def timeline_entries(records):
     ]:
         by_id[key].update(short=short, title=title, description=description)
     by_id['white-square'].update(image='/about/people/recognition.webp', alt='White Square trophy')
+    for row in by_id.values():
+        row['thumbnail'] = row.get('image')
     for key in ('complex', 'hr', 'aws'):
         row = by_id[key]
         row.update(image=row['proof_image'], alt=row['proof_alt'])
@@ -60,7 +62,8 @@ def timeline_entries(records):
         title='Belarusian Union of Musical Figures', kind='Professional affiliation',
         description='The union admitted me as a member in 2020.', href='/evidence/#affiliations',
         action='View the affiliation', credit='Music', edition='Belarus')
-    return sorted(by_id.values(), key=lambda row: row['year'])
+    # Keep the editorial order within each year (the two poster selections lead).
+    return sorted(by_id.values(), key=lambda row: int(row['year']), reverse=True)
 
 
 def cover(row):
@@ -82,11 +85,19 @@ def recognition(records, orbit):
         key, year, title, route = (escape(row[k]) for k in ('id', 'year', 'title', 'href'))
         label = escape(row.get('short', row['title']))
         action = escape(row.get('action', 'View the record'))
+        kind = escape(row['kind'])
         years.setdefault(year, []).append(f'<option value="{key}">{label}</option>')
-        # Keep source URLs usable with scripts off, or by opening a tab in the background.
-        steps.append(f'''<a class="milestone" href="{route}" id="year-{key}" data-year="{key}"><span>{year}</span><strong>{label}</strong></a>''')
-        panels.append(f'''<article class="moment" id="moment-{key}"{'' if key == 'white-square' else ' hidden'}>
-<div class="moment-copy"><div class="eyebrow">{year} · {escape(row['kind'])}</div><h3>{title}</h3>
+        # The current year's selections lead with their presentation covers.
+        # A regular link to each original remains available without JavaScript.
+        art = note = ''
+        if year == rows[0]['year'] and row.get('thumbnail'):
+            art = f'''<span class="moment-thumb"><img src="{escape(row['thumbnail'])}" alt="" loading="lazy" decoding="async"></span>'''
+            if key == 'complex':
+                label = 'SCREAM 7 × Complex'
+            note = f'<small>{kind}</small>'
+        steps.append(f'''<a class="milestone" href="{route}" id="year-{key}" data-year="{key}">{art}<span class="moment-year">{year}</span><strong>{label}</strong>{note}</a>''')
+        panels.append(f'''<article class="moment" id="moment-{key}" hidden>
+<div class="moment-copy"><div class="eyebrow">{year} · {kind}</div><h3 id="title-{key}">{title}</h3>
 <p>{escape(row['description'])}</p><a class="text-link" href="{route}">{action} ↗</a></div>
 <a class="moment-art" href="{route}" aria-label="{action} · {title}, {year}" tabindex="-1">{orbit()}{cover(row)}</a></article>''')
     options = ''.join(f'<optgroup label="{year}">{"".join(items)}</optgroup>' for year, items in years.items())
@@ -94,13 +105,16 @@ def recognition(records, orbit):
 <div class="award-title"><div><div class="eyebrow">Creative · Film · Technology</div>
 <h2 id="awards-title">Awards &amp; recognition<span>.</span></h2></div>
 <a class="text-link" href="/evidence/#awards">Recognition archive ↗</a></div>
-<div class="chronology-tools" hidden>
+<div class="timeline" id="award-timeline" role="group" aria-label="Awards and recognition, newest first">{''.join(steps)}</div>
+<dialog class="award-viewer" aria-label="Awards and recognition">
+<div class="award-toolbar">
 <label class="chronology-jump">Browse by year <span aria-hidden="true">↓</span>
-<select aria-label="Browse by year" aria-controls="award-timeline">{options}</select></label>
-<div class="rail-controls"><span class="chronology-count" aria-hidden="true"><b></b> / {len(rows):02d}</span>
-<button type="button" aria-controls="award-timeline" aria-label="Previous recognition" data-delta="-1">←</button>
-<button type="button" aria-controls="award-timeline" aria-label="Next recognition" data-delta="1">→</button></div>
-<span class="chronology-status" role="status" aria-atomic="true"></span></div>
-<div class="timeline" id="award-timeline" aria-label="Awards and recognition by year">{''.join(steps)}</div>
-<div class="moments">{''.join(panels)}</div>
+<select aria-label="Browse by year" aria-controls="award-pages">{options}</select></label>
+<button type="button" class="award-close" aria-label="Close award details" autofocus>×</button></div>
+<div class="moments" id="award-pages">{''.join(panels)}</div>
+<div class="award-toolbar">
+<button type="button" aria-controls="award-pages" aria-label="Newer recognition" data-delta="-1">← <span>Newer</span></button>
+<span class="chronology-count"><b></b> / {len(rows):02d}</span>
+<button type="button" aria-controls="award-pages" aria-label="Older recognition" data-delta="1"><span>Older</span> →</button></div>
+<span class="chronology-status" role="status" aria-atomic="true"></span></dialog>
 </div></section>'''

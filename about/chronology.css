@@ -1,46 +1,88 @@
-/* About — retain the five-point rail, with the full archive available at any width. */
-.chronology-tools:not([hidden]) {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:6px 12px; margin-top:clamp(24px,3vw,40px)
+/* The four latest covers sit above a chronological index. No scrolling rail. */
+.profile-awards .timeline {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:clamp(24px,3vw,44px); gap:0 clamp(14px,2vw,32px)
 }
-.chronology-jump {
-  position:relative; display:flex; gap:10px; align-items:center;
-  min-height:44px; font:650 15px/1.2 var(--font); letter-spacing:-.02em
+.profile-awards .timeline::before {display:none}
+.profile-awards .milestone {
+  gap:6px; align-items:stretch; text-align:left; padding:15px 0 17px;
+  min-width:0; min-height:72px; border-bottom:1px solid #c6eab52b;
+  outline-offset:2px
 }
-.chronology-jump span {color:var(--lime)}
-.chronology-jump:hover {color:var(--lime)}
-.chronology-jump select {position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px}
-.chronology-jump:focus-within {outline:2px solid var(--lime); outline-offset:3px}
-.chronology-tools .rail-controls {align-items:center}
-.chronology-tools .rail-controls button {height:44px; width:44px; border-color:#526049}
-.chronology-count {color:#a4b6a7; font:13px/1.4 var(--mono); margin-right:8px}
-.chronology-count b {font-weight:400; color:var(--text)}
-.chronology-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.profile-awards .milestone::before {display:none}
+.profile-awards .milestone strong {
+  font:650 clamp(17px,1.4vw,21px)/1.2 var(--font); letter-spacing:-.035em;
+  text-wrap:balance; overflow-wrap:break-word
+}
+.profile-awards .milestone small {font-size:15px; color:var(--muted); line-height:1.35}
+.milestone .moment-year {display:flex; align-items:center; gap:8px; font-size:13px}
+.moment-year::before {
+  content:""; width:6px; height:6px; border-radius:50%;
+  border:1px solid currentColor; box-sizing:border-box
+}
+.moment-year::after {
+  content:""; margin-left:auto; height:14px; width:14px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat
+}
+.milestone .moment-thumb {
+  display:block; width:100%; aspect-ratio:1.6; overflow:hidden;
+  border-radius:11px; background:#16221a; margin-bottom:10px
+}
+.moment-thumb img {display:block; width:100%; height:100%; object-fit:cover}
+#year-complex .moment-thumb img {object-position:50% 14%}
+.moment-thumb + .moment-year::before,.milestone:is(:hover,:focus-visible) .moment-year::before {
+  background:var(--lime); box-shadow:0 0 0 3px #b8ff3525
+}
+.profile-awards .moment-thumb ~ strong {
+  font-size:clamp(20px,1.65vw,26px); font-weight:700; letter-spacing:-.045em; color:var(--text)
+}
+.profile-awards .milestone:is(:hover,:focus-visible) strong {color:var(--lime)}
+.profile-awards .milestone:is(:hover,:focus-visible) {border-color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){
+  .moment-thumb img,.moment-year::after {transition:transform .3s ease-out}
+  .milestone:is(:hover,:focus-visible) .moment-thumb img {transform:scale(1.04)}
+  .milestone:is(:hover,:focus-visible) .moment-year::after {transform:rotate(90deg)}
+}
 
-/* Without JavaScript every source remains visible as an ordinary link. */
-.timeline:not([role]) {gap:12px}
-.timeline:not([role])::before,.timeline[role=tablist]::before {display:none}
-.timeline[role=tablist] {
-  --stops:5; display:flex; margin-top:14px; padding-block:3px;
-  overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none
+html:has(.award-viewer[open]) {overflow:hidden}
+.award-viewer {
+  --pad:clamp(22px,4vw,52px);
+  background:radial-gradient(ellipse at 93% 70%,#1b3a24,transparent 61%),#0d150e;
+  color:var(--text); border:1px solid #425342; border-radius:24px;
+  width:min(1024px,94vw); max-width:none; max-height:92vh; max-height:92dvh; padding:0;
+  box-shadow:0 20px 94px #0009
 }
-.timeline[role=tablist]::-webkit-scrollbar {display:none}
-.timeline[role=tablist] .milestone {
-  flex:0 0 calc(100% / var(--stops)); min-width:0; padding:30px 6px 8px;
-  align-items:center; text-align:center; outline-offset:-2px
+.award-viewer[open] {display:grid; grid-template-rows:auto minmax(0,1fr) auto}
+.award-viewer::backdrop {background:#000b; backdrop-filter:blur(7px)}
+.award-toolbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:9px var(--pad); gap:12px
 }
-.timeline[role=tablist] .milestone::before {left:calc(50% - 5.5px); top:6px; z-index:1}
-.timeline[role=tablist] .milestone::after {
-  content:""; position:absolute; inset:11px 0 auto; border-top:1px solid #5e745d
+.award-toolbar:first-child {border-bottom:1px solid var(--line)}
+.moments + .award-toolbar {border-top:1px solid var(--line)}
+.award-toolbar button,.chronology-jump {
+  display:flex; gap:10px; align-items:center; cursor:pointer;
+  background:transparent; color:inherit; border:0; padding:0;
+  font:650 16px/1.2 var(--font); min-height:44px; letter-spacing:-.02em
 }
-.timeline[role=tablist] .milestone strong {line-height:1.25; text-wrap:balance; overflow-wrap:break-word}
-.timeline[role=tablist] .milestone:not([aria-selected=true]) span {color:#a7c29e}
-.timeline[role=tablist] .milestone:hover span {color:var(--lime)}
-.profile-awards .moment-copy {min-width:0}
-.profile-awards .moment-copy h3 {text-wrap:balance; overflow-wrap:break-word}
-.profile-awards .moment-art {min-width:0; text-decoration:none}
-.profile-awards .moment-art img {max-width:93%; max-height:95%}
-.profile-awards .moment-art:is(:hover,:focus-visible) img {outline:1px solid #c8f8a155; outline-offset:4px}
+.award-toolbar .award-close {font:300 34px/1 var(--font); width:44px; justify-content:center; margin-right:-12px}
+.award-toolbar button:disabled {opacity:.4; cursor:default}
+.chronology-jump {position:relative}
+.chronology-jump select {position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px}
+.chronology-jump span,.chronology-jump:hover,.award-toolbar button:enabled:hover {color:var(--lime)}
+.chronology-jump:focus-within,.award-viewer :is(button,a):focus-visible {outline:2px solid var(--lime); outline-offset:3px}
+.chronology-count {color:#a4b6a7; font:14px/1.4 var(--mono)}
+.chronology-count b {font-weight:400; color:var(--lime)}
+.chronology-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.award-viewer .moments {min-height:0; overflow:auto; overscroll-behavior:contain; padding:0 var(--pad)}
+.award-viewer .moment:not([hidden]) {grid-template-columns:1fr 1fr}
+.award-viewer .moment-copy {min-width:0}
+.award-viewer .moment-copy h3 {font-size:clamp(34px,4vw,54px); text-wrap:balance; overflow-wrap:break-word}
+.award-viewer .moment-copy p {font-size:clamp(17px,1.4vw,20px); margin-bottom:12px}
+.award-viewer .moment-copy .text-link {font-size:16px; display:inline-block}
+.award-viewer .moment-art {min-width:0; text-decoration:none; height:clamp(295px,34vw,430px)}
+.award-viewer .moment-art:is(:hover,:focus-visible) img {outline:1px solid #c8f8a155; outline-offset:4px}
 #moment-white-square .moment-art img {outline:0}
 
 /* Editorial titles for event letters. The original scans open from their links. */
@@ -59,24 +101,29 @@
 .archive-cover em {border-top:1px solid #586851; padding-top:8px}
 .archive-rank {font:700 clamp(144px,16vw,230px)/1 var(--font); letter-spacing:-.09em}
 .archive-rank sup {font-size:32%; color:var(--lime); letter-spacing:-.06em; vertical-align:top; display:inline-block; margin:10% 0 0 .12em}
-@media(max-width:900px){
-  .timeline[role=tablist] {--stops:4}
+@media(max-width:900px) {
+  .profile-awards .timeline {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .timeline[role=tablist] {--stops:3}
-  .timeline:not([role]) {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .timeline .milestone strong {font-size:clamp(13px,3.5vw,16px)}
-  .chronology-count {font-size:12px; margin-right:4px}
-  .chronology-jump {font-size:14px; gap:6px}
-  .profile-awards .moment:not([hidden]) {padding:24px 0 0}
-  .profile-awards .moment-art {height:clamp(175px,46vw,225px)}
-  .archive-cover {width:min(82%,293px); padding:14px 18px}
+  .profile-awards .award-title {gap:6px}
+  .profile-awards .timeline {margin-top:8px}
+  .profile-awards .milestone {padding:12px 0 15px; gap:5px}
+  .profile-awards .milestone strong {font-size:clamp(15px,4vw,18px)}
+  .profile-awards .moment-thumb ~ strong {font-size:clamp(17px,4.5vw,21px)}
+  .milestone .moment-thumb {margin-bottom:6px}
+  .profile-awards .milestone small {font-size:14px}
+  .award-viewer .moment:not([hidden]) {grid-template-columns:1fr; padding:22px 0 26px; min-height:0}
+  .award-viewer .moment-art {height:clamp(195px,58vw,265px)}
+  .award-viewer .moment-copy {min-height:0}
+  .award-viewer .moment-copy .eyebrow {font-size:11px; margin-bottom:12px}
+  .award-toolbar {padding-block:5px}
+  .award-toolbar button,.chronology-jump {gap:6px; font-size:15px}
+  .archive-cover {width:min(86%,293px); padding:14px 18px}
   .archive-cover strong {font-size:22px}
   .archive-rank {font-size:128px}
 }
 @media(max-width:375px){
-  .chronology-tools:not([hidden]) {column-gap:4px}
-  .chronology-tools .rail-controls {gap:4px}
-  .chronology-count {font-size:11px; margin:0}
-  .chronology-jump {font-size:13px}
+  .award-viewer {--pad:16px}
+  .award-toolbar {gap:5px}
+  .chronology-count {font-size:12px}
 }

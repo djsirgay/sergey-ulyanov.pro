@@ -202,22 +202,20 @@ test('an empty rail leaves progressive-enhancement controls hidden and does not 
   assert.equal(ui.byName('work').current.textContent,'02');
 });
 
-test('About provides a named, keyboard-focusable project rail with associated controls',()=>{
-  const html=read('about/index.html'),name='about';
-  const track=html.match(new RegExp(`<div\\b[^>]*\\bid="rail-${name}"[^>]*>`))?.[0];
-  assert.ok(track,`Missing generated ${name} rail`);
-  assert.equal(attr(track,'data-rail'),name);
-  assert.equal(attr(track,'role'),'region');
-  assert.equal(attr(track,'tabindex'),'0');
-  assert.ok(attr(track,'aria-label'));
-  for(const direction of ['prev','next']){
-    const button=html.match(new RegExp(`<button\\b[^>]*data-${direction}="${name}"[^>]*>`))?.[0];
-    assert.ok(button,`Missing ${direction} control for ${name}`);
-    assert.equal(attr(button,'type'),'button');
-    assert.equal(attr(button,'aria-controls'),`rail-${name}`);
-    assert.ok(attr(button,'aria-label'));
-  }
-  assert.equal((html.match(/class="case-card feature-case"/g)||[]).length,8);
+test('About puts directly accessible projects after awards and offers all eight summaries in one disclosure',()=>{
+  const html=read('about/index.html');
+  const block=html.split('id="experience"')[1].split('</section>')[0];
+  assert.ok(html.indexOf('id="awards"') < html.indexOf('id="experience"'));
+  assert.ok(html.indexOf('id="experience"') < html.indexOf('id="recommendations"'));
+  assert.match(block,/aria-labelledby="work-heading"/);
+  assert.match(block,/id="work-heading"/);
+  assert.doesNotMatch(block,/data-rail=|data-prev=|data-next=/);
+  const marks=block.split('class="experience-marks"')[1].split('</div>')[0];
+  const links=[...marks.matchAll(/<a href="([^"]+)" aria-label="([^"]+)"/g)];
+  assert.equal(new Set(links.map(m=>m[1])).size,8);
+  const summaries=block.split('<details class="experience-more">')[1];
+  assert.match(summaries,/<summary>What I did on each project<\/summary>/);
+  assert.deepEqual([...summaries.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),links.map(m=>m[1]));
 });
 
 test('the homepage footer leads to the full recognition record and press page',()=>{

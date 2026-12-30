@@ -171,3 +171,143 @@
 .press-pullquote cite{font:400 11px/1.5 "Space Mono",monospace}
 .press-quote-mark{display:grid;place-content:center;padding-top:.16em;min-height:78px;background:#d5e3bd;color:#19351e;font:80px/.8 Georgia,serif}
 @media(max-width:760px){.press-editorial-cover img{height:clamp(170px,53vw,300px)}.press-page .press-text-entry{padding-block:22px}}
+
+/* Keep the section index within reach, even deep in the archive. */
+html {scroll-padding-top:0}
+body.press-page {
+  --speaker-header:77px;
+  --speaker-index:53px;
+  overflow-x:clip;
+}
+.press-page .detail-main[id],
+.press-page .detail-main :is(section,aside,article)[id] {
+  scroll-margin-top:calc(var(--speaker-header) + var(--speaker-index) + 5px);
+}
+.speaker-index {
+  position:sticky;
+  top:var(--speaker-header);
+  z-index:40;
+  background:#101610;
+  border-bottom:1px solid var(--speaking-line);
+}
+.speaker-index-row {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:clamp(16px,2.2vw,44px);
+  min-height:calc(var(--speaker-index) - 1px);
+}
+.speaker-index :is(a,summary),.speaker-library-links a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  font-size:16px;
+  font-weight:650;
+  letter-spacing:-.02em;
+  line-height:1.25;
+  color:#d1d9cf;
+}
+.speaker-index-row > a {
+  min-height:calc(var(--speaker-index) - 1px);
+  white-space:nowrap;
+}
+.speaker-index-row > a[aria-current] {box-shadow:inset 0 -2px var(--speaking-green)}
+.speaker-index :is(a,summary):is([aria-current],:hover,:focus-visible),
+.speaker-library-links a:is([aria-current],:hover,:focus-visible) {color:var(--speaking-green)}
+.speaker-contents {margin-left:auto}
+.speaker-contents summary {
+  cursor:pointer;
+  gap:10px;
+  list-style:none;
+  color:var(--speaking-green);
+}
+.speaker-contents summary::-webkit-details-marker {display:none}
+.speaker-contents summary::after {
+  content:"";
+  width:14px;
+  height:14px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+.speaker-contents[open] summary::after {background-size:100% 2px,0 0}
+.speaker-contents-panel {
+  position:absolute;
+  right:0;
+  top:100%;
+  width:min(460px,100%);
+  max-height:calc(100vh - var(--speaker-header) - var(--speaker-index) - 16px);
+  max-height:calc(100dvh - var(--speaker-header) - var(--speaker-index) - 16px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:8px 18px 12px;
+  background:#101610;
+  box-shadow:0 18px 40px #0007;
+  border:1px solid var(--speaking-line);
+  border-radius:0 0 14px 14px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 16px;
+}
+.speaker-contents-panel a {
+  min-height:50px;
+  padding:6px 0;
+  border-bottom:1px solid var(--speaking-line);
+}
+.speaker-index :focus-visible {outline-offset:-2px}
+.speaker-bio-tools,.speaker-library-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 20px;
+  margin-bottom:16px;
+}
+.speaker-bio-tools button {
+  min-height:44px;
+  padding:8px 15px;
+  background:transparent;
+  border:1px solid #5a7254;
+  border-radius:28px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--speaking-green);
+  cursor:pointer;
+}
+.speaker-bio-tools button:is(:hover,:focus-visible) {border-color:currentColor}
+.speaker-bio-tools .bio-notice {color:var(--speaking-green);font-size:14px}
+#bio-title span,#library-title span {color:var(--speaking-green)}
+.speaker-library-links a {
+  min-height:46px;
+  text-decoration:underline;
+  text-underline-offset:6px;
+  text-decoration-color:#617b5c;
+}
+.press-page .speaking-media-group .detail-section-head {align-items:baseline}
+.press-page .detail-cta .speaking-actions {display:grid;justify-items:start;gap:14px}
+.speaker-direct {color:#c6d0c7;font-size:15px}
+.speaker-direct a {color:var(--speaking-ink);overflow-wrap:anywhere;user-select:text}
+@media(max-width:925px) {
+  .speaker-index-row {justify-content:space-between;gap:8px}
+  .speaker-index-row .index-wide {display:none}
+  .speaker-contents {margin-left:0}
+}
+@media(max-width:760px) {
+  body.press-page {--speaker-header:57px;--speaker-index:49px}
+  .press-page .speaker-index-row {width:92%}
+  .speaker-index-row > a {justify-content:center;min-width:44px}
+  .speaker-index-row > a span {display:none}
+  .speaker-bio-tools {gap:4px 12px}
+  .speaker-library-links {gap:0 16px}
+  .speaker-library-links a {font-size:15px}
+  .press-page .speaking-filters {display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+  .speaking-filters .speaking-search-label {grid-column:1/-1}
+  .press-page .speaking-filters :is(input,select,button) {min-width:0;min-height:48px;padding-inline:9px}
+  .press-page .detail-cta-box {flex-direction:column;align-items:start;padding:24px;gap:22px}
+  .speaker-direct {display:grid}
+}
+@media(max-width:380px) {
+  .speaker-contents-panel {padding-inline:12px;gap:0 12px}
+  .speaker-contents-panel a {font-size:15px}
+  .press-page .speaking-filters {grid-template-columns:1fr}
+  .speaker-bio-tools .detail-label {letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}

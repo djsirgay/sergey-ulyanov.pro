@@ -54,7 +54,8 @@ test('the source, About, Work and recognition record consistently identify the e
  assert.equal(project.images[0].caption,'IN PROGRESS / Exhibited at Complex LA');
  assert.doesNotMatch(JSON.stringify(project),/\b(?:winner|winning|won)\b/i);
  for(const file of ['about/index.html','work/index.html']){
-  const card=read(file).split('href="'+project.route+'"')[1].split('</a>')[0];
+  const section=file.startsWith('about/') ? read(file).split('class="experience-grid"')[1] : read(file);
+  const card=section.split('href="'+project.route+'"')[1].split('</a>')[0];
   assert.ok(card.includes('<h3>SCREAM 7</h3><p>'+summary+'</p>'),file);
  }
  const record=read('evidence/index.html').split('id="award-complex"')[1].split('</article>')[0];

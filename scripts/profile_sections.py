@@ -30,6 +30,14 @@ FEATURED = (
           'Your contribution and the artwork you brought to the experience — helped make the event truly special…',
           'See the selected poster', '/case-studies/scream-7-complex/',
           'Thank you so much for participating in the SCREAM 7 Complex Art Show. Your contribution and the artwork you brought to the experience — helped make the event truly special and we’re grateful to have had you be part of it.'),
+    Voice('rudra-khakhar', 'Rudra Khakhar', 'Cal Poly', 'EHSRM AI/ML Student Assistant · EHS Mentor prototype',
+          'The project itself is excellent and I appreciate how you used AI to recommend training and track completion which is something our department really needs.',
+          'Explore EHS Mentor', '/case-studies/ai-compliance-platform/'),
+    Voice('louis-colaianni', 'Louis Colaianni', 'USC', 'Professor and coauthor · Proposed cover for Authentic Voice and Speech',
+          "I'm glad you're on the team as cover designer. You've fulfilled my vision and I'm grateful.",
+          'See the book acknowledgment', '/recognition/authentic-voice/'),
+)
+OTHER_VOICES = (
     Voice('lisa-insana-bust', 'Lisa Insana', 'Codega Media',
           'Executive in Charge of Production',
           'I’ve known Sergéy for several years and have been impressed by his ability to bring structure, clarity, and momentum to complex creative projects.',
@@ -40,14 +48,6 @@ FEATURED = (
           'He excels at navigating ambiguous, multifaceted challenges, quickly identifying the underlying objective and translating broad ideas into structured plans and concrete deliverables.',
           'Recommendations on LinkedIn', LINKEDIN,
           "I've known Sergéy for several years and have always been impressed by his ability to think strategically while staying focused on execution. He excels at navigating ambiguous, multifaceted challenges, quickly identifying the underlying objective and translating broad ideas into structured plans and concrete deliverables."),
-)
-OTHER_VOICES = (
-    Voice('rudra-khakhar', 'Rudra Khakhar', 'Cal Poly', 'EHSRM AI/ML Student Assistant · EHS Mentor prototype',
-          'The project itself is excellent and I appreciate how you used AI to recommend training and track completion which is something our department really needs.',
-          'Explore EHS Mentor', '/case-studies/ai-compliance-platform/'),
-    Voice('louis-colaianni', 'Louis Colaianni', 'USC', 'Professor and coauthor · Proposed cover for Authentic Voice and Speech',
-          "I'm glad you're on the team as cover designer. You've fulfilled my vision and I'm grateful.",
-          'See the book acknowledgment', '/recognition/authentic-voice/'),
     Voice('charles-kramer', 'Charles Kramer, ACE', 'Chakravision', 'Editor & producer · Two-time Emmy nominee',
           'I am blown away at how fast you put this together! Great job!',
           'Charles Kramer on IMDb', 'https://www.imdb.com/name/nm2147771/'),
@@ -69,16 +69,42 @@ OTHER_VOICES = (
 )
 
 
+# These identify the speaker’s employer or the project context, never the source of a personal endorsement.
+MARKS = {
+    'igor-kalitventsev': ('youtube.svg', 'google.png'),
+    'kenya-hooker': ('complex.svg',),
+    'rudra-khakhar': ('calpoly.svg',),
+    'louis-colaianni': ('usc.svg',),
+    'justin-pizzi': ('phl.png',),
+    'anna-vysotskaya': ('incharge.svg',),
+    'paul-rysiavets': ('covadem.svg',),
+    'maria-supriyanovich': ('frandesa.png',),
+}
+
+
 def voice_card(v, index):
-    path = '/joyofphonetics/assets/' if v.slug == 'louis-colaianni' else '/about/people/'
+    path = '/about/people/'
+    marks = ''.join(f'<img src="/about/marks/{mark}" alt="" loading="lazy" decoding="async">' for mark in MARKS.get(v.slug, ()))
+    # Retain the complete written affiliation for assistive technology.
+    contexts = {
+        'igor-kalitventsev':'YouTube',
+        'justin-pizzi':'Philadelphia International Airport',
+        'kenya-hooker':'SCREAM 7 ×',
+        'rudra-khakhar':'EHS Mentor',
+        'louis-colaianni':'Authentic Voice and Speech',
+    }
     name, role, credit = map(escape, (v.name, v.role, v.credit))
+    signature = credit
+    if marks:
+        context = contexts.get(v.slug, '')
+        signature = f'<span class="credit-sr">{credit}</span><span class="reader-marks" aria-hidden="true">{context}{marks}</span>'
     featured = index < len(FEATURED)
     style = 'portrait-quote' if featured else 'voice'
     excerpt = f'<span class="voice-sample">“{escape(v.excerpt, quote=False)}”</span>' if featured else ''
     lines = ''.join(f'<p>{escape(s, quote=False)}</p>' for s in (v.expanded or v.excerpt).splitlines())
     return f'''<details class="{style}" data-person="{v.slug}">
 <summary><span class="reader-face"><img src="{path}{v.slug}.webp" width="100" height="100" loading="lazy" decoding="async" alt=""></span>
-<span class="voice-by"><strong>{name}</strong><span>{credit}</span></span>
+<span class="voice-by"><strong>{name}</strong><span class="reader-credit">{signature}</span></span>
 <span class="voice-expand" aria-hidden="true">↗</span>{excerpt}</summary>
 <div class="reader-body"><span class="reader-role">{role}</span>
 <blockquote>{lines}</blockquote><a class="text-link" href="{escape(v.destination)}">{escape(v.source)} ↗</a></div></details>'''

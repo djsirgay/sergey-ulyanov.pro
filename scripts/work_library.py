@@ -24,7 +24,7 @@ INDEX = [
  ('fanta','Taste This Winter','Fanta','campaigns film',[3]),
  ('a-new-breath','A New Breath','Guided practice','products tools', [62]),
  ('art-estel','Packaging at 5 mL','Art Estel','print campaigns tools',[16,17,60]),
- ('x-factor','X-Factor / Main Stage','Live television','film events',[45]),
+ ('x-factor','Backstage with Walter Afanasieff','The X Factor / Main Stage','film events',['walter-afanasieff']),
  ('together-apart','Together Apart','Cornetto · Cannes','campaigns film events',[7,46]),
  ('20-minutes-to-doors','20 Minutes to Doors','Event rehearsal','events tools products',[]),
  ('music-without-makeup','Music Without Make-Up','Film premiere','events film print',[38]),
@@ -131,7 +131,7 @@ CAPTIONS = {
  20:'Two levels on one footprint',22:'A field reference for agronomists',23:'A catalog organized by crop',24:'A card that becomes a phone stand',
  25:'A growing season on paper',26:'Team identity',27:'Poster and catalogue selection',30:'Linden Avenue at eye level',31:'A bilingual workshop guide',
  32:'A private 360° tour',33:'Field days and guided walks',37:'How to play',38:'Press wall and broadcast frames',39:'Portrait and panel layouts',
- 44:'Review and correction log',45:'Behind the live rounds',46:'Film publicity in Cannes',47:'Health outreach materials',
+ 44:'Review and correction log','walter-afanasieff':'Live rounds & afterparty · The X Factor / Main Stage',46:'Film publicity in Cannes',47:'Health outreach materials',
  60:'Small type on a small label',62:'Building a guided practice',63:'Search results across 307 recordings',64:'Cultural fact checking',
  65:'One set of notes, two drafts',66:'Bundle pricing and shipping',73:'Product marketing for e-commerce',82:'The three guest actions',
  'ex1':'The oratorio','ex2':'Premiere at Tchaikovsky Concert Hall','ex9':'Press coverage'
@@ -154,7 +154,7 @@ def build_work(root,data,head,nav,footer,out):
     refs=json.loads((root/'scripts/work-media.json').read_text())
     def add_meta(body):
         body=re.sub(r'<!--folio:.*?<!--/folio-->','',body,flags=re.S)
-        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=6"><script src="/work/gallery.js?v=5" defer></script><!--/folio--></head>')
+        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=7"><script src="/work/gallery.js?v=5" defer></script><!--/folio--></head>')
         return re.sub(r'("dateModified":\s*")[0-9-]+',r'\g<1>2026-12-30',body)
     def figure(src,caption,source='',first=False):
         src=art(src)
@@ -185,14 +185,20 @@ def build_work(root,data,head,nav,footer,out):
             media+=figure(str(plate),CAPTIONS[plate],source,not media)
         if not media: media=figure(cover,title,first=True)
         gallery=f'<section class="folio-story" aria-label="{e(title)} presentation">{media}</section>'
-        if slug in EXTRA:
-            _,problem,solution,impact,actions=EXTRA[slug]
+        if slug in EXTRA or c.get('inline_presentation'):
+            if c.get('inline_presentation'):
+                problem,solution,impact=c['card_summary'],c['role'],c['result']
+                actions=[(a['href'],a['label']) for a in c['actions']]
+                archive=''.join(figure(g['full'],g['caption']) for g in c['images'])
+                gallery+=f'<section class="folio-story folio-archive" aria-label="Event posters">{archive}</section>'
+            else:
+                _,problem,solution,impact,actions=EXTRA[slug]
             if slug=='exodus-triada':
                 actions=[(u,('English' if k=='EN' else 'Russian')+' edition (PDF)') for k,u in refs['sherling'].items()]
             primary=cats.split()[0]
             buttons=''.join(f'<a class="btn{" primary" if j==0 else ""}" href="{e(url)}">{e(label)} ↗</a>' for j,(url,label) in enumerate(actions))
             next_slug,next_name,*_=INDEX[(i+1)%len(INDEX)]
-            page=head(title,problem,route,cover)+nav(route)+f'''<main id="main"><div class="folio-intro"><div><div class="eyebrow">{e(client)}</div><h1>{e(title)}</h1></div><div><p>{e(problem)}</p><div class="folio-actions">{buttons}</div></div></div>
+            page=head(title,problem,route,c.get('hero',cover))+nav(route)+f'''<main id="main"><div class="folio-intro"><div><div class="eyebrow">{e(client)}</div><h1>{e(title)}</h1></div><div><p>{e(problem)}</p><div class="folio-actions">{buttons}</div></div></div>
 {gallery}
 <div class="folio-copy"><section><h2>What I did</h2><p>{e(solution)}</p></section><section><h2>What changed</h2><p>{e(impact)}</p></section></div>
 <div class="folio-next"><a href="/work/#{primary}" data-back>← {e(TABS[primary])}</a><a href="/case-studies/{next_slug}/">{e(next_name)} →</a></div>'''+footer()

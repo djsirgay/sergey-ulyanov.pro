@@ -72,9 +72,38 @@ test('Work and About expose specialised sections without duplicating the primary
   assert.match(read('case-studies/unmute-belarus/index.html'),/href="https:\/\/research\.sergey-ulyanov\.pro\/system\//);
   assert.match(read('case-studies/community-advocacy/index.html'),/aria-label="Community topics"/);
   assert.match(read('about/index.html'),/href="\/press\/">Speaking &amp; Media/);
-  assert.match(read('about/index.html'),/href="\/press\/#contact"/);
+  assert.match(read('about/index.html'),/href="\/work-with-me\/#speaking"/);
   assert.match(read('about/index.html'),/<title>About — Sergéy Ulyanov<\/title>/);
   assert.match(read('hire/index.html'),/location\.replace\('\/about\/'\+location\.search\+location\.hash\)/);
   assert.doesNotMatch(read('sitemap.xml'),/\.pro\/hire\//);
   assert.match(read('sitemap.xml'),/\.pro\/about\//);
+});
+
+test('action links use the new form and email is always an explicit option',()=>{
+  for(const page of professionalPages) {
+    const html=read(page);
+    assert.ok(html.includes('href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com'),page);
+    for (const a of tags(html,'a')) {
+      const url=attr(a,'href')||'';
+      assert.doesNotMatch(url,/^\/(?:hire\/|press\/#contact|#contact)|^mailto:.*\?subject/i,page);
+      if(url.startsWith('/work-with-me/#')) assert.match(url,/#(project|role|speaking|collaboration)$/,page);
+    }
+  }
+  assert.ok(read('case-studies/belarusian-language-systems/index.html').includes('/work-with-me/#collaboration'));
+});
+
+test('The X Factor uses the approved standalone slide and not the earlier event deck',()=>{
+  const page=read('case-studies/x-factor/index.html');
+  const work=read('work/index.html');
+  for (const ext of ['pdf','webp']) {
+    const path='assets/work-stories/walter-afanasieff.'+ext;
+    assert.ok(page.includes('/'+path));
+    assert.ok(existsSync(join(root,path)));
+  }
+  for (const source of [work,page,read('index.html')]) {
+    assert.ok(source.includes('/assets/work-stories/afanasieff-afterparty.webp'));
+    assert.ok(!source.includes('/assets/work-2026/case-art/15_xfactor.webp'));
+  }
+  assert.ok(!page.includes('event-production.pdf#page=5'));
+  assert.ok(!page.includes('/assets/work-stories/45.webp'));
 });

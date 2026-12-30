@@ -12,7 +12,8 @@ test('the opening keeps the signed two-line treatment and focuses on professiona
   const signature='<h1>Creative ideas.<br><span>Working systems.</span></h1>';
   for(const text of [hero, home, script]){
     assert.ok(text.includes(signature));
-    assert.match(text,/class="hero-copy">[^<]*20\+ years[^<]*McDonald’s[^<]*Long Beach/);
+    assert.ok(text.includes('<p class="hero-copy">I connect strategy, storytelling and hands-on production — from brand campaigns and video to digital products and AI-assisted workflows.</p>'));
+    assert.doesNotMatch(text,/class="hero-copy">[^<]*\d+\+? years/);
     assert.match(text,/href="#directions">Explore services ↓/);
   }
   for(const text of [home,hero]){
@@ -122,8 +123,13 @@ test('the reader links feedback to individual authors and public evidence only',
   const section=about.split('id="recommendations"')[1].split('</section>')[0];
   const people=Array.from(section.matchAll(/data-person="([^"]+)"/g),m=>m[1]);
   assert.equal(new Set(people).size,12);
-  assert.deepEqual(people.slice(0,4),['igor-kalitventsev','kenya-hooker','lisa-insana-bust','justin-pizzi']);
+  assert.deepEqual(people.slice(0,4),['igor-kalitventsev','kenya-hooker','rudra-khakhar','louis-colaianni']);
   assert.equal(section.match(/<blockquote>/g).length,12);
+  for(const mark of ['google.png','youtube.svg','complex.svg','calpoly.svg','usc.svg','phl.png']){
+    assert.ok(section.includes('src="/about/marks/'+mark+'"'));
+    assert.ok(readFileSync(new URL('../about/marks/'+mark,import.meta.url)).length>100);
+  }
+  assert.equal(section.match(/class="reader-face"/g).length,12);
   assert.match(section,/MRKT · Publicity for the Complex LA art show/);
   assert.match(section,/Cal Poly/);
   assert.match(section,/Proposed cover for Authentic Voice and Speech/);

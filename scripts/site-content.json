@@ -1114,27 +1114,37 @@
     {
       "id": "x_factor",
       "route": "/case-studies/x-factor/",
-      "title": "X-Factor / Main Stage",
+      "title": "Backstage with Walter Afanasieff",
       "brand": "EK Publishing & Production",
-      "card_summary": "Rehearsals, contestant coordination, graphics and backstage video for Ksenia’s 2015 X-Factor run.",
-      "task": "Help prepare a performer for live rounds while the staging, production and backstage work moved on different schedules.",
-      "role": "I assisted producer Elena Kiper on Walter Afanasieff’s team, working across rehearsals, contestant coordination, graphics and backstage video.",
+      "card_summary": "Walter Afanasieff’s team was preparing singer Ksenia Dezhneva for the live rounds of The X Factor.",
+      "task": "Coordinate Ksenia Dezhneva’s rehearsals and press calls around the live rounds of Main Stage.",
+      "role": "As an assistant on Walter Afanasieff’s team through EK Publishing & Production, I coordinated rehearsals with Ksenia and helped with press calls.",
       "stages": [
         {
-          "title": "Support rehearsals and staging",
-          "text": "Worked with the producer and team on rehearsal preparation and coordination with the contestant."
+          "title": "Before the live rounds",
+          "text": "I coordinated rehearsals with Ksenia Dezhneva and helped with press calls."
         },
         {
-          "title": "Prepare graphics and backstage video",
-          "text": "Contributed production graphics and backstage video alongside the work going into each live round."
+          "title": "At the superfinal",
+          "text": "I filmed Ksenia’s final rehearsal and designed the poster for the team’s afterparty."
         }
       ],
-      "result": "Ksenia reached the superfinal. I supported the production team during her run.",
+      "result": "Ksenia reached the superfinal. I filmed her final rehearsal and designed the poster for the team’s afterparty.",
       "scope_note": "Production support through EK Publishing & Production. The competition result belongs to the performer and team.",
-      "hero": "/assets/work-2026/case-art/15_xfactor.webp",
-      "hero_caption": "Rehearsals, show graphics and backstage video",
-      "preview": "/assets/work-2026/case-art/15_xfactor.webp",
+      "hero": "/assets/work-stories/walter-afanasieff.webp",
+      "hero_caption": "The X Factor / Main Stage. Rehearsals, press coordination and the afterparty poster.",
+      "preview": "/assets/work-stories/afanasieff-afterparty.webp",
       "images": [
+        {
+          "src": "/assets/work-stories/afanasieff-afterparty.webp",
+          "full": "/assets/work-stories/afanasieff-afterparty.webp",
+          "dimensions": [
+            1080,
+            1350
+          ],
+          "caption": "Afterparty poster · updated design",
+          "framing": "native"
+        },
         {
           "src": "/assets/work-2026/xfactor-event-poster.webp",
           "full": "/assets/work-2026/xfactor-event-poster.webp",
@@ -1142,17 +1152,28 @@
             900,
             610
           ],
-          "caption": "Archival event poster featuring Walter Afanasieff and Main Stage finalists",
+          "caption": "Original event poster · production archive",
           "framing": "native"
         }
       ],
       "logo": "/assets/sergey-bolt-circle.svg",
       "hero_dimensions": [
-        1900,
-        1069
+        2560,
+        1440
       ],
-      "hero_full": "/assets/work-2026/case-art/15_xfactor.webp",
-      "preview_caption": "Rehearsals, show graphics and backstage video"
+      "hero_full": "/assets/work-stories/walter-afanasieff.webp",
+      "preview_caption": "The Main Stage afterparty poster featuring Walter Afanasieff",
+      "inline_presentation": true,
+      "actions": [
+        {
+          "label": "Watch the rehearsal",
+          "href": "https://www.instagram.com/p/DffqX5-gfOm/?img_index=2"
+        },
+        {
+          "label": "View the poster",
+          "href": "/assets/work-stories/afanasieff-afterparty.webp"
+        }
+      ]
     },
     {
       "id": "collodi_poster",

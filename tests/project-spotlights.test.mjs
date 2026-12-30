@@ -9,7 +9,7 @@ const additions = ['long_beach', 'new_breath', 'art_estel', 'frandesa'];
 const pageFor = id => read(cases.get(id).route.slice(1) + 'index.html');
 
 test('eight projects on About include both live experiences, and Web Design remains discoverable', () => {
-  const about = read('about/index.html').split('id="rail-about"')[1].split('<div class="rail-footer">')[0];
+  const about = read('about/index.html').split('class="experience-marks"')[1].split('</div>')[0];
   const work = read('work/index.html');
   const featured = Array.from(about.matchAll(/href="(\/case-studies\/[^"]+)"/g), m => m[1]);
   assert.equal(new Set(featured).size, 8);
