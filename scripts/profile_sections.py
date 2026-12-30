@@ -48,9 +48,9 @@ OTHER_VOICES = (
           'He excels at navigating ambiguous, multifaceted challenges, quickly identifying the underlying objective and translating broad ideas into structured plans and concrete deliverables.',
           'Recommendations on LinkedIn', LINKEDIN,
           "I've known Sergéy for several years and have always been impressed by his ability to think strategically while staying focused on execution. He excels at navigating ambiguous, multifaceted challenges, quickly identifying the underlying objective and translating broad ideas into structured plans and concrete deliverables."),
-    Voice('charles-kramer', 'Charles Kramer, ACE', 'Chakravision', 'Editor & producer · Two-time Emmy nominee',
+    Voice('charles-kramer', 'Charles Kramer, ACE', 'Chakravision', 'Editor & producer · The Voice (2018, 2021)',
           'I am blown away at how fast you put this together! Great job!',
-          'Charles Kramer on IMDb', 'https://www.imdb.com/name/nm2147771/'),
+          'Nominations at the Television Academy', 'https://www.televisionacademy.com/bios/charles-kramer'),
     Voice('anna-vysotskaya', 'Anna Vysotskaya', 'InCharge Energy', 'Lead Quality Assurance Engineer',
           'Sergéy combines creative thinking with attention to detail, asks the right questions, and considers both the user experience and the practical realities of implementation.',
           'Recommendations on LinkedIn', LINKEDIN),
@@ -95,7 +95,9 @@ def voice_card(v, index):
     }
     name, role, credit = map(escape, (v.name, v.role, v.credit))
     signature = credit
-    if marks:
+    if v.slug == 'charles-kramer':
+        signature = f'{credit}<span class="emmy-credit"><img src="/chakravision/assets/emmy.webp" alt="" title="Emmy Statuette © ATAS/NATAS" width="18" height="30" loading="lazy">2× Emmy nominee</span>'
+    elif marks:
         context = contexts.get(v.slug, '')
         signature = f'<span class="credit-sr">{credit}</span><span class="reader-marks" aria-hidden="true">{context}{marks}</span>'
     featured = index < len(FEATURED)

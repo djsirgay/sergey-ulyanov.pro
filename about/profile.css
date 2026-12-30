@@ -254,3 +254,11 @@ html:has(.voice-dialog[open]){overflow:hidden}
 .reader-credit .reader-marks{flex-wrap:wrap;color:var(--lime)}
 .reader-marks img[src$="phl.png"]{filter:none;background:white;padding:2px 5px;border-radius:4px;height:28px}
 .reader-marks img[src$="incharge.svg"]{max-width:116px;height:18px}
+
+.reader-credit .emmy-credit {
+  display:inline-flex; align-items:center; gap:6px;
+  color:#ffcd66; font-size:13px; font-weight:650; letter-spacing:0;
+  white-space:nowrap; line-height:1.25
+}
+.reader-credit .emmy-credit img {width:auto;height:30px;flex:none}
+[data-person="charles-kramer"] .reader-credit {row-gap:2px}

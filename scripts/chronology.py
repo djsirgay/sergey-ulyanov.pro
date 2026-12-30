@@ -103,8 +103,9 @@ def recognition(records, orbit):
     options = ''.join(f'<optgroup label="{year}">{"".join(items)}</optgroup>' for year, items in years.items())
     return f'''<section class="profile-awards" id="awards" aria-labelledby="awards-title"><div class="wrap">
 <div class="award-title"><div><div class="eyebrow">Creative · Film · Technology</div>
-<h2 id="awards-title">Awards &amp; recognition<span>.</span></h2></div>
-<a class="text-link" href="/evidence/#awards">Recognition archive ↗</a></div>
+<h2 id="awards-title">Awards &amp; recognition<span>.</span></h2>
+<a class="text-link" href="/evidence/#awards">Recognition archive ↗︎</a></div>
+<div class="award-emblem" aria-hidden="true"><img src="/about/people/recognition.webp" width="1086" height="1448" alt="" loading="lazy" decoding="async"></div></div>
 <div class="timeline" id="award-timeline" role="group" aria-label="Awards and recognition, newest first">{''.join(steps)}</div>
 <dialog class="award-viewer" aria-label="Awards and recognition">
 <div class="award-toolbar">

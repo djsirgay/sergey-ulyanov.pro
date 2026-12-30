@@ -202,11 +202,12 @@ test('an empty rail leaves progressive-enhancement controls hidden and does not 
   assert.equal(ui.byName('work').current.textContent,'02');
 });
 
-test('About puts directly accessible projects after awards and offers all eight summaries in one disclosure',()=>{
+test('About puts directly accessible projects before awards and offers all eight summaries in one disclosure',()=>{
   const html=read('about/index.html');
   const block=html.split('id="experience"')[1].split('</section>')[0];
-  assert.ok(html.indexOf('id="awards"') < html.indexOf('id="experience"'));
-  assert.ok(html.indexOf('id="experience"') < html.indexOf('id="recommendations"'));
+  assert.ok(html.indexOf('id="experience"') < html.indexOf('id="awards"'));
+  assert.ok(html.indexOf('id="awards"') < html.indexOf('id="recommendations"'));
+  assert.ok(html.indexOf('href="#experience"') < html.indexOf('href="#awards"'));
   assert.match(block,/aria-labelledby="work-heading"/);
   assert.match(block,/id="work-heading"/);
   assert.doesNotMatch(block,/data-rail=|data-prev=|data-next=/);

@@ -127,3 +127,29 @@ html:has(.award-viewer[open]) {overflow:hidden}
   .award-toolbar {gap:5px}
   .chronology-count {font-size:12px}
 }
+
+/* An illustration of the White Square trophy, independent of the year picker. */
+.profile-awards .award-title {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(140px,17vw,240px);
+  align-items:center; column-gap:12px
+}
+.profile-awards .award-title .text-link {margin-top:14px;font-size:clamp(16px,1.4vw,20px)}
+.award-emblem {
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  aspect-ratio:1.28; background:radial-gradient(ellipse,#a2e7471c,transparent 70%)
+}
+.award-emblem::before,.award-emblem::after {
+  content:"";position:absolute;inset:23% 1%;border:1px solid #c2fc6257;
+  border-radius:50%;transform:rotate(-26deg);z-index:-1
+}
+.award-emblem::after {inset:16% 10%;border-color:#c2fc622d;transform:rotate(22deg)}
+.award-emblem img {
+  position:absolute;height:108%;width:auto;max-width:none;
+  transform:rotate(9deg);filter:drop-shadow(4px 6px 14px #0008)
+}
+@media(max-width:760px){
+  .profile-awards .award-title {grid-template-columns:minmax(0,1fr) clamp(76px,23vw,134px)}
+  .award-emblem {aspect-ratio:1}
+  .profile-awards .award-title .eyebrow {font-size:clamp(10px,2.8vw,12px);letter-spacing:.035em}
+  .profile-awards .award-title .text-link {margin-top:6px}
+}

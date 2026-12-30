@@ -70,7 +70,7 @@ def write_profile():
 <p>I’m a creative lead from Belarus and the founder of two independent businesses.</p>
 <p>At <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio</a>, I combine art direction with hands-on production. I write campaign scripts, direct shoots and build interactive prototypes.</p>
 <p>I started <a href="/case-studies/release-to-commerce/">NostalgAI Recordz</a> to help musicians in exile release their work. I designed the vinyl sleeves and built the online store where listeners can buy the records.</p>
-<div class="profile-links"><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#experience">Selected work ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
+<div class="profile-links"><a class="text-link" href="#experience">Selected work ↓</a><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
 </div>
 <div class="profile-image"><img src="/assets/work-2026/sergey-green-portrait.webp" alt="Sergéy Ulyanov" width="960" height="1200" fetchpriority="high" decoding="async"></div>
 </div></section>'''
@@ -106,10 +106,10 @@ def write_profile():
 <span><span aria-hidden="true">▶</span> Listen · 32 min ↗︎</span></a>
 </div></section>'''
     from profile_sections import recognition,recommendations
-    proof=recognition(recognitions,orbit)+projects+recommendations(orbit)
+    proof=projects+recognition(recognitions,orbit)+recommendations(orbit)
     contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="/work-with-me/#role">Offer a role ↗︎</a></div><div class="profile-links"><a class="btn" href="/work-with-me/#project">Commission a project ↗︎</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
     header=head('About','Meet Sergéy Ulyanov, Los Angeles creative lead, human rights speaker and founder of Sergey Studio and NostalgAI Recordz.','/about/')
-    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-portraits"><link rel="stylesheet" href="/about/chronology.css?v=2"><script src="/about/profile.js?v=3" defer></script><script src="/about/voices.js?v=1" defer></script></head>')
+    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-recognition"><link rel="stylesheet" href="/about/chronology.css?v=3"><script src="/about/profile.js?v=3" defer></script><script src="/about/voices.js?v=1" defer></script></head>')
     (ROOT/'about').mkdir(exist_ok=True)
     (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+proof+media+contact+footer()))
     # Keep incoming URLs from past applications and shared recommendation links working.
@@ -167,7 +167,7 @@ if '--work-only' in sys.argv:
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
 description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-cards"></head>')
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-logos"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>

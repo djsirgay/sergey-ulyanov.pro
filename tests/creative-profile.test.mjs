@@ -148,3 +148,13 @@ test('timeline entries have matching captions, links and keyboard targets',()=>{
   assert.match(about,/one of the winning posters/);
   assert.ok(about.includes('/about/chronology.css'));
 });
+
+test('The White Square trophy introduces recognition and the Emmy badge credits Kramer as a nominee',()=>{
+  const head=about.split('class="award-title"')[1].split('id="award-timeline"')[0];
+  assert.match(head,/src="\/about\/people\/recognition.webp"/);
+  const kramer=about.split('data-person="charles-kramer"')[1].split('</details>')[0];
+  assert.match(kramer,/Chakravision.*emmy\.webp.*2× Emmy nominee/);
+  assert.ok(kramer.includes('https://www.televisionacademy.com/bios/charles-kramer'));
+  assert.ok(read('case-studies/x-factor/index.html').includes('English adaptation'));
+  assert.ok(read('case-studies/x-factor/index.html').includes('Original Russian poster'));
+});

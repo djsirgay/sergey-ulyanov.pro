@@ -42,7 +42,7 @@ h2 span,.subhead span{color:var(--lime)}
 .brand-grid .brand-logo{width:100%;max-width:110px;max-height:43px}
 .focus{padding-top:56px}
 @media(max-width:1000px){.roles{gap:8px 10px}.portrait-universe>img{height:440px}.brand-grid .brand-logo{max-width:100px}}
-@media(max-width:760px){.hero{padding:28px 0 0}.hero .hero-text h1{font-size:min(11vw,68px)}.hero-text .hero-copy{margin-top:16px}.hero .status{margin-top:15px}.hero .hero-actions{margin-top:13px}.portrait-universe{height:clamp(300px,91vw,420px);width:min(100%,470px);margin:0 auto}.portrait-universe>img{height:100%;width:100%;object-position:50% 21%}.roles{margin-top:13px;gap:3px;font-size:14px}.brand-section .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.brand-grid .brand-logo{max-height:34px;max-width:85px}.brand-section .brand-note{max-width:440px;font-size:10px;text-align:center;line-height:1.5}.focus{padding-top:34px}}
+@media(max-width:760px){.hero{padding:28px 0 0}.hero .hero-text h1{font-size:min(11vw,68px)}.hero-text .hero-copy{margin-top:16px}.hero .status{margin-top:15px}.hero .hero-actions{margin-top:13px}.portrait-universe{height:clamp(300px,91vw,420px);width:min(100%,470px);margin:0 auto}.portrait-universe>img{height:100%;width:100%;object-position:50% 21%}.roles{margin-top:13px;gap:3px;font-size:14px}.brand-section .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.brand-grid .brand-logo{max-height:34px;max-width:85px}.brand-section .brand-note{display:none}.focus{padding-top:34px}}
 @media(max-width:375px){.hero-actions>.btn{padding:10px 11px}}
 .hero .hero-text h1 span {word-spacing:normal}
 .hero-text,.portrait-universe {min-width:0}
