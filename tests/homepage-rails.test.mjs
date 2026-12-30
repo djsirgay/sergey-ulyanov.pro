@@ -227,12 +227,13 @@ test('generated homepage provides named, keyboard-focusable rails with correctly
   for(const item of registry.recognition) assert.ok(evidence.includes(`id="award-${item.id}"`),item.id);
   assert.match(html,/recognition-scream-fog\.webp/);
   assert.match(html,/recognition-collodi\.webp/);
+});
+
+test('the full Work page has no carousel or rail controls',()=>{
   const library=read('work/index.html');
-  for(const group of ['campaigns','products']){
-    const name=`library-${group}`;
-    assert.ok(library.includes(`class="card-rail case-grid mobile-library-rail" id="rail-${name}" data-rail="${name}"`));
-    assert.ok(library.includes(`data-next="${name}" aria-label=`));
-  }
+  assert.ok(!/\b(?:data-rail|data-next|data-prev)=|\b(?:card-rail|mobile-library-rail)\b/.test(library));
+  assert.ok(library.includes('data-filter="campaigns"'));
+  assert.ok(library.includes('data-filter="products"'));
 });
 
 test('community cards have independent destinations and link to real publications, youth work and research',()=>{

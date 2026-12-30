@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { workCards } from './work-cards.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const registry = JSON.parse(read('scripts/site-content.json'));
@@ -9,6 +10,9 @@ const scream = route('scream7_complex'), collodi = route('collodi_poster');
 const award = registry.recognition.find(item => item.id === 'collodi');
 
 function gallery(page, id) {
+  if (page === 'work/index.html') {
+    return workCards(read(page)).filter(card => card.categories.includes(id)).map(card => card.markup).join('');
+  }
   const html = read(page).split('id="rail-' + id + '"')[1];
   assert.ok(html, page + ' ' + id);
   return html.split('<div class="rail-footer">')[0];
@@ -27,14 +31,13 @@ test('opening distinguishes the Complex LA exhibition from the Museo MAGMA jury 
 test('visitors can open both poster cases from the homepage, campaigns, print and About', () => {
   for (const [file, section] of [
     ['index.html', 'work'], ['site-fragments/03-work.html', 'work'],
-    ['work/index.html', 'library-campaigns'], ['work/index.html', 'library-print'],
+    ['work/index.html', 'campaigns'], ['work/index.html', 'print'],
     ['hire/index.html', 'about']
   ]) {
     const rail = gallery(file, section);
     const links = [...rail.matchAll(/href="(\/case-studies\/[^"]+)"/g)].map(hit => hit[1]);
     assert.ok(links.includes(scream), section);
     assert.equal(links[links.indexOf(scream) + 1], collodi, section);
-    if (section === 'library-print') assert.deepEqual(links.slice(0, 2), [scream, collodi]);
     const card = rail.split('href="' + collodi + '"')[1].split('</a>')[0];
     assert.match(card, /VERIFY YOU ARE HUMAN/);
     assert.match(card, /Museo MAGMA/);

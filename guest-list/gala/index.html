@@ -10,20 +10,63 @@
 <meta name="description" content="An interactive awards night rehearsal. Move two guests, resolve a sponsor proof and prepare separate instructions for check-in and print. All data is fictional.">
 <link rel="icon" href="/assets/sergey-bolt-circle.svg">
 <link rel="preload" as="font" type="font/woff2" href="/spike/assets/manrope.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="../review.js"></script>
-<script defer src="gala.js?v=2"></script>
+<script defer src="gala.js?v=4"></script>
 </head>
-<body>
+<body><span id="overview" hidden></span>
 <main>
-<header><a class="wordmark" href="../">Guest List Review <span>/ Gala</span></a><button type="button" id="restart">Start over</button></header>
+<header>
+  <a class="wordmark" id="brand" href="../">Guest List Review <span>/ Gala</span></a>
+  <span class="profile-byline" id="byline" hidden>By <a href="/">Sergéy Ulyanov</a></span>
+  <div class="rehearsal-actions" id="actions">
+    <button type="button" id="overview-return" hidden>← Overview</button>
+    <button type="button" id="restart">Start over</button>
+  </div>
+</header>
 <section class="intro" aria-labelledby="title">
-  <div><div class="eyebrow">Community Impact Awards &nbsp;·&nbsp; Rehearsal</div>
-    <h1 id="title">20 minutes to doors<span>.</span></h1>
+  <div><div class="eyebrow" id="kicker">Community Impact Awards &nbsp;·&nbsp; Rehearsal</div>
+    <h1 id="title" tabindex="-1">20 minutes to doors<span>.</span></h1>
     <p id="scenario">A presenter needs two seats near the stage. A sponsor just changed its artwork. Get the right update to each team before doors open.</p>
+    <div class="launch" hidden id="launch">
+      <button type="button" id="begin" class="primary">Start the rehearsal →</button>
+      <button type="button" id="watch-rehearsal" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▶</span> Watch the rehearsal · 0:52</button>
+    </div>
   </div>
   <div class="pass" aria-hidden="true"><b>MAR 14</b><span>ALL ACCESS</span><i></i><strong>7:00 PM</strong><span>DOORS OPEN</span></div>
 </section>
+<section id="hub" aria-label="What you can do" hidden>
+  <ol class="flow">
+    <li>
+      <div class="miniature" aria-hidden="true" id="seating-sample"></div>
+      <div><div class="eyebrow">01 &nbsp; Seating</div>
+      <h2>Keep guests together.</h2>
+      <p>Find two adjacent seats near the stage. Check the move against 120 tickets without changing anyone else’s booking.</p></div>
+    </li>
+    <li>
+      <div class="miniature" aria-hidden="true" id="proof-sample"></div>
+      <div><div class="eyebrow">02 &nbsp; Sponsor</div>
+      <h2>Check the sign-off.</h2>
+      <p>Compare the sponsor’s artwork with the approved proof. See what changes if approval arrives in time.</p></div>
+    </li>
+    <li>
+      <div class="miniature" aria-hidden="true" id="print-sample"></div>
+      <div><div class="eyebrow">03 &nbsp; Handoff</div>
+      <h2>Brief each team.</h2>
+      <p>Separate private check-in notes from the print files.</p>
+      <button type="button" id="preview" aria-haspopup="dialog" aria-controls="sample">See a sample handoff</button></div>
+    </li>
+  </ol>
+  <section class="checker" aria-labelledby="check-heading">
+    <div><h2 id="check-heading">Already have a guest list?</h2>
+    <p>Compare two CSV files. Find missing seats and duplicate tickets, approve or undo corrections, then export the list and change log.</p></div>
+    <div class="checker-links">
+      <a href="../" target="_blank" rel="noopener noreferrer">Open CSV checker ↗</a>
+      <button type="button" id="watch" aria-haspopup="dialog" aria-controls="guide">▶ Watch CSV guide · 0:57</button>
+    </div>
+  </section>
+</section>
+<div id="rehearsal">
 <nav aria-label="Rehearsal steps">
   <button data-step="1" aria-current="step"><span>01</span> Seating</button>
   <button data-step="2" disabled><span>02</span> Sponsor</button>
@@ -31,8 +74,44 @@
 </nav>
 <noscript>Enable JavaScript to try the rehearsal. The <a href="../walkthrough.mp4">guest list walkthrough</a> also works without it.</noscript>
 <section id="work" aria-label="Current task"></section>
+</div>
 <footer><p>Independent demo by <a href="/">Sergéy Ulyanov</a>. Fictional event, sponsor and guests. Nothing is sent or stored. Download your work before leaving.</p>
-<div><a href="../">Check two CSV files ↗</a><a href="../walkthrough.mp4">Watch the CSV walkthrough · 0:57 ↗</a></div></footer>
+<div id="extras"><a href="../">Check two CSV files ↗</a><a href="../walkthrough.mp4">Watch the CSV walkthrough · 0:57 ↗</a></div></footer>
+<dialog id="sample" aria-labelledby="sample-title">
+  <div class="dialog-head"><h2 id="sample-title">Sample handoff</h2><button type="button" data-dismiss>Close</button></div>
+  <p>In this example, two guests moved to table 03 and the sponsor approved the new artwork at 6:47 PM.</p>
+  <div class="sample-grid">
+    <section>
+      <h3>Check-in desk</h3>
+      <div id="sample-seats"></div>
+      <p>Offer to walk both guests to their table. Keep the conversation private.</p>
+      <button id="sample-desk" type="button">Private note ↓</button>
+      <button id="sample-list" type="button">Check-in CSV · 120 guests ↓</button>
+    </section>
+    <section>
+      <h3>Print runner</h3>
+      <div id="sample-sign"></div>
+      <button id="sample-art" type="button">Approved sign · US Letter ↓</button>
+      <button id="sample-print" type="button">Print instructions ↓</button>
+    </section>
+  </div>
+  <p role="status" id="sample-saved"></p>
+</dialog>
+<dialog id="film" class="cinema" aria-labelledby="film-title">
+  <div class="dialog-head"><h2 id="film-title">20 minutes to doors</h2><button type="button" data-dismiss>Close</button></div>
+  <video controls playsinline preload="none" data-src="doors.mp4" data-poster="doors.jpg" aria-label="An awards night seating change and sponsor approval">
+    <track kind="captions" data-src="doors.en.vtt" srclang="en" label="English">
+  </video>
+  <p>English narration · English captions available</p>
+</dialog>
+<dialog class="cinema" id="guide" aria-labelledby="guide-title">
+  <div class="dialog-head"><h2 id="guide-title">Guest list checks</h2><button type="button" data-dismiss>Close</button></div>
+  <video controls playsinline preload="none" src="../walkthrough.mp4?v=c2a02e8f" aria-label="How to check and export a guest list">
+    <track kind="captions" src="../walkthrough.en.vtt" srclang="en" label="English">
+  </video>
+  <p>The sample has 120 guests. Four corrections clear six flags because a shared seat or ticket flags both guests.</p>
+  <a href="../#help" target="_blank" rel="noopener noreferrer">Read the steps and try the sample ↗</a>
+</dialog>
 </main>
 </body>
 </html>

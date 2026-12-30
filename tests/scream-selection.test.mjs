@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {workCards} from './work-cards.mjs';
 import assert from 'node:assert/strict';
 
 const root=new URL('../',import.meta.url);
@@ -35,7 +36,10 @@ test('case metadata and work summaries do not claim that all five pieces were se
   assert.equal(meta,summary);
  }
  const page=read('work/index.html');
- assert.equal(page.split('<h3>SCREAM 7</h3><p>'+summary+'</p><span class="card-outcome">Key art · Complex LA exhibition</span>').length-1,3);
+ const cards=workCards(page).filter(card=>card.href==='/case-studies/scream-7-complex/');
+ assert.equal(cards.length,1);
+ const card=cards[0].markup.replace(/>\s+</g,'><');
+ assert.ok(card.includes('<h3>SCREAM 7</h3><p>'+summary+'</p><span class="card-outcome">Key art · Complex LA exhibition</span>'));
  assert.doesNotMatch(page,/Five suspense-driven (?:visual )?directions selected/);
  const evidence=read('evidence/index.html');
  assert.match(evidence,selected);

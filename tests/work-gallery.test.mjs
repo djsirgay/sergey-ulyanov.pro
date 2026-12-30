@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import { attr, tokens, workCards } from './work-cards.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const html = read('work/index.html');
+const registry = JSON.parse(read('scripts/site-content.json'));
+const cards = workCards(html);
+const routes = cards.map(card => card.href);
+const published = readdirSync(new URL('case-studies/', root), { withFileTypes: true })
+  .filter(entry => entry.isDirectory() && existsSync(new URL('case-studies/' + entry.name + '/index.html', root)))
+  .map(entry => '/case-studies/' + entry.name + '/');
+const additions = [
+  'spiketon-m1', '20-minutes-to-doors', 'guest-list-review', 'joy-of-phonetics', 'rentprimeroom',
+  'music-without-makeup', 'field-tour', 'motor-show', 'exodus-triada', 'music-premieres',
+  'label-operations', 'frandesa-identity', 'palacio', 'guchna', 'unmute-belarus'
+];
+const community = [
+  'belarusian-language-systems', 'health-outreach', 'youth-media', 'refugee-storytelling', 'charity-concerts'
+];
+
+test('Work lists every published case once, including past, new and community work', () => {
+  assert.equal(routes.length, new Set(routes).size, 'A project must have just one card across all categories');
+  assert.deepEqual([...routes].sort(), [...published].sort());
+  assert.ok(registry.case_plans.length >= 21);
+  for (const { route } of registry.case_plans) assert.ok(routes.includes(route), route);
+  for (const slug of [...additions, ...community]) assert.ok(routes.includes('/case-studies/' + slug + '/'), slug);
+  for (const { markup, href } of cards) {
+    assert.equal((markup.match(/<a\b/g) || []).length, 1, href);
+    assert.ok(/<h3\b[^>]*>\s*[^<\s]/.test(markup), href);
+  }
+});
+
+test('Work preserves the relative order of the featured homepage projects', () => {
+  const priority = registry.home_case_priority.map(id => registry.case_plans.find(item => item.id === id).route);
+  assert.deepEqual(routes.filter(route => priority.includes(route)), priority);
+  const vw = routes.indexOf('/case-studies/volkswagen/');
+  assert.ok(vw >= 0 && vw < routes.indexOf('/case-studies/scream-7-complex/'));
+});
+
+test('Work filters have distinct links, show relevant cards and cover every category', () => {
+  const filters = [...html.matchAll(/<a\b([^>]*)>/g)].map(match => match[1])
+    .filter(attributes => attr(attributes, 'data-filter') !== undefined);
+  const names = filters.map(attributes => attr(attributes, 'data-filter'));
+  assert.equal(new Set(names).size, names.length);
+  for (const name of ['all', 'campaigns', 'film', 'print', 'products', 'community', 'research', 'events', 'tools']) {
+    assert.ok(names.includes(name), 'Missing filter ' + name);
+  }
+  for (const attributes of filters) {
+    const name = attr(attributes, 'data-filter');
+    if (name === 'all') continue;
+    assert.equal(attr(attributes, 'href'), '#' + name);
+    assert.ok(cards.some(card => card.categories.includes(name)), 'Empty category ' + name);
+  }
+  for (const { href, categories } of cards) {
+    assert.ok(categories.length, href);
+    assert.equal(new Set(categories).size, categories.length, href);
+    for (const category of categories) assert.ok(names.includes(category), href + ' ' + category);
+  }
+  for (const slug of community) {
+    assert.ok(cards.find(card => card.href === '/case-studies/' + slug + '/')?.categories.includes('community'), slug);
+  }
+});
+
+// Stop at the matching closing tag. A page banner or footer thumbnail is not a visual inside the story.
+function storyContent(page) {
+  const start = [...page.matchAll(/<([a-z][\w-]*)\b([^>]*)>/gi)]
+    .find(match => tokens(match[2], 'class').includes('folio-story'));
+  if (!start) return;
+  const offset = start.index + start[0].length;
+  const tags = new RegExp('<(/?)' + start[1] + '\\b[^>]*>', 'gi');
+  tags.lastIndex = offset;
+  let depth = 1;
+  for (const tag of page.matchAll(tags)) {
+    depth += tag[1] ? -1 : 1;
+    if (depth === 0) return page.slice(offset, tag.index);
+  }
+}
+
+test('every case, including community work, has its own visual presentation on the page', () => {
+  assert.ok(published.length);
+  for (const route of published) {
+    const story = storyContent(read(route.slice(1) + 'index.html'));
+    assert.ok(story, 'Missing or unclosed story on ' + route);
+    assert.ok(/<(?:img|video)\b/.test(story), 'No visual inside the story on ' + route);
+    for (const [, attributes] of story.matchAll(/<(?:img|video|source)\b([^>]*)>/g)) {
+      for (const key of ['src', 'poster']) {
+        const source = attr(attributes, key);
+        if (!source) continue;
+        const url = new URL(source, 'https://sergey-ulyanov.pro' + route);
+        if (url.origin === 'https://sergey-ulyanov.pro') {
+          assert.ok(existsSync(new URL(url.pathname.slice(1), root)), route + ' missing ' + source);
+        }
+      }
+    }
+  }
+});

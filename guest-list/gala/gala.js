@@ -3,19 +3,6 @@
 /* A separate rehearsal using the same comparison and CSV engine as Guest List Review. */
 (() => {
   const at = id => document.getElementById(id);
-  // Use a first name only in the recipient's browser. Never send it with the request.
-  const welcome = at('scenario');
-  if (welcome) {
-    const intro = welcome.textContent;
-    const greet = () => {
-      const first = /^#for=([A-Z][a-z]{1,20})$/.exec(window.location.hash);
-      welcome.textContent = first
-        ? first[1] + ', you asked how I’d handle a last-minute seating change and a revised sponsor logo. I built this rehearsal so you can try both decisions before the doors open.'
-        : intro;
-    };
-    greet();
-    window.addEventListener('hashchange', greet);
-  }
   const panel = at('work');
   const num = n => String(n).padStart(2, '0');
   const seats = Array.from({length: 10}, (_, i) => i + 1);
@@ -48,17 +35,20 @@
     approvedVersion = 2;
     go(1, false);
   }
-  function destination() {
-    const pair = adjacent(choice);
-    if (!pair || !front.includes(choice)) return null;
+  function destination(table = choice) {
+    const pair = adjacent(table);
+    if (!pair || !front.includes(table)) return null;
     return guests.map((id, i) => ({
       ...original.find(r => r.GuestID === id),
-      Table: String(choice), Seat: String(pair[i])
+      Table: String(table), Seat: String(pair[i])
     }));
   }
   function seating() {
     if (approvedSeat === null || approvedSeat !== choice) return null;
-    const updates = destination();
+    return checkedMove(choice);
+  }
+  function checkedMove(table) {
+    const updates = destination(table);
     if (!updates) return null;
     const find = id => updates.find(r => r.GuestID === id);
     const working = original.map(r => ({...(find(r.GuestID) || r)}));
@@ -229,31 +219,44 @@ ${mark}
     };
     at('prepare').onclick = () => go(3);
   }
-  function download(filename, text, type = 'text/plain') {
+  function download(filename, text, type = 'text/plain', statusID = 'downloaded') {
     const url = URL.createObjectURL(new Blob([text], {type:type+';charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    at('downloaded').textContent = 'Download requested · ' + filename;
+    at(statusID).textContent = 'Download requested · ' + filename;
   }
-  function renderHandoff() {
-    const final = seating();
-    if (!final || !canPrint()) return;
-    const proof = proofs[printVersion];
-    const omit = printVersion === 2 ? 3 : 2;
+  function handoff(final, version) {
+    const proof = proofs[version];
+    const omit = version === 2 ? 3 : 2;
     const change = final.updates.map(g => `${g.Guest} · ${g.Ticket} · Table ${num(g.Table)} · Seat ${g.Seat}`);
     const discreet = 'Welcome! I have your updated seats. May I show you to your table?';
     const fileHeader = eventName + '\nFictional rehearsal only\n\n';
-    const sign = `Table 03 · Print one replacement sign\n${proof.name}\nUse ${proof.file} only. Hold v${omit}.\nApproval recorded at ${printVersion===2?'5:15 PM':'6:47 PM'}.\nGive to the print runner by 6:50 PM. Replace the existing sign before doors open at 7 PM.`;
+    const sign = `Table 03 · Print one replacement sign\n${proof.name}\nUse ${proof.file} only. Hold v${omit}.\nApproval recorded at ${version===2?'5:15 PM':'6:47 PM'}.\nGive to the print runner by 6:50 PM. Replace the existing sign before doors open at 7 PM.`;
+    const desk = fileHeader + 'Check-in lead only · Keep this note private\n' + change.join('\n') + '\n\nOffer to escort the guests quietly. No announcement.\n“' + discreet + '”\n';
+    return {
+      proof, omit, discreet,
+      deskFile: ['desk-private.txt', desk, 'text/plain'],
+      signFile: [proof.file, tableSign(version), 'image/svg+xml'],
+      instructions: ['print-instructions-v' + version + '.txt', fileHeader + sign + '\n', 'text/plain'],
+      listFile: ['gala-check-in.csv', Review.csv(final.working), 'text/csv']
+    };
+  }
+  const seatRows = updates => updates.map(r => `<div class="guest-row"><span>${r.Guest}</span><b>Seat ${r.Seat}</b></div>`).join('');
+  function renderHandoff() {
+    const final = seating();
+    if (!final || !canPrint()) return;
+    const files = handoff(final, printVersion);
+    const {proof, omit, discreet} = files;
     panel.innerHTML = heading('One decision for each team.',
       'All 120 tickets and seats match the updated confirmations. The desk gets two changes. The print runner gets one approved version and no guest names.',
       'Rechecked', '0 conflicts') + `
        <div class="pack">
         <section class="brief"><div class="eyebrow">Check-in lead · Private</div>
           <h3>Escort them to table 03</h3>
-          <div class="desk">${final.updates.map(r => `<div class="guest-row"><span>${r.Guest}</span><b>Seat ${r.Seat}</b></div>`).join('')}</div>
+          <div class="desk">${seatRows(final.updates)}</div>
           <p>Speak quietly and offer to walk the guests over. No announcement or special label on the door list.</p>
           <p>“${discreet}”</p>
           <button id="desk">Save private desk note ↓</button>
@@ -271,10 +274,10 @@ ${mark}
        <details><summary>Verify the two changes independently</summary>
        <p>In <a href="../" target="_blank" rel="noopener">Guest List Review ↗</a>, choose “Use my CSV files”. Compare the original list with the updated confirmations to see two changes. Repeat with the exported check-in list to verify zero differences. All files use fictional data.</p>
        <button id="prior">Original list ↓</button><button id="reference">Updated confirmations ↓</button></details>`;
-    at('desk').onclick = () => download('desk-private.txt', fileHeader + 'Check-in lead only · Keep this note private\n' + change.join('\n') + '\n\nOffer to escort the guests quietly. No announcement.\n“' + discreet + '”\n');
-    at('sign').onclick = () => download(proof.file, tableSign(printVersion), 'image/svg+xml');
-    at('print').onclick = () => download('print-instructions-v'+printVersion+'.txt', fileHeader + sign + '\n');
-    at('doors').onclick = () => download('gala-check-in.csv', Review.csv(final.working), 'text/csv');
+    at('desk').onclick = () => download(...files.deskFile);
+    at('sign').onclick = () => download(...files.signFile);
+    at('print').onclick = () => download(...files.instructions);
+    at('doors').onclick = () => download(...files.listFile);
     at('prior').onclick = () => download('gala-original.csv', Review.csv(original), 'text/csv');
     at('reference').onclick = () => download('gala-confirmed.csv', Review.csv(final.confirmed), 'text/csv');
   }
@@ -285,4 +288,98 @@ ${mark}
     at('task').focus({preventScroll:true});
   };
   reset();
+
+  // Keep the unlinked rehearsal identical for the public film. The overview is
+  // opt-in. A recipient's first name lives only in the URL fragment and text.
+  if (!at('hub')) return;
+  const scenario = at('scenario').textContent;
+  const kicker = at('kicker').textContent;
+  let overviewEnabled = false;
+  let prepared = false;
+  let started = false;
+
+  function prepareOverview() {
+    if (prepared) return;
+    // Preview the result of one possible decision without committing that
+    // choice, changing the active guest list or unlocking any rehearsal step.
+    const example = checkedMove(3);
+    const files = handoff(example, 3);
+    const sign = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(files.signFile[1]);
+    at('seating-sample').innerHTML = tableGraphic(3) +
+      '<div><b>Table 03</b><span>Seats 4 + 5</span></div>';
+    at('proof-sample').innerHTML = logo(3) + '<small>✓ Approved</small>';
+    at('print-sample').innerHTML =
+      '<div class="slip"><small>Check-in</small><b>2 changes</b><i></i><i></i></div>' +
+      '<img alt="" src="' + sign + '">';
+    at('sample-seats').innerHTML = seatRows(example.updates);
+    at('sample-sign').innerHTML = '<img alt="Table 03 · North Pier Foundation · Approved proof v3" src="' + sign + '">';
+    for (const [button, file] of [
+      ['desk', files.deskFile], ['list', files.listFile],
+      ['art', files.signFile], ['print', files.instructions]
+    ]) {
+      at('sample-' + button).onclick = () => download(...file, 'sample-saved');
+    }
+    prepared = true;
+  }
+
+  function showOverview(open, focus = true) {
+    if (open) prepareOverview();
+    for (const id of ['hub', 'launch', 'byline']) at(id).hidden = !open;
+    for (const id of ['rehearsal', 'actions', 'extras']) at(id).hidden = open;
+    at('overview-return').hidden = !overviewEnabled;
+    at('begin').textContent = started ? 'Resume the rehearsal →' : 'Start the rehearsal →';
+    if (focus) {
+      at(open ? 'title' : 'task').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function readRoute() {
+    const {hash} = window.location;
+    const recipient = /^#for=([A-Z][a-z]{1,20})$/.exec(hash);
+    overviewEnabled = Boolean(recipient) || hash === '#overview';
+    at('scenario').textContent = recipient
+      ? recipient[1] + ', I built this rehearsal around your questions. Can we seat two guests together and get the approved sponsor sign to print before doors open?'
+      : scenario;
+    at('kicker').textContent = overviewEnabled ? 'Community Impact Awards · Interactive demo' : kicker;
+    for (const dlg of [at('sample'), at('film'), at('guide')]) if (dlg.open) dlg.close();
+    showOverview(overviewEnabled, false);
+  }
+
+  at('begin').onclick = () => {
+    started = true;
+    showOverview(false);
+  };
+  at('overview-return').onclick = () => showOverview(true);
+  at('brand').onclick = event => {
+    if (overviewEnabled) {
+      event.preventDefault();
+      showOverview(true);
+    }
+  };
+  at('preview').onclick = () => {
+    at('sample-saved').textContent = '';
+    at('sample').showModal();
+  };
+  for (const id of ['watch-rehearsal', 'watch']) {
+    const button = at(id);
+    const dialog = at(button.getAttribute('aria-controls'));
+    const video = dialog.querySelector('video');
+    button.onclick = () => {
+      if (!video.hasAttribute('src')) {
+        video.poster = video.dataset.poster;
+        const captions = video.querySelector('track');
+        captions.src = captions.dataset.src;
+        video.src = video.dataset.src;
+      }
+      dialog.showModal();
+      video.play().catch(() => {});
+    };
+    dialog.onclose = () => video.pause();
+  }
+  for (const b of document.querySelectorAll('[data-dismiss]')) {
+    b.onclick = () => b.closest('dialog').close();
+  }
+  readRoute();
+  window.addEventListener('hashchange', readRoute);
 })();

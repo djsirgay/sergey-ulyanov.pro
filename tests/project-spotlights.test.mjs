@@ -37,7 +37,7 @@ test('new project pages expose the original work before the brief and keep every
       assert.ok(statSync(new URL('..' + path, import.meta.url)).size > 0, path);
     }
     assert.ok(sitemap.includes('https://sergey-ulyanov.pro' + project.route + '</loc>'), id);
-    assert.match(page, /"dateModified":\s*"2026-12-28"/);
+    assert.match(page, /"dateModified":\s*"2026-12-30"/);
   }
 });
 
