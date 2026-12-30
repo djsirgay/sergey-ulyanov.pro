@@ -1,0 +1,99 @@
+#uses[data-studies] {
+  --su-ink:#111419;--su-paper:#f3f2ef;--su-hot:#ff5f28;
+  --su-rule:#cfceca;--su-muted:#575a5e;
+  --su-mono:'Space Mono',Consolas,monospace;
+  position:relative;isolation:isolate;width:100%;margin:0;
+  color:var(--su-ink);background:var(--su-paper);color-scheme:light;
+  padding:clamp(62px,7vw,120px) 0;
+  font:500 16px/1.5 Manrope,Arial,sans-serif;text-align:left;letter-spacing:normal;
+}
+#uses *, #uses {box-sizing:border-box}
+#uses .su-wrap {width:min(88%,1280px);margin-inline:auto}
+#uses :is(button,h2,h3,p,header) {padding:0;margin:0;color:inherit;border:none;position:static;font-family:inherit;text-transform:none}
+#uses button {
+  appearance:none;box-shadow:none;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;height:auto;line-height:1.25;font-size:14px;font-weight:650;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+#uses button:focus-visible {outline:2px solid var(--su-ink);outline-offset:4px}
+#uses button svg {width:20px;height:20px;display:block;flex:none}
+#uses .su-head {display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#uses .su-kicker,#uses .su-num,#uses .su-check span,#uses .su-controls span {
+  color:var(--su-muted);font:400 12px/1.45 var(--su-mono);letter-spacing:.085em;text-transform:uppercase;
+}
+#uses .su-kicker {display:flex;align-items:center;gap:11px}
+#uses .su-kicker i {display:block;background:var(--su-hot);width:18px;height:2px}
+#uses h2 {font-size:clamp(42px,5.7vw,94px);font-weight:680;letter-spacing:-.069em;line-height:1.035;text-wrap:balance;margin-top:.34em}
+#uses .su-cycle {display:flex;align-items:center;gap:10px;padding-bottom:4px}
+#uses .su-num {font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums;padding-right:9px}
+#uses .su-num b {font:inherit;color:var(--su-ink)}
+#uses .su-cycle button {width:49px;height:49px;border:1px solid #bdbdbb;border-radius:50%}
+#uses .su-cycle button:hover {background:var(--su-ink);color:var(--su-paper);border-color:var(--su-ink)}
+#uses .su-categories {display:flex;align-items:stretch;justify-content:space-between;gap:12px;border-bottom:1px solid var(--su-rule);margin:clamp(20px,2.25vw,37px) 0 clamp(30px,3.4vw,58px)}
+#uses .su-categories button {
+  display:flex;position:relative;
+  padding:18px 0;border-bottom:3px solid transparent;margin-bottom:-1px;
+  font-size:clamp(14px,1.23vw,18px);letter-spacing:-.02em;color:var(--su-muted);font-weight:550;
+}
+#uses .su-categories button:hover {border-color:#c6c3bc;color:var(--su-ink)}
+#uses .su-categories button[aria-pressed=true]{border-color:var(--su-hot);font-weight:750;color:var(--su-ink)}
+#uses .su-main {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(30px,5vw,92px);align-items:center}
+#uses .su-art {min-width:0;display:block}
+#uses .su-plate {display:block;width:100%;aspect-ratio:740/390;overflow:visible;height:auto}
+#uses .su-controls {display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;border-top:1px solid var(--su-rule);padding-top:6px}
+#uses .su-controls span {text-align:right;font-size:10px;letter-spacing:.065em}
+#uses .su-controls button {flex:none;display:flex;gap:6px;font-size:13px;letter-spacing:0}
+#uses .su-controls button svg {stroke-width:2.7;width:18px;height:18px}
+#uses .su-controls button:hover {text-decoration:underline;text-underline-offset:4px}
+#uses .su-caption {display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-width:0;padding-bottom:24px}
+#uses h3 {font-weight:640;font-size:clamp(34px,3.18vw,54px);letter-spacing:-.058em;line-height:1.085;text-wrap:balance}
+#uses .su-story p {font-size:clamp(16px,1.31vw,20px);line-height:1.57;letter-spacing:-.015em;color:#474b50;margin-top:17px}
+#uses .su-check {margin-top:24px;font-size:clamp(16px,1.17vw,18px);line-height:1.45;letter-spacing:-.015em;font-weight:600}
+#uses .su-check span {display:block;margin-bottom:6px;font-size:11px;letter-spacing:.085em}
+#uses .su-cta {min-height:52px;padding:15px 23px;border-radius:40px;background:var(--su-ink);color:var(--su-paper);gap:24px;font-size:15px;letter-spacing:-.01em}
+#uses .su-cta svg {color:var(--su-hot)}
+#uses .su-cta:hover {background:var(--su-hot);color:var(--su-ink)}
+#uses .su-cta:hover svg {color:var(--su-ink)}
+@media(max-width:980px){
+  #uses .su-main {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:27px}
+  #uses .su-caption {gap:21px;padding-bottom:0}
+  #uses .su-story p {margin-top:13px}
+  #uses .su-check {margin-top:16px}
+  #uses .su-head {align-items:center}
+  #uses .su-cycle {padding-top:18px;padding-bottom:0}
+}
+@media(max-width:780px){
+  #uses .su-wrap {width:89%}
+  #uses .su-main {grid-template-columns:minmax(0,1fr);gap:23px}
+  #uses .su-art {width:100%;margin:auto;max-width:620px}
+  #uses .su-categories {margin:22px 0 25px;gap:11px}
+  #uses .su-categories button {font-size:13px;line-height:1.4}
+  #uses .su-caption {gap:20px;max-width:620px;margin:auto;width:100%}
+  #uses h2 {font-size:clamp(39px,7.5vw,54px)}
+  #uses .su-num {font-size:12px;padding-right:3px}
+  #uses .su-cycle {gap:7px}
+  #uses .su-cycle button {width:44px;height:44px}
+}
+@media(max-width:660px){
+  #uses .su-kicker {font-size:11px}
+  #uses .su-head {flex-wrap:nowrap;align-items:flex-end;gap:8px}
+  #uses h2 {font-size:clamp(39px,9vw,54px)}
+  #uses .su-cycle {display:grid;grid-template-columns:44px 44px;align-items:center;gap:7px;flex:none}
+  #uses .su-num {grid-column:span 2;text-align:center;padding:0}
+  #uses .su-categories {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;border:0}
+  #uses .su-categories button {border-width:2px;border-color:var(--su-rule);padding:9px 0;line-height:1.25;margin-bottom:0;font-size:clamp(11.5px,3vw,14px)}
+  #uses .su-categories button[aria-pressed=true] {background:#ff5f280d}
+  #uses .su-plate {width:103%;margin-left:-1.5%}
+  #uses .su-controls {margin-top:12px;padding-top:4px;gap:14px}
+  #uses .su-controls span {font-size:9px;max-width:180px}
+  #uses .su-main {gap:20px}
+  #uses .su-check {border-left:2px solid var(--su-hot);padding-left:14px}
+  #uses h3 {font-size:clamp(30px,7vw,38px)}
+}
+@media(max-width:365px){
+  #uses h2 {font-size:34px}
+  #uses .su-categories {column-gap:5px}
+  #uses .su-categories button {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#uses button{transition:none}}

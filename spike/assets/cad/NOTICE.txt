@@ -1,0 +1,6 @@
+Spiketon M1 Two Levels v1 — CAD geometry
+Source design by Spike Dynamics. CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P-2.0). The upstream licence is reproduced in LICENSE.
+Original file: Spiketon M1 Two Levels v1.step
+https://github.com/SpikeDynamics/Spiketon-Actuators/blob/2d21525f9d5273331a4c2dbc30f26438f1e26f1b/products/Spiketon%20M1/cad/Spiketon%20M1%20Two%20Levels%20v1.step
+STEP SHA-256: 1f48b1e7d1f517716add7a7bbd0d8b2b2159c01f4a9bf25a7de830df9e458cbd
+Web conversion, 30 December 2026. Each of the five source solids was triangulated, reoriented for a Y-up view and centered locally with an assembly translation. Vertex coordinates and normals are rounded to five places. Any added rails, piezo inserts, surface colors, motion or scene elements are illustrative. The separate laser wall and ball belong to the test setup. This visualization is an independent concept. It is not an engineering simulation or fabrication reference.

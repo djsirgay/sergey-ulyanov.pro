@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0b0d">
+<title>Spiketon M1 | A motor that walks · Sergéy Ulyanov</title>
+<meta name="description" content="Watch a miniature motor assemble itself, explore six possible applications and draft a test brief. Independent concept by Sergéy Ulyanov.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 34 34' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ff5f28' d='M1 29 12 5h7L8 29zm12 0L24 5h7L20 29z'/%3E%3C/svg%3E">
+<meta name="author" content="Sergéy Ulyanov">
+<meta property="og:title" content="Spiketon M1 · A motor that walks">
+<meta property="og:description" content="An interactive model, a short film and a partner lab. Independent concept by Sergéy Ulyanov.">
+<meta property="og:image" content="https://sergey-ulyanov.pro/spike/assets/cover.jpg">
+<link rel="preload" href="motion.js" as="script">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="uses.css">
+<link rel="stylesheet" href="lab.css">
+<script src="motion.js" defer></script><script src="uses.js" defer></script><script src="lab.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#films">Skip to the film</a>
+<header id="mast">
+ <a class="wordmark" href="#top" aria-label="Spiketon M1 home">Spiketon M1<span>.</span></a>
+ <nav id="links"><a href="#top">Assembly</a><a href="#films">Watch film</a><a href="#uses">Applications</a><a href="#files">Sources</a></nav>
+ <a class="labLink" href="#lab">Partner lab <span>↗</span></a>
+ <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<main>
+<section id="top" aria-label="Explore the Spiketon M1 assembly">
+ <div class="stick">
+  <div class="haze"></div>
+  <div class="copy" id="copy">
+   <div class="over"><i></i> Independent concept</div>
+   <h1 id="title">A motor <br>that walks<span>.</span></h1>
+   <p id="lead">A tiny motor moves along two rails. One end grips while the other reaches forward.</p>
+   <div class="buttons"><button id="play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path id="play-shape" d="M3 1.5 14 8 3 14.5Z"/></svg><span>Play assembly</span></button><button class="sub" id="inspect">Inspect in 3D <b>↗</b></button></div>
+  </div>
+  <div class="stage" id="stage">
+    <div id="model" aria-label="Spiketon M1 two-level actuator. Drag horizontally to rotate. Use the four buttons below to revisit a step.">
+      
+      <img src="assets/fallback.svg" id="fallback" alt="Two flexure frames and the pin that connects them" fetchpriority="high">
+    </div>
+    <div id="phaseLegend" hidden><span id="gripL">Rear grip</span><span id="gripR">Front grip</span></div>
+    <div class="caption"><span id="caption">Exploded view</span><i></i><span id="hint">Drag to rotate</span></div>
+  </div>
+  <a class="signed" href="https://sergey-ulyanov.pro/" rel="noopener" target="_blank"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><circle cx="36" cy="36" r="24" fill="none" stroke="#F5F7F4" stroke-width="1.5"/><path d="M41 1 17 41h17l-5 30 27-42H39Z" fill="#F5F7F4"/></svg>© Sergéy Ulyanov</a>
+  <div class="track">
+   <button id="next" aria-label="Next scene">→<span>Next step</span></button>
+   <div class="stations" role="group" aria-label="Assembly scenes"><div id="rail"></div>
+     <button data-step="0" aria-pressed="true"><i>01</i>Parts</button>
+     <button data-step="1"><i>02</i>Assembly</button>
+     <button data-step="2"><i>03</i>Grip</button>
+     <button data-step="3"><i>04</i>Travel</button>
+   </div>
+   <a href="#films" class="jump">Watch with sound <b>↘</b></a>
+  </div>
+  <div id="inspector" hidden>
+    <div class="insTitle"><div class="eyebrow">M1 / Two levels</div><h2>Inspect the assembly</h2></div>
+    <button id="exit" class="x" aria-label="Close inspector">×</button>
+    <div class="tools">
+     <div class="toggles"><button id="frames" aria-pressed="true">Motor</button><button id="fixture" aria-pressed="false">Test setup</button><button id="reset">Reset view ↺</button></div>
+     <label for="explode">Assembled <input type="range" id="explode" min="0" max="100" value="0"> Exploded</label>
+     <div class="zoom"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></div>
+     <p id="readout">Drag to rotate. Orange piezo stacks illustrate the slots in the original design.</p>
+    </div>
+  </div>
+ </div>
+</section>
+<section id="films" class="block" aria-labelledby="ftitle">
+ <div class="over"><i></i>Film &nbsp; / &nbsp; English audio &nbsp; + &nbsp; captions</div>
+ <h2 id="ftitle">One step, up close.</h2>
+ <video id="storyFilm" playsinline controls preload="none" aria-label="Spiketon M1 assembly and gripping cycle, narrated in English" src="assets/M1.mp4" poster="assets/cover.jpg">
+  <track src="assets/M1.en.vtt" kind="captions" srclang="en" label="English">
+ </video>
+ <div class="filmline"><span>Motion enlarged for clarity.</span><a class="su-mark" href="https://sergey-ulyanov.pro/" target="_blank" rel="noopener">© Sergéy Ulyanov &nbsp; / &nbsp; sergey-ulyanov.pro</a></div>
+</section>
+<section id="uses"></section>
+<section id="lab"></section>
+<section id="files" class="block">
+ <div class="over"><i></i>Open hardware</div>
+ <h2>Build your own test.</h2>
+ <p>The source file includes both frames, a pin, a ball and a test wall. The orange piezo stacks and rails are illustrations. The animation exaggerates motion. For photographs of the actual build, see Figure 5 on page 5 of the technical paper.</p>
+ <div class="resources">
+  <a href="assets/cad/M1.step" download="Spiketon-M1-Two-Levels.step">Original M1 model <span>STEP ↓</span></a>
+  <a href="https://github.com/SpikeDynamics/Spiketon-Actuators/blob/2d21525f9d5273331a4c2dbc30f26438f1e26f1b/products/Spiketon%20M1/docs/spiketon_m1_article.pdf" target="_blank" rel="noopener">Technical paper <span>PDF ↗</span></a>
+  <a class="whatMove" href="#lab">What do you need to move? <span>Plan a test ↗</span></a>
+  <a href="https://github.com/SpikeDynamics/Spiketon-Actuators" target="_blank" rel="noopener">All open designs <span>GitHub ↗</span></a>
+ </div>
+</section>
+</main>
+<footer><div><strong><a class="su-mark" href="https://sergey-ulyanov.pro/" target="_blank" rel="noopener">© Sergéy Ulyanov &nbsp; / &nbsp; sergey-ulyanov.pro</a></strong><p>Original hardware by Spike Dynamics. This independent concept runs in your browser. Nothing entered here is sent to the company.</p></div>
+ <div class="fine"><a href="https://spikedynamics.com/" target="_blank" rel="noopener">Official website ↗</a><a href="credits.html" target="_blank" rel="noopener">Sources &amp; licences</a><a href="#top">Back to top ↑</a></div>
+</footer>
+</body></html>
