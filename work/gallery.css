@@ -10,9 +10,10 @@ body.folio-page,body.folio-detail{--font:WorkManrope,Manrope,sans-serif;--mono:W
 .folio-head h1,.folio-intro h1{font:700 clamp(58px,7.2vw,114px)/1.04 var(--font);letter-spacing:-.078em}
 .folio-head h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.6px #f7f9f5}
 .folio-head h1 b{color:var(--accent)}
-.folio-head div{padding-bottom:7px;gap:26px}
+.folio-head div{padding-bottom:7px;flex-wrap:wrap;justify-content:flex-start;gap:12px 26px}
+.folio-head a{white-space:nowrap}
 .folio-head div,.folio-tail,.folio-next,.folio-bar{font-size:15px;font-weight:650;letter-spacing:-.025em}
-.folio-head a:first-child,.folio-copy h2,.folio-bar a,.folio-next a:last-child,.folio-plate figcaption a{color:var(--accent)}
+.folio-head a[href$=".pdf"],.folio-copy h2,.folio-bar a,.folio-next a:last-child,.folio-plate figcaption a{color:var(--accent)}
 .folio-head a:hover,.folio-tail a:hover,.folio-bar a:hover,.folio-next a:hover,.folio-plate figcaption a:hover{text-decoration:underline;text-underline-offset:5px}
 .folio-tabs{position:sticky;top:0;z-index:10;background:var(--bg,#080a08);box-shadow:0 -1px var(--bg,#080a08);border-block:var(--edge);display:flex;align-items:center;gap:6px clamp(13px,2vw,33px);flex-wrap:wrap;padding-block:12px;margin-bottom:22px}
 .folio-tabs a{font:650 clamp(14px,1.16vw,18px)/1.6 var(--font);letter-spacing:-.025em;color:#d1d5ce;white-space:nowrap;scroll-margin-top:150px}
@@ -84,7 +85,7 @@ html:has(.folio-zoom[open]){overflow:hidden}
 @media(max-width:700px){
 .folio-head h1{font-size:clamp(44px,12.5vw,80px)}.folio-head h1 em{-webkit-text-stroke:1px}
 .folio-intro,.folio-copy{grid-template-columns:1fr;gap:20px;padding-block:24px}
-.folio-head div,.folio-tail,.folio-next,.folio-bar{font-size:14px}.folio-head div{gap:18px}
+.folio-head div,.folio-tail,.folio-next,.folio-bar{font-size:14px}.folio-head div{gap:10px 18px}
 .folio-tabs{gap:3px 14px;padding:9px 0;margin-bottom:16px}.folio-tabs sup{display:none}.folio-tabs a{font-size:14px;line-height:2}
 .folio-tabs [aria-current]::before{content:none}.folio-tabs [aria-current]{text-decoration:underline;text-underline-offset:5px}
 .folio-item,.folio-item.wide{grid-column:span 6}.folio-caption{padding-top:10px}.folio-caption small{font-size:11px}

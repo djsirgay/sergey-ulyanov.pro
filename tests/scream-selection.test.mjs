@@ -46,17 +46,23 @@ test('case metadata and work summaries do not claim that all five pieces were se
  assert.doesNotMatch(evidence,/Exhibited visual series/);
 });
 
-test('the project source and both home cards consistently identify the exhibited poster',()=>{
+test('the source, About, Work and recognition record consistently identify the exhibited poster',()=>{
  const data=JSON.parse(read('scripts/site-content.json'));
  const project=data.case_plans.find(item=>item.id==='scream7_complex');
  assert.equal(project.card_summary,summary);
  assert.match(project.scope_note,selected);
  assert.equal(project.images[0].caption,'IN PROGRESS / Exhibited at Complex LA');
  assert.doesNotMatch(JSON.stringify(project),/\b(?:winner|winning|won)\b/i);
- for(const file of ['index.html','site-fragments/03-work.html']){
-  assert.ok(read(file).includes('<h3>SCREAM 7</h3><p>'+summary+'</p>'),file);
+ for(const file of ['about/index.html','work/index.html']){
+  const card=read(file).split('href="'+project.route+'"')[1].split('</a>')[0];
+  assert.ok(card.includes('<h3>SCREAM 7</h3><p>'+summary+'</p>'),file);
  }
- assert.match(read('site-fragments/06-contact-tail.html'),/My poster “IN PROGRESS” was one of the winning works exhibited at Complex LA in February 2026/);
+ const record=read('evidence/index.html').split('id="award-complex"')[1].split('</article>')[0];
+ assert.match(record,/My poster “IN PROGRESS” was one of the winning works exhibited at Complex LA in February 2026/);
+ assert.match(record,/href="\/recognition\/complex\/"/);
+ const brandLink=read('index.html').split('href="'+project.route+'"')[1].split('</a>')[0];
+ assert.ok(brandLink.includes('src="'+project.logo+'"'));
+ assert.match(brandLink,/alt="Paramount Pictures \/ Complex"/);
 });
 
 test('award page distinguishes the fog design from the work on display and preserves the evidence',()=>{

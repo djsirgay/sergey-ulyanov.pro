@@ -19,18 +19,20 @@ function gallery(page, id) {
 }
 
 test('the featured cases distinguish the Complex LA exhibition from the Museo MAGMA jury selection', () => {
-  for (const file of ['index.html', 'site-fragments/03-work.html']) {
-    const galleryText = gallery(file, 'work');
-    const body = url => galleryText.split('href="'+url+'"')[1].split('</a>')[0];
-    assert.match(body(scream), /Complex LA exhibited “IN PROGRESS”/);
-    assert.match(body(collodi), /Museo MAGMA selected my poster for its exhibition and catalogue/);
-    assert.doesNotMatch(body(collodi)+body(scream), /commissioned|won|winner|prize/i);
-  }
+  const work = workCards(read('work/index.html'));
+  const card = url => work.find(item => item.href === url).markup;
+  assert.match(card(scream), /Complex LA exhibited “IN PROGRESS”/);
+  assert.match(card(collodi), /Museo MAGMA selected my poster for its exhibition and catalogue/);
+  assert.doesNotMatch(card(collodi) + card(scream), /commissioned|won|winner|prize/i);
+  assert.ok(read(collodi.slice(1) + 'index.html').includes('src="' + award.proof_image + '"'));
 });
 
-test('visitors can open both poster cases from the homepage, campaigns, print and About', () => {
+test('the homepage leads to both poster cases through campaigns, print and About', () => {
+  const home = read('index.html');
+  for (const path of ['/work/#campaigns', '/work/#print', '/about/']) {
+    assert.ok(home.includes('href="' + path + '"'), path);
+  }
   for (const [file, section] of [
-    ['index.html', 'work'], ['site-fragments/03-work.html', 'work'],
     ['work/index.html', 'campaigns'], ['work/index.html', 'print'],
     ['about/index.html', 'about']
   ]) {
@@ -43,15 +45,17 @@ test('visitors can open both poster cases from the homepage, campaigns, print an
     assert.match(card, /Museo MAGMA/);
     assert.match(card, /selected for the exhibition and catalogue|selected my poster for its exhibition and catalogue/);
     assert.doesNotMatch(card, /commissioned|winner|first prize/i);
-    if (section === 'work') assert.ok(card.includes('src="' + award.proof_image + '"'));
+    assert.match(card, /<img [^>]*src="\/assets\//);
   }
 });
 
 test('the two recognition cards remain separate and link back to the poster and its catalogue spread', () => {
-  const rail = gallery('index.html', 'recognition');
-  const records = [...rail.matchAll(/href="(\/recognition\/[^"]+)"/g)].map(hit => hit[1]);
-  assert.deepEqual(records.slice(0,2), ['/recognition/complex/', award.href]);
-  assert.ok(rail.includes('src="' + award.image + '"'));
+  const awards = read('evidence/index.html').split('id="awards"')[1].split('</section>')[0];
+  const records = [...awards.matchAll(/<article\b[^>]*id="award-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(records.slice(0,2).map(([, id]) => id), ['complex', 'collodi']);
+  assert.ok(records[0][2].includes('href="/recognition/complex/"'));
+  assert.ok(records[1][2].includes('href="' + award.href + '"'));
+  assert.ok(records[1][2].includes('src="' + award.image + '"'));
   const record = read(award.href.slice(1) + 'index.html');
   assert.ok(record.includes('href="' + collodi + '"'));
   assert.ok(record.includes('.pdf#page=49"'));

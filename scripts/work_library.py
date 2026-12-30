@@ -9,6 +9,7 @@ MEDIA = '/assets/work-stories/'
 SITE = 'https://sergey-ulyanov.pro'
 CHANNEL = 'https://www.youtube.com/channel/UCzqOHmurITZageMWh04_QiQ'
 MAIN = '/downloads/Sergey_Ulyanov_Portfolio.pdf'
+RESUME = '/downloads/Sergey_Ulyanov_Resume.pdf'
 # Each entry belongs to every relevant category but appears just once.
 # Route slug, headline, client or context, filters, portfolio plates.
 INDEX = [
@@ -153,7 +154,7 @@ def build_work(root,data,head,nav,footer,out):
     refs=json.loads((root/'scripts/work-media.json').read_text())
     def add_meta(body):
         body=re.sub(r'<!--folio:.*?<!--/folio-->','',body,flags=re.S)
-        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=5"><script src="/work/gallery.js?v=5" defer></script><!--/folio--></head>')
+        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=6"><script src="/work/gallery.js?v=5" defer></script><!--/folio--></head>')
         return re.sub(r'("dateModified":\s*")[0-9-]+',r'\g<1>2026-12-30',body)
     def figure(src,caption,source='',first=False):
         src=art(src)
@@ -214,7 +215,7 @@ def build_work(root,data,head,nav,footer,out):
         filters+=f'<a href="#{k}" data-filter="{k}" id="{k}" aria-label="{e(t)} · {n} projects" aria-controls="collection">{e(t)}<sup>{n}</sup></a>'
     page=head('Work','Campaigns, films, identities, print, interactive products and research. Explore projects by Sergéy Ulyanov.','/work/',cases['mchappy-day']['hero'])+nav('/work/')+f'''
 <main id="main" class="folio-index">
-<div class="folio-head"><h1>Selected <em>work</em><b>.</b></h1><div><a href="{MAIN}">Portfolio PDF ↗</a><a href="{CHANNEL}">Films on YouTube ↗</a></div></div>
+<div class="folio-head"><h1>Selected <em>work</em><b>.</b></h1><div><a href="{MAIN}">Portfolio PDF ↗</a><a href="{RESUME}">Résumé PDF ↗</a><a href="{CHANNEL}">Films on YouTube ↗</a></div></div>
 <nav aria-label="Filter by discipline" class="folio-tabs">{filters}</nav>
 <h2 id="results" class="folio-sr" aria-live="polite">All work</h2>
 <div id="collection">{''.join(cards)}</div>

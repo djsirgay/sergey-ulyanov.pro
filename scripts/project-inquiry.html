@@ -1,0 +1,10 @@
+<form method="post" class="inquiry-form" id="inquiry" aria-labelledby="project-title"><div class="form-grid">
+<label><span>Name</span><input autocomplete="name" name="name" required type="text"></label>
+<label><span>Email</span><input autocomplete="email" inputmode="email" name="email" required type="email"></label>
+<label><span>Organization <em>optional</em></span><input autocomplete="organization" name="organization" type="text"></label>
+<label><span>Inquiry type</span><select name="inquiry_type" required><option value="" selected disabled>Select one</option><option>Full-time opportunity</option><option>Consulting or project</option><option>Speaking or media</option><option>Music or creative collaboration</option><option>Other</option></select></label>
+<label class="form-wide"><span>What do you have in mind?</span><textarea name="message" required rows="4"></textarea></label>
+<label class="form-hp" aria-hidden="true"><span>Website</span><input autocomplete="off" name="_honey" tabindex="-1" type="text"></label></div>
+<button class="btn primary form-submit" type="submit" data-track="inquiry_submit">Send inquiry ↗</button>
+<p class="form-privacy">Processed by FormSubmit. <a href="/privacy/">Privacy</a>.</p>
+<p class="form-status" id="inquiry-status" aria-live="polite"></p></form>

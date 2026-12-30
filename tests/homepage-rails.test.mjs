@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {workCards} from './work-cards.mjs';
 
 const root=new URL('../',import.meta.url);
 const read=file=>readFileSync(new URL(file,root),'utf8');
@@ -201,65 +202,90 @@ test('an empty rail leaves progressive-enhancement controls hidden and does not 
   assert.equal(ui.byName('work').current.textContent,'02');
 });
 
-test('generated homepage provides named, keyboard-focusable rails with correctly associated controls',()=>{
-  const html=read('index.html');
-  for(const name of ['work','community','recognition','approach']){
-    const track=html.match(new RegExp(`<div\\b[^>]*\\bid="rail-${name}"[^>]*>`))?.[0];
-    assert.ok(track,`Missing generated ${name} rail`);
-    assert.equal(attr(track,'data-rail'),name);
-    assert.equal(attr(track,'role'),'region');
-    assert.equal(attr(track,'tabindex'),'0');
-    assert.ok(attr(track,'aria-label'));
-    for(const direction of ['prev','next']){
-      const button=html.match(new RegExp(`<button\\b[^>]*data-${direction}="${name}"[^>]*>`))?.[0];
-      assert.ok(button,`Missing ${direction} control for ${name}`);
-      assert.equal(attr(button,'type'),'button');
-      assert.equal(attr(button,'aria-controls'),`rail-${name}`);
-      assert.ok(attr(button,'aria-label'));
-    }
+test('About provides a named, keyboard-focusable project rail with associated controls',()=>{
+  const html=read('about/index.html'),name='about';
+  const track=html.match(new RegExp(`<div\\b[^>]*\\bid="rail-${name}"[^>]*>`))?.[0];
+  assert.ok(track,`Missing generated ${name} rail`);
+  assert.equal(attr(track,'data-rail'),name);
+  assert.equal(attr(track,'role'),'region');
+  assert.equal(attr(track,'tabindex'),'0');
+  assert.ok(attr(track,'aria-label'));
+  for(const direction of ['prev','next']){
+    const button=html.match(new RegExp(`<button\\b[^>]*data-${direction}="${name}"[^>]*>`))?.[0];
+    assert.ok(button,`Missing ${direction} control for ${name}`);
+    assert.equal(attr(button,'type'),'button');
+    assert.equal(attr(button,'aria-controls'),`rail-${name}`);
+    assert.ok(attr(button,'aria-label'));
   }
-  assert.equal((html.match(/data-cover-kind="project"/g)||[]).length,8);
+  assert.equal((html.match(/class="case-card feature-case"/g)||[]).length,8);
+});
+
+test('the homepage footer leads to the full recognition record and press page',()=>{
+  const footer=read('index.html').split('<footer')[1];
+  assert.match(footer,/href="\/press\/">Speaking &amp; Media<\/a>/i);
+  assert.match(footer,/id="recognition" href="\/evidence\/#awards"/);
   const registry=JSON.parse(read('scripts/site-content.json'));
-  assert.equal((html.match(/data-cover-kind="award"/g)||[]).length,registry.home_recognition_priority.length);
-  assert.match(html.split('<footer')[1],/href="\/press\/">Speaking &amp; Media<\/a>/i);
-  assert.match(html,/href="\/evidence\/#awards">Full recognition record/);
-  const evidence=read('evidence/index.html');
-  for(const item of registry.recognition) assert.ok(evidence.includes(`id="award-${item.id}"`),item.id);
-  assert.match(html,/recognition-scream-fog\.webp/);
-  assert.match(html,/recognition-collodi\.webp/);
-});
-
-test('the full Work page has no carousel or rail controls',()=>{
-  const library=read('work/index.html');
-  assert.ok(!/\b(?:data-rail|data-next|data-prev)=|\b(?:card-rail|mobile-library-rail)\b/.test(library));
-  assert.ok(library.includes('data-filter="campaigns"'));
-  assert.ok(library.includes('data-filter="products"'));
-});
-
-test('community cards have independent destinations and link to real publications, youth work and research',()=>{
-  const html=read('index.html');
-  const section=html.match(/<section\b[^>]*id="community"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  assert.ok(section);
-  const cards=[...section.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(([,attrs])=>hasClass(attrs,'community-item'));
-  assert.equal(cards.length,6,'Every community card must be its own link');
-  const destinations=cards.map(([,attrs])=>attr(attrs,'href'));
-  assert.equal(new Set(destinations).size,6);
-  assert.ok(destinations.includes('/case-studies/health-outreach/'));
-  assert.ok(destinations.includes('/case-studies/refugee-storytelling/'));
-  assert.ok(destinations.includes('/case-studies/youth-media/'));
-  const research=destinations.filter(href=>new URL(href,'https://sergey-ulyanov.pro/').hostname==='research.sergey-ulyanov.pro');
-  assert.equal(research.length,1,'Only the cultural-research card points to the research project');
-  for(const [card,attrs,body] of cards){
-    assert.doesNotMatch(body,/<a\b/,'Cards must not contain nested links');
-    assert.match(body,/<h3>/);
-    assert.ok(attr(attrs,'href'));
-    for(const [,path] of card.matchAll(/src="(\/[^"?]+)[^"]*"/g))assert.doesNotThrow(()=>readFileSync(new URL(path.slice(1),root)),path);
+  const awards=read('evidence/index.html').split('id="awards"')[1].split('</section>')[0];
+  const records=[...awards.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)];
+  assert.equal(records.length,registry.recognition.length);
+  for(const item of registry.recognition){
+    const record=records.find(([,attrs])=>attr(attrs,'id')==='award-'+item.id);
+    assert.ok(record,item.id);
+    assert.ok(record[2].includes('href="'+item.href+'"'),item.href);
+    assert.ok(record[2].includes('src="'+item.image+'"'),item.image);
   }
+  assert.match(awards,/recognition-scream-fog\.webp/);
+  assert.match(awards,/recognition-collodi\.webp/);
+});
+
+test('Home and Work have no project rails, and all six directions point to working filters',()=>{
+  const home=read('index.html'),library=read('work/index.html');
+  for(const html of [home,library])
+    assert.doesNotMatch(html,/\b(?:data-rail|data-next|data-prev)=|\b(?:card-rail|mobile-library-rail|home-archive)\b/);
+  assert.doesNotMatch(home,/data-cover-kind="(?:project|award)"|id="(?:03-work|04-capabilities-manifesto|05-recognition|05b-public-work)"/);
+  const areas=[...home.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(([,attrs])=>hasClass(attrs,'area'));
+  const filters=['campaigns','products','tools','events','film','print'];
+  const work=workCards(library);
+  assert.equal(areas.length,filters.length);
+  for(const filter of filters){
+    const area=areas.find(([,attrs])=>attr(attrs,'href')==='/work/#'+filter);
+    assert.ok(area,filter);
+    assert.match(area[2],/<h3>[^<]+<\/h3>/);
+    const path=attr(area[2],'src');
+    assert.ok(path.startsWith('/assets/'),filter);
+    assert.ok(readFileSync(new URL(path.slice(1),root)).length,path);
+    assert.ok(library.includes('data-filter="'+filter+'"'),filter);
+    assert.ok(work.some(card=>card.categories.includes(filter)),filter);
+  }
+});
+
+test('community and research filters lead to real publications, youth work and independent projects',()=>{
+  const footer=read('index.html').split('<footer')[1],library=read('work/index.html');
+  const cards=workCards(library).filter(card=>card.categories.some(name=>['community','research'].includes(name)));
+  const expected={
+    community:['health-outreach','refugee-storytelling','youth-media','community-advocacy','charity-concerts'],
+    research:['unmute-belarus','belarusian-language-systems']
+  };
+  for(const [filter,slugs] of Object.entries(expected)){
+    assert.ok(footer.includes('id="'+filter+'" href="/work/#'+filter+'"'),filter);
+    assert.ok(library.includes('data-filter="'+filter+'"'),filter);
+    for(const slug of slugs)
+      assert.ok(cards.some(card=>card.categories.includes(filter)&&card.href==='/case-studies/'+slug+'/'),slug);
+  }
+  assert.equal(new Set(cards.map(card=>card.href)).size,cards.length);
+  for(const {markup,href} of cards){
+    assert.equal((markup.match(/<a\b/g)||[]).length,1,'Each card must have a single link');
+    assert.match(markup,/<h3>/);
+    assert.ok(href);
+    for(const [,path] of markup.matchAll(/src="(\/[^"?]+)[^"]*"/g))assert.doesNotThrow(()=>readFileSync(new URL(path.slice(1),root)),path);
+  }
+  const research=read('case-studies/unmute-belarus/index.html');
+  assert.match(research,/Unmute Belarus/i);
+  assert.ok(research.includes('href="https://research.sergey-ulyanov.pro/system/?lang=en"'));
   const press=read('press/index.html'),youth=read('case-studies/community-advocacy/index.html');
   assert.match(press,/id="bio"/);
   assert.match(press,/id="public-work"/);
   assert.match(youth,/id="youth"/,'The youth link must land on actual youth work');
-  assert.match(section,/Unmute Belarus/);
   assert.match(youth,/id="health"/);
   assert.match(youth,/id="migration"/);
   assert.match(youth,/humanrightsfirst\.org\/library/);

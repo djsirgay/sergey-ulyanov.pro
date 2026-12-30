@@ -8,15 +8,31 @@ const cases = new Map(source.case_plans.map(item => [item.id, item]));
 const additions = ['long_beach', 'new_breath', 'art_estel', 'frandesa'];
 const pageFor = id => read(cases.get(id).route.slice(1) + 'index.html');
 
-test('eight selected projects include both live experiences, and Web Design remains discoverable', () => {
-  const home = read('index.html');
+test('eight projects on About include both live experiences, and Web Design remains discoverable', () => {
+  const about = read('about/index.html').split('id="rail-about"')[1].split('<div class="rail-footer">')[0];
   const work = read('work/index.html');
-  const featured = Array.from(home.matchAll(/data-cover-kind="project" href="([^"]+)"/g), m => m[1]);
+  const featured = Array.from(about.matchAll(/href="(\/case-studies\/[^"]+)"/g), m => m[1]);
   assert.equal(new Set(featured).size, 8);
   assert.deepEqual(featured, source.home_case_priority.map(id => cases.get(id).route));
   for (const id of ['long_beach','new_breath']) assert.ok(featured.includes(cases.get(id).route), id);
   for (const id of [...additions, 'web_design', 'video_editing'])
     assert.ok(work.includes('href="' + cases.get(id).route + '"'), id);
+});
+
+test('the homepage logo strip links each brand directly to its matching case', () => {
+  const strip = read('index.html').split('class="brand-grid"')[1].split('</div>')[0];
+  const logos = [...strip.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  const ids = ['mcdonalds_mchappy_day', 'volkswagen_tiguan', 'fanta_winter', 'scream7_complex',
+    'sony_entertainment', 'calpoly_aws_ehs', 'basf_frandesa', 'community_campaigns'];
+  assert.equal(logos.length, ids.length);
+  for (const id of ids) {
+    const { route, logo } = cases.get(id);
+    const link = logos.find(([, href]) => href === route);
+    assert.ok(link, id);
+    assert.ok(link[2].includes('src="' + logo + '"'), id);
+    assert.match(link[2], /alt="[^"]+"/);
+    assert.ok(statSync(new URL('..' + logo, import.meta.url)).size > 0, logo);
+  }
 });
 
 test('new project pages expose the original work before the brief and keep every gallery image actionable', () => {

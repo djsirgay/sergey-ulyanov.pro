@@ -64,7 +64,9 @@ test('Work and About expose specialised sections without duplicating the primary
   for (const page of [...professionalPages,...awards,'privacy/index.html']) {
     const main=read(page).match(/<nav [^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(main,page);
-    assert.deepEqual(tags(main,'a').map(a=>attr(a,'href')),['/','/work/','/press/','/about/','/#contact','/downloads/Sergey_Ulyanov_Resume.pdf'],page);
+    assert.match(main,/<a class="nav-cta" href="\/#contact">Start a project/);
+    assert.doesNotMatch(main,/Résumé|>Contact</);
+    assert.deepEqual(tags(main,'a').map(a=>attr(a,'href')),['/','/work/','/press/','/about/','/#contact'],page);
     assert.ok(!read(page).includes('href="/hire/'),page);
   }
   assert.match(read('case-studies/unmute-belarus/index.html'),/href="https:\/\/research\.sergey-ulyanov\.pro\/system\//);
