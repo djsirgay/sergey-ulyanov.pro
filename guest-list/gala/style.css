@@ -23,13 +23,13 @@ header{padding:15px 0;border-bottom:1px solid var(--line)}
 .wordmark span,h1 span,.good,.eyebrow,nav [aria-current] span{color:var(--lime)}
 .intro{padding:clamp(21px,3vw,40px) 0;gap:34px}
 .eyebrow,.tag,.stamp,.mini,.pass span,.pass b,.stage,.facts{font:600 .72rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.pass{position:relative;width:201px;padding:16px 24px;background:var(--lime);color:var(--night);border-radius:12px;transform:rotate(4deg);margin-right:22px;box-shadow:0 12px 23px #0002;flex:none}
+.pass{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:space-between;column-gap:12px;width:226px;padding:16px 22px;background:var(--lime);color:var(--night);border-radius:12px;transform:rotate(4deg);margin-right:22px;box-shadow:0 12px 23px #0002;flex:none}
 .pass:after,.pass:before{content:'';position:absolute;top:44%;width:19px;height:19px;border-radius:50%;background:var(--bg)}
 .pass:after{right:-10px}.pass:before{left:-10px}
 .pass b,.pass strong{color:inherit}
-.pass span:first-of-type{float:right}.pass i{display:block;margin:11px 0;border-top:1px dashed #31481c}
-.pass strong{display:block;font-size:1.95rem;line-height:1;letter-spacing:-.055em}
-.pass span:last-child{position:absolute;right:18px;bottom:15px;width:53px;line-height:1.2}
+.pass span{text-align:right}.pass i{grid-column:1/-1;display:block;margin:11px 0;border-top:1px dashed #31481c}
+.pass strong{display:block;white-space:nowrap;font-size:1.75rem;line-height:1;letter-spacing:-.055em}
+.pass span:last-child{justify-self:end;width:48px;line-height:1.2}
 nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
 nav button{display:flex;gap:12px;align-items:center;justify-content:center;min-height:52px;border:none;color:var(--dim);border-radius:0;border-bottom:2px solid var(--line);font-size:1rem}
 nav button[aria-current]{border-color:var(--lime);color:var(--paper)}
@@ -82,7 +82,7 @@ footer{padding:24px 0 44px;font-size:.85rem;flex-wrap:wrap;color:var(--dim)}
 footer p{max-width:590px}
 footer div{display:flex;flex-direction:column;gap:8px}
 @media(max-width:880px){
- .table{flex-direction:column}.table .mini{font-size:.61rem}.pass{margin-right:6px;width:175px;padding:14px}.pass span:last-child{right:12px}
+ .table{flex-direction:column}.table .mini{font-size:.61rem}.pass{margin-right:6px;width:200px;padding:14px 18px}.pass strong{font-size:1.55rem}
  .actions,.floor,.proofs,.pack,.heading,details{padding:20px}
 }
 @media(max-width:680px){

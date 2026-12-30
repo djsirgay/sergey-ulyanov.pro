@@ -3,6 +3,19 @@
 /* A separate rehearsal using the same comparison and CSV engine as Guest List Review. */
 (() => {
   const at = id => document.getElementById(id);
+  // Use a first name only in the recipient's browser. Never send it with the request.
+  const welcome = at('scenario');
+  if (welcome) {
+    const intro = welcome.textContent;
+    const greet = () => {
+      const first = /^#for=([A-Z][a-z]{1,20})$/.exec(window.location.hash);
+      welcome.textContent = first
+        ? first[1] + ', you asked how I’d handle a last-minute seating change and a revised sponsor logo. I built this rehearsal so you can try both decisions before the doors open.'
+        : intro;
+    };
+    greet();
+    window.addEventListener('hashchange', greet);
+  }
   const panel = at('work');
   const num = n => String(n).padStart(2, '0');
   const seats = Array.from({length: 10}, (_, i) => i + 1);
