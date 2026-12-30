@@ -1,4 +1,8 @@
 .profile-main {overflow:clip}
+/* Reserve the sticky header height once for direct links. */
+html {scroll-padding-top:77px}
+.personal-nav ~ main.profile-main section[id] {scroll-margin-top:0}
+@media(max-width:760px){html{scroll-padding-top:57px}}
 .profile-intro {position:relative;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 50% 80% at 79% 53%,#142117 3%,transparent)}
 .profile-grid { display:grid;grid-template-columns: 1.16fr 1fr;align-items:center;gap:2vw;position:relative }
 .profile-copy {z-index:1;padding:clamp(50px,6vw,92px) 0;min-width:0}
@@ -35,4 +39,97 @@
  .profile-episode img {width:90px}
  .profile-links {gap:8px 18px;margin-top:20px}
  .profile-links .text-link {font-size:15px}
+}
+
+/* Recognition and recommendations use the cutouts and orbital motif from the portfolio. */
+.profile-awards,.profile-quotes{padding:clamp(50px,7vw,108px) 0;border-top:1px solid var(--line)}
+.profile-awards{background:radial-gradient(ellipse 80% 140% at 0% 110%,#173423 0%,#0b140f 65%,#080b09 100%)}
+.profile-main .eyebrow{margin-bottom:18px}
+.profile-main :is(.profile-awards,.profile-quotes) h2{font-size:clamp(40px,5vw,78px);line-height:1.05;letter-spacing:-.06em;font-weight:700}
+.profile-main :is(.profile-awards,.profile-quotes) h2 span{color:var(--lime)}
+.award-title,.voice-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.award-title{align-items:flex-end}
+.profile-main :is(.profile-awards,.profile-quotes) .text-link {margin:0;padding:10px 0}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:50px 0 0;position:relative}
+.timeline:before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid #5e745d}
+.milestone{position:relative;padding:26px 5px 14px 0;display:flex;flex-direction:column;gap:5px;min-height:72px;color:#c7d1c9}
+.milestone:before{content:"";position:absolute;top:4px;left:1px;width:11px;aspect-ratio:1;background:#9cad99;border-radius:50%;box-shadow:0 0 0 5px #112016}
+.milestone span,.other-records a>span:first-child,.other-records summary span{font:13px/1.45 var(--mono);letter-spacing:.04em;color:var(--lime)}
+.milestone strong{font-weight:650;font-size:clamp(15px,1.38vw,22px);letter-spacing:-.035em}
+.milestone:is(:hover,:focus-visible,[aria-selected=true]){color:var(--lime)}
+.milestone:is(:hover,:focus-visible,[aria-selected=true]):before{background:var(--lime);box-shadow:0 0 0 4px #172810,0 0 0 5px #acfd45}
+.milestone:focus-visible,.voice summary:focus-visible,.other-records summary:focus-visible {outline:2px solid var(--lime);outline-offset:4px}
+.moment:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:center;min-height:350px;padding:30px 0 36px}
+.moment[hidden]{display:none}
+.moment-copy h3{font-size:clamp(34px,4.2vw,64px);letter-spacing:-.055em;line-height:1.04}
+.moment-copy p{max-width:42ch;margin:16px 0 20px;color:#d1dcd3;font-size:clamp(16px,1.45vw,23px);line-height:1.48;text-wrap:pretty}
+.moment-art,.quote-face{display:grid;place-items:center;position:relative;isolation:isolate}
+.moment-art {height:clamp(286px,24vw,350px)}
+.profile-main :is(.moment-art,.quote-face) .orbit-field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.moment-art img {position:absolute;max-height:95%;max-width:93%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+#moment-white-square .moment-art img{height:90%}
+#moment-white-square .orbit-field{transform:scale(1.23)}
+.other-records,.voice{border-top:1px solid #344837}
+.other-records summary,.voice summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;min-height:68px;padding:16px 0;font-size:18px;font-weight:650}
+.other-records summary::-webkit-details-marker,.voice summary::-webkit-details-marker{display:none}
+.other-records summary:after,.voice summary:after{content:'+';color:var(--lime);margin-left:auto;font:24px/1 var(--mono)}
+.profile-main details[open]>summary:after{content:'−'}
+.other-records a{display:grid;grid-template-columns:110px 1fr 1fr 28px;padding:16px 0;border-top:1px solid var(--line);gap:10px;align-items:center}
+.other-records a span:nth-child(3){color:var(--muted);font-size:14px}
+.other-records a b{justify-self:end;color:var(--lime)}
+.other-records a:hover strong,.other-records summary:hover,.voice summary:hover{color:var(--lime)}
+.portrait-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:42px 0 55px;gap:0 40px}
+.portrait-quote{margin:0;display:grid;grid-template-columns:minmax(0,34%) 1fr;align-items:center;gap:5%;border-top:1px solid #304030;padding:26px 0 0;background:radial-gradient(ellipse at 17% 100%,#1d38287d,transparent 56%)}
+.quote-face{align-self:end;aspect-ratio: .85;align-items:end}
+.quote-face img{position:relative;width:100%;height:auto;object-fit:contain;object-position:center bottom}
+.quote-face .orbit-field{transform:scale(1.12)}
+.quote-copy{padding:0 5% 28px 0}
+.quote-copy blockquote,.voice blockquote{font:650 clamp(18px,1.5vw,24px)/1.33 var(--font);letter-spacing:-.032em;text-wrap:pretty;margin:0 0 19px}
+.quote-copy strong{display:block;color:var(--lime);font-size:16px}
+.quote-copy :is(span,small){display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
+.quote-copy small{font-size:12px;color:#aebcaf;margin-top:10px}
+.quote-copy small a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.voice-heading{padding-bottom:20px}
+.voice-heading h3{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.04em}
+.voice summary{display:grid;grid-template-columns:26% 1fr 28px}
+.voice summary span:nth-child(2){font-weight:500;color:var(--muted);font-size:15px;letter-spacing:0}
+.voice blockquote{max-width:52ch;margin:0 4% 34px calc(26% + 16px);color:#e9efe8}
+.voice:last-child{border-bottom:1px solid #344837}
+@media(prefers-reduced-motion:no-preference){.moment:not([hidden]){animation:reveal-moment .25s ease-out}@keyframes reveal-moment{from{transform:translateY(5px);opacity:.45}}}
+@media(max-width:1000px){
+ .portrait-quotes{grid-template-columns:1fr}
+ .portrait-quote{grid-template-columns:minmax(0,25%) 1fr}
+ .quote-face{max-width:190px}
+ .quote-copy blockquote{font-size:clamp(19px,3vw,26px)}
+}
+@media(max-width:760px){
+ .milestone{align-items:center;padding-inline:4px;text-align:center}
+ .milestone:before{left:calc(50% - 5px)}
+ .milestone strong{font-size:13px;line-height:1.2}
+ .milestone span{font-size:12px}
+ .timeline{margin-top:27px}
+ .moment:not([hidden]){grid-template-columns:1fr;gap:22px;padding:16px 0 24px;align-items:start}
+ .moment-art{height:200px;order:-1}
+ .moment-copy{min-height:220px}
+ .other-records a{grid-template-columns:1fr 28px;gap:4px}
+ .other-records a b{grid-column:2;grid-row:1/4}
+ .other-records a>*:not(b){grid-column:1}
+ .voice summary{grid-template-columns:1fr 28px;gap:4px}
+ .voice summary span:nth-child(2){grid-column:1;font-size:14px}
+ .voice summary:after{grid-column:2;grid-row:1/3}
+ .voice blockquote{margin:2px 12px 24px 0}
+ .portrait-quotes{margin:30px 0 36px}
+ .portrait-quote{grid-template-columns:28% 1fr;gap:4%}
+ .quote-copy{padding-right:0}
+ .quote-copy strong{font-size:15px}
+ .quote-copy span{font-size:13px}
+ .quote-face{align-self:center}
+ .quote-face img{mask-image:linear-gradient(#000 89%, transparent)}
+ .voice-heading{gap:3px}
+}
+@media(max-width:485px){
+ .milestone strong{font-size:clamp(10px,2.9vw,13px);overflow-wrap:anywhere}
+ .profile-main :is(.profile-awards,.profile-quotes) h2{font-size:clamp(34px,9vw,42px)}
+ .moment-art{height:165px}
+ .quote-copy blockquote{font-size:17px}
 }

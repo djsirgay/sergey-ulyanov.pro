@@ -61,15 +61,38 @@ test('profile pages identify the creative lead, campaign result and prototype ac
     assert.ok(text.includes('I designed and built EHS Mentor, a prototype'));
   }
   for(const text of [home,read('site-fragments/06-contact-tail.html')]){
-    assert.ok(text.includes('Start a project'));
+    assert.ok(text.includes('Work with me'));
     assert.ok(text.includes('href="mailto:ulyanoow@gmail.com"'));
     assert.ok(text.includes('href="https://www.linkedin.com/in/charaunic/"'));
     const contact=text.match(/<section [^>]*id="contact"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.match(contact,/<form [^>]*id="inquiry"[^>]*>/);
-    assert.doesNotMatch(contact,/<details/);
-    for(const field of ['name','email','organization','inquiry_type','message','_honey']) assert.ok(contact.includes('name="'+field+'"'));
-    assert.ok(contact.includes('id="inquiry-status"'));
+    for (const path of ['project','role','speaking','collaboration']) assert.ok(contact.includes('href="/work-with-me/#'+path+'"'));
   }
+});
+
+test('The shared inquiry form supports all four intents and a direct email fallback',()=>{
+  const contact=read('work-with-me/index.html');
+  assert.match(contact,/<form [^>]*id="inquiry"[^>]*>/);
+  for(const field of ['name','email','organization','inquiry_type','message','_honey','budget','service','role','compensation','format','date']) assert.ok(contact.includes('name="'+field+'"'));
+  assert.ok(contact.includes('id="inquiry-status"'));
+  assert.ok(contact.includes('mailto:ulyanoow@gmail.com'));
+  for (const path of ['project','role','speaking','collaboration']) {
+    assert.ok(contact.includes('data-path="'+path+'"'));
+    assert.ok(contact.includes('id="'+path+'"'));
+  }
+  assert.ok(contact.includes('/work-with-me/brief.js'));
+});
+
+test('About includes the full record, five linked milestones and nine public voices',()=>{
+  assert.equal((about.match(/class="portrait-quote"/g)||[]).length,4);
+  assert.equal((about.match(/class="voice"/g)||[]).length,5);
+  assert.equal((about.match(/class="milestone"/g)||[]).length,5);
+  assert.equal((about.match(/class="moment"/g)||[]).length,5);
+  const awards=about.split('id="awards"')[1].split('</section>')[0];
+  const links=[...new Set(Array.from(awards.matchAll(/href="(\/recognition\/[^"]+)"/g),m=>m[1]))];
+  assert.equal(links.length,12);
+  for(const link of links) assert.ok(read(link.slice(1)+'index.html').length>100);
+  for(const m of about.matchAll(/src="(\/about\/people\/[^"]+)"/g)) assert.ok(read(m[1].slice(1)).length>500);
+  assert.ok(about.includes('/about/profile.js'));
 });
 
 test('Work keeps both public PDF links together above the category controls',()=>{

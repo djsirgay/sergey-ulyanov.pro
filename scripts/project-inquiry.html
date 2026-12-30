@@ -1,10 +1,35 @@
-<form method="post" class="inquiry-form" id="inquiry" aria-labelledby="project-title"><div class="form-grid">
+<main id="main" class="opportunity">
+<div class="route-targets" aria-hidden="true"><span id="project"></span><span id="role"></span><span id="speaking"></span><span id="collaboration"></span></div>
+<div class="wrap inquiry-layout">
+<section class="inquiry-intro">
+<div class="eyebrow">Sergéy Ulyanov · Los Angeles</div>
+<h1 id="project-title">Work<br> <span>with me</span><b>.</b></h1>
+<p id="prompt" aria-live="polite">Tell me what you have in mind. A few lines are enough to start.</p>
+<div class="write-direct"><a href="mailto:ulyanoow@gmail.com">ulyanoow@gmail.com ↗</a><a href="https://www.linkedin.com/in/charaunic/">LinkedIn ↗</a></div>
+</section>
+<form method="post" class="inquiry-form" id="inquiry" aria-labelledby="project-title">
+<fieldset class="intent"><legend>What brings you here?</legend>
+<label><input type="radio" name="inquiry_type" value="Project" data-path="project" required checked><span>Commission a project</span></label>
+<label><input type="radio" name="inquiry_type" value="Job opportunity" data-path="role"><span>Offer a role</span></label>
+<label><input type="radio" name="inquiry_type" value="Speaking or media" data-path="speaking"><span>Invite me to speak</span></label>
+<label><input type="radio" name="inquiry_type" value="Collaboration" data-path="collaboration"><span>Collaborate</span></label>
+</fieldset>
+<div class="form-grid">
 <label><span>Name</span><input autocomplete="name" name="name" required type="text"></label>
 <label><span>Email</span><input autocomplete="email" inputmode="email" name="email" required type="email"></label>
-<label><span>Organization <em>optional</em></span><input autocomplete="organization" name="organization" type="text"></label>
-<label><span>Inquiry type</span><select name="inquiry_type" required><option value="" selected disabled>Select one</option><option>Full-time opportunity</option><option>Consulting or project</option><option>Speaking or media</option><option>Music or creative collaboration</option><option>Other</option></select></label>
-<label class="form-wide"><span>What do you have in mind?</span><textarea name="message" required rows="4"></textarea></label>
-<label class="form-hp" aria-hidden="true"><span>Website</span><input autocomplete="off" name="_honey" tabindex="-1" type="text"></label></div>
+<label class="form-wide"><span>Organization <em>optional</em></span><input autocomplete="organization" name="organization" type="text"></label>
+<div class="extra-fields" data-fields="project" hidden>
+<label><span>Service <em>optional</em></span><select name="service" disabled><option value="">Choose a service</option><option>Campaigns</option><option>Web &amp; digital</option><option>AI &amp; tools</option><option>Live events</option><option>Film &amp; music</option><option>Print &amp; packaging</option><option>Multiple services</option></select></label>
+<label><span>Budget <em>optional</em></span><input name="budget" type="text" disabled placeholder="Estimate or range"></label></div>
+<div class="extra-fields" data-fields="role" hidden><label><span>Role or job link <em>optional</em></span><input name="role" type="text" disabled></label>
+<label><span>Pay range <em>optional</em></span><input name="compensation" type="text" disabled></label></div>
+<div class="extra-fields" data-fields="speaking" hidden>
+<label><span>Format <em>optional</em></span><select name="format" disabled><option value="">Choose a format</option><option>Interview</option><option>Podcast</option><option>Panel</option><option>Talk or workshop</option><option>Other</option></select></label>
+<label><span>Date or time frame <em>optional</em></span><input type="text" name="date" disabled></label></div>
+<label class="form-wide"><span id="question">What do you have in mind?</span><textarea name="message" required rows="4"></textarea></label>
+<label class="form-hp" aria-hidden="true"><span>Website</span><input autocomplete="off" name="_honey" tabindex="-1" type="text"></label>
+</div>
 <button class="btn primary form-submit" type="submit" data-track="inquiry_submit">Send inquiry ↗</button>
-<p class="form-privacy">Processed by FormSubmit. <a href="/privacy/">Privacy</a>.</p>
-<p class="form-status" id="inquiry-status" aria-live="polite"></p></form>
+<p class="form-privacy">Processed by FormSubmit. <a href="/privacy/">Privacy</a></p>
+<p class="form-status" id="inquiry-status" aria-live="polite"></p>
+</form></div><script defer src="/work-with-me/brief.js?v=1"></script>

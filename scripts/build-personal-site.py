@@ -15,18 +15,18 @@ HEADLINE='Creative Lead & Creative Technologist'
 HOME_TITLE='Creative Lead | Art Direction, Digital Design & Applied AI'
 updated_routes = {route:'2026-12-28' for route in ('/', '/about/', '/work/', '/evidence/', '/recognition/collodi/', '/case-studies/carlo-collodi-200/', '/case-studies/release-to-commerce/')}
 updated_routes.update({c['route']:c['modified'] for c in CASES.values() if c.get('modified')})
-updated_routes.update({'/about/':'2026-12-30', '/':'2026-12-30'})
+updated_routes.update({'/work-with-me/':'2026-12-30','/press/':'2026-12-30','/about/':'2026-12-30', '/':'2026-12-30'})
 def head(title,description,route='/',image='/assets/work-2026/sergey-green-portrait.webp'):
     profile_page = route in ('/', '/about/')
     modified = updated_routes.get(route, '2026-11-17')
     recognition_css = '<link rel="stylesheet" href="/styles-recognition-records.css?v=20261128-prints">' if route=='/evidence/' or route.startswith('/recognition/') else ''
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080A08"><meta name="color-scheme" content="dark"><meta name="description" content="{e(description)}"><meta name="author" content="Sergéy Ulyanov"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="koKB_BiwCWkfpYI-QJKp0bZKgwkoBjAumQz3xi5W_uU"><link rel="canonical" href="https://sergey-ulyanov.pro{route}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{e(title)} — Sergéy Ulyanov</title><meta property="og:type" content="website"><meta property="og:url" content="https://sergey-ulyanov.pro{route}"><meta property="og:title" content="{e(title)} — Sergéy Ulyanov"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="https://sergey-ulyanov.pro{image}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)} — Sergéy Ulyanov"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="https://sergey-ulyanov.pro{image}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles-personal.css?v=20261228-art"><link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261230-project">{recognition_css}<script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':'https://sergey-ulyanov.pro'+route,'dateModified':modified,'author':{'@type':'Person','name':'Sergéy Ulyanov','url':'https://sergey-ulyanov.pro/','jobTitle':'Creative Lead' if profile_page else HEADLINE,'sameAs':['https://www.linkedin.com/in/charaunic/']}},ensure_ascii=False)}</script></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080A08"><meta name="color-scheme" content="dark"><meta name="description" content="{e(description)}"><meta name="author" content="Sergéy Ulyanov"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="google-site-verification" content="koKB_BiwCWkfpYI-QJKp0bZKgwkoBjAumQz3xi5W_uU"><link rel="canonical" href="https://sergey-ulyanov.pro{route}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{e(title)} — Sergéy Ulyanov</title><meta property="og:type" content="website"><meta property="og:url" content="https://sergey-ulyanov.pro{route}"><meta property="og:title" content="{e(title)} — Sergéy Ulyanov"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="https://sergey-ulyanov.pro{image}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)} — Sergéy Ulyanov"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="https://sergey-ulyanov.pro{image}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles-personal.css?v=20261228-art"><link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261230-work">{recognition_css}<script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':'https://sergey-ulyanov.pro'+route,'dateModified':modified,'author':{'@type':'Person','name':'Sergéy Ulyanov','url':'https://sergey-ulyanov.pro/','jobTitle':'Creative Lead' if profile_page else HEADLINE,'sameAs':['https://www.linkedin.com/in/charaunic/']}},ensure_ascii=False)}</script></head><body><a class="skip-link" href="#main">Skip to content</a>'''
 def nav(route='/'):
     items=[('/work/','Work'),('/press/','Speaking & Media'),('/about/','About')]
     current='/work/' if route.startswith('/case-studies/') else route
     links=''.join(f'<a href="{url}"'+((' aria-current="page"' if route==current else ' aria-current="true"') if url==current else '')+f'>{e(label)}</a>' for url,label in items)
-    return f'''<nav class="personal-nav" aria-label="Primary"><div class="wrap nav-inner"><a class="wordmark" href="/" aria-label="Sergéy Ulyanov home"><span>SERGÉY</span><img src="/assets/sergey-bolt-circle.svg" width="37" height="40" alt=""><span>ULYANOV</span></a><div class="nav-links">{links}<a class="nav-cta" href="/#contact">Start a project<span aria-hidden="true"> ↗</span></a></div></div></nav>'''
-def footer():return '''</main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 SERGÉY ULYANOV · LOS ANGELES</span><span><a href="/press/">SPEAKING &amp; MEDIA</a> · <a href="/evidence/#awards">RECOGNITION</a> · <a href="/#contact">START A PROJECT</a> · <a href="/privacy/">PRIVACY</a></span></div></footer><div class="consent" id="analytics-consent" hidden><p>Optional analytics help improve this portfolio. No advertising profiles.</p><div><button type="button" data-consent="decline">No thanks</button><button type="button" data-consent="accept">Allow analytics</button></div><a href="/privacy/">Privacy</a></div><script src="/site.js?v=20261230-nav" defer></script></body></html>'''
+    return f'''<nav class="personal-nav" aria-label="Primary"><div class="wrap nav-inner"><a class="wordmark" href="/" aria-label="Sergéy Ulyanov home"><span>SERGÉY</span><img src="/assets/sergey-bolt-circle.svg" width="37" height="40" alt=""><span>ULYANOV</span></a><div class="nav-links">{links}<a class="nav-cta" href="/work-with-me/">Work with me<span aria-hidden="true"> ↗</span></a></div></div></nav>'''
+def footer():return '''</main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 SERGÉY ULYANOV · LOS ANGELES</span><span><a href="/press/">SPEAKING &amp; MEDIA</a> · <a href="/evidence/#awards">RECOGNITION</a> · <a href="/work-with-me/">WORK WITH ME</a> · <a href="/privacy/">PRIVACY</a></span></div></footer><div class="consent" id="analytics-consent" hidden><p>Optional analytics help improve this portfolio. No advertising profiles.</p><div><button type="button" data-consent="decline">No thanks</button><button type="button" data-consent="accept">Allow analytics</button></div><a href="/privacy/">Privacy</a></div><script src="/site.js?v=20261230-nav" defer></script></body></html>'''
 def orbit():return '''<svg class="orbit-field" viewBox="0 0 600 600" aria-hidden="true"><ellipse class="track" cx="300" cy="300" rx="275" ry="235" transform="rotate(-25 300 300)"/><circle class="track dashed" cx="300" cy="300" r="235"/><circle class="track fine" cx="300" cy="300" r="185"/><ellipse class="track fine" cx="300" cy="300" rx="285" ry="170" transform="rotate(55 300 300)"/><g class="orbit-motion"><circle class="planet" cx="300" cy="65" r="6"/><circle class="planet-outline" cx="65" cy="300" r="12"/><circle class="planet" cx="300" cy="535" r="4"/></g><g class="orbit-motion reverse"><circle class="planet-outline" cx="485" cy="300" r="8"/><circle class="planet" cx="115" cy="300" r="4"/><circle class="planet-outline" cx="300" cy="115" r="5"/></g></svg>'''
 SHORT={'calpoly_aws_ehs':'EHS Mentor','mcdonalds_mchappy_day':'McHappy Day','cornetto_together_apart':'Together Apart','nostalgai_music_releases':'Vinyl sleeve design','mageworx_commerce':'Make the product benefit visible','volkswagen_tiguan':'One Tiguan, Four Takes','fanta_winter':'Taste This Winter','sony_entertainment':'Artist releases & entertainment','scream7_complex':'SCREAM 7','societe_generale':'A connected banking identity','basf_frandesa':'The Battle for the Harvest','community_campaigns':'Community work'}
 OUT={'calpoly_aws_ehs':'Presented workflow prototype · Cal Poly DxHub × AWS','mcdonalds_mchappy_day':'200K registrations · $230K+ donations','cornetto_together_apart':'Campaign → film presented in Cannes → series','nostalgai_music_releases':'10 sleeves · VIA GRA and RAY','mageworx_commerce':'Feature-led ads · reusable Figma layouts','volkswagen_tiguan':'TV · digital · outdoor · social','fanta_winter':'Concepts · scripts · storyboards · animation','sony_entertainment':'Release concepts · cover art · PR','scream7_complex':'Key art · Complex LA exhibition','societe_generale':'4× YoY conversions across broader digital work','basf_frandesa':'14-minute film · HR Brand team partner prize','community_campaigns':'Health outreach · youth initiatives · immigrant stories'}
@@ -68,7 +68,7 @@ def write_profile():
 <p>I’m a creative lead and designer from Belarus. I write campaign scripts, direct shoots and build interactive tools.</p>
 <p>The war in Ukraine led me to move to the United States. From Los Angeles, I’ve continued working with global brands.</p>
 <p>As a musician, I founded <a href="/case-studies/release-to-commerce/">Nostalgai Recordz</a> to help artists in exile release their music.</p>
-<div class="profile-links"><a class="btn primary" href="/work/">View work ↗</a><a class="text-link" href="/press/">Speaking &amp; Media ↗</a></div>
+<div class="profile-links"><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
 </div>
 <div class="profile-image"><img src="/assets/work-2026/sergey-green-portrait.webp" alt="Sergéy Ulyanov" width="960" height="1200" fetchpriority="high" decoding="async"></div>
 </div></section>'''
@@ -81,12 +81,13 @@ def write_profile():
 <img src="/assets/press/coming-out-stories.webp" width="840" height="840" alt="Coming Out Stories" loading="lazy" decoding="async">
 <span><span aria-hidden="true">▶</span> Listen · 32 min ↗</span></a>
 </div></section>'''
-    recommendations='<section class="section collaborator-section" id="recommendations"><div class="wrap">'+section_head('Recommendations','What collaborators say.')+'''<div class="collaborator-grid"><figure><blockquote>“I’ve known Sergéy for several years and have been impressed by his ability to bring structure, clarity, and momentum to complex creative projects.”</blockquote><figcaption><strong>Lisa Insana</strong><span>Executive in Charge of Production, Codega Media</span></figcaption></figure><figure><blockquote>“One of the things I've always appreciated about Sergéy is his curiosity and his ability to quickly connect ideas across different disciplines.”</blockquote><figcaption><strong>Paul Rysiavets</strong><span>Solutions Architect and Senior Cloud Engineer, CoVadem</span></figcaption></figure></div><a class="text-link" href="https://www.linkedin.com/in/charaunic/details/recommendations/">Read recommendations on LinkedIn ↗</a></div></section>'''
-    contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="mailto:ulyanoow@gmail.com">Email me ↗</a></div><div class="profile-links"><a class="btn" href="/#contact">Start a project ↗</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
+    from profile_sections import recognition,recommendations
+    proof=recognition(recognitions,orbit)+recommendations(orbit)
+    contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="mailto:ulyanoow@gmail.com">Email me ↗</a></div><div class="profile-links"><a class="btn" href="/work-with-me/">Get in touch ↗</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
     header=head('About','Meet Sergéy Ulyanov, a Los Angeles creative lead, designer and musician working across brand campaigns, digital products and applied AI.','/about/')
-    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230"></head>')
+    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-proof"><script src="/about/profile.js?v=1" defer></script></head>')
     (ROOT/'about').mkdir(exist_ok=True)
-    (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+projects+recommendations+media+contact+footer()))
+    (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+proof+media+projects+contact+footer()))
     # Keep incoming URLs from past applications and shared recommendation links working.
     (ROOT/'hire/index.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>About — Sergéy Ulyanov</title>
 <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://sergey-ulyanov.pro/about/">
@@ -94,7 +95,9 @@ def write_profile():
 <meta http-equiv="refresh" content="0;url=/about/"></head><body><a href="/about/">About Sergéy Ulyanov</a></body></html>''')
     sitemap=ROOT/'sitemap.xml'
     contents=sitemap.read_text().replace('<loc>https://sergey-ulyanov.pro/hire/</loc>', '<loc>https://sergey-ulyanov.pro/about/</loc>')
-    for route in ('/', '/about/'):
+    if '<loc>https://sergey-ulyanov.pro/work-with-me/</loc>' not in contents:
+        contents=contents.replace('</urlset>', '  <url><loc>https://sergey-ulyanov.pro/work-with-me/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>')
+    for route in ('/', '/about/', '/press/', '/work-with-me/'):
         loc='<loc>https://sergey-ulyanov.pro'+route+'</loc>'
         contents=re.sub(re.escape(loc)+r'<lastmod>[^<]+',loc+'<lastmod>'+updated_routes[route],contents)
     sitemap.write_text(contents)
@@ -102,7 +105,7 @@ def write_profile():
 def refresh_navigation():
     # Update hand-authored as well as generated pages without replacing editorial work.
     files=[ROOT/'site-fragments/00-head.html']
-    for folder in ('case-studies','recognition','privacy','press','work','evidence','about'):
+    for folder in ('case-studies','recognition','privacy','press','work','evidence','about','work-with-me'):
         files.extend((ROOT/folder).rglob('index.html'))
     for path in files:
         route='/' if path.name=='00-head.html' else '/'+path.parent.relative_to(ROOT).as_posix()+'/'
@@ -112,13 +115,13 @@ def refresh_navigation():
             header=header.replace('class="personal-nav"','class="personal-nav detail-nav"').replace('class="nav-links"','class="nav-links detail-nav-links"')
         body,n=re.subn(r'<nav class="(?:personal-nav(?: detail-nav)?|detail-nav)"[^>]*>.*?</nav>',lambda _:header,source,count=1,flags=re.S)
         if n!=1: raise ValueError('Missing navigation on '+route)
-        css='<link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261230-project">'
+        css='<link rel="stylesheet" href="/styles-portfolio-navigation.css?v=20261230-work">'
         if '/styles-portfolio-navigation.css' in body:
             body=re.sub(r'<link [^>]*href="/styles-portfolio-navigation.css[^>]*>',css,body,count=1)
         else:
             body=body.replace('</head>',css+'</head>')
         body=body.replace('/site.js?v=20261113-rails','/site.js?v=20261230-nav')
-        body=body.replace('<a href="/#contact">CONTACT</a>', '<a href="/#contact">START A PROJECT</a>')
+        body=re.sub(r'<a href="/#contact">(?:CONTACT|START A PROJECT)</a>', '<a href="/work-with-me/">WORK WITH ME</a>',body)
         if route=='/':
             body=re.sub(r'("dateModified": *")[0-9-]+',r'\g<1>2026-12-30',body)
         if body!=source: path.write_text(mark_outbound(body))
@@ -135,8 +138,8 @@ if '--work-only' in sys.argv:
 # Main homepage source remains readable in canonical ordered fragments.
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
-description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or start a project with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-project"></head>')
+description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-inquiries"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>
@@ -182,15 +185,25 @@ community_cards=[
     ('speaking','Public speaking & interviews','Conversations about migration, civic life and rebuilding a creative career.','/press/#interviews',{'src':'/assets/press/coming-out-stories.webp','caption':'Coming Out Stories show cover'},None,'Speaking & Media','Watch and listen'),
     ('charity','Charity','School supplies for 57 children in Minsk and a benefit concert.','/case-studies/charity-concerts/',{'src':'/assets/work-2026/charity-school-supplies.webp','caption':'Children holding blue school-supply bags in Minsk'},'/assets/work-2026/societe_generale-logo.svg','Société Générale','See the project')
 ]
-# The project link points straight to the existing form. Keep the original #contact URL.
-form=(ROOT/'scripts/project-inquiry.html').read_text()
-contact=f'''<section class="contact-section" id="contact" aria-labelledby="project-title">
-<div class="wrap contact-grid"><div><div class="eyebrow">Project inquiries · Los Angeles</div>
-<h2 id="project-title">Start a project<span>.</span></h2>
-<p>Tell me what you’re planning, what you need and when you need it. A few lines are enough.</p>
+# A single shared brief with direct entry points for clients, hiring teams and media.
+route='/work-with-me/'
+brief=(ROOT/'scripts/project-inquiry.html').read_text()
+brief_head=head('Work with me','Discuss a creative project, a job opportunity, an interview, a speaking invitation or a collaboration with Sergéy Ulyanov.',route)
+brief_head=brief_head.replace('</head>','<link rel="stylesheet" href="/work-with-me/brief.css?v=1"></head>')
+(ROOT/'work-with-me').mkdir(exist_ok=True)
+(ROOT/'work-with-me/index.html').write_text(mark_outbound(brief_head+nav(route)+brief+footer()))
+# Preserve the original contact anchor on the homepage and direct email access.
+contact='''<section class="contact-section" id="contact" aria-labelledby="project-title">
+<div class="wrap contact-grid"><div><div class="eyebrow">Los Angeles · Pacific time</div>
+<h2 id="project-title">Work with me<span>.</span></h2>
+<p>Choose a starting point or get in touch directly.</p>
 <div class="contact-actions"><a class="btn" href="mailto:ulyanoow@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/charaunic/">LinkedIn ↗</a></div></div>
-{form}</div></section>'''
-home_footer=footer().replace('<a href="/#contact">START A PROJECT</a>', '<a id="community" href="/work/#community">COMMUNITY</a> · <a id="research" href="/work/#research">RESEARCH</a>').replace('<a href="/evidence/#awards">','<a id="recognition" href="/evidence/#awards">')
+<div class="contact-options">
+<a href="/work-with-me/#project" data-track="project_brief">Commission a project <span aria-hidden="true">↗</span></a>
+<a href="/work-with-me/#role" data-track="role_brief">Offer a role <span aria-hidden="true">↗</span></a>
+<a href="/work-with-me/#speaking" data-track="media_brief">Invite me to speak <span aria-hidden="true">↗</span></a>
+<a href="/work-with-me/#collaboration" data-track="collaboration_brief">Collaborate <span aria-hidden="true">↗</span></a></div></div></section>'''
+home_footer=footer().replace('<a href="/work-with-me/">WORK WITH ME</a>', '<a id="community" href="/work/#community">COMMUNITY</a> · <a id="research" href="/work/#research">RESEARCH</a>').replace('<a href="/evidence/#awards">','<a id="recognition" href="/evidence/#awards">')
 (frag/'06-contact-tail.html').write_text(contact+home_footer)
 if '--home-only' in sys.argv:
     refresh_navigation()

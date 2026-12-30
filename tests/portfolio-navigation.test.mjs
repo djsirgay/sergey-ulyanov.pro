@@ -12,7 +12,7 @@ const attr = (markup, name) => markup.match(new RegExp('(?:^|\\s)'+name+'="([^"]
 const cases = readdirSync(join(root, 'case-studies'), {withFileTypes:true})
   .filter(entry => entry.isDirectory() && existsSync(join(root, 'case-studies', entry.name, 'index.html')))
   .map(entry => 'case-studies/'+entry.name+'/index.html');
-const professionalPages = ['index.html','about/index.html','press/index.html','work/index.html','evidence/index.html',...cases];
+const professionalPages = ['index.html','about/index.html','press/index.html','work/index.html','work-with-me/index.html','evidence/index.html',...cases];
 
 test('professional external sources, PDFs and image previews stay in a separate tab without an opener', () => {
   let count = 0;
@@ -64,9 +64,9 @@ test('Work and About expose specialised sections without duplicating the primary
   for (const page of [...professionalPages,...awards,'privacy/index.html']) {
     const main=read(page).match(/<nav [^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(main,page);
-    assert.match(main,/<a class="nav-cta" href="\/#contact">Start a project/);
+    assert.match(main,/<a class="nav-cta" href="\/work-with-me\/">Work with me/);
     assert.doesNotMatch(main,/Résumé|>Contact</);
-    assert.deepEqual(tags(main,'a').map(a=>attr(a,'href')),['/','/work/','/press/','/about/','/#contact'],page);
+    assert.deepEqual(tags(main,'a').map(a=>attr(a,'href')),['/','/work/','/press/','/about/','/work-with-me/'],page);
     assert.ok(!read(page).includes('href="/hire/'),page);
   }
   assert.match(read('case-studies/unmute-belarus/index.html'),/href="https:\/\/research\.sergey-ulyanov\.pro\/system\//);

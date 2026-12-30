@@ -55,7 +55,7 @@ def mark_outbound(source):
 def professional_pages(root):
     """Research builds and the actor archive remain independently maintained."""
     yield from sorted(root.glob('*.html'))
-    for route in ('work', 'about', 'hire', 'press', 'evidence', 'recognition', 'case-studies', 'privacy',
+    for route in ('work', 'work-with-me', 'about', 'hire', 'press', 'evidence', 'recognition', 'case-studies', 'privacy',
                   'insight-cards', 'joyofphonetics', 'palacio-study', 'community'):
         yield from sorted((root / route).rglob('*.html'))
 

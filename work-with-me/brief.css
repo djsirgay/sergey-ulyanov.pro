@@ -1,0 +1,43 @@
+.opportunity{position:relative;background:radial-gradient(ellipse at 10% 30%,#102015 0%,transparent 55%)}
+.route-targets,.route-targets span{position:absolute;top:0;left:0;scroll-margin-top:100px}
+.inquiry-layout{display:grid;grid-template-columns: .85fr 1.15fr;gap:7%;align-items:start;padding:clamp(40px,5.3vw,84px) 0}
+.inquiry-intro{position:sticky;top:126px}
+.inquiry-intro h1{font-size:clamp(64px,7.7vw,124px);letter-spacing:-.052em;line-height:.96;font-weight:700;margin:25px 0 32px}
+.inquiry-intro h1 span{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.inquiry-intro h1 b{color:var(--lime)}
+.inquiry-intro p{font-size:clamp(18px,1.5vw,23px);max-width:34ch;line-height:1.45;text-wrap:pretty;color:#d2d9d1}
+.write-direct{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px}
+.write-direct a{color:var(--lime);font-size:15px;padding-block:8px}
+.write-direct a:hover{text-decoration:underline}
+.opportunity form{padding:0;min-width:0}
+.intent{margin:0;border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.intent legend{font-size:clamp(24px,2.1vw,36px);font-weight:700;line-height:1.22;letter-spacing:-.04em;padding:0 0 20px}
+.intent label{display:flex;align-items:center;cursor:pointer;gap:10px;padding:15px;border:1px solid #374637;background:#0c120d;border-radius:12px;font-size:clamp(14px,1.15vw,18px);font-weight:650;line-height:1.3}
+.intent input{width:17px;height:17px;margin:0;accent-color:var(--lime);flex:none}
+.intent label:has(:checked){color:var(--lime);background:#182916;border-color:#9bd44b}
+.intent label:hover,.intent label:focus-within{border-color:var(--lime)}
+.opportunity .form-grid,.extra-fields:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.extra-fields{grid-column:1/-1}
+.opportunity .form-grid label{font-size:14px;color:var(--text);min-width:0}
+.opportunity :is(input:not([type=radio]),select,textarea){font:inherit;font-size:16px;width:100%;color:var(--text);background:#101611;line-height:1.45}
+.opportunity textarea{resize:vertical}
+.opportunity em{color:#abb9ac;font-size:12px;font-style:normal;margin-left:4px}
+.opportunity :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.opportunity .form-submit{cursor:pointer}
+.opportunity .form-privacy{margin:12px 0;color:var(--muted)}
+@media(max-width:900px){
+ .inquiry-layout{grid-template-columns:minmax(0,1fr);gap:26px;max-width:650px}
+ .inquiry-intro{position:static}
+ .inquiry-intro h1 br{display:none}
+ .inquiry-intro h1{font-size:clamp(41px,11vw,72px);margin:12px 0 16px}
+ .inquiry-intro p{font-size:17px;max-width:52ch}
+ .write-direct{margin-top:10px}
+ .inquiry-intro h1 span{-webkit-text-stroke:1px var(--text)}
+}
+@media(max-width:530px){
+ .opportunity .form-grid,.extra-fields:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .intent label{padding:11px 8px;gap:7px;font-size:13px;min-height:56px}
+ .intent legend{padding-bottom:12px}
+ .write-direct{gap:7px 16px}
+ .write-direct a{font-size:14px}
+}

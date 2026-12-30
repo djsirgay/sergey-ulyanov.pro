@@ -33,14 +33,37 @@ function app() {
 }
 
 test('media library preserves coverage and groups the November media update without duplicates', () => {
-  assert.equal(entries.length,30);
-  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[10,9,11]);
+  assert.equal(entries.length,29);
+  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[10,8,11]);
   assert.equal(new Set(a.groups.flatMap(g=>g.children)).size,entries.length,'Every card belongs to a real library section');
   for (const url of ['nashaniva.com/346625','nashaniva.com/327900','Unfiltered Stories','SlavicSac','news.zerkalo.io/life/64426.html','charter97.org/ru/news/2016/10/19/228176/','gay-refugee-belarus-hollywood/']) assert.ok(html.includes(url), url);
   assert.match(html, /paid audience work for Rockin’ Eve with Ryan Seacrest/);
   assert.doesNotMatch(html,/A Belarusian creator in an American series/);
   assert.doesNotMatch(html,/TeachBK|Laskatukhi/i);
   assert.ok(entries.some(e=>/Nasha Niva/i.test(e.textContent)&&/2015/.test(e.textContent)),'The Nasha Niva 2015 archive is included');
+});
+test('featured stories center on the speaker and keep exhibition coverage in the project record',()=>{
+  const selected=html.split('id="interviews"')[1].split('</aside>')[0];
+  const stories=[...selected.matchAll(/<a class="speaking-story" href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(stories.length,3);
+  for(const host of ['www.buzzsprout.com','www.reallyfrompod.com','www.humanrightsfirst.org'])
+    assert.ok(stories.some(url=>new URL(url).hostname===host),host);
+  assert.doesNotMatch(html,/scream|www\.complex\.com/i);
+  const project=readFileSync(new URL('case-studies/scream-7-complex/index.html',root),'utf8');
+  assert.ok(project.includes('https://www.complex.com/pop-culture/a/complexstaff3/scream-7-complex-la-event'));
+});
+test('hero gives the portrait its own column and preserves the full About photograph',()=>{
+  const src='/assets/work-2026/sergey-green-portrait.webp';
+  assert.ok(readFileSync(new URL('about/index.html',root),'utf8').includes(src));
+  const portrait=html.match(/<figure class="speaking-portrait">(<img [^>]+>)/)?.[1]||'';
+  assert.equal(attr(portrait,'src'),src);
+  assert.equal(attr(portrait,'width'),'960');
+  assert.equal(attr(portrait,'height'),'1200');
+  assert.equal(attr(portrait,'alt'),'Sergéy Ulyanov');
+  assert.equal(declarations('.speaking-portrait')['grid-column'],'2');
+  assert.equal(declarations('.speaking-portrait img').height,'auto');
+  assert.equal(declarations('.speaking-portrait img')['object-fit'],'contain');
+  assert.doesNotMatch(css,/\.speaking-portrait(?: img)?\{[^}]*(?:mask-image|object-fit:cover|position:absolute)/);
 });
 test('legacy URLs, jump anchors, genuine images and boundaries remain explicit', () => {
   for (const id of ['main','public-work','creative-cultural-work','bio','themes','interviews','articles','music','contact']) assert.ok(html.includes(`id="${id}"`));
@@ -80,7 +103,8 @@ test('Russian guest audio is discoverable and native details provide working the
   const themes=html.match(/<div class="speaking-theme-list">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(themes);assert.equal((themes.match(/<details\b/g)||[]).length,5);
   assert.match(html,/Marketing &amp; creative strategy/);
-  assert.ok(html.includes('aria-label="On this page"'));
+  assert.match(html, /<section class="speaking-themes" id="themes" aria-labelledby="themes-title">/);
+  assert.ok(html.includes('id="themes-title"'));
 });
 test('RAY profile is featured and the radio card points honestly to the station website', () => {
   const profile=entries.filter(e=>e.body.includes('https://www.slavicsac.com/2026/08/17/ulyanov-ray/'));
@@ -116,7 +140,7 @@ test('new media are credited by original source, format and actual segment rathe
   assert.match(belsat[0].body,/35:08/);
   assert.match(belsat[0].body,/September 2026/);
   assert.doesNotMatch(belsat[0].body,/Sep 26|55 tracks|research validation/);
-  assert.match(html,/"dateModified":"2026-11-28"/);
+  assert.match(html,/"dateModified":"2026-12-30"/);
 });
 test('press metadata has readable page-scoped type and primary hover text stays dark',()=>{
   assert.match(css,/\.press-page \.press-source-mark\{font-size:14px/);
@@ -177,11 +201,23 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   assert.ok(parseFloat(declarations('.press-page .speaking-intro h1')['line-height'])<=1,'Display leading stays compact like the homepage');
   assert.equal(declarations('.speaking-eyebrow')['font-weight'],'400');
   assert.ok(parseFloat(declarations('.speaking-theme-list summary')['min-height'])>=44);
-  assert.ok(parseFloat(declarations('.press-page .detail-nav-links>a')['min-height'])>=44);
-  assert.ok(html.indexOf('class="speaking-jumps"')<html.indexOf('class="speaking-hero"'),'Section navigation appears before the long hero');
-  const mobileContact=html.match(/<a\b[^>]*class="[^"]*speaking-mobile-contact[^>]*>/)?.[0];
-  assert.ok(mobileContact);assert.equal(attr(mobileContact,'href'),'#contact');
-  for(const [,hash] of html.matchAll(/<a href="(#[^"]+)">/g))assert.ok(html.includes(`id="${hash.slice(1)}"`),hash);
+  const nav=html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)||[];
+  assert.equal(nav.length,1,'Speaking has only the shared main navigation');
+  assert.match(nav[0],/class="personal-nav[^"]*" aria-label="Primary"/);
+  assert.match(nav[0],/href="\/press\/" aria-current="page"/);
+  assert.doesNotMatch(html,/speaking-jumps|<style>[^<]*wordmark/);
+  assert.doesNotMatch(css,/speaking-jumps|\.wordmark\b/);
+  const shared=readFileSync(new URL('styles-portfolio-navigation.css',root),'utf8');
+  assert.match(shared,/\.personal-nav \.nav-links > a\s*[,{}][^{]*\{[^}]*min-height:\s*44px/);
+  const hero=html.match(/<section class="speaking-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1]||'';
+  assert.match(hero,/<a class="btn primary" href="#contact">Invite me to speak/);
+  assert.match(hero,/<a class="speaking-link" href="#articles">Browse the media library/);
+  assert.equal(declarations('.speaking-actions').display,'flex');
+  assert.equal(declarations('.speaking-link')['min-height'],'44px');
+  const contact=html.split('id="contact"')[1].split('</section>')[0];
+  assert.match(contact,/href="mailto:ulyanoow@gmail\.com\?subject=Speaking%20and%20media%20inquiry"/);
+  assert.ok(contact.includes('href="/work-with-me/#speaking"'));
+  for(const [,hash] of html.matchAll(/<a\b[^>]*href="(#[^"]+)"/g))assert.ok(html.includes('id="'+hash.slice(1)+'"'),hash);
   assert.match(css,/prefers-reduced-motion\s*:\s*reduce/);
 });
 test('vinyl sleeve is a real store link, with correct album title and accessible motion', () => {

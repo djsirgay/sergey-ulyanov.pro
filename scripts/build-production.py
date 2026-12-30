@@ -22,7 +22,7 @@ checks = {
     "six professional areas": html.count('class="area"') == 6 and all('href="/work/#'+key+'"' in html for key in ('campaigns','products','tools','events','film','print')),
     "no duplicate collections": all(tag not in html for tag in ('data-rail=', 'data-cover-kind=', 'home-archive', '/downloads/')),
     "all work follows areas": html.count('Explore all work ↗') == 1 and html.rfind('class="area"') < html.index('Explore all work ↗') < html.index('id="contact"'),
-    "project inquiry": 'href="/#contact">Start a project' in html and 'id="inquiry"' in html,
+    "project inquiry": 'href="/work-with-me/">Work with me' in html and 'id="inquiry"' in (ROOT/'work-with-me/index.html').read_text(),
     "no homepage press dump": "Do Gay Men and Straight Men Think Same?" not in html,
     "canonical URL": '<link rel="canonical" href="https://sergey-ulyanov.pro/">' in html,
     "structured data": 'type="application/ld+json"' in html,
