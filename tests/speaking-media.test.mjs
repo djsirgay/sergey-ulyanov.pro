@@ -52,18 +52,22 @@ test('featured stories center on the speaker and keep exhibition coverage in the
   const project=readFileSync(new URL('case-studies/scream-7-complex/index.html',root),'utf8');
   assert.ok(project.includes('https://www.complex.com/pop-culture/a/complexstaff3/scream-7-complex-la-event'));
 });
-test('hero gives the portrait its own column and preserves the full About photograph',()=>{
-  const src='/assets/work-2026/sergey-green-portrait.webp';
-  assert.ok(readFileSync(new URL('about/index.html',root),'utf8').includes(src));
+test('a full side profile sits behind the featured stories while About keeps the straight-on photo',()=>{
+  const about='/assets/work-2026/sergey-green-portrait.webp';
+  assert.ok(readFileSync(new URL('about/index.html',root),'utf8').includes(about));
   const portrait=html.match(/<figure class="speaking-portrait">(<img [^>]+>)/)?.[1]||'';
-  assert.equal(attr(portrait,'src'),src);
-  assert.equal(attr(portrait,'width'),'960');
-  assert.equal(attr(portrait,'height'),'1200');
-  assert.equal(attr(portrait,'alt'),'Sergéy Ulyanov');
+  assert.equal(attr(portrait,'src'),'/assets/press/sergey-profile.webp');
+  assert.equal(attr(portrait,'width'),'1254');
+  assert.equal(attr(portrait,'height'),'1254');
+  assert.equal(attr(portrait,'alt'),'Sergéy Ulyanov in profile');
   assert.equal(declarations('.speaking-portrait')['grid-column'],'2');
+  assert.equal(declarations('.speaking-portrait')['pointer-events'],'none');
   assert.equal(declarations('.speaking-portrait img').height,'auto');
   assert.equal(declarations('.speaking-portrait img')['object-fit'],'contain');
-  assert.doesNotMatch(css,/\.speaking-portrait(?: img)?\{[^}]*(?:mask-image|object-fit:cover|position:absolute)/);
+  assert.ok(+declarations('.speaking-selected')['z-index'] > +declarations('.speaking-portrait')['z-index']);
+  assert.match(html,/<svg class="speaking-orbits"[^>]+aria-hidden="true"/);
+  assert.match(css,/@media\(min-width:1151px\)\{\s*\.speaking-portrait\{[^}]*width:1\d{2}%/);
+  assert.match(css,/@media\(max-width:760px\)\{[^@]*\.speaking-portrait\{[^}]*margin:[^}]*-/);
 });
 test('legacy URLs, jump anchors, genuine images and boundaries remain explicit', () => {
   for (const id of ['main','public-work','creative-cultural-work','bio','themes','interviews','articles','music','contact']) assert.ok(html.includes(`id="${id}"`));

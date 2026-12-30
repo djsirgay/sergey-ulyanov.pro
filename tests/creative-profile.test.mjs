@@ -82,11 +82,11 @@ test('The shared inquiry form supports all four intents and a direct email fallb
   assert.ok(contact.includes('/work-with-me/brief.js'));
 });
 
-test('About includes the full record, five linked milestones and nine public voices',()=>{
+test('About includes the full record, twenty linked entries and twelve individually credited voices',()=>{
   assert.equal((about.match(/class="portrait-quote"/g)||[]).length,4);
-  assert.equal((about.match(/class="voice"/g)||[]).length,5);
-  assert.equal((about.match(/class="milestone"/g)||[]).length,5);
-  assert.equal((about.match(/class="moment"/g)||[]).length,5);
+  assert.equal((about.match(/class="voice"/g)||[]).length,8);
+  assert.equal((about.match(/class="milestone"/g)||[]).length,20);
+  assert.equal((about.match(/class="moment"/g)||[]).length,20);
   const awards=about.split('id="awards"')[1].split('</section>')[0];
   const links=[...new Set(Array.from(awards.matchAll(/href="(\/recognition\/[^"]+)"/g),m=>m[1]))];
   assert.equal(links.length,12);
@@ -116,4 +116,29 @@ test('Both founding roles are consistent and the project link is a right-aligned
   assert.ok(home.includes('class="service-link"><a class="text-link" href="/work/">Explore all work ↗'));
   assert.match(read('styles-home.css'),/service-link \{[^}]*justify-content:flex-end/);
   assert.ok(about.includes('<details class="experience-more">'));
+});
+
+test('the reader links feedback to individual authors and public evidence only',()=>{
+  const section=about.split('id="recommendations"')[1].split('</section>')[0];
+  const people=Array.from(section.matchAll(/data-person="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(people).size,12);
+  assert.deepEqual(people.slice(0,4),['igor-kalitventsev','kenya-hooker','lisa-insana-bust','justin-pizzi']);
+  assert.equal(section.match(/<blockquote>/g).length,12);
+  assert.match(section,/MRKT · Publicity for the Complex LA art show/);
+  assert.match(section,/Cal Poly/);
+  assert.match(section,/Proposed cover for Authentic Voice and Speech/);
+  assert.doesNotMatch(section,/mail\.google|docs\.google|@mrktco|@gmail|@calpoly|@usc\./);
+  assert.ok(about.includes('/about/voices.js'));
+  for (const file of section.matchAll(/src="(\/[^"]+\.webp)"/g)) assert.ok(read(file[1].slice(1)).length>500);
+});
+
+test('timeline entries have matching captions, links and keyboard targets',()=>{
+  const keys=[...about.matchAll(/class="milestone".+? data-year="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(keys).size,20);
+  for (const key of keys) {
+    assert.ok(about.includes('id="moment-'+key+'"'));
+    assert.ok(about.includes('value="'+key+'"'));
+  }
+  assert.match(about,/one of the winning posters/);
+  assert.ok(about.includes('/about/chronology.css'));
 });

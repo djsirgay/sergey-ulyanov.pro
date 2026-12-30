@@ -91,7 +91,7 @@ def write_profile():
     proof=recognition(recognitions,orbit)+recommendations(orbit)
     contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="mailto:ulyanoow@gmail.com">Email me ↗</a></div><div class="profile-links"><a class="btn" href="/work-with-me/">Get in touch ↗</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
     header=head('About','Meet Sergéy Ulyanov, Los Angeles creative lead, human rights speaker and founder of Sergey Studio and NostalgAI Recordz.','/about/')
-    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-founder"><script src="/about/profile.js?v=1" defer></script></head>')
+    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-voices"><link rel="stylesheet" href="/about/chronology.css?v=1"><script src="/about/profile.js?v=2" defer></script><script src="/about/voices.js?v=1" defer></script></head>')
     (ROOT/'about').mkdir(exist_ok=True)
     (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+projects+proof+media+contact+footer()))
     # Keep incoming URLs from past applications and shared recommendation links working.
