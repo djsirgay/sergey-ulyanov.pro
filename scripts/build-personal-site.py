@@ -65,17 +65,23 @@ def write_profile():
 <section class="profile-intro"><div class="wrap profile-grid">
 <div class="profile-copy"><div class="eyebrow">About · Los Angeles</div>
 <h1>Sergéy<br><span>Ulyanov</span><b>.</b></h1>
-<p>I’m a creative lead and designer from Belarus. I write campaign scripts, direct shoots and build interactive tools.</p>
-<p>The war in Ukraine led me to move to the United States. From Los Angeles, I’ve continued working with global brands.</p>
-<p>As a musician, I founded <a href="/case-studies/release-to-commerce/">Nostalgai Recordz</a> to help artists in exile release their music.</p>
+<p>I’m a creative lead from Belarus and the founder of two independent businesses.</p>
+<p>At <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio</a>, I combine art direction with hands-on production. I write campaign scripts, direct shoots and build interactive prototypes.</p>
+<p>I started <a href="/case-studies/release-to-commerce/">NostalgAI Recordz</a> to help musicians in exile release their work. I designed the vinyl sleeves and built the online store where listeners can buy the records.</p>
 <div class="profile-links"><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
 </div>
 <div class="profile-image"><img src="/assets/work-2026/sergey-green-portrait.webp" alt="Sergéy Ulyanov" width="960" height="1200" fetchpriority="high" decoding="async"></div>
 </div></section>'''
-    projects='<section class="section profile-projects"><div class="wrap">'+rail_heading('Experience','Selected projects','about','projects','I wrote scripts and designed banners for McDonald’s McHappy Day, a campaign that raised over $230,000. At the Cal Poly DxHub × AWS AI Summer Camp, I designed and built EHS Mentor, a prototype that turns safety policies into training assignments.')+rail_start('about','Selected projects','project-rail')+''.join(card(k,True) for k in about_projects)+'</div>'+rail_footer('about',len(about_projects),'/work/','All work')+'</div></section>'
+    projects='''<section class="profile-projects" id="experience"><div class="wrap">
+<div class="eyebrow">Selected experience</div>
+<div class="experience-grid">
+<a href="/case-studies/mchappy-day/"><h2>McDonald’s <span>↗</span></h2><p>I wrote scripts and designed banners for McDonald’s McHappy Day, a campaign that raised over $230,000.</p></a>
+<a href="/case-studies/ai-compliance-platform/"><h2>Cal Poly DxHub × AWS <span>↗</span></h2><p>At the AI Summer Camp, I designed and built EHS Mentor, a prototype that turns safety policies into training assignments.</p></a>
+</div>
+<details class="experience-more"><summary>Explore eight selected projects</summary>'''+rail_heading('Work','Selected projects','about','projects','')+rail_start('about','Selected projects','project-rail')+''.join(card(k,True) for k in about_projects)+'</div>'+rail_footer('about',len(about_projects),'/work/','All work')+'</details></div></section>'
     media='''<section class="section profile-media" id="speaking"><div class="wrap profile-feature">
 <div><div class="eyebrow">Speaking &amp; Media</div><h2>From Belarus to Los Angeles.</h2>
-<p>My talks focus on LGBTQ+ rights and rebuilding a life in exile. On <i>Coming Out Stories</i>, I share how music helped me reclaim my name as a DJ.</p>
+<p>The war in Ukraine led me to move to the United States. In Los Angeles, I continued working with global brands and speaking about LGBTQ+ rights and life in exile.</p><p>On <i>Coming Out Stories</i>, I share how music helped me reclaim my name as a DJ.</p>
 <div class="profile-links"><a class="text-link" href="/press/">Interviews, talks &amp; bio ↗</a><a class="text-link" href="/press/#contact">Invite me to speak ↗</a><a class="text-link" href="/work/#community">Community work ↗</a><a class="text-link" href="/work/#research">Research ↗</a></div></div>
 <a class="profile-episode" href="https://www.buzzsprout.com/2046283/episodes/20115398-sergey-from-hidden-pop-star-to-out-queer-dj">
 <img src="/assets/press/coming-out-stories.webp" width="840" height="840" alt="Coming Out Stories" loading="lazy" decoding="async">
@@ -84,10 +90,10 @@ def write_profile():
     from profile_sections import recognition,recommendations
     proof=recognition(recognitions,orbit)+recommendations(orbit)
     contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="mailto:ulyanoow@gmail.com">Email me ↗</a></div><div class="profile-links"><a class="btn" href="/work-with-me/">Get in touch ↗</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
-    header=head('About','Meet Sergéy Ulyanov, a Los Angeles creative lead, designer and musician working across brand campaigns, digital products and applied AI.','/about/')
-    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-proof"><script src="/about/profile.js?v=1" defer></script></head>')
+    header=head('About','Meet Sergéy Ulyanov, Los Angeles creative lead, human rights speaker and founder of Sergey Studio and NostalgAI Recordz.','/about/')
+    header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-founder"><script src="/about/profile.js?v=1" defer></script></head>')
     (ROOT/'about').mkdir(exist_ok=True)
-    (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+proof+media+projects+contact+footer()))
+    (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+projects+proof+media+contact+footer()))
     # Keep incoming URLs from past applications and shared recommendation links working.
     (ROOT/'hire/index.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>About — Sergéy Ulyanov</title>
 <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://sergey-ulyanov.pro/about/">
@@ -139,13 +145,14 @@ if '--work-only' in sys.argv:
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
 description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-inquiries"></head>')
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20261230-founder"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>
 <h1>Creative ideas.<br><span>Working systems.</span></h1>
-<p class="hero-copy">20+ years creating campaigns, digital products and live events for global brands.</p>
-<div class="roles"><a href="https://www.nostalgairecordz.com/">Founder, Nostalgai Music <span>↗</span></a><span aria-hidden="true">·</span><a href="/press/">Human Rights Public Speaker <span>↗</span></a></div>
+<p class="hero-copy">20+ years in advertising and digital design, from campaign scripts for McDonald’s to an interactive 3D walk through Long Beach.</p>
+<div class="roles"><div>Founder of <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio <span>↗</span></a> and <a href="https://www.nostalgairecordz.com/">NostalgAI Recordz <span>↗</span></a></div>
+<a href="/press/">Human Rights Public Speaker <span>↗</span></a></div>
 <div class="status">Available for full-time and project work · Authorized to work in the U.S.</div>
 <div class="hero-actions"><a class="btn primary" href="#directions">Explore services ↓</a></div></div>
 <div class="portrait-universe"><img src="{portrait}" alt="Sergéy Ulyanov with a digital wireframe tracing half of his face" width="1122" height="1402" fetchpriority="high" decoding="async">{orbit()}</div>
@@ -172,7 +179,7 @@ def direction_card(key,title,copy,slug):
 services='''<section class="wrap focus" id="directions"><div class="bar" id="work">
 <div class="eyebrow" id="approach">Creative services</div><h2>Areas of work<span>.</span></h2></div><div class="areas">'''
 services+=''.join(direction_card(*row) for row in disciplines)
-services+='''</div><div class="service-link"><a class="btn" href="/work/">Explore all work ↗</a></div></section>'''
+services+='''</div><div class="service-link"><a class="text-link" href="/work/">Explore all work ↗</a></div></section>'''
 (frag/'02b-directions.html').write_text(services)
 
 # These topics are still used by the detailed community case pages.

@@ -27,8 +27,8 @@ h2 span,.subhead span{color:var(--lime)}
 .hero-text .hero-copy{max-width:32em;font-size:clamp(16px,1.36vw,20px);line-height:1.55;margin-top:21px}
 .hero .status{margin-top:23px;color:#b2b9b4}
 .hero .hero-actions{margin-top:16px}
-.roles{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:clamp(13px,1.09vw,16px);font-weight:650;margin-top:18px}
-.roles span{color:var(--lime)}
+.roles{display:grid;justify-items:start;gap:6px;line-height:1.55;font-size:clamp(13px,1.09vw,16px);font-weight:650;margin-top:18px}
+.roles span{color:var(--lime)}.roles a{white-space:nowrap}.roles>div{color:var(--muted)}.roles>div a{color:var(--text)}
 .roles a:hover,.roles a:focus-visible{color:var(--lime)}
 .roles a span{font-size:.94em;margin-left:2px}
 .portrait-universe{margin:0 -3% 0 -4%;min-height:0}
@@ -41,7 +41,7 @@ h2 span,.subhead span{color:var(--lime)}
 .brand-grid a{min-width:0}
 .brand-grid .brand-logo{width:100%;max-width:110px;max-height:43px}
 .focus{padding-top:56px}
-@media(max-width:1000px){.roles{gap:8px 10px}.roles>span{display:none}.roles a{width:100%}.portrait-universe>img{height:440px}.brand-grid .brand-logo{max-width:100px}}
+@media(max-width:1000px){.roles{gap:8px 10px}.portrait-universe>img{height:440px}.brand-grid .brand-logo{max-width:100px}}
 @media(max-width:760px){.hero{padding:28px 0 0}.hero .hero-text h1{font-size:min(11vw,68px)}.hero-text .hero-copy{margin-top:16px}.hero .status{margin-top:15px}.hero .hero-actions{margin-top:13px}.portrait-universe{height:clamp(300px,91vw,420px);width:min(100%,470px);margin:0 auto}.portrait-universe>img{height:100%;width:100%;object-position:50% 21%}.roles{margin-top:13px;gap:3px;font-size:14px}.brand-section .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.brand-grid .brand-logo{max-height:34px;max-width:85px}.brand-section .brand-note{max-width:440px;font-size:10px;text-align:center;line-height:1.5}.focus{padding-top:34px}}
 @media(max-width:375px){.hero-actions>.btn{padding:10px 11px}}
 .hero .hero-text h1 span {word-spacing:normal}
@@ -53,9 +53,9 @@ h2 span,.subhead span{color:var(--lime)}
   .hero .hero-actions>.btn{padding-inline:clamp(7px,2.2vw,14px)}
 }
 @media(max-width:360px){.hero .hero-actions>.btn{font-size:11px;padding-inline:6px}}
-.service-link {display:flex;justify-content:center;margin:36px auto 0}
-.service-link .btn {color:var(--lime);border-color:#506739;padding-inline:26px}
-.service-link .btn:is(:hover,:focus-visible) {background:var(--lime);color:var(--bg)}
+.service-link {display:flex;justify-content:flex-end;margin:26px 0 0}
+.service-link .text-link {display:inline-flex;align-items:center;min-height:44px;color:var(--text);border-bottom:1px solid #ffffff72;padding:0}
+.service-link .text-link:is(:hover,:focus-visible) {border-color:currentColor}
 .contact-section .contact-grid {grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:clamp(36px,5vw,78px)}
 #contact h2 {font-size:clamp(39px,4.35vw,64px)}
 #contact .contact-grid>div>p {max-width:36ch;text-wrap:pretty}
@@ -69,5 +69,4 @@ h2 span,.subhead span{color:var(--lime)}
 }
 @media(max-width:580px){
   .service-link {margin-top:24px}
-  .service-link a.btn {width:100%}
 }

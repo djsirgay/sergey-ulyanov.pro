@@ -133,3 +133,19 @@ html {scroll-padding-top:77px}
  .moment-art{height:165px}
  .quote-copy blockquote{font-size:17px}
 }
+
+.profile-projects{padding:clamp(40px,5vw,76px) 0}
+.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin:25px 0 35px}
+.experience-grid h2{font-size:clamp(26px,2.6vw,42px);font-weight:700;letter-spacing:-.05em;line-height:1.14}
+.experience-grid h2 span{color:var(--lime);font-size:.75em}
+.experience-grid a:is(:focus-visible,:hover) h2{color:var(--lime)}
+.experience-grid p{color:var(--muted);max-width:47ch;font-size:clamp(16px,1.36vw,20px);line-height:1.5;margin:14px 0 0}
+.experience-more{border-top:1px solid var(--line)}
+.experience-more summary{font-size:17px;font-weight:650;display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 0;list-style:none}
+.experience-more summary::-webkit-details-marker{display:none}
+.experience-more summary:after{content:"+";font:24px var(--mono);color:var(--lime)}
+.experience-more[open] summary:after{content:"−"}
+.experience-more summary:is(:hover,:focus-visible){color:var(--lime)}
+.experience-more .section-head{margin-top:24px}
+.experience-more .section-head h2,.experience-more .section-head .eyebrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:740px){.experience-grid{grid-template-columns:1fr;gap:24px;margin:20px 0 24px}.experience-grid p{margin-top:9px}.experience-more summary{font-size:16px}}

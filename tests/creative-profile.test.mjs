@@ -12,7 +12,7 @@ test('the opening keeps the signed two-line treatment and focuses on professiona
   const signature='<h1>Creative ideas.<br><span>Working systems.</span></h1>';
   for(const text of [hero, home, script]){
     assert.ok(text.includes(signature));
-    assert.match(text,/class="hero-copy">[^<]*20\+ years[^<]*global brands/);
+    assert.match(text,/class="hero-copy">[^<]*20\+ years[^<]*McDonald’s[^<]*Long Beach/);
     assert.match(text,/href="#directions">Explore services ↓/);
   }
   for(const text of [home,hero]){
@@ -105,4 +105,15 @@ test('Work keeps both public PDF links together above the category controls',()=
     assert.equal(readFileSync(new URL('..'+href,import.meta.url)).subarray(0,5).toString(),'%PDF-');
   }
   assert.ok(intro.includes('Portfolio PDF ↗') && intro.includes('Résumé PDF ↗'));
+});
+
+test('Both founding roles are consistent and the project link is a right-aligned text link below the cards',()=>{
+  for(const html of [home,about,read('press/index.html')]){
+    assert.match(html,/Founder|founder/);
+    assert.ok(html.includes('Sergey Studio') && html.includes('NostalgAI Recordz'));
+    if(html!==read('press/index.html')) assert.ok(html.includes('https://www.youtube.com/@Sergey.Studio'));
+  }
+  assert.ok(home.includes('class="service-link"><a class="text-link" href="/work/">Explore all work ↗'));
+  assert.match(read('styles-home.css'),/service-link \{[^}]*justify-content:flex-end/);
+  assert.ok(about.includes('<details class="experience-more">'));
 });
