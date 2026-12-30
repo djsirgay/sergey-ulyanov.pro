@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest List Review — Sergéy Ulyanov</title>
+<meta name="description" content="Find seating and ticket conflicts, compare them with confirmations and approve a check-in list. An interactive event operations demo by Sergéy Ulyanov.">
+<link rel="canonical" href="https://sergey-ulyanov.pro/guest-list/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Guest List Review — Sergéy Ulyanov"><meta property="og:type" content="website"><meta property="og:url" content="https://sergey-ulyanov.pro/guest-list/"><meta property="og:description" content="Take a guest list from 120 registrations to a checked seating plan. Try the interactive demo.">
+<meta name="theme-color" content="#090c0a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+:root{color-scheme:dark;--accent:#b8ff35;--soft:#b5bdb6;--line:#343b34;--gold:#ffcb80}
+*{box-sizing:border-box}body{margin:0;background:#090c0a;color:#f6f8f2;font:16px/1.48 Manrope,Arial,sans-serif}
+header,main,footer{width:min(1080px,91%);margin:auto}header,footer,.row,.buttons,.tabs,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:inherit;text-underline-offset:4px}header{padding:22px 0;border-bottom:1px solid var(--line)}header a{text-decoration:none;font-weight:700}header img{width:29px;vertical-align:middle;margin-right:8px}header a:last-child{color:var(--soft);font-size:14px}
+.hero{padding:clamp(24px,4vw,46px) 0 25px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1em}
+.eyebrow,th,.fine,.seat,td:first-child{font:12px/1.45 'Space Mono',monospace}.eyebrow,th{text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}.eyebrow{color:var(--accent)}
+h1{letter-spacing:-.063em;font-size:clamp(36px,6vw,74px);margin:9px 0 13px;line-height:1.06}
+p{margin:0;color:var(--soft)}.hero p{max-width:610px;font-size:clamp(15px,1.55vw,18px)}
+.ticket{padding:17px 21px;background:#ceff85;color:#18280c;border-radius:10px;position:relative;transform:rotate(4deg);margin-right:14px;min-width:190px}
+.ticket:after{display:block;content:"";border-top:1px dashed #42552c;margin:12px 0 4px;height:25px;background:repeating-linear-gradient(90deg,#162308 0 2px,transparent 2px 6px,#162308 6px 10px,transparent 10px 12px,#162308 12px 13px,transparent 13px 20px);background-clip:content-box;padding-top:12px}
+.ticket strong{display:block;font:700 25px 'Space Mono',monospace;letter-spacing:-1px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);background:#171d17;border:1px solid var(--line);border-radius:16px;padding:18px 0}
+#stats div{padding:0 8%;border-right:1px solid var(--line);color:var(--soft);font-size:14px}#stats div:last-child{border:none}#stats b{font-size:clamp(26px,3vw,38px);font-weight:700;display:block;color:#fff;line-height:1.2;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#stats div:nth-child(2) b{color:var(--accent)}#stats div:nth-child(3) b{color:var(--gold)}
+.row{margin:22px 0;gap:24px}.row p{max-width:580px;color:#f3f6ef}.buttons{flex-shrink:0;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+button{font:700 14px Manrope,Arial,sans-serif;color:#eff3ee;cursor:pointer;background:#192018;border:1px solid #414a40;border-radius:30px;padding:11px 18px}
+button:hover,a:hover{color:var(--accent);border-color:var(--accent)}:focus-visible{outline:2px solid white;outline-offset:3px}
+button.primary{background:var(--accent);color:#101809;border-color:transparent}button.primary:hover{background:#dfff9f}
+button:disabled{opacity:.45;cursor:default}.tabs{justify-content:flex-start;gap:4px;flex-wrap:wrap}
+.tabs button{font-size:14px;border:none;border-radius:10px 10px 0 0;background:none;padding:12px 17px;color:var(--soft)}.tabs .here{background:#20281e;color:var(--accent)}
+#grid{max-height:390px;overflow:auto;border:1px solid var(--line);border-radius:0 12px 12px 12px;background:#111511}#grid p{padding:20px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;white-space:nowrap;text-align:left}th,td{padding:12px 18px;border-bottom:1px solid #2d332c}th{position:sticky;top:0;background:#20281e}tr:last-child td{border:none}td:last-child,th:last-child{text-align:right}.flag td:nth-child(4){color:var(--gold)}td button{padding:6px 16px;font-size:13px}
+.line{padding:14px 0;flex-wrap:wrap}.fine{color:var(--soft)}.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px 0 38px;border-top:1px solid var(--line);margin-top:20px}h2{font-size:22px;letter-spacing:-.035em;margin:0 0 10px}.notes p{font-size:15px}footer{padding:24px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+dialog{width:min(490px,94%);background:#182017;color:white;border:1px solid #53644e;border-radius:20px;padding:26px}dialog::backdrop{background:#000b}dialog h2{font-size:30px;margin-top:10px}dialog p{margin-bottom:16px}#compare{margin:14px 0;color:#fff}#compare div+div{color:var(--accent)}.seat{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #40483c;padding:13px 0}
+#result{color:var(--accent);padding-bottom:10px}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:740px){.ticket{display:none}.hero{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column;gap:13px;margin:18px 0}.notes{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr;row-gap:14px;padding:14px 0}#stats div:nth-child(even){border:none}header{font-size:14px}.tabs button{padding:10px 9px;font-size:13px}th,td{padding:10px 9px}.line{gap:5px}#grid{max-height:340px}td:last-child,th:last-child{position:sticky;right:0;background:#161c16}th:last-child{z-index:1;background:#20281e}}
+@media(max-width:520px){table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}tr{display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}td,td:last-child{padding:0;border:0;background:none;position:static}td:nth-child(2){font-weight:700}td:nth-child(3){text-align:right}td:nth-child(4){grid-column:1/3;font-size:13px}td:nth-child(5){grid-column:3}#grid.log tr{grid-template-columns:1fr 1fr}#grid.log td:first-child{font:700 14px Manrope,sans-serif}#grid.log td:nth-child(2){text-align:right;font-weight:400;color:var(--soft)}#grid.log td:nth-child(3){text-align:left}#grid.log td:nth-child(4){grid-column:2;color:var(--accent)}#grid.log td:nth-child(4)::before{content:"→ "}.tabs button{font-size:12px;padding:10px 8px}}
+</style></head>
+<body><header><a href="/"><img src="/assets/sergey-bolt-circle.svg" alt="">Sergéy Ulyanov</a><a href="/work/">← All work</a></header>
+<main><section class="hero"><div><div class="eyebrow">Event operations &nbsp; / &nbsp; Interactive demo</div><h1>Guest List Review</h1><p>Two guests have the same seat. A ticket appears twice. Can you catch those mistakes before the doors open?</p></div><div class="ticket" aria-hidden="true"><span class="seat">ADMIT ONE &nbsp; / &nbsp; R003</span><strong>TABLE 01</strong><strong>SEAT &nbsp;03</strong></div></section>
+<noscript>This demo requires JavaScript. No guest records are sent to a server.</noscript>
+<div id="stats"></div>
+<div class="row"><p role="status" id="status"></p><div class="buttons"><button class="primary" id="main">Run checks</button><button id="reset">Reset demo</button></div></div>
+<div id="extra"></div>
+<div class="tabs" aria-label="Record views"><button id="all">All guests</button><button id="flag" hidden>Flagged rows</button><button id="log">Decision log</button></div>
+<h2 id="view" class="sr"></h2><div id="grid" aria-labelledby="view" role="region" tabindex="0"></div>
+<div class="line"><span class="fine">Fictional records · Runs in your browser</span><span class="fine">12 tables × 10 seats</span></div>
+<div class="notes"><div><h2>Why six flags need four edits</h2><p>Both names in a conflict deserve a check. Compare each pair with its confirmations. Correct one record and the matching guest clears automatically.</p></div><div><h2>Who makes the call?</h2><p>The coordinator approves every change. The log keeps the original and corrected values until you reset or reload. Once every record clears, download a sample check-in CSV.</p></div></div></main>
+<footer><span>Designed and built by Sergéy Ulyanov</span><a href="/hire/">Contact</a></footer>
+<dialog id="review" aria-labelledby="who" aria-describedby="detail"><div class="eyebrow">Review confirmation</div><h2 id="who"></h2><p id="detail"></p><div id="compare"></div><div class="buttons"><button id="approve" class="primary">Approve correction</button><button id="close">Go back</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), names='Ada Ben Clare Dani Eli Fran Gene Hale Iris Jean Kai Luna Max Nia Otto Pia Quinn Rae Sam Tu'.split(' '),last='Lee Flores Kim Castro Bell Marin'.split(' ');
+const master=Array.from({length:120},(_,i)=>({id:'R'+String(i+1).padStart(3,'0'),name:names[i%20]+' '+last[Math.floor(i/20)],seat:String(1+Math.floor(i/10)).padStart(2,'0')+'–'+String(1+i%10).padStart(2,'0')}));
+let list,run,mode,historyRows,index;
+function reset(){list=master.map(x=>({...x}));list[0].seat='';list[1].seat=list[2].seat;list[3].id=list[4].id;list[5].id='R998';run=false;mode='all';historyRows=[];draw()}
+const count=(row,key)=>list.filter(x=>x[key]===row[key]).length;
+function inspect(r){if(!r.seat)return 'Missing seat';if(count(r,'seat')>1)return 'Seat conflict';if(count(r,'id')>1)return 'Duplicate ID';if(!master.some(x=>x.id===r.id))return 'Unknown ID';return ''}
+function draw(){
+$('grid').scrollTop=0;$('grid').className=mode;
+for(const id of ['all','flag','log'])$(id).setAttribute('aria-pressed',String(mode===id));
+let flags=list.map(inspect);let n=flags.filter(Boolean).length;let done=run&&n===0;
+$('status').textContent=!run?'Start with 120 sample registrations. Run the checks to find missing seats, duplicate tickets and conflicts.':done?'Every guest now has a unique ticket ID and seat. The check-in list is ready.':n+' rows need attention. Check the confirmation record before approving a change.';
+$('stats').innerHTML=[['Guest records',list.length],['Clear',run?list.length-n:'—'],['Flagged rows',run?n:'—'],['Corrections',historyRows.length]].map(([label,v])=>'<div><b>'+v+'</b>'+label+'</div>').join('');
+$('main').textContent=!run?'Run checks':done?'Export check-in CSV':'Review next';$('flag').hidden=!run;$('flag').style.display=run?'inline-block':'none';
+for(let id of ['all','flag','log'])$(id).className=mode===id?'here':'';
+$('view').textContent=mode==='log'?'Decision log':mode==='flag'?'Exceptions to review':done?'Approved seating plan':'Guest records';
+let items=list.map((x,i)=>({...x,i})).filter(x=>mode!=='flag'||flags[x.i]);if(mode==='log'){$('grid').innerHTML=historyRows.length?'<table><thead><tr><th>Guest</th><th>Correction</th><th>Original</th><th>Approved</th></tr></thead><tbody>'+historyRows.map(x=>'<tr><td>'+x.name+'</td><td>'+x.issue+'</td><td>'+x.before+'</td><td>'+x.after+'</td></tr>').join('')+'</tbody></table>':'<p>No decisions yet. Run the checks, then approve a correction.</p>'}
+else $('grid').innerHTML=items.length?'<table><thead><tr><th>Ticket</th><th>Guest</th><th>Table–seat</th><th>Check</th><th>Action</th></tr></thead><tbody>'+items.map(x=>'<tr class="'+(run&&flags[x.i]?'flag':'')+'"><td>'+x.id+'</td><td>'+x.name+'</td><td>'+(x.seat||'—')+'</td><td>'+(!run?'Unchecked':flags[x.i]||'Clear')+'</td><td>'+(run&&flags[x.i]?'<button onclick="reviewRow('+x.i+')">Review</button>':'—')+'</td></tr>').join('')+'</tbody></table>':'<p>All conflicts resolved.</p>';
+$('extra').innerHTML=done?'<p id="result">Ready for check-in. Export contains guest name, ticket ID, table and seat.</p>':''}
+function reviewRow(i){index=i;let r=list[i],z=master.find(x=>x.name===r.name);$('who').textContent=r.name;$('detail').textContent=inspect(r)+'. '+((r.id===z.id&&r.seat===z.seat)?'This row matches. Review the other flagged record.':'Approve the change only after comparing the two records.');$('approve').disabled=r.id===z.id&&r.seat===z.seat;$('compare').innerHTML=[['Guest list',r],['Confirmation',z]].map(([label,row])=>'<div class="seat"><span>'+label+'</span><span>'+row.id+' / '+(row.seat||'No seat')+'</span></div>').join('');
+$('review').showModal()}
+$('approve').onclick=()=>{const r=list[index],z=master.find(x=>x.name===r.name);historyRows.push({name:r.name,issue:inspect(r),before:r.id+' / '+(r.seat||'—'),after:z.id+' / '+z.seat});list[index]={...z};$('review').close();if(!list.some(inspect))mode='log';draw()};$('close').onclick=()=>$('review').close();
+$('reset').onclick=reset;for(let id of ['all','flag','log'])$(id).onclick=()=>{mode=id;draw()};
+$('main').onclick=()=>{if(!run){run=true;mode='flag';draw();return}let k=list.findIndex((r,i)=>inspect(r)&&(r.id!==master[i].id||r.seat!==master[i].seat));if(k!==-1){reviewRow(k);return}let body='Guest,Ticket,Table,Seat\r\n'+list.map(x=>[x.name,x.id,...x.seat.split('–')].join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));a.download='check-in-sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};reset()
+</script></body></html>
