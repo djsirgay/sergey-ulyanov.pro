@@ -18,13 +18,13 @@ function gallery(page, id) {
   return html.split('<div class="rail-footer">')[0];
 }
 
-test('opening distinguishes the Complex LA exhibition from the Museo MAGMA jury selection', () => {
-  for (const file of ['index.html', 'site-fragments/01-hero.html']) {
-    const copy = read(file).match(/class="hero-copy">([^<]+)<\/p>/)?.[1];
-    assert.match(copy, /SCREAM 7 poster exhibited at Complex LA/);
-    assert.match(copy, /Pinocchio poster selected for Museo MAGMA’s exhibition and catalogue/);
-    assert.match(copy, /3D walk through Long Beach/);
-    assert.doesNotMatch(copy, /commissioned|won|winner|prize/i);
+test('the featured cases distinguish the Complex LA exhibition from the Museo MAGMA jury selection', () => {
+  for (const file of ['index.html', 'site-fragments/03-work.html']) {
+    const galleryText = gallery(file, 'work');
+    const body = url => galleryText.split('href="'+url+'"')[1].split('</a>')[0];
+    assert.match(body(scream), /Complex LA exhibited “IN PROGRESS”/);
+    assert.match(body(collodi), /Museo MAGMA selected my poster for its exhibition and catalogue/);
+    assert.doesNotMatch(body(collodi)+body(scream), /commissioned|won|winner|prize/i);
   }
 });
 
