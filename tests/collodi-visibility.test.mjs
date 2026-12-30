@@ -32,7 +32,7 @@ test('visitors can open both poster cases from the homepage, campaigns, print an
   for (const [file, section] of [
     ['index.html', 'work'], ['site-fragments/03-work.html', 'work'],
     ['work/index.html', 'campaigns'], ['work/index.html', 'print'],
-    ['hire/index.html', 'about']
+    ['about/index.html', 'about']
   ]) {
     const rail = gallery(file, section);
     const links = [...rail.matchAll(/href="(\/case-studies\/[^"]+)"/g)].map(hit => hit[1]);

@@ -201,6 +201,9 @@ def build_work(root,data,head,nav,footer,out):
             # Preserve the original detail, galleries, evidence links and attribution.
             end=page.index('</section>',page.index('<main'))+len('</section>')
             page=page[:end]+'<!--folio:media-->'+gallery+'<!--/folio-->'+page[end:]
+        if slug in VIDEOS:
+            player='<link rel="stylesheet" href="/work/player.css"><script src="/work/player.js" defer></script>'
+            page=page.replace('<!--folio:head-->', '<!--folio:head-->'+player)
         bar='<div class="folio-bar"><a href="/work/" data-back>← All work</a><span>'+e(client)+'</span></div>'
         page=re.sub('(<main[^>]*>)',lambda m:m[0]+'<!--folio:bar-->'+bar+'<!--/folio-->',page,count=1)
         page=page.replace('<body>','<body class="folio-detail">')

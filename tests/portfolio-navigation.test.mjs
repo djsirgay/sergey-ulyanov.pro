@@ -12,7 +12,7 @@ const attr = (markup, name) => markup.match(new RegExp('(?:^|\\s)'+name+'="([^"]
 const cases = readdirSync(join(root, 'case-studies'), {withFileTypes:true})
   .filter(entry => entry.isDirectory() && existsSync(join(root, 'case-studies', entry.name, 'index.html')))
   .map(entry => 'case-studies/'+entry.name+'/index.html');
-const professionalPages = ['index.html','hire/index.html','press/index.html','work/index.html','evidence/index.html',...cases];
+const professionalPages = ['index.html','about/index.html','press/index.html','work/index.html','evidence/index.html',...cases];
 
 test('professional external sources, PDFs and image previews stay in a separate tab without an opener', () => {
   let count = 0;
@@ -56,4 +56,23 @@ test('four editing previews are actual watch links and the two McDonald’s case
   }
   assert.doesNotMatch(read('case-studies/mcdonalds-campaigns/index.html'), /200K|230K/);
   assert.match(read('case-studies/mchappy-day/index.html'), /href="\/case-studies\/mcdonalds-campaigns\/"/);
+});
+
+test('Work and About expose specialised sections without duplicating the primary links', () => {
+  const awards = readdirSync(join(root,'recognition'),{withFileTypes:true})
+    .filter(dir=>dir.isDirectory()).map(dir=>'recognition/'+dir.name+'/index.html');
+  for (const page of [...professionalPages,...awards,'privacy/index.html']) {
+    const main=read(page).match(/<nav [^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(main,page);
+    assert.deepEqual(tags(main,'a').map(a=>attr(a,'href')),['/','/work/','/about/','/#contact','/downloads/Sergey_Ulyanov_Resume.pdf'],page);
+    assert.ok(!read(page).includes('href="/hire/'),page);
+  }
+  assert.match(read('case-studies/unmute-belarus/index.html'),/href="https:\/\/research\.sergey-ulyanov\.pro\/system\//);
+  assert.match(read('case-studies/community-advocacy/index.html'),/aria-label="Community topics"/);
+  assert.match(read('about/index.html'),/href="\/press\/">Speaking &amp; Media/);
+  assert.match(read('about/index.html'),/href="\/press\/#contact"/);
+  assert.match(read('about/index.html'),/<title>About — Sergéy Ulyanov<\/title>/);
+  assert.match(read('hire/index.html'),/location\.replace\('\/about\/'\+location\.search\+location\.hash\)/);
+  assert.doesNotMatch(read('sitemap.xml'),/\.pro\/hire\//);
+  assert.match(read('sitemap.xml'),/\.pro\/about\//);
 });

@@ -4,7 +4,7 @@ import {test} from 'node:test';
 
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const home = read('index.html');
-const about = read('hire/index.html');
+const about = read('about/index.html');
 const script = read('scripts/build-personal-site.py');
 
 test('the opening keeps the signed two-line treatment and the three direct action links',()=>{

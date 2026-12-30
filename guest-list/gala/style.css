@@ -21,15 +21,8 @@ header,.intro,footer,.heading,.actions,.facts,.guest-row{display:flex;align-item
 header{padding:15px 0;border-bottom:1px solid var(--line)}
 .wordmark{font-size:1.18rem;font-weight:800;letter-spacing:-.045em;text-decoration:none}
 .wordmark span,h1 span,.good,.eyebrow,nav [aria-current] span{color:var(--lime)}
-.intro{padding:clamp(21px,3vw,40px) 0;gap:34px}
-.eyebrow,.tag,.stamp,.mini,.pass span,.pass b,.stage,.facts{font:600 .72rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.pass{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:space-between;column-gap:12px;width:226px;padding:16px 22px;background:var(--lime);color:var(--night);border-radius:12px;transform:rotate(4deg);margin-right:22px;box-shadow:0 12px 23px #0002;flex:none}
-.pass:after,.pass:before{content:'';position:absolute;top:44%;width:19px;height:19px;border-radius:50%;background:var(--bg)}
-.pass:after{right:-10px}.pass:before{left:-10px}
-.pass b,.pass strong{color:inherit}
-.pass span{text-align:right}.pass i{grid-column:1/-1;display:block;margin:11px 0;border-top:1px dashed #31481c}
-.pass strong{display:block;white-space:nowrap;font-size:1.75rem;line-height:1;letter-spacing:-.055em}
-.pass span:last-child{justify-self:end;width:48px;line-height:1.2}
+.intro{padding:clamp(21px,3vw,40px) 0;gap:clamp(20px,3vw,34px)}
+.eyebrow,.tag,.stamp,.mini,.stage,.facts{font:600 .72rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
 nav button{display:flex;gap:12px;align-items:center;justify-content:center;min-height:52px;border:none;color:var(--dim);border-radius:0;border-bottom:2px solid var(--line);font-size:1rem}
 nav button[aria-current]{border-color:var(--lime);color:var(--paper)}
@@ -82,11 +75,11 @@ footer{padding:24px 0 44px;font-size:.85rem;flex-wrap:wrap;color:var(--dim)}
 footer p{max-width:590px}
 footer div{display:flex;flex-direction:column;gap:8px}
 @media(max-width:880px){
- .table{flex-direction:column}.table .mini{font-size:.61rem}.pass{margin-right:6px;width:200px;padding:14px 18px}.pass strong{font-size:1.55rem}
+ .table{flex-direction:column}.table .mini{font-size:.61rem}
  .actions,.floor,.proofs,.pack,.heading,details{padding:20px}
 }
 @media(max-width:680px){
- .intro{padding:22px 0 12px}.intro p{font-size:.95rem}.pass,.stamp{display:none}
+ .intro{padding:22px 0 12px}.intro p{font-size:.95rem}.stamp{display:none}
  nav button{font-size:.89rem;gap:6px;padding:10px 0}nav span{font-size:.7rem}
  .heading,.actions,.floor,.proofs,.pack,details{padding:17px}
  .heading p{font-size:.92rem}
@@ -103,16 +96,24 @@ footer div{display:flex;flex-direction:column;gap:8px}
 .print-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.brief .print-actions button{font-size:.85rem;padding:9px 11px}
 .brief strong{overflow-wrap:anywhere}
 
-/* System overview. The generic rehearsal keeps its original layout. */
+/* System overview and walkthrough */
 [hidden]{display:none!important}
 #title:focus{outline:none}
 :is(.profile-byline,.rehearsal-actions,.launch,.checker,.dialog-head){display:flex;align-items:center;gap:12px}
 .profile-byline{min-height:44px;font-size:.91rem;gap:5px;color:var(--dim)}
 .profile-byline a{color:var(--paper)}
 .launch{margin-top:19px;flex-wrap:wrap}
-#watch-rehearsal{color:var(--lime);min-height:49px}
-#watch-rehearsal span{margin-right:5px;font-size:.84em}
-#watch-rehearsal:hover{background:var(--panel)}
+#watch-rehearsal{flex:none;width:clamp(222px,26vw,304px);padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#watch-rehearsal:hover{border-color:var(--lime)}
+.film-poster{display:block;position:relative}
+.film-poster img{width:100%;height:auto;display:block}
+.film-poster:before,.film-poster:after{content:'';position:absolute;left:75%;top:50%;transform:translate(-50%,-50%)}
+.film-poster:before{width:21%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 3px 15px #0006}
+.film-poster:after{width:7%;aspect-ratio:1;background:var(--bg);clip-path:polygon(15% 0,100% 50%,15% 100%)}
+.film-label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px}
+.film-label span{color:var(--lime);font:600 .85rem var(--mono)}
+.film-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.film-actions .primary{font-size:.92rem;min-height:44px;padding:10px 14px}
 #preview,#watch{border-color:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:4px}
 #preview{padding-block:6px 0;min-height:32px;color:var(--lime);font-size:.91rem;text-align:left}
 #preview:hover{color:var(--paper)}
@@ -159,8 +160,8 @@ dialog::backdrop{background:#06100cd9;backdrop-filter:blur(6px)}
 .dialog-head button{padding:.58rem .94rem}
 dialog p,#guide a{font-size:.93rem}
 .cinema{width:min(950px,96vw)}
-.cinema video{background:#080c0b;width:100%;max-height:calc(95dvh - 198px);min-height:125px;aspect-ratio:120/79;object-fit:contain}
-#film video{aspect-ratio:16/9;max-height:calc(95dvh - 145px)}
+.cinema video{display:block;background:#080c0b;width:100%;max-height:calc(95dvh - 198px);min-height:125px;aspect-ratio:120/79;object-fit:contain}
+#film video{aspect-ratio:16/9;max-height:calc(95dvh - 172px)}
 .cinema p{margin:9px 0 5px;max-width:none}
 #guide a{color:var(--lime)}
 .sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -188,6 +189,15 @@ dialog p,#guide a{font-size:.93rem}
  .rehearsal-actions{gap:6px}
  .rehearsal-actions:has(#overview-return:not([hidden])){width:100%;justify-content:space-between}
  #overview-return{padding-left:0;border-color:transparent;color:var(--lime)}
+ .intro{flex-direction:column;align-items:stretch;gap:12px}
+ #watch-rehearsal{display:flex;width:100%;align-items:center;border-radius:10px}
+ .film-poster{width:clamp(72px,23vw,108px);flex:none}
+ .film-poster:before{width:27%}
+ .film-poster:after{width:10%}
+ .film-label{flex:1;gap:5px;font-size:.88rem;padding:9px 12px}
+ .film-label span{font-size:.78rem}
+ .film-actions{gap:8px}
+ .film-actions p{font-size:.8rem;margin:0}
  .launch{margin-top:13px;gap:6px}
  .launch button{font-size:.9rem}
  .launch .primary{padding-inline:14px}
@@ -216,8 +226,12 @@ dialog p,#guide a{font-size:.93rem}
  .profile-byline{display:none}
  header:has(#byline:not([hidden])){min-height:58px}
  .launch button{width:100%}
- .launch{gap:9px}
+ .film-actions .primary{width:100%}
  .flow li>div+div{padding:12px}
  .miniature{flex-basis:29%}
  #seating-sample svg{width:93%}
 }
+@media(max-width:360px){
+ .film-label{font-size:.8rem;padding-inline:8px}
+}
+@media (scripting:none){#watch-rehearsal{display:none}}

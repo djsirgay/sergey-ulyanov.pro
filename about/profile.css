@@ -1,0 +1,38 @@
+.profile-main {overflow:clip}
+.profile-intro {position:relative;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 50% 80% at 79% 53%,#142117 3%,transparent)}
+.profile-grid { display:grid;grid-template-columns: 1.16fr 1fr;align-items:center;gap:2vw;position:relative }
+.profile-copy {z-index:1;padding:clamp(50px,6vw,92px) 0;min-width:0}
+.profile-copy h1 {font:700 clamp(72px,8.3vw,128px)/.99 var(--font);letter-spacing:-.052em;margin:22px 0 32px}
+.profile-copy h1 span {display:inline-block;color:transparent;-webkit-text-stroke:1.6px #f5f7f4}
+.profile-copy h1 b {color:var(--lime)}
+.profile-copy p,.profile-media p {margin-top:15px;max-width:47ch;font:500 clamp(17px,1.5vw,23px)/1.45 var(--font);letter-spacing:-.023em;color:#c8cec8}
+.profile-copy p:first-of-type {color:var(--text);font:550 clamp(20px,1.9vw,30px)/1.35 var(--font);max-width:35ch;letter-spacing:-.036em}
+.profile-copy p a {color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#74905b}
+.profile-copy p a:hover {color:var(--lime)}
+.profile-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;margin-top:32px}
+.profile-links .text-link {display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:16px}
+.profile-image {align-self:stretch;position:relative;min-width:0}
+.profile-image img {position:absolute;inset:0 auto 0 -8%;width:117%;max-width:none;height:100%;object-fit:cover;object-position:60% 31%;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 77%,transparent),linear-gradient(0deg,transparent,#000 15%,#000 85%,transparent);mask-composite:intersect}
+.profile-media {border-top:1px solid var(--line)}
+.profile-feature {display:grid;grid-template-columns:1fr min(27vw,312px);gap:6vw;align-items:center}
+.profile-media h2 {max-width:14ch;margin-bottom:24px;text-wrap:balance}
+.profile-episode {display:block;position:relative;border-radius:6px;overflow:hidden}
+.profile-episode img {display:block;width:100%;height:auto}
+.profile-episode>span {display:flex;align-items:center;gap:10px;background:#182217;color:var(--text);font-size:15px;font-weight:700;padding:16px 20px}
+.profile-episode span span {color:var(--lime)}
+.profile-episode:hover>span {background:#273325;color:var(--lime)}
+@media(max-width:760px){
+ .profile-grid {display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .profile-copy {padding:32px 0 40px}
+ .profile-copy h1 {font-size:clamp(54px,14vw,90px);margin:20px 0 24px;line-height:1.03}
+ .profile-copy h1 span {display:inline-block;-webkit-text-stroke:1.2px #fff}
+ .profile-copy p, .profile-media p {font-size:17px}
+ .profile-copy p:first-of-type {font-size:21px}
+ .profile-image {order:-1; height:clamp(210px,67vw,360px);margin:0 -4vw -10px;overflow:hidden}
+ .profile-image img {inset:0 auto auto 50%;transform:translateX(-50%);width:min(100%,500px);object-position:53% 26%;mask-image:linear-gradient(0deg,transparent,#000 17%,#000 96%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+ .profile-feature {grid-template-columns:1fr}
+ .profile-episode {display:flex;align-items:center;background:#182217}
+ .profile-episode img {width:90px}
+ .profile-links {gap:8px 18px;margin-top:20px}
+ .profile-links .text-link {font-size:15px}
+}

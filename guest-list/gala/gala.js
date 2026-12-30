@@ -289,8 +289,8 @@ ${mark}
   };
   reset();
 
-  // Keep the unlinked rehearsal identical for the public film. The overview is
-  // opt-in. A recipient's first name lives only in the URL fragment and text.
+  // A recipient's first name lives only in the URL fragment and text.
+  // The walkthrough is available from both the overview and the rehearsal.
   if (!at('hub')) return;
   const scenario = at('scenario').textContent;
   const kicker = at('kicker').textContent;
@@ -350,6 +350,13 @@ ${mark}
     started = true;
     showOverview(false);
   };
+  at('film-try').onclick = () => {
+    at('film').close();
+    started = true;
+    showOverview(false, false);
+    document.querySelector('nav').scrollIntoView({block:'start'});
+    at('task').focus({preventScroll:true});
+  };
   at('overview-return').onclick = () => showOverview(true);
   at('brand').onclick = event => {
     if (overviewEnabled) {
@@ -366,6 +373,10 @@ ${mark}
     const dialog = at(button.getAttribute('aria-controls'));
     const video = dialog.querySelector('video');
     button.onclick = () => {
+      if (id === 'watch-rehearsal') {
+        at('film-try').textContent = started || step !== 1 || choice !== null
+          ? 'Resume rehearsal →' : 'Try it yourself →';
+      }
       if (!video.hasAttribute('src')) {
         video.poster = video.dataset.poster;
         const captions = video.querySelector('track');

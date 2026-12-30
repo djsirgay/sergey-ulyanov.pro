@@ -10,9 +10,11 @@
 <meta name="description" content="An interactive awards night rehearsal. Move two guests, resolve a sponsor proof and prepare separate instructions for check-in and print. All data is fictional.">
 <link rel="icon" href="/assets/sergey-bolt-circle.svg">
 <link rel="preload" as="font" type="font/woff2" href="/spike/assets/manrope.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="/work/player.css">
 <script defer src="../review.js"></script>
-<script defer src="gala.js?v=4"></script>
+<script defer src="gala.js?v=5"></script>
+<script defer src="/work/player.js"></script>
 </head>
 <body><span id="overview" hidden></span>
 <main>
@@ -30,10 +32,13 @@
     <p id="scenario">A presenter needs two seats near the stage. A sponsor just changed its artwork. Get the right update to each team before doors open.</p>
     <div class="launch" hidden id="launch">
       <button type="button" id="begin" class="primary">Start the rehearsal →</button>
-      <button type="button" id="watch-rehearsal" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▶</span> Watch the rehearsal · 0:52</button>
     </div>
   </div>
-  <div class="pass" aria-hidden="true"><b>MAR 14</b><span>ALL ACCESS</span><i></i><strong>7:00 PM</strong><span>DOORS OPEN</span></div>
+  <button type="button" id="watch-rehearsal" aria-haspopup="dialog" aria-controls="film" aria-label="Watch walkthrough, 52 seconds">
+    <span class="film-poster"><img src="doors.jpg" width="1920" height="1080" alt=""></span>
+    <span class="film-label">Watch walkthrough <span>0:52</span></span>
+  </button>
+  <noscript><a href="doors.mp4">Watch walkthrough · 0:52</a></noscript>
 </section>
 <section id="hub" aria-label="What you can do" hidden>
   <ol class="flow">
@@ -72,7 +77,7 @@
   <button data-step="2" disabled><span>02</span> Sponsor</button>
   <button data-step="3" disabled><span>03</span> Handoff</button>
 </nav>
-<noscript>Enable JavaScript to try the rehearsal. The <a href="../walkthrough.mp4">guest list walkthrough</a> also works without it.</noscript>
+<noscript>Enable JavaScript to try the rehearsal.</noscript>
 <section id="work" aria-label="Current task"></section>
 </div>
 <footer><p>Independent demo by <a href="/">Sergéy Ulyanov</a>. Fictional event, sponsor and guests. Nothing is sent or stored. Download your work before leaving.</p>
@@ -99,14 +104,16 @@
 </dialog>
 <dialog id="film" class="cinema" aria-labelledby="film-title">
   <div class="dialog-head"><h2 id="film-title">20 minutes to doors</h2><button type="button" data-dismiss>Close</button></div>
-  <video controls playsinline preload="none" data-src="doors.mp4" data-poster="doors.jpg" aria-label="An awards night seating change and sponsor approval">
+  <video data-click-play controls playsinline preload="none" data-src="doors.mp4" data-poster="doors.jpg" aria-label="An awards night seating change and sponsor approval">
     <track kind="captions" data-src="doors.en.vtt" srclang="en" label="English">
   </video>
-  <p>English narration · English captions available</p>
+  <div class="film-actions"><p>English narration and captions</p>
+    <button type="button" id="film-try" class="primary">Try it yourself →</button>
+  </div>
 </dialog>
 <dialog class="cinema" id="guide" aria-labelledby="guide-title">
   <div class="dialog-head"><h2 id="guide-title">Guest list checks</h2><button type="button" data-dismiss>Close</button></div>
-  <video controls playsinline preload="none" src="../walkthrough.mp4?v=c2a02e8f" aria-label="How to check and export a guest list">
+  <video data-click-play controls playsinline preload="none" src="../walkthrough.mp4?v=c2a02e8f" aria-label="How to check and export a guest list">
     <track kind="captions" src="../walkthrough.en.vtt" srclang="en" label="English">
   </video>
   <p>The sample has 120 guests. Four corrections clear six flags because a shared seat or ticket flags both guests.</p>

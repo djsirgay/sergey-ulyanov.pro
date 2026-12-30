@@ -1,0 +1,54 @@
+/* A single large hit area over the picture. Keep the browser's control strip free. */
+.work-player { position: relative; width: 100%; }
+.work-player > video { display: block; cursor: pointer; }
+.work-player > .work-play {
+  position: absolute;
+  z-index: 1;
+  --controls: 52px;
+  inset: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(100% - var(--controls));
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.work-player > .work-play[hidden] { display: none; }
+.work-player > .work-play > svg {
+  position: absolute;
+  top: calc(50% + var(--controls) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(52px, 7vw, 92px);
+  height: auto;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  color: #b8ff35;
+  background: #080a08e0;
+  box-shadow: 0 5px 24px #0005;
+  transition: background-color .18s, color .18s, transform .18s;
+  pointer-events: none;
+}
+.work-play .replay, .work-play.is-ended .start { display: none; }
+.work-play.is-ended .replay { display: block; }
+.work-player > .work-play:focus-visible { outline: none; }
+.work-player > .work-play:focus-visible > svg { outline: 3px solid white; outline-offset: 4px; }
+@media (hover:hover) {
+  .work-player > .work-play:hover > svg {
+    transform: translate(-50%, -50%) scale(1.06);
+    background: #b8ff35;
+    color: #080a08;
+    border-color: #b8ff35;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .work-player > .work-play > svg { transition: none; }
+}

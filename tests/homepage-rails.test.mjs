@@ -221,7 +221,7 @@ test('generated homepage provides named, keyboard-focusable rails with correctly
   assert.equal((html.match(/data-cover-kind="project"/g)||[]).length,8);
   const registry=JSON.parse(read('scripts/site-content.json'));
   assert.equal((html.match(/data-cover-kind="award"/g)||[]).length,registry.home_recognition_priority.length);
-  assert.match(html,/href="\/press\/">Speaking &amp; Media<\/a>/);
+  assert.match(html.split('<footer')[1],/href="\/press\/">Speaking &amp; Media<\/a>/i);
   assert.match(html,/href="\/evidence\/#awards">Full recognition record/);
   const evidence=read('evidence/index.html');
   for(const item of registry.recognition) assert.ok(evidence.includes(`id="award-${item.id}"`),item.id);

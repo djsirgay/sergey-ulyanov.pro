@@ -71,7 +71,7 @@
     if(element.dataset.track)return element.dataset.track;
     const href=element.getAttribute('href')||'';
     if(href.startsWith('/case-studies/'))return 'case_open';
-    if(href==='/hire/'||href==='/work/'||href==='/research/'||href==='/press/')return 'route_open';
+    if(href==='/about/'||href==='/work/'||href==='/research/'||href==='/press/')return 'route_open';
     if(href.startsWith('/evidence/'))return 'evidence_open';
     if(element.closest('.press-card'))return 'press_open';
     if(/drive\.google\.com/.test(href)&&/résumé|resume/i.test(element.textContent||''))return 'resume_open';
