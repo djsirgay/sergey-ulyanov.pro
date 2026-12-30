@@ -113,6 +113,7 @@ COVERS = dict(zip(('health-outreach','refugee-storytelling','youth-media','chari
 COVERS['belarusian-language-systems'] = '/assets/portfolio/unmute-belarus-buduchynia.webp'
 COVERS['carlo-collodi-200'] = '/assets/work-2026/recognition-collodi.webp'
 VIDEOS = {
+ 'a-new-breath':[('A New Breath · 44-second walkthrough','/assets/work-stories/lake/a-new-breath','/assets/work-stories/lake/poster.jpg','en')],
  'spiketon-m1':[('How the M1 moves','/spike/assets/M1','spike','en')],
  'guest-list-review':[('Four corrections','/guest-list/walkthrough','guest-list','en')],
  '20-minutes-to-doors':[('The full rehearsal','/guest-list/gala/doors','/guest-list/gala/doors.jpg','en')],

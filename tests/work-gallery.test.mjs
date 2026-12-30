@@ -97,3 +97,22 @@ test('every case, including community work, has its own visual presentation on t
     }
   }
 });
+
+test('A New Breath opens with the captioned film and keeps the presentation and live practice', () => {
+  const page = read('case-studies/a-new-breath/index.html');
+  assert.match(page, /href="\/first-light\/"/);
+  const story = storyContent(page);
+  const films = [...story.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
+  assert.equal(films.length, 1);
+  const [film, attributes, body] = films[0];
+  assert.ok(story.indexOf(film) < story.indexOf('62.webp'));
+  assert.equal(attr(attributes, 'src'), '/assets/work-stories/lake/a-new-breath.mp4');
+  assert.equal(attr(attributes, 'preload'), 'none');
+  assert.ok(attr(attributes, 'poster'));
+  const [, track] = body.match(/<track\b([^>]*)>/);
+  assert.equal(attr(track, 'kind'), 'captions');
+  assert.equal(attr(track, 'srclang'), 'en');
+  const captions = read(attr(track, 'src').slice(1));
+  assert.match(captions, /^WEBVTT/);
+  assert.match(captions, /the lake is still here/);
+});
