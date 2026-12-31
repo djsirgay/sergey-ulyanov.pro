@@ -113,7 +113,10 @@ window.BreathSupport=(()=>{
    if(!response.ok)throw Error();
    const {url}=await response.json();
    if(pending!==controller||!film.open||form.hidden)return;
-   if(typeof url!=='string'||!/^https:\/\/checkout\.stripe\.com\/c\/pay\/cs_live_[\w]+(?:[?#]|$)/.test(url))throw Error();
+   if(typeof url!=='string'||!url.startsWith('https://checkout.stripe.com/'))throw Error();
+   const target=new URL(url);
+   if(target.origin!=='https://checkout.stripe.com'||target.username||target.password||
+      target.pathname==='/'||target.pathname.includes('//')||target.pathname.includes('cs_test_'))throw Error();
    // Navigate in this tab so that mobile browsers do not block a popup.
    location.assign(url);
   }catch{

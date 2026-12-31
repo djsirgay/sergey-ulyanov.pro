@@ -34,7 +34,7 @@ function form(endpointURL=worker){
  const location=new URL(fields._url+'?secret=private#cancel=secret');
  location.assign=url=>routes.push(url);
  runInNewContext([script,read('first-light/support-copy.js'),read('first-light/support.js')].join('\n'),{
-  window,document:{getElementById:$},location,URLSearchParams,crypto:globalThis.crypto,
+  window,document:{getElementById:$},location,URL,URLSearchParams,crypto:globalThis.crypto,
   AbortController,FormData,setTimeout,clearTimeout,
   fetch:async (url,init)=>{
    calls.push({url,...init,body:Object.fromEntries(init.body)});
@@ -116,6 +116,16 @@ test('Monthly checkout: only exact USD cents, UI language and a retry-safe ID go
  assert.deepEqual(req.body,calls[0].body);
  assert.match(req.body.id,/^[a-f0-9-]{36}$/);
  assert.deepEqual(req.body,{lang:'ru',cents:'1250',id:req.body.id});
+ assert.deepEqual(routes,[url]);
+});
+
+test('A live Stripe-hosted URL can use an opaque path instead of a session ID',async()=>{
+ const {$,replies,routes}=form();
+ $('thanksToggle').click();$('giveMonthly').click();
+ $('monthlyAmount').value='2.50';
+ const url='https://checkout.stripe.com/c/opaque_reference';
+ replies.push({url});
+ await $('monthlyForm').submit({preventDefault(){}});
  assert.deepEqual(routes,[url]);
 });
 
