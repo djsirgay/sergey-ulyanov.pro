@@ -20,7 +20,7 @@ window.BreathSupport=(()=>{
  // Release switch in versioned markup only. Never accept an endpoint from a
  // URL parameter, local storage or a third-party script configuration.
  const endpoint=form.dataset.checkout;
- const available=/^https:\/\/a-new-breath-checkout\.[a-z0-9-]+\.workers\.dev\/checkout$/.test(endpoint);
+ const available=endpoint==='https://www.nostalgairecordz.com/api/breath/checkout';
  let words,lang,state='',attempt=null,pending=null;
 
  function render(){
@@ -42,6 +42,7 @@ window.BreathSupport=(()=>{
   monthly.hidden=!available;
   monthly.textContent=words.monthly;
   $('monthlySummary').textContent=words.summary;
+  $('monthlyCancel').textContent=words.cancel+': careteam@nostalgairecordz.com';
   $('amountLabel').textContent=words.amount;
   $('monthlyBack').textContent='← '+words.close;
   toggle.hidden=$('thanksText').hidden=false;
@@ -79,12 +80,14 @@ window.BreathSupport=(()=>{
  window.addEventListener('pagehide',()=>{stop();attempt=null});
  // Returning from Checkout should not automatically start the video or a new payment.
  window.addEventListener('DOMContentLoaded',()=>{
-  if(!available||location.hash!=='#support')return;
+  if(!available||!['#support','#monthly'].includes(location.hash))return;
+  const direct=location.hash==='#monthly';
   history.replaceState(null,'',location.pathname+location.search);
   $('player').hidden=true;
   film.showModal();
   showOptions(true);
-  monthly.focus();
+  if(direct)monthlyOpen(true);
+  else monthly.focus();
  });
 
  form.addEventListener('submit',async e=>{
@@ -110,7 +113,10 @@ window.BreathSupport=(()=>{
    if(!response.ok)throw Error();
    const {url}=await response.json();
    if(pending!==controller||!film.open||form.hidden)return;
-   if(typeof url!=='string'||!/^https:\/\/checkout\.stripe\.com\/c\/pay\/cs_live_[\w]+(?:[?#]|$)/.test(url))throw Error();
+   if(typeof url!=='string'||!url.startsWith('https://checkout.stripe.com/'))throw Error();
+   const target=new URL(url);
+   if(target.origin!=='https://checkout.stripe.com'||target.username||target.password||
+      target.pathname==='/'||target.pathname.includes('//')||target.pathname.includes('cs_test_'))throw Error();
    // Navigate in this tab so that mobile browsers do not block a popup.
    location.assign(url);
   }catch{

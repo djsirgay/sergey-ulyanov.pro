@@ -10,7 +10,7 @@ const fields={message:'Hello from the lake',email:'reply@example.org',Updates:'N
  _url:'https://sergey-ulyanov.pro/first-light/',_captcha:'false'};
 
 // The isolated context has a recording stub, never access to the real delivery service.
-const worker='https://a-new-breath-checkout.sample.workers.dev/checkout';
+const worker='https://www.nostalgairecordz.com/api/breath/checkout';
 function form(endpointURL=worker){
  const calls=[],replies=[],events={},routes=[],window={addEventListener(k,f){events[k]=f}},elements={};
  for(const [,tag,id] of html.matchAll(/(<[^>]+ id="([^"]+)"[^>]*>)/g)){
@@ -34,7 +34,7 @@ function form(endpointURL=worker){
  const location=new URL(fields._url+'?secret=private#cancel=secret');
  location.assign=url=>routes.push(url);
  runInNewContext([script,read('first-light/support-copy.js'),read('first-light/support.js')].join('\n'),{
-  window,document:{getElementById:$},location,URLSearchParams,crypto:globalThis.crypto,
+  window,document:{getElementById:$},location,URL,URLSearchParams,crypto:globalThis.crypto,
   AbortController,FormData,setTimeout,clearTimeout,
   fetch:async (url,init)=>{
    calls.push({url,...init,body:Object.fromEntries(init.body)});
@@ -62,6 +62,7 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
   assert.match($('walletNote').textContent,/Apple Pay/);
   assert.doesNotMatch($('monthlySummary').textContent,/FormSubmit/);
   assert.match($('monthlySummary').textContent,/Stripe/);
+  assert.ok($('monthlyCancel').textContent);
  }
  $('thanksToggle').click();
  assert.ok(!$('support').hidden&&$('monthlyForm').hidden);
@@ -72,11 +73,13 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
  assert.equal(calls.length,0);
 });
 
-test('Monthly support only opens for a configured Worker and never asks for an email',()=>{
+test('Monthly support only opens for the label checkout and never asks for an email',()=>{
+ assert.ok(html.includes('data-checkout="'+worker+'"'));
+ assert.match(html,/id="monthlyCancel"[^>]+mailto:careteam@nostalgairecordz\.com/);
  const markup=html.match(/<form id="monthlyForm"[\s\S]*?<\/form>/)[0];
  assert.doesNotMatch(markup,/email|_honey|type="hidden"/i);
  assert.equal(markup.match(/<input /g).length,1);
- for(const endpoint of ['','https://other.test/checkout',worker+'.other.test']){
+ for(const endpoint of ['','https://other.test/checkout',worker+'.other.test',worker+'?price=500','https://a-new-breath-checkout.sample.workers.dev/checkout']){
   const {$,calls}=form(endpoint);
   $('thanksToggle').click();
   assert.equal($('giveMonthly').hidden,true);
@@ -113,6 +116,16 @@ test('Monthly checkout: only exact USD cents, UI language and a retry-safe ID go
  assert.deepEqual(req.body,calls[0].body);
  assert.match(req.body.id,/^[a-f0-9-]{36}$/);
  assert.deepEqual(req.body,{lang:'ru',cents:'1250',id:req.body.id});
+ assert.deepEqual(routes,[url]);
+});
+
+test('A live Stripe-hosted URL can use an opaque path instead of a session ID',async()=>{
+ const {$,replies,routes}=form();
+ $('thanksToggle').click();$('giveMonthly').click();
+ $('monthlyAmount').value='2.50';
+ const url='https://checkout.stripe.com/c/opaque_reference';
+ replies.push({url});
+ await $('monthlyForm').submit({preventDefault(){}});
  assert.deepEqual(routes,[url]);
 });
 
