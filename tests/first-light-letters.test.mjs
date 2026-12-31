@@ -97,7 +97,9 @@ test('A New Breath: the video reply is separate from the standalone future lette
  assert.ok(film.indexOf('id="writeMe"')>film.indexOf('id="player"'));
  assert.match(film,/<button id="writeMe"[^>]*aria-controls="postcard"/);
  assert.match(film,/<form id="postcard" hidden/);
- assert.doesNotMatch(film,/mailto:|id="(?:letter|address|message|verify)"/);
+ // Only the separate Stripe cancellation link may use a mail client.
+ const withoutCancel=film.replace(/<a id="monthlyCancel"[^>]+href="mailto:careteam@nostalgairecordz\.com\?subject=Cancel[^"]*"><\/a>/,'');
+ assert.doesNotMatch(withoutCancel,/mailto:|id="(?:letter|address|message|verify)"/);
  const {$,calls}=form('#letter');
  assert.equal($('closing').text,'A letter to my future self');
  assert.equal($('letter').hidden,false);

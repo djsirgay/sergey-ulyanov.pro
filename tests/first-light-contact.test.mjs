@@ -10,7 +10,7 @@ const fields={message:'Hello from the lake',email:'reply@example.org',Updates:'N
  _url:'https://sergey-ulyanov.pro/first-light/',_captcha:'false'};
 
 // The isolated context has a recording stub, never access to the real delivery service.
-const worker='https://a-new-breath-checkout.sample.workers.dev/checkout';
+const worker='https://www.nostalgairecordz.com/api/breath/checkout';
 function form(endpointURL=worker){
  const calls=[],replies=[],events={},routes=[],window={addEventListener(k,f){events[k]=f}},elements={};
  for(const [,tag,id] of html.matchAll(/(<[^>]+ id="([^"]+)"[^>]*>)/g)){
@@ -62,6 +62,7 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
   assert.match($('walletNote').textContent,/Apple Pay/);
   assert.doesNotMatch($('monthlySummary').textContent,/FormSubmit/);
   assert.match($('monthlySummary').textContent,/Stripe/);
+  assert.ok($('monthlyCancel').textContent);
  }
  $('thanksToggle').click();
  assert.ok(!$('support').hidden&&$('monthlyForm').hidden);
@@ -72,11 +73,13 @@ test('Gratitude is opt-in, under the film only, with no suggested amount in any 
  assert.equal(calls.length,0);
 });
 
-test('Monthly support only opens for a configured Worker and never asks for an email',()=>{
+test('Monthly support only opens for the label checkout and never asks for an email',()=>{
+ assert.ok(html.includes('data-checkout="'+worker+'"'));
+ assert.match(html,/id="monthlyCancel"[^>]+mailto:careteam@nostalgairecordz\.com/);
  const markup=html.match(/<form id="monthlyForm"[\s\S]*?<\/form>/)[0];
  assert.doesNotMatch(markup,/email|_honey|type="hidden"/i);
  assert.equal(markup.match(/<input /g).length,1);
- for(const endpoint of ['','https://other.test/checkout',worker+'.other.test']){
+ for(const endpoint of ['','https://other.test/checkout',worker+'.other.test',worker+'?price=500','https://a-new-breath-checkout.sample.workers.dev/checkout']){
   const {$,calls}=form(endpoint);
   $('thanksToggle').click();
   assert.equal($('giveMonthly').hidden,true);

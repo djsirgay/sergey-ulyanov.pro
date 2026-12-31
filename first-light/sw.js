@@ -1,6 +1,6 @@
 // Keep each release atomic. Bump the shell version when changing its files.
 const prefix = 'a-new-breath-shell-';
-const version = prefix + 'home27b';
+const version = prefix + 'monthly30a';
 const base = self.registration.scope;
 const files = [
   './', 'star.svg', 'manifest.webmanifest',
@@ -12,7 +12,7 @@ const files = [
   'gift.js?v=touch12a', 'install.js?v=dome1', 'library.css?v=home27b',
   'library-copy.js?v=home27b', 'install-guide.js?v=home27b', 'journeys.js?v=shores26c', 'streams.js?v=shores26c',
   'sanctuary.js?v=calm27c', 'library.js?v=home27b',
-  'privacy.js?v=shores26c','privacy.css?v=lake27c','contact.css?v=letters27a','support-copy.js?v=quick27a','support.js?v=quick27a','contact.js?v=quick27a',
+  'privacy.js?v=shores26c','privacy.css?v=lake27c','contact.css?v=letters27a','support-copy.js?v=monthly30a','support.js?v=monthly30a','contact.js?v=quick27a',
   'year/index.html', 'year/journal.css?v=calm27c', 'year/strings.js?v=nov36a', 'year/journal.js?v=nov36a'
 ].map(path => new URL(path, base).href);
 // Only the covers actually viewed on this device, never the full decade of books.

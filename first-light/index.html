@@ -38,9 +38,9 @@
 <script src="card.js?v=shores26c" defer></script>
 <script src="future-copy.js?v=shores26c" defer></script>
 <script src="letters.js?v=calm27c" defer></script>
-<script src="support-copy.js?v=quick27a" defer></script>
+<script src="support-copy.js?v=monthly30a" defer></script>
 <script src="contact.js?v=quick27a" defer></script>
-<script src="support.js?v=quick27a" defer></script>
+<script src="support.js?v=monthly30a" defer></script>
 <script src="gift.js?v=touch12a" defer></script>
 <script src="library-copy.js?v=home27b" defer></script>
 <script src="install-guide.js?v=home27b" defer></script>
@@ -246,10 +246,11 @@
 <button id="giveMonthly" hidden type="button" aria-controls="monthlyForm" aria-expanded="false"></button>
 </div>
 <p id="walletNote"></p>
-<form id="monthlyForm" data-checkout="" method="post" hidden novalidate autocomplete="off" aria-labelledby="giveMonthly">
+<form id="monthlyForm" data-checkout="https://www.nostalgairecordz.com/api/breath/checkout" method="post" hidden novalidate autocomplete="off" aria-labelledby="giveMonthly">
 <label for="monthlyAmount" id="amountLabel"></label>
 <input id="monthlyAmount" type="text" required maxlength="16" inputmode="decimal" enterkeyhint="go" dir="ltr" aria-describedby="monthlySummary monthlyResult">
 <p id="monthlySummary"></p>
+<p><a id="monthlyCancel" class="link" href="mailto:careteam@nostalgairecordz.com?subject=Cancel%20A%20New%20Breath%20monthly%20support"></a></p>
 <div class="actions">
 <button type="submit" id="monthlySubmit" class="primary" aria-describedby="monthlySummary"></button>
 <button type="button" id="monthlyBack" class="link"></button>
