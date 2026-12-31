@@ -32,15 +32,28 @@ function app() {
   return {fields,search,cards,groups,handlers,form,result,empty};
 }
 
-test('media library preserves coverage and groups the November media update without duplicates', () => {
-  assert.equal(entries.length,29);
-  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[10,8,11]);
+test('media library preserves coverage and groups the interviews without duplicates', () => {
+  assert.equal(entries.length,30);
+  const a=app();assert.deepEqual(a.groups.map(g=>g.children.length),[10,9,11]);
   assert.equal(new Set(a.groups.flatMap(g=>g.children)).size,entries.length,'Every card belongs to a real library section');
   for (const url of ['nashaniva.com/346625','nashaniva.com/327900','Unfiltered Stories','SlavicSac','news.zerkalo.io/life/64426.html','charter97.org/ru/news/2016/10/19/228176/','gay-refugee-belarus-hollywood/']) assert.ok(html.includes(url), url);
   assert.match(html, /paid audience work for Rockin’ Eve with Ryan Seacrest/);
   assert.doesNotMatch(html,/A Belarusian creator in an American series/);
   assert.doesNotMatch(html,/TeachBK|Laskatukhi/i);
   assert.ok(entries.some(e=>/Nasha Niva/i.test(e.textContent)&&/2015/.test(e.textContent)),'The Nasha Niva 2015 archive is included');
+});
+test('Chris Court appears once in the English audio archive and links to the publisher',()=>{
+  const a=app();
+  a.fields[0].value='en';
+  a.fields[2].value='audio';
+  a.handlers.change();
+  assert.equal(a.cards.filter(c=>!c.hidden).length,3);
+  a.search.value='chris court';
+  a.handlers.input();
+  const matches=a.cards.filter(c=>!c.hidden);
+  assert.equal(matches.length,1);
+  assert.ok(a.groups.find(g=>g.id==='creative-cultural-work').contains(matches[0]));
+  assert.ok(entries[a.cards.indexOf(matches[0])].body.includes('href="https://chriscourtshow.podbean.com/e/e349-interview-36-sergey-ulyanov/"'));
 });
 test('featured stories center on the speaker and keep exhibition coverage in the project record',()=>{
   const selected=html.split('id="interviews"')[1].split('</aside>')[0];
