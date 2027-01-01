@@ -1,0 +1,157 @@
+/* Video index, shared listening links and the artist interview. */
+.arch-head,.arch-nav,.media-tags,.film-name,.film-note,.voice-note,.record-label,.moments a,.songlink{display:flex;align-items:center}
+.arch-head{align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:0 0 26px}
+.arch-head h1{margin-left:-.05em;font-size:clamp(64px,7.4vw,138px)}
+.arch-nav{gap:clamp(18px,3vw,62px);font-weight:550;font-size:clamp(21px,2.25vw,42px);letter-spacing:-.04em}
+.arch-nav a{position:relative;display:flex;align-items:center;min-height:44px}
+.arch-nav sup{align-self:flex-start;font:500 .5em var(--mono);margin:.34em 0 0 .5em;letter-spacing:0}
+.arch-nav a[aria-current]{color:var(--blue)}
+.arch-nav a[aria-current]::after{content:'';position:absolute;background:currentColor;height:2px;bottom:-27px;width:100%}
+.media-tags{gap:.35em clamp(20px,2.5vw,52px);flex-wrap:wrap;margin:clamp(18px,2.15vw,48px) 0;font-weight:550;font-size:clamp(16px,1.34vw,24px);letter-spacing:-.02em}
+.media-tags a{display:flex;align-items:center;min-height:42px}
+.media-tags a[aria-current]{color:var(--blue)}
+.media-tags a[aria-current]::before{content:'';width:.42em;height:.42em;border-radius:50%;background:currentColor;margin-right:.5em}
+.film-grid,.stagegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,84px) clamp(18px,2vw,45px)}
+.stagegrid,.film-grid.interviews{grid-template-columns:repeat(4,minmax(0,1fr))}
+.film{display:flex;flex-direction:column}
+.film-open,.record-film,.film-meta,.record-image{display:block}
+.photo-frame,.record-image{overflow:hidden;position:relative;background:var(--dim)}
+.photo-frame{aspect-ratio:16/9;display:block}
+.photo-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:filter .22s,transform .35s}
+.film-open:is(:hover,:focus-visible) img{filter:grayscale(0%);transform:scale(1.035)}
+.photo-frame i,.record-image i,.voice-note i{border-radius:50%;display:flex;align-items:center;justify-content:center;min-height:0;flex:none;background:#fcfcfa;color:#0a0a0a;width:clamp(34px,3vw,52px);aspect-ratio:1}
+.photo-frame i,.photo-frame small,.record-image i{position:absolute;bottom:12px}
+.photo-frame i{left:12px}
+.photo-frame i svg,.voice-note i svg,.record-image i svg{width:36%;height:auto;aspect-ratio:1;margin-left:5%}
+.photo-frame small{right:12px;display:block;padding:3px 6px;background:rgb(0 0 0/.84);color:white;font:500 clamp(11px,.85vw,14px)/1.3 var(--mono)}
+.film-open:is(:hover,:focus-visible) i,.record-film:hover i,.voice-note:hover i{background:#204aff;color:white}
+.film-meta{color:var(--blue);margin:1.6em 0 .68em}
+.film-name{justify-content:space-between;align-items:baseline;gap:.5em;font-size:clamp(24px,2.08vw,42px);font-weight:620;line-height:1.07;letter-spacing:-.042em;overflow-wrap:anywhere}
+.film-name svg{width:.89em;height:.89em;align-self:flex-start;margin-top:.11em}
+.film-note{color:var(--gray);font-size:clamp(15px,1.1vw,18px);margin-top:10px;justify-content:space-between;gap:0 15px;flex-wrap:wrap;line-height:1.4}
+.film-credits.bare{min-height:36px;color:var(--ink);gap:.15em}
+.film-credits.bare:hover{color:var(--blue)}
+.stagegrid .film-name,.interviews .film-name{font-size:clamp(22px,1.68vw,34px)}
+.gig{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:20px}
+.gig .film-meta{min-height:2.8em}
+.songlink,.moments a{gap:14px;min-height:48px;padding:11px 0;border-top:1px solid var(--rule);font-weight:520;line-height:1.18;letter-spacing:-.015em}
+.songlink svg{color:var(--blue);width:.74em}
+.songlink small,.moments small,.voice-note small,.record-label small{font:500 12px/1.4 var(--mono);color:var(--gray);letter-spacing:0}
+.songlink small,.voice-note>.icon,.record-label small,.moments .icon{margin-left:auto}
+.voice-note{margin-top:32px;padding:15px 0;gap:15px;max-width:440px;border-block:1px solid var(--rule);font-size:clamp(16px,1.26vw,24px);font-weight:550;letter-spacing:-.025em}
+.voice-note i{background:var(--ink);color:var(--paper);width:40px}
+.voice-note small{display:block;color:var(--blue);text-transform:uppercase;font-size:11px;margin-bottom:.3em;letter-spacing:.05em}
+.talk-feature{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,4.8vw,100px);align-items:start}
+.archive .talk-feature{margin:clamp(32px,4vw,88px) 0 clamp(44px,6vw,110px)}
+.talk-feature .photo-frame i{width:clamp(48px,4.3vw,80px);bottom:6%;left:4%}
+.talk-feature h2{font-size:clamp(32px,3.28vw,68px);margin:0 0 .74em;line-height:1.04;max-width:24ch;text-wrap:balance}
+.talk-source{margin-top:18px;color:var(--gray)}
+.moments a{gap:1.15em;font-size:clamp(17px,1.36vw,25px);min-height:clamp(44px,3.7vw,72px)}
+.moments small{color:var(--blue);min-width:7.3ch;font-size:clamp(12px,.93vw,17px)}
+.moments .icon{width:1em}
+.paper-talk{position:relative;display:block;margin-top:clamp(30px,4vw,80px);padding:32px 58px 0 0;border-top:1px solid var(--rule)}
+.paper-talk .tiny{color:var(--blue);margin-bottom:14px}
+.paper-talk strong{font-size:clamp(25px,2vw,40px);letter-spacing:-.035em;font-weight:570;line-height:1.1}
+.paper-talk svg{position:absolute;right:0;top:50%;width:36px;height:36px}
+.record-film{position:relative}
+.record-image i{right:12px;width:48px}
+.record-label{gap:8px;background:var(--ink);color:var(--paper);padding:14px;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.record-label small{color:inherit}
+.record-film:hover .record-label{background:#204aff;color:white}
+.video-mark{display:inline-flex;align-items:center;gap:5px;font:500 10px/1.2 var(--mono);letter-spacing:0;text-transform:uppercase}
+.cover .video-mark{position:absolute;left:10px;top:10px;background:#101010;color:white;padding:6px 8px}
+.song .video-mark{color:var(--blue);margin-left:12px;vertical-align:middle}
+.video-mark .icon,.track .video-mark .icon{width:.9em;height:.9em}
+@media(max-width:990px){
+ .stagegrid,.film-grid,.film-grid.interviews{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gig .film-meta{min-height:0}
+ .talk-feature{grid-template-columns:1fr 1fr}
+ .talk-feature .moments a{font-size:16px}
+ .arch-head{gap:16px 28px}
+}
+@media(min-width:751px) and (max-width:848px){#bar nav{position:static;transform:none;gap:22px}}
+@media(max-width:750px){
+ .arch-head{display:block;padding-bottom:10px}
+ .arch-nav{justify-content:space-between;gap:9px;font-size:clamp(17px,4.65vw,24px);margin-top:19px}
+ .arch-nav a[aria-current]::after{bottom:-11px}
+ .arch-nav sup{font-size:11px;margin:7px 0 0 .35em}
+ .media-tags{gap:0 18px;margin:10px 0 20px;font-size:16px}
+ .film-grid,.stagegrid{column-gap:16px}
+ .talk-feature{display:block}
+ .talk-source{margin-top:10px;margin-bottom:26px}
+ .voice-note{margin-top:20px;max-width:none}
+ .record-film{max-width:220px;margin:0 auto 24px}
+ .art .record-image img{margin:0}
+ .cover .video-mark{top:6px;left:6px;padding:5px 6px;font-size:9px}
+ .song .video-mark{display:flex;width:max-content;margin:5px 0 0}
+ .film-name{font-size:21px}
+ .film-note{margin-top:6px;font-size:14px}
+ .film-meta{margin:13px 0 7px}
+ .film-credits.bare{min-height:40px}
+ .film-grid.interviews{gap:32px 18px}
+ .interviews .film-name{font-size:20px}
+}
+@media(max-width:580px){
+ #bar nav a:first-child{display:none}
+ .stagegrid,.film-grid,.film-grid.interviews{grid-template-columns:1fr}
+ .gig{gap:16px}
+ .film-name,.gig .film-name,.interviews .film-name{font-size:25px}
+ .media-tags{font-size:15px;gap:0 18px}
+ .arch-head h1{font-size:56px}
+ .talk-feature h2{font-size:29px}
+ .film-meta{font-size:11px}
+ .film-note{margin-top:4px;font-size:16px;min-height:26px}
+ .photo-frame i{width:42px}
+ .bio-talks .releaseTitle{gap:6px}
+}
+@media(max-width:432px){
+ #bar nav{gap:14px}#bar{font-size:14px}.logo{font-size:17px;gap:.24em}.logo svg{width:1.28em}
+ .languages{font-size:11px;gap:.34em}
+}
+@media(max-width:375px){
+ .logo svg{display:none}
+ #bar nav{gap:12px}
+ #bar nav a[aria-current]:before{left:-7px;width:4px;height:4px}
+ .arch-nav{font-size:16px}
+ .bio-talks .releaseTitle h2{font-size:26px}
+}
+@media(max-width:345px){#bar{font-size:13px}.logo{font-size:15px}.arch-nav{font-size:15px}}
+@media(hover:none){.photo-frame img{filter:grayscale(75%)}}
+
+.paper-talk{padding:0}
+.paper-talk summary{position:relative;display:block;list-style:none;cursor:pointer;padding:32px 52px 20px 0}
+.paper-talk summary::-webkit-details-marker{display:none}
+.paper-talk summary:hover,.paper-talk[open] summary{color:var(--blue)}
+.paper-talk summary>.icon{top:calc(50% - 12px)}
+.paper-talk[open] summary>.icon{transform:rotate(-90deg)}
+.paper-talk .story{max-width:68ch}
+.story p{font-size:clamp(19px,1.65vw,27px);letter-spacing:-.02em;line-height:1.42}
+.story .byline{font-size:15px;margin-top:16px;color:var(--gray);letter-spacing:0}
+.story .refs{margin-top:20px}
+.story .refs svg{position:static;width:1em;height:1em}
+@media(max-width:580px){.story .refs{gap:4px 1.25em}}
+
+/* English reading list, using the archive typography and link treatment. */
+.reading-head{display:flex;align-items:center;justify-content:space-between;gap:0 1em;flex-wrap:wrap;padding:clamp(14px,1.8vw,28px) 0;font-size:clamp(15px,1.16vw,20px)}
+.reading .tiny{color:var(--blue);font-size:clamp(11px,.92vw,15px)}
+.reading-link{display:grid;grid-template-columns:21% 1fr auto;gap:2.8%;align-items:start;border-top:1px solid var(--rule);padding:clamp(28px,3.1vw,58px) 0}
+.reading-link .tiny{margin-top:.54em}
+.reading-link h3{font-weight:590;font-size:clamp(27px,3.1vw,60px);margin:0;line-height:1.07;letter-spacing:-.04em;text-wrap:balance}
+.reading-link p{max-width:59ch;font-size:clamp(17px,1.33vw,24px);color:var(--gray);margin-top:.76em;line-height:1.42;text-wrap:pretty}
+.reading-link .icon{font-size:clamp(21px,2.25vw,40px);stroke-width:1.55}
+.reading-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+@media(max-width:750px){
+ .reading-link{grid-template-columns:1fr auto;gap:12px 20px;padding:26px 0}
+ .reading-link .tiny{margin:0;grid-column:1/-1}
+ .reading-link p{font-size:16px}
+ .reading-link .icon{font-size:20px}
+}
+@media(max-width:510px){
+ .arch-nav{font-size:clamp(15px,4vw,19px);gap:6px}
+ .arch-nav sup{font-size:10px;margin-left:.21em}
+}
+@media(max-width:390px){
+ .arch-nav sup{display:none}
+ .reading-head{font-size:14px}
+ .reading-head .tiny{font-size:10px}
+}
