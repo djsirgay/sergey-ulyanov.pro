@@ -44,7 +44,7 @@ test('the brand strip precedes six service cards and every service has a real fi
     assert.ok(home.includes('href="/work/#'+key+'"'));
   }
   assert.deepEqual([...work.matchAll(/data-slug="(.*?)"/g)].slice(0,3).map(m=>m[1]),['mchappy-day','long-beach','ai-compliance-platform']);
-  assert.equal(new Set([...work.matchAll(/data-slug="(.*?)"/g)].map(m=>m[1])).size,41);
+  assert.equal(new Set([...work.matchAll(/data-slug="(.*?)"/g)].map(m=>m[1])).size,43);
 });
 
 test('profile pages identify the creative lead, campaign result and prototype accurately',()=>{

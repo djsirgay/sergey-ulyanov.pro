@@ -116,3 +116,20 @@ test('A New Breath opens with the captioned film and keeps the presentation and 
   assert.match(captions, /^WEBVTT/);
   assert.match(captions, /the lake is still here/);
 });
+
+for (const [slug,english,feature] of [
+  ['vanya-kilar','/ik/#home','/ik/credits/'],
+  ['aleksei-volkov','/md/?lang=en','/md/?lang=en#research']
+]) test(slug+' opens in English and includes accessible film and three visual plates',()=>{
+  const url='/case-studies/'+slug+'/';
+  assert.ok(routes.includes(url));
+  const page=read(url.slice(1)+'index.html'),story=storyContent(page);
+  for (const link of [english,feature]) assert.ok(page.includes('href="'+link+'"'),link);
+  assert.equal((story.match(/data-enlarge/g)||[]).length,3);
+  assert.equal((story.match(/<video /g)||[]).length,1);
+  assert.match(story,/kind="captions" [^>]*srclang="en"/);
+  const vtt=read(story.match(/<track [^>]*src="([^"]+)"/)[1].slice(1));
+  assert.match(vtt,/^WEBVTT/);
+  assert.ok(vtt.includes(slug==='vanya-kilar'?'Dangerous and Moving':'283 patients'));
+  assert.ok(read('sitemap.xml').includes(url+'</loc>'));
+});

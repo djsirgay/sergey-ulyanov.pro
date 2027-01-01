@@ -20,6 +20,8 @@ INDEX = [
  ('scream-7-complex','SCREAM 7','Paramount Pictures × Complex','campaigns film print',[5]),
  ('carlo-collodi-200','VERIFY YOU ARE HUMAN','Museo MAGMA','campaigns print',[27]),
  ('spiketon-m1','A motor that walks','Spiketon M1','products tools film',[]),
+ ('vanya-kilar','Three t.A.T.u. albums, one musician','Vanya Kilar','products film',[]),
+ ('aleksei-volkov','After the conference','Aleksei Volkov, MD','products research',[]),
  ('label-operations','From liner notes to checkout','Nostalgai Recordz','film tools products',[65,66]),
  ('fanta','Taste This Winter','Fanta','campaigns film',[3]),
  ('a-new-breath','A New Breath','Guided practice','products tools', [62]),
@@ -57,6 +59,14 @@ INDEX = [
 ]
 # New editorial intros. Existing projects retain their full, attributed case records.
 EXTRA = {
+ 'vanya-kilar':('vanya-kilar/cover','Vanya Kilar co-produced the title track of t.A.T.u.’s Dangerous and Moving as Xudoznik. His remix of “Ludi Invalidi” appeared on The Best under his own name. How do you find both credits?',
+  'I built a bilingual site around his signature jump. Rotate the 3D scene to move from his guitar to his teaching and studio work. Search the catalog by name, song or recording code.',
+  'Each recording has a direct link, a role and a source. The Interscope double LP opens with a 49-second intro. Open the full title track to find it at B5, or follow the remix to C5.',
+  [('/ik/#home','Explore in 3D'),('/ik/credits/','Recording credits'),('https://interscope.com/products/dangerous-and-moving-deluxe-edition-caution-yellow-2lp','Interscope 2LP')]),
+ 'aleksei-volkov':('aleksei-volkov/cover','What can a colleague take away from a quick conversation at a conference? For cardiac anesthesiologist Aleksei Volkov, the answer starts with a paper he co-authored.',
+  'I designed a five-language profile around one study. Each of the 283 dots represents one participant. Beside the chart, colleagues can see what Dr. Volkov contributed, open the journal and export the citation.',
+  'The question form sits directly below the paper with the study already selected. On a phone, a colleague can move between the study, teaching and CV or save the contact card.',
+  [('/md/?lang=en','View profile'),('/md/?lang=en#research','Explore the study')]),
  'spiketon-m1':('spike','How can a motor travel without spinning?',
   'I turned the five solids in Spike Dynamics’ open CAD model into a 3D assembly. I added the rails and ceramic stacks and exaggerated each step so you can follow the two grips.',
   'Rotate the motor, pause it or replay any of four stages. This is an independent explanation of the mechanism. Spike Dynamics designed the hardware.',
@@ -113,7 +123,13 @@ COVERS = dict(zip(('health-outreach','refugee-storytelling','youth-media','chari
                ['/assets/work-2026/'+s+'.webp' for s in ('community-0','community-1','community-2','charity-school-supplies')]))
 COVERS['belarusian-language-systems'] = '/assets/portfolio/unmute-belarus-buduchynia.webp'
 COVERS['carlo-collodi-200'] = '/assets/work-2026/recognition-collodi.webp'
+PROFILES = {
+ 'vanya-kilar':('The jump doubles as navigation on desktop and mobile','Different names on the records, one searchable catalog','The seven-string guitar and the classroom'),
+ 'aleksei-volkov':('A professional introduction in five languages','From a 283-patient study to its citation','A question for the author, with the study already selected')
+}
 VIDEOS = {
+ 'vanya-kilar':[('An interactive portrait of Vanya Kilar','/assets/work-stories/vanya-kilar/film','vanya-kilar/cover','en')],
+ 'aleksei-volkov':[('A physician’s profile on desktop and mobile','/assets/work-stories/aleksei-volkov/film','aleksei-volkov/cover','en')],
  'a-new-breath':[('A New Breath · 44-second walkthrough','/assets/work-stories/lake/a-new-breath','/assets/work-stories/lake/poster.jpg','en')],
  'spiketon-m1':[('How the M1 moves','/spike/assets/M1','spike','en')],
  'guest-list-review':[('Four corrections','/guest-list/walkthrough','guest-list','en')],
@@ -180,6 +196,8 @@ def build_work(root,data,head,nav,footer,out):
 <div class="folio-art"><img alt="" src="{cover}" {loading} decoding="async"><span aria-hidden="true">↗</span></div>
 <div class="folio-caption"><div><small>{e(client)}</small><h3>{e(title)}</h3><p>{e(intro)}</p><span class="card-outcome">{e(result)}</span></div><span aria-hidden="true">↗</span></div></a></article>''')
         media=''.join(clip(slug,*v) for v in VIDEOS.get(slug,[]))
+        for n,caption in enumerate(PROFILES.get(slug,()),1):
+            media+=figure(f'{slug}/plate{n}',caption)
         for plate in plates:
             source=refs.get(str(plate)) or refs['sherling']['EN']+'#page='+plate[2:]
             media+=figure(str(plate),CAPTIONS[plate],source,not media)
@@ -214,6 +232,8 @@ def build_work(root,data,head,nav,footer,out):
         bar='<div class="folio-bar"><a href="/work/" data-back>← All work</a><span>'+e(client)+'</span></div>'
         page=re.sub('(<main[^>]*>)',lambda m:m[0]+'<!--folio:bar-->'+bar+'<!--/folio-->',page,count=1)
         page=page.replace('<body>','<body class="folio-detail">')
+        if slug in PROFILES:
+            page=page.replace('2026-12-30','2027-01-01')
         path.write_text(mark_outbound(page))
     filters=''
     for k,t in TABS.items():
@@ -231,7 +251,7 @@ def build_work(root,data,head,nav,footer,out):
 <p><b>Google via Cara Casting</b> Eastern European-accented English speech data for AI training.</p>
 <p><b>AURORA</b> Retail strategy and campaign creative adapted to stock availability during wartime.</p>
 <p><b>Ericsson-related language study</b> Belarusian language expertise for speech research.</p></details>'''+footer()
-    (root/'work/index.html').write_text(mark_outbound(add_meta(page).replace('<body>','<body class="folio-page">')))
+    (root/'work/index.html').write_text(mark_outbound(add_meta(page).replace('2026-12-30','2027-01-01').replace('<body>','<body class="folio-page">')))
     sitemap=root/'sitemap.xml'
     xml=sitemap.read_text()
     for route in ['/work/']+routes:
@@ -239,4 +259,6 @@ def build_work(root,data,head,nav,footer,out):
         if loc not in xml:
             xml=xml.replace('</urlset>',f'  <url>{loc}<lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>')
         else: xml=re.sub(re.escape(loc)+r'<lastmod>[^<]+',loc+'<lastmod>2026-12-30',xml)
+        if route=='/work/' or route.split('/')[2] in PROFILES:
+            xml=xml.replace(loc+'<lastmod>2026-12-30',loc+'<lastmod>2027-01-01')
     sitemap.write_text(xml)
