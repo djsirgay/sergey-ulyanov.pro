@@ -92,6 +92,9 @@ function recordingLinks(r){
   const source=r.proof===book?tx('Album booklet','Буклет альбома'):r.proof===seen?tx('Credits in video description','Титры в описании видео'):tx('Credit source','Источник титров');
   items.push(ext(r.proof,source))
  }
+ const pressing={dangerous:'B5',loves:'C4',remix:'C5'}[r.id];
+ if(pressing)items.push(ext('https://interscope.com/products/dangerous-and-moving-deluxe-edition-caution-yellow-2lp',tx('Buy vinyl','Купить винил')+' · Interscope 2LP · '+pressing));
+ if(r.id==='remix')items.push(ext('https://www.universal-music.co.jp/t-a-t-u/products/uics-1125/','The Best · CD + DVD · Universal Japan'));
  if(r.id==='remix')items.push(ext(nameEvidence.remix,tx('MusicBrainz · Vanya Kilar','MusicBrainz · Ваня Килар')),ext(neonArticle,tx('Lena Katina in Neon','Лена Катина в Neon · EN')));
  if(r.signature==='Xudoznik')items.push(link('bio',tx('Vanya’s biography','Биография Ивана')));
  return items.join('')

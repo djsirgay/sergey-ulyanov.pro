@@ -98,9 +98,9 @@ function rig(T){
     return mesh(p,g,color);
   }
   const hips=marker(scene), body=marker(hips), head=marker(body,0,60.1,2.4);
-  const cottonWhite=248,coal=40,ink=19,denim=57,bone=231,skin=211,silver=161;
+  const coal=40,ink=19,denim=57,bone=231,skin=211,silver=161;
   oval(hips,coal,0,0,-1,17,11,13.3,20);
-  loft(body,cottonWhite,[[-2,18,13,0,0,1],[.4,18.6,13.5],[1,17,12],[4.2,17.5,12.5,0,0,2],[6,16,11,0,0,1.2],[8,17.7,12.7,0,0,1],[13,16,11,0,0,2],[15,16.5,11.7,0,0,2],[18,15,11,0,0,1],[28,17.5,11.2],[32,19,12],[40,20.2,12.6],[45,22,11.2],[50,23,9.1],[53,17,8.1],[56,7,7.3]],.045,38);
+  loft(body,coal,[[-2,18,13,0,0,1],[.4,18.6,13.5],[1,17,12],[4.2,17.5,12.5,0,0,2],[6,16,11,0,0,1.2],[8,17.7,12.7,0,0,1],[13,16,11,0,0,2],[15,16.5,11.7,0,0,2],[18,15,11,0,0,1],[28,17.5,11.2],[32,19,12],[40,20.2,12.6],[45,22,11.2],[50,23,9.1],[53,17,8.1],[56,7,7.3]],.045,38);
   // Flare sternomastoid and traps into the shirt. The nape tucks under the back of the skull.
   loft(body,skin,[[49.8,10,7.12,1.08],[52.1,9,7,1],[53.7,7.78,6.92,.89],[54.4,7,6.88,.78],[55.58,6.86,7.16,.75],[57.4,6.23,6.79,.64],[59.9,6.19,6.53,.44],[62.2,6.29,6.32,.5],[64.32,6.09,6.12,-.24],[66.35,5.94,5.33,-.23],[68,4.93,4.2,-.21]],.008,44);
   const nape=parts.at(-1),collarUV=[];
@@ -117,15 +117,15 @@ function rig(T){
   }
   nape.atlas=new Float32Array(collarUV);
   for(let s of [-1,1]){
-    const trap=oval(body,cottonWhite,s*10.32,50.14,.49,10.54,4.43,7.72,22);trap.rotation.z=-s*.242;
+    const trap=oval(body,coal,s*10.32,50.14,.49,10.54,4.43,7.72,22);trap.rotation.z=-s*.242;
     line(body,90,.108,[[s*17,50,5.4],[s*13,52.2,6.75],[s*10,53.4,7.18],[s*7.8,53.1,7.74],[s*5.04,52.2,8.04],[0,51.52,8.31]]);
   }
   loft(body,ink,[[50.6,10.4,8.38,.25,0,-1.53],[51.68,9.14,8.36,.44,0,-1.34],[53.44,8.08,7.56,.68,0,-1.32],[54.01,7.69,7.27,.67,0,-1.1]],.01,44);
   // Contours across a loose cotton tee, in the direction of the two strap tensions.
   for(let i=0;i<7;i++){
     const y=17.33+i*2.07;
-    line(body,i%3===1?105:146,.13,[[-15,y-1,5.12],[-10.4,y-.12,8.6],[-3.7,y+1.81,11.16],[2,y+4.12,11.3],[9.77,y+7.3,10.4]]);
-    line(body,i%2?94:143,.144,[[15.63,y-.13,-5.8],[10,y+2,-8.83],[2.12,y+4.33,-11.05],[-7,y+6.87,-10.56]])
+    line(body,i%3===1?18:65,.13,[[-15,y-1,5.12],[-10.4,y-.12,8.6],[-3.7,y+1.81,11.16],[2,y+4.12,11.3],[9.77,y+7.3,10.4]]);
+    line(body,i%2?20:69,.144,[[15.63,y-.13,-5.8],[10,y+2,-8.83],[2.12,y+4.33,-11.05],[-7,y+6.87,-10.56]])
   }
 
   // Creases radiating from the waist, shoulder seam and collar.
@@ -372,10 +372,10 @@ function xMark(cx,cy,size,draw){
     const upper=marker(body,side*18.65,45.41,.21),lower=marker(body);
     // Rounded sleeve cap and a doubled hem, with the bicep narrowing into the elbow.
     loft(upper,skin,[[5,4.8,4.4],[11.7,5.04,5.35],[14.6,5.33,5.49],[16.32,5.38,5.59],[19.66,5.01,5.37,.19],[22.71,4.57,4.89,.19],[26.3,3.84,4.03],[29.22,3.71,3.84,-.17],[30.82,3.45,3.59,-.19],[32.3,2.97,3.1]],.008,30);
-    loft(upper,cottonWhite,[[-6.58,1.72,2.3],[-5.82,4.82,4.61],[-4.52,6.05,5.92],[-2.09,7.17,7.23],[1.04,7.61,7.52],[4.12,7.49,7.31],[8.24,7.22,7.01,0,0,.63],[10.22,6.67,6.76,0,0,.9],[11.5,7.04,7.23,0,0,1.17],[13,6.9,6.8,0,0,.87],[14.8,6.9,6.97,0,0,.95],[15.47,6.99,7,0,0,1.0],[15.64,6.63,6.7]],.039,32);
+    loft(upper,coal,[[-6.58,1.72,2.3],[-5.82,4.82,4.61],[-4.52,6.05,5.92],[-2.09,7.17,7.23],[1.04,7.61,7.52],[4.12,7.49,7.31],[8.24,7.22,7.01,0,0,.63],[10.22,6.67,6.76,0,0,.9],[11.5,7.04,7.23,0,0,1.17],[13,6.9,6.8,0,0,.87],[14.8,6.9,6.97,0,0,.95],[15.47,6.99,7,0,0,1.0],[15.64,6.63,6.7]],.039,32);
     for(let i=0;i<7;i++){
       const a=i*tau/7;
-      line(upper,i%2?107:162,.14,[[7.52*Math.cos(a),2.08,7.48*Math.sin(a)],[7.24*Math.cos(a+.035),7.49,7.25*Math.sin(a+.035)],[6.93*Math.cos(a+.09),11.6,7.02*Math.sin(a+.09)],[6.94*Math.cos(a+.13),14.3,6.87*Math.sin(a+.13)]]);
+      line(upper,i%2?18:78,.14,[[7.52*Math.cos(a),2.08,7.48*Math.sin(a)],[7.24*Math.cos(a+.035),7.49,7.25*Math.sin(a+.035)],[6.93*Math.cos(a+.09),11.6,7.02*Math.sin(a+.09)],[6.94*Math.cos(a+.13),14.3,6.87*Math.sin(a+.13)]]);
     }
     // Ulna, radius, one continuous forearm taper, gradual wrist bridge into the palm.
     loft(lower,skin,[[-2.26,2.91,3],[-1.08,3.68,3.59],[.3,3.92,3.84],[2.51,4.36,4.05,.13],[5.6,4.79,4.43,.21,.17],[7.04,4.83,4.47,.24,.16],[9.21,4.71,4.36,.22,.14],[12.73,4.11,3.92,.17,.09],[16.91,3.52,3.38,.12],[20.88,3.01,2.92,.04],[22.86,2.84,2.74,.02],[24.7,2.82,2.65],[26.21,2.96,2.54],[27.63,2.87,2.36],[28.6,2.08,1.84],[29.5,.9,.96]],.009,34);
@@ -446,43 +446,8 @@ function xMark(cx,cy,size,draw){
   }
   const emblem=marker(body,-5.95,42.18,12.74);
   emblem.rotation.y=-.19;
-// One pick outline and counter for the embossed laptop mark and the stage print.
-function kPickShape(T){
- const stamp=new T.Shape(),letter=new T.Path();
- stamp.moveTo(32,2);stamp.bezierCurveTo(48,2,62,6,62,19);stamp.bezierCurveTo(62,33,44,62,32,62);
- stamp.bezierCurveTo(20,62,2,33,2,19);stamp.bezierCurveTo(2,6,16,2,32,2);
- letter.moveTo(23,13);
- for(const [x,y] of [[31,13],[28.6,26.5],[41,13],[51,13],[35,30],[43,43],[33.5,43],[26.9,32],[25,43],[17.6,43]])letter.lineTo(x,y);
- letter.closePath();stamp.holes.push(letter);
- return stamp
-}
-  // A one-colour screen print. Fill the outer shape and subtract its K counter once.
-  for(const part of parts){
-    const parent=part.node.parent;
-    if(part.color===cottonWhite&&(parent===body||arms.some(a=>a.upper===parent)))part.tee=true;
-  }
-  const chest=parts.find(p=>p.tee&&p.node.parent===body),logo=kPickShape(T);
-  const shirtMask=new Uint8Array(256*256);
-  for(const loop of [logo,...logo.holes]){
-    const points=loop.getPoints(24);
-    for(let row=0;row<256;row++){
-      const y=(row+.5)/4,xs=[];
-      for(let i=0,j=points.length-1;i<points.length;j=i++){
-        const a=points[j],b=points[i];
-        if((a.y>y)!==(b.y>y))xs.push(4*(a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y)));
-      }
-      xs.sort((a,b)=>a-b);
-      for(let i=0;i<xs.length;i+=2)
-        for(let x=Math.round(xs[i]);x<Math.round(xs[i+1]);x++)shirtMask[row*256+x]^=1;
-    }
-  }
-  chest.press=shirtMask;
-  chest.printUV=chest.pos.slice();
-  for(let j=0;j<chest.pos.length;j+=3){
-    chest.printUV[j]=128+34*(chest.pos[j]-emblem.position.x);
-    chest.printUV[j+1]=128-34*(chest.pos[j+1]-emblem.position.y);
-  }
-
+  line(emblem,-1,.176,[[-.1,-2.32,0],[-2.12,.44,0],[-2,1.8,0],[-1.01,1.86,0],[.05,1.12,0],[1.32,2.38,0],[2.18,1.83,0],[1.96,.55,0],[-.1,-2.32,0]]);
+  line(emblem,-1,.08,[[-3.28,-.15,0],[-.8,-.14,.15],[-.31,.53,.15],[.03,-.83,.16],[.54,.06,.15],[2.57,.19,.15]]);
   const pins=[marker(head,0,9.81,1),marker(pickMount,0,-.83,0),marker(head,-8.12,8.74,-2.93),emblem,marker(arms[1].palm,.38,3.1,3.1)];
 
 
@@ -573,7 +538,7 @@ function kPickShape(T){
   const portrait=parts.find(p=>p.node.parent===head&&p.atlas&&p.pos.length===pos.length);
   for(const part of parts){
     const parent=part.node.parent, face=part===portrait;
-    const cotton=part.color===cottonWhite&&(parent===body||arms.some(a=>a.upper===parent))&&part.pos.length>830;
+    const cotton=part.color===coal&&(parent===body||arms.some(a=>a.upper===parent))&&part.pos.length>830;
     const jeans=part.color===denim&&legs.some(a=>a.leg===parent||a.shin===parent);
     if(!face&&!cotton&&!jeans)continue;
     part.drawings=[part.pos];
@@ -711,7 +676,7 @@ function render(model,N,atlas=null,flatten=false,H=N){
   const span=Math.min(N,H);
   const depth=new Float32Array(N*H),tone=new Uint8ClampedArray(N*H),paper=new Uint8ClampedArray(N*H*4);
   const matter=new Uint8Array(N*H);
-  let tex,material,block,jersey,press;
+  let tex,material,block;
   // A broad brush value scale for the cel cuts, shared by adjacent texels.
   // Retain the original stroke detail for the graphite and signal drawings.
   let planes;
@@ -750,17 +715,6 @@ function render(model,N,atlas=null,flatten=false,H=N){
         let z=za+p*zb+q*zc;
         if(z>=depth[k]){
           depth[k]=z;matter[k]=material;
-          if(jersey){
-            // Use the resting mesh as print coordinates so the ink follows the cloth.
-            const aa=a*.75,bb=b*.75,cc=c*.75,w=1-p-q;
-            const t=jersey[aa+1]*w+jersey[bb+1]*p+jersey[cc+1]*q;
-            if(t>=0&&t<256&&jersey[aa+2]*w+jersey[bb+2]*p+jersey[cc+2]*q>0){
-              const s=jersey[aa]*w+jersey[bb]*p+jersey[cc]*q;
-              if(s>=0&&s<256&&press[(t|0)*256+(s|0)]){
-                matter[k]=1;tone[k]=21;continue
-              }
-            }
-          }
           if(tex){
             // Barycentric UVs for the front and side projections on the sculpted skull.
             const aa=a*1.25,bb=b*1.25,cc=c*1.25,w=1-p-q;
@@ -787,8 +741,8 @@ function render(model,N,atlas=null,flatten=false,H=N){
     depth.fill(-500);paper.fill(0);tone.fill(0);
     for(let m of model.parts){
       if(m.only&&m.only!==style)continue;
-      tex=atlas?m.atlas:null;jersey=m.printUV;press=m.press;
-      material=m.tee?7:m.pen?6:m.neck?5:tex?2:m.color<0?3:m.color===211?4:m.color<120?1:0;
+      tex=atlas?m.atlas:null;
+      material=m.pen?6:m.neck?5:tex?2:m.color<0?3:m.color===211?4:m.color<120?1:0;
       const e=m.node.matrixWorld.elements,p=m.drawings?.[style]||m.pos,n=m.shading?.[style]||m.norm,v=m.vertices,ic=m.idx,c=m.color;
       for(let i=0,a=0;i<p.length;i+=3,a+=4){
         const x=p[i],y=p[i+1],z=p[i+2];
@@ -798,10 +752,7 @@ function render(model,N,atlas=null,flatten=false,H=N){
         const xx=n[i],yy=n[i+1],zz=n[i+2];
         let nx=xx*e[0]+yy*e[4]+zz*e[8],ny=xx*e[1]+yy*e[5]+zz*e[9],nz=xx*e[2]+yy*e[6]+zz*e[10];
         const light=(nz<0?-1:1)*(-.52*nx+.72*ny+.44*nz),rim=1-Math.abs(nz);
-        if(material===7){
-          // Keep the cool white jersey readable against both the rim and the strap.
-          v[a+3]=Math.min(252,208+58*light-58*Math.max(0,-light)+13*rim);
-        }else if(material===6)v[a+3]=c;
+        if(material===6)v[a+3]=c;
         else if(material===4||material===5){
           const neck=m.neck?Math.max(0,Math.min(1,(y-53)/9)):0;
           v[a+3]=Math.max(12,Math.min(250,material===5?133+76*light+7*rim-65*neck-15*Math.sin(2.14*Math.abs(x)-.82*(y-53)):136+122*light+28*rim));
@@ -862,11 +813,7 @@ function render(model,N,atlas=null,flatten=false,H=N){
           const cross=(x-y*.53+.114*z+N*4)%(pitch*1.16);
           const strokes=(diag<pitch*.27+.43*g?1:0)+(cross<pitch*.18+.37*g&&b<159?.84:0);
           const thin=grain[(x+y*2)>>2]+grain[(x*2+y)>>4];
-          if(m===7){
-            b=(b-10*occlusion)*(1-.115*ao)+g*13+n*7-strokes*.13*(253-b);
-            if(z-cut>1.4)b=56+g*22;
-            else if(z-edge>2.2)b*=.65;
-          }else if(skin){
+          if(skin){
             b=(b-11*occlusion)*(1-.134*ao);
             const pressure=Math.min(1,Math.max(.08,(244-b)*.0065));
             b+=pressure*(63*g+33*n+16*thin-38*strokes+9)+10*g;
@@ -911,9 +858,6 @@ function render(model,N,atlas=null,flatten=false,H=N){
           const delta=((tone[k-off]||0)-(tone[k+off]||0))*(channel<4?1.5:.98);
           const h=(m===1?(b<41?b*.69:b*.94+3):b)*weave;
           r=h*.86+delta*.69+6;v=h*1.02-delta*.57+10;f=h*1.03-delta*.42+15;
-          if(m===7){
-            r=.986*h+delta*.57;v=1.005*h-delta*.49+2;f=1.02*h-delta*.4+5;
-          }
           if(edge===-500){r=46;v=240;f=234}
         }else if(print){
           // Drypoint. Describe the form by reflected edges, tendon lines and white hatch marks.
