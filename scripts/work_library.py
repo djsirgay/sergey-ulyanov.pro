@@ -66,7 +66,7 @@ EXTRA = {
  'aleksei-volkov':('aleksei-volkov/cover','What can a colleague take away from a quick conversation at a conference? For cardiac anesthesiologist Aleksei Volkov, the answer starts with a paper he co-authored.',
   'I designed a five-language profile around one study. Each of the 283 dots represents one participant. Beside the chart, colleagues can see what Dr. Volkov contributed, open the journal and export the citation.',
   'The question form sits directly below the paper with the study already selected. On a phone, a colleague can move between the study, teaching and CV or save the contact card.',
-  [('/md/?lang=en','View profile'),('/md/?lang=en#research','Explore the study')]),
+  [('/demo/av/?lang=en','View profile'),('/demo/av/?lang=en#research','Explore the study')]),
  'spiketon-m1':('spike','How can a motor travel without spinning?',
   'I turned the five solids in Spike Dynamics’ open CAD model into a 3D assembly. I added the rails and ceramic stacks and exaggerated each step so you can follow the two grips.',
   'Rotate the motor, pause it or replay any of four stages. This is an independent explanation of the mechanism. Spike Dynamics designed the hardware.',

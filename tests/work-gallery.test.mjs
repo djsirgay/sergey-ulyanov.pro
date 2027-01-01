@@ -119,7 +119,7 @@ test('A New Breath opens with the captioned film and keeps the presentation and 
 
 for (const [slug,english,feature] of [
   ['vanya-kilar','/ik/#home','/ik/credits/'],
-  ['aleksei-volkov','/md/?lang=en','/md/?lang=en#research']
+  ['aleksei-volkov','/demo/av/?lang=en','/demo/av/?lang=en#research']
 ]) test(slug+' opens in English and includes accessible film and three visual plates',()=>{
   const url='/case-studies/'+slug+'/';
   assert.ok(routes.includes(url));
@@ -132,4 +132,16 @@ for (const [slug,english,feature] of [
   assert.match(vtt,/^WEBVTT/);
   assert.ok(vtt.includes(slug==='vanya-kilar'?'Dangerous and Moving':'283 patients'));
   assert.ok(read('sitemap.xml').includes(url+'</loc>'));
+});
+
+test('physician demo and contact files use the same address and retire the old route', () => {
+  const path = 'demo/av/';
+  const url = 'https://sergey-ulyanov.pro/' + path;
+  const page = read(path + 'index.html');
+  assert.ok(!existsSync(new URL('md/', root)));
+  assert.ok(page.includes('name="robots" content="noindex,nofollow,noarchive"'));
+  for (const id of ['research', 'card']) assert.ok(page.includes('id="' + id + '"'));
+  assert.ok(page.includes('property="og:url" content="' + url + '"'));
+  assert.ok(read(path + 'settings.js').includes(JSON.stringify(url)));
+  assert.ok(read(path + 'Aleksei-Volkov.vcf').includes('URL;TYPE=WORK:' + url));
 });
