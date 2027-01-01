@@ -155,3 +155,31 @@
  .reading-head{font-size:14px}
  .reading-head .tiny{font-size:10px}
 }
+
+/* Broadcast programs use a single preview and a linked set list. */
+.arch-nav{flex-wrap:wrap;gap:8px clamp(16px,2.1vw,40px);font-size:clamp(20px,1.93vw,34px)}
+.arch-nav a{white-space:nowrap}
+.air-sets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.air-sets+.air-shows{margin-top:clamp(34px,4.5vw,76px);padding-top:clamp(24px,3vw,54px);border-top:1px solid var(--rule)}
+.on-air{min-width:0}
+.on-air .setlist{margin-top:18px}
+.on-air .film-note{font-size:clamp(16px,1.3vw,22px)}
+.on-air .songlink:hover,.on-air .songlink:focus-visible,.radio-talk:hover,.air-offset:hover{color:var(--blue)}
+.on-air .songlink svg,.radio-talk svg{flex-shrink:0}
+.air-offset{font-size:15px;color:var(--gray)}
+.radio-talk{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:36px;padding-block:24px;font-size:clamp(20px,2vw,36px);letter-spacing:-.03em;font-weight:560}
+.radio-talk .tiny{color:var(--blue)}
+.radio-talk svg{margin-left:auto}
+.book .refs a{max-width:100%;white-space:normal;line-height:1.25;padding-block:5px}
+@media(max-width:860px){
+ .arch-head{display:block;padding-bottom:10px}
+ .arch-nav{margin-top:15px;gap:2px 20px;justify-content:flex-start;font-size:clamp(17px,3vw,21px)}
+ .arch-nav a[aria-current]::after{bottom:1px}
+}
+@media(max-width:620px){
+ .air-sets{grid-template-columns:1fr}
+ .arch-nav{gap:0 18px}
+ .arch-nav sup{display:inline;font-size:10px;margin:.7em 0 0 .34em}
+ .radio-talk{display:grid;grid-template-columns:1fr auto}
+ .radio-talk .tiny{grid-column:1/-1}
+}

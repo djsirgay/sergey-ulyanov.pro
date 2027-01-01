@@ -183,6 +183,293 @@ const films={
    "kind": "live"
   }
  ],
+ "broadcast": [
+  {
+   "id": "PB4QKOrI4bE",
+   "pic": "assets/posters/PB4QKOrI4bE.jpg",
+   "group": "xudo",
+   "show": "rain",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Radioshtorm",
+    "Радиошторм"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "3:05",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "4m0JNDUjEb4",
+   "pic": "assets/posters/4m0JNDUjEb4.jpg",
+   "group": "xudo",
+   "show": "rain",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "TTOZ",
+    "ТТОЗ"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "3:32",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "JtntonlCbW0",
+   "pic": "assets/posters/JtntonlCbW0.jpg",
+   "group": "xudo",
+   "show": "rain",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Siyanie",
+    "Сияние"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "2:22",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "3LPfVFdbq9c",
+   "pic": "assets/posters/3LPfVFdbq9c.jpg",
+   "group": "xudo",
+   "show": "rain",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Shag",
+    "Шаг"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "4:31",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "HWGzIg4uXV0",
+   "pic": "assets/posters/HWGzIg4uXV0.jpg",
+   "group": "xudo",
+   "show": "rain",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Atlantida",
+    "Атлантида"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "3:21",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "UUpOAQrag5U",
+   "pic": "assets/posters/UUpOAQrag5U.jpg",
+   "group": "romeo",
+   "show": "vip",
+   "artist": [
+    "Romeo Must Die",
+    "Ромео должен умереть"
+   ],
+   "title": [
+    "Aeroporty",
+    "Аэропорты"
+   ],
+   "note": null,
+   "year": "2009",
+   "duration": "3:45",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "HEQJVQdbWQM",
+   "pic": "assets/posters/HEQJVQdbWQM.jpg",
+   "group": "aspen",
+   "show": "o2",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Full performance",
+    "Концерт целиком"
+   ],
+   "note": null,
+   "year": "2020",
+   "duration": "1:13:53",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "vi3GwAr-OLU",
+   "pic": "assets/posters/vi3GwAr-OLU.jpg",
+   "group": "aspen",
+   "show": "svoe",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Interview and live set",
+    "Интервью и концерт"
+   ],
+   "note": null,
+   "year": "2016",
+   "duration": "1:51:08",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "Gq7qnElHlWY",
+   "pic": "assets/posters/Gq7qnElHlWY.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Lotsiya",
+    "Лоция"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "2:54",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "3CrPK-sENIk",
+   "pic": "assets/posters/3CrPK-sENIk.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Ya ostayus",
+    "Я остаюсь"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:19",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "cnKSZoWwrK4",
+   "pic": "assets/posters/cnKSZoWwrK4.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Boy",
+    "Бой"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:05",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "3DeG2r4TF6Q",
+   "pic": "assets/posters/3DeG2r4TF6Q.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Mikrosfera",
+    "Микросфера"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:00",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "PatkEL6XnPI",
+   "pic": "assets/posters/PatkEL6XnPI.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Melankholiya (Golye serdtsa)",
+    "Меланхолия (Голые сердца)"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "5:58",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "C8Wr4hIeroA",
+   "pic": "assets/posters/C8Wr4hIeroA.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Goroda",
+    "Города"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:32",
+   "song": null,
+   "kind": "broadcast"
+  },
+  {
+   "id": "Bvt0gP4xvZg",
+   "pic": "assets/posters/Bvt0gP4xvZg.jpg",
+   "group": "aspen",
+   "show": "fm",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Syvorotka",
+    "Сыворотка"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:12",
+   "song": null,
+   "kind": "broadcast"
+  }
+ ],
  "interviews": [
   {
    "id": "gwThU-jpBso",
@@ -272,6 +559,27 @@ const films={
  ],
  "videos": [
   {
+   "id": "VYTO4piTi48",
+   "pic": "assets/posters/VYTO4piTi48.jpg",
+   "group": "tatu",
+   "artist": [
+    "t.A.T.u.",
+    "t.A.T.u."
+   ],
+   "title": [
+    "Beliy Plaschik",
+    "Белый плащик"
+   ],
+   "note": [
+    "Russian single",
+    "Сингл на русском"
+   ],
+   "year": "2008",
+   "duration": "3:34",
+   "song": "plaschik",
+   "kind": "videos"
+  },
+  {
    "id": "Z3bCJ-rqkMw",
    "pic": "assets/posters/Z3bCJ-rqkMw.jpg",
    "group": "tatu",
@@ -347,6 +655,150 @@ const films={
    "year": "2008",
    "duration": "4:28",
    "song": "people",
+   "kind": "videos"
+  },
+  {
+   "id": "g9bJI_gp-Og",
+   "pic": "assets/posters/g9bJI_gp-Og.jpg",
+   "group": "romeo",
+   "artist": [
+    "Romeo Must Die",
+    "Ромео должен умереть"
+   ],
+   "title": [
+    "Serebrom",
+    "Серебром"
+   ],
+   "note": [
+    "Vanya Kilar on guitar",
+    "На гитаре Иван Килар"
+   ],
+   "year": "2010",
+   "duration": "3:34",
+   "kind": "videos"
+  },
+  {
+   "id": "4yXA5uvOYz0",
+   "pic": "assets/posters/4yXA5uvOYz0.jpg",
+   "group": "romeo",
+   "artist": [
+    "Romeo Must Die",
+    "Ромео должен умереть"
+   ],
+   "title": [
+    "MANEKEN",
+    "MANEKEN"
+   ],
+   "note": null,
+   "year": "2012",
+   "duration": "4:33",
+   "kind": "videos"
+  },
+  {
+   "id": "uhQ4Qoddh1g",
+   "pic": "assets/posters/uhQ4Qoddh1g.jpg",
+   "group": "aspen",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Golye serdtsa",
+    "Голые сердца"
+   ],
+   "note": null,
+   "year": "2018",
+   "duration": "3:42",
+   "kind": "videos"
+  },
+  {
+   "id": "IEefnS2wDsY",
+   "pic": "assets/posters/IEefnS2wDsY.jpg",
+   "group": "aspen",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Pro menya",
+    "Про меня"
+   ],
+   "note": [
+    "Acoustic version",
+    "Акустическая версия"
+   ],
+   "year": "2016",
+   "duration": "3:45",
+   "kind": "videos"
+  },
+  {
+   "id": "bVQ3zhzL2qo",
+   "pic": "assets/posters/bVQ3zhzL2qo.jpg",
+   "group": "aspen",
+   "artist": [
+    "ASPEN",
+    "ASPEN"
+   ],
+   "title": [
+    "Angel",
+    "Ангел"
+   ],
+   "note": null,
+   "year": "2016",
+   "duration": "4:11",
+   "kind": "videos"
+  },
+  {
+   "id": "5EcQXE1JKeg",
+   "pic": "assets/posters/5EcQXE1JKeg.jpg",
+   "group": "xudo",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Shag",
+    "Шаг"
+   ],
+   "note": null,
+   "year": "2011",
+   "duration": "1:49",
+   "kind": "videos"
+  },
+  {
+   "id": "D5vLy75Sn-Y",
+   "pic": "assets/posters/D5vLy75Sn-Y.jpg",
+   "group": "xudo",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Supersonic",
+    "Supersonic"
+   ],
+   "note": null,
+   "year": "2009",
+   "duration": "2:55",
+   "kind": "videos"
+  },
+  {
+   "id": "lYru_o4DUWk",
+   "pic": "assets/posters/lYru_o4DUWk.jpg",
+   "group": "xudo",
+   "alternate": "YCymt3lhvLM",
+   "artist": [
+    "Xudoznik",
+    "Xudoznik"
+   ],
+   "title": [
+    "Space Is the Place",
+    "Space Is the Place"
+   ],
+   "note": null,
+   "year": "2009",
+   "duration": "2:45",
+   "song": null,
    "kind": "videos"
   },
   {

@@ -14,7 +14,8 @@ const roleNames={author:['Music','Музыка'],words:['Lyrics','Текст'],a
 // These spellings are for display and search only. The source strings and original
 // release identifiers remain intact, even when a distributor uses Cyrillic.
 const latinNames=new Map(Object.entries({
- 'Люди Инвалиды':'Ludi Invalidi',
+ 'Люди Инвалиды':'Ludi Invalidi','Белый плащик':'Beliy Plaschik',
+ 'Весёлые улыбки':'Happy Smiles','Ваня Килар':'Vanya Kilar',
  'Бывай.by':'Byvay.by','Исповедь последнего романтика на Земле':'Ispoved poslednego romantika na Zemle',
  'Мой рок-н-ролл':'Moy rok-n-roll','в этой тишине':'V etoy tishine','Пока мы живы':'Poka my zhivy',
  'Взрывай':'Vzryvay','Девочка':'Devochka','Может хватит':'Mozhet khvatit',
@@ -40,6 +41,8 @@ credit('dangerous','t.A.T.u.','Dangerous and Moving','Dangerous and Moving',2005
 credit('loves','t.A.T.u.','Loves Me Not','Люди Инвалиды',2005,'lyudi',['arrange'],'Xudoznik',apple('1444161948'),yt('XqgDoMK-BnQ'),['The arrangement on track 4 of Ludi Invalidi is credited to Xudoznik. The English album features a different recording.','В титрах четвёртого трека альбома «Люди Инвалиды» аранжировщик указан как Xudoznik. На англоязычном альбоме звучит другая версия.']);
 credit('people','t.A.T.u.','Люди Инвалиды','Люди Инвалиды',2005,'lyudi',['arrange'],'Xudoznik',apple('1444162363'),yt('_ZCuik_jxEI'),['Vanya arranged the title track under the name Xudoznik. His remix appeared on The Best a year later.','Иван подписал аранжировку заглавной песни псевдонимом Xudoznik. Год спустя на сборнике The Best вышел его ремикс.'],'Ludi Invalidi');
 credit('remix','t.A.T.u.','Ludi Invalidi (Russian Version Remix)','The Best',2006,'best',['remix'],'Vanya Kilar',apple('1440787444'),yt('cUE3YqOCQ04'),['Track 17 of The Best carries an individual remix credit for Vanya Kilar. The remix also appears on the 2025 deluxe reissue of Dangerous and Moving.','На семнадцатой дорожке The Best ремикс подписан именем Vanya Kilar. В 2025 году он также вошёл в расширенное переиздание Dangerous and Moving.']);
+const smilesBook='https://www.scribd.com/document/373022647/Digital-Booklet-%D0%92%D0%B5%D1%81%D0%B5%D0%BB%D1%8B%D0%B5-%D0%A3%D0%BB%D1%8B%D0%B1%D0%BA%D0%B8';
+credit('plaschik','t.A.T.u.','Белый плащик','Весёлые улыбки',2008,'art/plaschik',['author','arrange'],'Ваня Килар',apple('294025527'),smilesBook,['Vanya composed and arranged “Beliy Plaschik”. The 2008 CD + DVD single shown here pairs the Russian song with “White Robe” in English.','Иван написал музыку и сделал аранжировку. На сингле 2008 года «Белый плащик» вышел вместе с англоязычной версией White Robe.'],'Bely Plashchik Belyi Plashchik Весёлые улыбки Vesyolye Ulybki Happy Smiles');
 credit('robe','t.A.T.u.','White Robe','Waste Management',2009,'art/waste',['author','arrange'],'Vanya Kilar',apple('341803763'),book,['Vanya composed and arranged the opening track. The booklet also credits Robert Orton for the mix.','Иван написал музыку и сделал аранжировку для первой песни альбома. Сведением занимался Роберт Ортон.']);
 credit('you','t.A.T.u.','You and I','Waste Management',2009,'art/waste',['arrange'],'Vanya Kilar',apple('341803764'),book,['The second song on Waste Management was written by Ed Buller and Andy Kubiszewski and arranged by Vanya Kilar.','Вторая композиция на Waste Management. Авторы песни — Эд Буллер и Энди Кубишевски. Аранжировка Вани Килара.']);
 credit('by','ULYANOOW / Ray','Бывай.by','Исповедь последнего романтика на Земле',2015,'art/ray',['keys'],'Ivan Kilar',apple('1334846112'),'https://tuzin.byculture.org/performer/mp3/2482/byvajby.html',['Vanya recorded the keyboard part for Ray’s first single in Belarusian. Alexander Muratovsky arranged the song. The sleeve pictured here is from the 2018 EP.','Партия клавишных Ивана в первом белорусскоязычном сингле Рэя. Аранжировку написал Александр Муратовский. Здесь показана обложка мини-альбома 2018 года.'],'Byvay.by Рэй');
@@ -81,6 +84,7 @@ const releaseCodes={
   "loves":["USUM70504729",2426792],
   "people":["USUM70502735",2426804],
   "remix":["USUM70607797",884788],
+  "plaschik":["USTC60863143",1084964362],
   "robe":["USTCB0930368",1091771732],
   "you":["USTCB0930370",1091771742],
   "rock":["SMRUS0059447",676245892],

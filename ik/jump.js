@@ -8,6 +8,7 @@ function smooth(a,b,x){const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3
 const duration=20,stops=[1.85,4.14,7.18,10.12,15,17.42].map(t=>t/duration);
 // One revolution follows the performer, then a nearly stationary dolly along the frets.
 // Columns: time, unwrapped heading, elevation, roll, zoom, target joint and section.
+// Pull the lens back to the full figure (target 0) without leaving Sound (section 3).
 const cuts=[
  [0,.18,.018,-.008,.97,0,0],
  [.91,.201,.056,-.07,.98,0,0],
@@ -21,9 +22,9 @@ const cuts=[
  [8.61,.746,.01,-.077,1.42,2,2],
  [9.46,1.031,-.101,-.09,3.65,3,3],
  [10.64,1.381,-.145,-.195,4.23,3,3],
- [11.68,1.88,-.033,-.076,.986,0,0],
- [12.86,3.65,.012,.04,.993,0,0],
- [14.05,5.63,-.04,.077,1.014,0,0],
+ [11.68,1.88,-.033,-.076,.986,0,3],
+ [12.86,3.65,.012,.04,.993,0,3],
+ [14.05,5.63,-.04,.077,1.014,0,3],
  [14.68,5.837,-.19,.031,1.95,4,4],
  [15.46,6.219,-.164,.062,2.16,4,4],
  [16.21,6.45,-.036,.022,1.34,4,4],

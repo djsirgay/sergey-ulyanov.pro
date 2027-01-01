@@ -66,9 +66,6 @@ function jumpActions(){
      <span class="time-now">00:00</span>
      <input type="range" value="0" aria-label="${tx('Jump timeline','Момент прыжка')}" min="0" max="10000" step="1">
      <span>00:20</span>
-     ${ext(nameEvidence.vanya,'Discogs','bare stage-credit')}
-
-
    </div>
    <nav class="stops" aria-label="${tx('Camera angles','Ракурсы')}">${flightTitles().map((label,i)=>`<button type="button" data-step="${i}" aria-pressed="${!i}"><small>${i?num(i):'360°'}</small>${label}</button>`).join('')}</nav>
  </div>`
@@ -138,7 +135,7 @@ async function mountJump(canvas,ui){
  try{
    const portrait=new Image();
    portrait.src=asset('assets/ivan-ink.png');
-   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=live3')))]);
+   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=air2')))]);
    if(canvas!==E('jump-figure'))return;
    motion=window.jumpStudy.mount(window.THREE,canvas,portrait,ui)
  }catch(error){
@@ -308,7 +305,7 @@ function role(p){
  ${sound?equipment():exhibit(p)}
  <div class="copy"><p class="introtext">${local(p.body)}</p>
  ${local(p.note)?'<p>'+local(p.note)+'</p>':''}
- <div class="refs">${p.id==='musician'?link('media/live',tx('Live archive','Концерты')):solo?link('media/videos/solo',tx('Solo videos','Видео KILAR')):''}${p.links.map(([url,en,ru])=>ext(url,tx(en,ru))).join('')}</div>
+ <div class="refs">${p.id==='musician'?link('media/live',tx('Live archive','Концерты'))+link('media/broadcast',tx('TV & radio','ТВ и радио')):solo?link('media/videos/solo',tx('Solo videos','Видео KILAR')):''}${p.links.map(([url,en,ru])=>ext(url,tx(en,ru))).join('')}</div>
  ${listenChip(p.id)}</div>
  </div>
  ${p.id==='teaching'?lessons():p.id==='musician'?liveSection():''}
@@ -354,7 +351,7 @@ function creditsByName(){
 }
 function nameKeywords(r){
  if(r.signature==='Xudoznik')return 'Ivan Xudoznik Kilar Иван Художник Килар Иван Xudoznik Килар Khudozhnik Xudozhnik';
- if(r.signature==='Vanya Kilar')return 'Ваня Килар Vania Kilar Vanya Kiilar';
+ if(latin(r.signature)==='Vanya Kilar')return 'Ваня Килар Vanya Kilar Vania Kilar Vanya Kiilar';
  return '';
 }
 
