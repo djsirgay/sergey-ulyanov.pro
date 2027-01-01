@@ -1,5 +1,16 @@
 (()=>{
 'use strict';
+// One pick outline and counter for the embossed laptop mark and the stage print.
+function kPickShape(T){
+ const stamp=new T.Shape(),letter=new T.Path();
+ stamp.moveTo(32,2);stamp.bezierCurveTo(48,2,62,6,62,19);stamp.bezierCurveTo(62,33,44,62,32,62);
+ stamp.bezierCurveTo(20,62,2,33,2,19);stamp.bezierCurveTo(2,6,16,2,32,2);
+ letter.moveTo(23,13);
+ for(const [x,y] of [[31,13],[28.6,26.5],[41,13],[51,13],[35,30],[43,43],[33.5,43],[26.9,32],[25,43],[17.6,43]])letter.lineTo(x,y);
+ letter.closePath();stamp.holes.push(letter);
+ return stamp
+}
+
 // ASPEN, Grenadine, 30.03.2017. Four open corners and two flat-ended strokes.
 // Units on the plane of the instrument, looking from the audience towards the strings.
 function xMark(cx,cy,size,draw){
@@ -479,12 +490,7 @@ function laptop(T,group,{print}){
  dot(lid,.039,edge,0,3.96,.071);dot(lid,.024,gem(0x152334),0,3.96,.072);
  dot(lid,.009,gem(0x77a4cc),-.006,3.969,.073);
  // Back of the screen. Local X is reversed when viewed from behind.
- const stamp=new T.Shape(),letter=new T.Path();
- stamp.moveTo(32,2);stamp.bezierCurveTo(48,2,62,6,62,19);stamp.bezierCurveTo(62,33,44,62,32,62);
- stamp.bezierCurveTo(20,62,2,33,2,19);stamp.bezierCurveTo(2,6,16,2,32,2);
- letter.moveTo(23,13);
- for(const [x,y] of [[31,13],[28.6,26.5],[41,13],[51,13],[35,30],[43,43],[33.5,43],[26.9,32],[25,43],[17.6,43]])letter.lineTo(x,y);
- letter.closePath();stamp.holes.push(letter);
+ const stamp=kPickShape(T);
  const badge=new T.ExtrudeGeometry(stamp,{depth:.49,bevelEnabled:false,curveSegments:16});
  badge.translate(-32,-32,0);badge.scale(-.016,-.016,-.016);
  mesh(lid,badge,edge,0,2.02,-.061);
@@ -666,6 +672,7 @@ function viewer(canvas,kind,sync){
  group.position.sub(bb.getCenter(new T.Vector3()));
  const size=bb.getSize(new T.Vector3());
  const [pitch,yaw,roll]=rest[kind];
+ const peakZoom={teaching:1.045,musician:1.034,arranger:1.045,kilar:1.12}[kind];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const ac=new AbortController();
  const bind=(node,ev,fn,options)=>node.addEventListener(ev,fn,{...options,signal:ac.signal});
@@ -677,7 +684,7 @@ function viewer(canvas,kind,sync){
  const plus=rig?.querySelector('[data-model-zoom="in"]'),minus=rig?.querySelector('[data-model-zoom="out"]');
  const value=rig?.querySelector('[data-model-value]'),oldTouch=canvas.style.touchAction;
  canvas.style.touchAction='none';
- let zoom=1,second=null;
+ let zoom=1,second=null,travel=0;
  function syncZoom(){
    const text=Math.round((automatic?camera.zoom:zoom)*100)+'%';
    if(value&&value.textContent!==text)value.textContent=text;
@@ -733,8 +740,11 @@ function viewer(canvas,kind,sync){
     // Slow down near the working face, drawing closer on each broadside.
     const laptop=kind==='teaching';
     dx+=dt*(laptop?.39:.41)*(1-(laptop?.64:.54)*Math.cos(dx));
-    dy=pitch;
-    zoom=.96+.055*Math.cos(2*dx);
+    // Travel independently of yaw so the lens also moves across the slow, front-facing pass.
+    travel+=dt;
+    const move=travel*1.035;
+    dy=pitch+.067*Math.sin(move*.65);
+    zoom=peakZoom-.143+.143*Math.sin(move-.58);
   }
   if(active)seq+=dt;
   if(!drag){dx+=spin;spin*=Math.exp(-8.2*dt)}
@@ -763,7 +773,7 @@ function viewer(canvas,kind,sync){
   engine.setPixelRatio(Math.min(window.devicePixelRatio||1.4,2.3,Math.sqrt(1400000/(w*h))));
   engine.setSize(w,h,false);
   const aspect=w/h;
-  const fit={kilar:.77,arranger:.85,teaching:.742,musician:.922}[kind];
+  const fit={kilar:.77,arranger:.83,teaching:.685,musician:.912}[kind];
   pivot.scale.setScalar(2*fit/Math.max(size.x/aspect,size.y));
   camera.left=-aspect;camera.right=aspect;camera.top=1;camera.bottom=-1;camera.updateProjectionMatrix();queue()
  }

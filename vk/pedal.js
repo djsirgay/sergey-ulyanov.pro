@@ -239,7 +239,7 @@ window.makePedal = function makePedal(canvas) {
   const plus=rig?.querySelector('[data-model-zoom="in"]'),minus=rig?.querySelector('[data-model-zoom="out"]');
   const value=rig?.querySelector('[data-model-value]'),oldTouch=canvas.style.touchAction;
   canvas.style.touchAction='none';
-  let zoom=1,second=null;
+  let zoom=1,second=null,travel=0;
   function syncZoom(){
     const text=Math.round((automatic?camera.zoom:zoom)*100)+'%';
     if(value&&value.textContent!==text)value.textContent=text;
@@ -307,8 +307,10 @@ window.makePedal = function makePedal(canvas) {
     last=time;
     if(automatic){
       toY+=dt*.41*(1-.54*Math.cos(toY));
-      toX=rest.pitch;
-      zoom=.98+.075*Math.cos(2*toY);
+      travel+=dt;
+      const move=travel*1.035;
+      toX=rest.pitch+.066*Math.sin(move*.65);
+      zoom=.916+.143*Math.sin(move-.58);
     }
     if(!drag&&Math.abs(spin)>.0003){toY+=spin*dt;spin*=Math.exp(-7*dt)}
     const amt=reduced.matches&&!automatic?1:1-Math.exp(-(drag?29:14)*dt);

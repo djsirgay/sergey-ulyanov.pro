@@ -153,3 +153,12 @@ body.home.flight{position:relative;isolation:isolate;overflow-x:clip}
  .flight .maneuver:before{display:none}
  .flight .maneuver button:not([aria-pressed=true]){background:color-mix(in srgb,var(--paper) 82%,transparent)}
 }
+
+.playback .stage-credit{font-weight:560;font-size:clamp(13px,1.05vw,18px);letter-spacing:-.02em;color:var(--ink);padding-left:1.2em;position:relative;flex:none}
+.playback .stage-credit:before{content:'';width:1px;height:1.25em;background:var(--rule);position:absolute;left:0}
+.playback a.stage-credit .icon{height:1.1em;width:1.1em}
+@media(max-width:620px){
+ .playback input{min-width:0}
+ .playback .stage-credit{padding-left:8px;font-size:12px;gap:2px}
+ .playback .time-now{display:none}
+}

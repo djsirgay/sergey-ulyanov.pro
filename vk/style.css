@@ -240,3 +240,11 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 }
 .pedal-tools #restore{margin-left:-10px}
 .pedal-tools #light{margin-right:-10px}
+
+.inside #end .credit-links{display:flex;gap:clamp(28px,3.2vw,65px)}
+.credit-links a,.playback .stage-credit{min-height:44px}
+.credit-links a:hover,.playback .stage-credit:hover{color:var(--blue)}
+@media(max-width:620px){
+ .inside #end{display:grid;grid-template-columns:1fr auto;padding-block:6px}
+ .inside #end .credit-links{grid-area:1 / 1 / 2 / -1;border-bottom:1px solid var(--rule);justify-content:space-between}
+}

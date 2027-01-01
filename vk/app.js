@@ -66,6 +66,7 @@ function jumpActions(){
      <span class="time-now">00:00</span>
      <input type="range" value="0" aria-label="${tx('Jump timeline','Момент прыжка')}" min="0" max="10000" step="1">
      <span>00:20</span>
+     ${ext(nameEvidence.vanya,'Discogs','bare stage-credit')}
 
 
    </div>
@@ -137,7 +138,7 @@ async function mountJump(canvas,ui){
  try{
    const portrait=new Image();
    portrait.src=asset('assets/ivan-ink.png');
-   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=kp2')))]);
+   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=live3')))]);
    if(canvas!==E('jump-figure'))return;
    motion=window.jumpStudy.mount(window.THREE,canvas,portrait,ui)
  }catch(error){
@@ -153,19 +154,21 @@ async function mountJump(canvas,ui){
 function header(){
  const pickMark='<svg data-brand="k-pick" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M32 2C48 2 62 6 62 19C62 33 44 62 32 62C20 62 2 33 2 19C2 6 16 2 32 2ZM23 13H31L28.6 26.5L41 13H51L35 30L43 43H33.5L26.9 32L25 43H17.6Z"/></svg>';
  const icon=document.querySelector('link[rel="icon"]');
- if(icon)icon.href=asset('assets/icon.svg')+(window.files?'':'?v=kp2');
+ if(icon)icon.href=asset('assets/icon.svg')+(window.files?'':'?v=live3');
  const current=byId(page)?'bio':page;
  const activePath=inFlight?'home/jump':page==='media'?['media',mediaState.section,mediaState.group].filter(Boolean).join('/'):page;
  bar.innerHTML=`<a class="logo" href="${href('home')}" aria-label="${name()}">${pickMark}<span>${name()}</span></a>
  <nav aria-label="${tx('Pages','Страницы')}">${[['home','Home','Главная'],['bio','Bio','Био'],['media','Media','Медиа'],['credits','Credits','Титры']].map(([id,en,ru])=>`<a href="${id==='credits'?creditsURL():href(id)}" ${id===current?'aria-current="page"':''}>${tx(en,ru)}</a>`).join('')}</nav>
  <div class="languages" aria-label="Language"><a lang="en" href="${page==='credits'?creditsURL(0):href(activePath,0)}" ${lang?'':'aria-current="true"'}>EN</a><i>/</i><a lang="ru" href="${page==='credits'?creditsURL(1):href(activePath,1)}" ${lang?'aria-current="true"':''}>RU</a></div>`;
  if(inFlight){end.innerHTML=jumpActions();return}
- end.innerHTML=`${socials()}${link('home',tx('Home','На главную'))}`
+ end.innerHTML=`${socials()}<nav class="credit-links" aria-label="${tx('External credits','Титры на других сайтах')}">
+   ${ext(nameEvidence.vanya,'Discogs')}${ext(nameEvidence.recordings,'MusicBrainz')}
+ </nav>${link('home',tx('Home','На главную'))}`
 
 }
 
 const roles=r=>r.roles.map(m=>local(roleNames[m])).join(' · ');
-const art=(r,cls='')=>`<img class="${cls}" width="300" height="300" loading="lazy" src="${asset(r.pic)}" alt="">`;
+const art=(r,cls='')=>`<img class="${cls}" width="300" height="300" loading="lazy" src="${asset(r.pic)}${!window.files&&r.pic==='assets/lyudi.jpg'?'?v=ru2005':''}" alt="">`;
 const cover=source=>{const r=displayRecord(source);return `<button class="cover" data-id="${r.id}"><span>${art(r)}<i>${ico('arrow','ne')}</i>${filmMark(r)}</span><b>${r.title}</b><small>${r.artist} · ${r.year}</small></button>`};
 const back=()=>`<a class="back bare" href="${href('home')}">${ico('arrow','prev')} ${tx('Home','На главную')}</a>`;
 function nextRole(p){
@@ -191,7 +194,7 @@ async function loadPedal(){
  let canvas=E('pedal');if(!canvas)return;
  try{
   await three();
-  if(!window.makePedal)await loadScript(asset('pedal.js')+'?v=kp2');
+  if(!window.makePedal)await loadScript(asset('pedal.js')+'?v=live3');
   if(canvas!==E('pedal'))return;
   pedal=window.makePedal(canvas);if(!pedal)throw Error('No WebGL');
   pedal.setActive(true);
@@ -238,7 +241,7 @@ async function loadExhibit(p){
    }
  }
  try{
-   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=kp2'))]);
+   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=live3'))]);
    if(canvas!==E('model'))return;
    const mounted=window.makeInstrument(canvas,p.id,sync);
    if(!mounted)throw Error('WebGL unavailable');
@@ -332,6 +335,7 @@ let dialogItems=[];
 const filters={query:'',artist:'',role:'',grid:false,newFirst:true};
 // Keep a label's printed name separate from catalogue search terms.
 const nameEvidence={
+ recordings:'https://musicbrainz.org/artist/fa15b3f4-98a0-4fe0-bfa5-1f51ea6f3e12/recordings',
  vanya:'https://www.discogs.com/artist/1165405-%D0%92%D0%B0%D0%BD%D1%8F-%D0%9A%D0%B8%D0%BB%D0%B0%D1%80',
  ivan:'https://www.discogs.com/artist/6510020-%D0%98%D0%B2%D0%B0%D0%BD-%D0%9A%D0%B8%D0%BB%D0%B0%D1%80-2',
  ray:['https://www.nostalgairecordz.com/releases/ray-ocean-grey','https://www.nostalgairecordz.com/ru/releases/ray-ocean-grey'],
