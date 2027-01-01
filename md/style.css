@@ -392,6 +392,10 @@ html:not([lang=en]) .role{font-size:clamp(19px,1.55vw,33px)}
 #teaching-title,#course-title{display:flex;gap:.35em;align-items:center}
 #course-title .lesson-icon{color:var(--red)}
 #teaching-title .lesson-icon{width:1em;height:1em}
+.contact-icon{width:1em;height:1em;flex:none;color:var(--hot)}
+.discuss .index:before{display:none}
+.discuss .contact-icon{width:36px;height:36px;color:var(--red)}
+.closing h2{display:flex;gap:.32em;align-items:flex-start}
 .transition{display:flex;align-items:center;margin-block:-16px;position:relative;pointer-events:none}
 .transition:before,.transition:after{content:"";flex:1;border-top:1px solid var(--rule);transform:translateY(1px)}
 .transition svg{width:min(410px,100%);height:32px;stroke:var(--rule);stroke-width:1.5}
