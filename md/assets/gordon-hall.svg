@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 82" fill="#9a2339">
+ <title>Gordon Hall, Boston</title>
+ <defs>
+  <g id="col">
+   <path d="M0 0h8v3H0zm1.7 4h4.6L7 39H1zM0 40h8v3H0z"/>
+  </g>
+  <g id="wing">
+   <path d="M0 18h18v4H0zm2 5h14v42H2z" fill-opacity=".16"/>
+   <path d="M1 16h17v2H1zm2 5h14v1.8H3zm1 4h3v6H4zm7 0h3v6h-3zM4 36h3v6H4zm7 0h3v6h-3zM4 47h3v6H4zm7 0h3v6h-3zM1 56h17v2H1zm3 5h3v3H4zm7 0h3v3h-3zM1 66h21v2H1z"/>
+  </g>
+ </defs>
+ <use href="#wing"/><use href="#wing" transform="translate(104) scale(-1 1)"/>
+ <path d="M17 14v-3h17V9h10V7h6V5h4v2h6v2h10v2h17v3zM18 15.5h68v2H18zm2 3h64v3H20z"/>
+ <use href="#col" x="18" y="23"/><use href="#col" x="30" y="23"/><use href="#col" x="42" y="23"/><use href="#col" x="54" y="23"/><use href="#col" x="66" y="23"/><use href="#col" x="78" y="23"/>
+ <path d="M17 67h70v2H17zm-3 4h76v2H14zm-4 4h84v2H10zM50 53h4v12h-4z"/>
+</svg>
