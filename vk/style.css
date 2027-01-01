@@ -78,10 +78,10 @@ figure img:hover{filter:none}figcaption{margin-top:13px;text-align:right;font-si
 .cover:hover img{transform:scale(1.035)}.cover:hover i,.x:hover,.paging button:hover,.pedal-tools button:hover{background:var(--blue);color:var(--paper)}
 .cover b,.song b{display:block;line-height:1.15;letter-spacing:-.025em;font-size:clamp(18px,1.5vw,28px);font-weight:620}
 .cover small,.song small{display:block;font-size:clamp(14px,1.06vw,18px);margin-top:6px;color:var(--gray)}
-.instrument{background:#f5f5f2;min-width:0;position:relative;overflow:hidden}
+.instrument{min-width:0;position:relative;isolation:isolate}
 #pedal{width:100%;height:clamp(365px,36vw,660px);display:block;cursor:grab;touch-action:none;outline-offset:-2px}
 #pedal:active{cursor:grabbing}
-.pedal-tools{display:flex;justify-content:space-between;align-items:center;padding:12px 4%;font:500 clamp(11px,.9vw,15px) var(--mono)}.pedal-tools button{border:1px solid var(--rule)}
+.pedal-tools{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font:500 clamp(11px,.9vw,15px) var(--mono)}.pedal-tools button{background:transparent}
 /* Discography */
 .profile{display:flex;align-items:center;gap:clamp(20px,3vw,55px);margin-bottom:clamp(36px,4.6vw,70px)}
 .profile img{border-radius:50%;height:clamp(145px,15vw,275px);aspect-ratio:1;filter:grayscale(1);object-fit:cover;object-position:center 30%}
@@ -156,21 +156,12 @@ html:has(dialog[open]){overflow:hidden}
 @media(min-width:751px) and (max-width:980px){.key-4{top:85%}.key-3{right:5%}.key-0{left:4%}}
 
 
-.logo svg[data-monogram="VK"]{width:1.79em}
 body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;--dim:#10222e;--blue:#4be6ed;background:radial-gradient(ellipse 70vw 54vw at 82% 14%,#0e2732,transparent 90%),var(--paper)}
-@media(max-width:535px){.logo svg[data-monogram="VK"]{width:1.56em}}
-@media(max-width:355px){.logo svg[data-monogram]{display:block;width:28px}.logo{font-size:0;gap:0}}
-.exhibit{background:radial-gradient(ellipse at 50% 47%,#fdfdfc,#f1f1ee 78%);isolation:isolate}
-.marine .exhibit{background:radial-gradient(ellipse at 50% 48%,#153544,#0a1822 77%)}
-.exhibit .spec{position:absolute;inset:18px 5% auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:1;color:var(--gray)}
-.exhibit .spec span:last-child{color:var(--blue)}
-.exhibit:before{content:"";position:absolute;inset:80% 13% auto;height:11%;background:radial-gradient(ellipse at center,#12182030,transparent 62%);z-index:-1}
-.marine .exhibit:before{background:radial-gradient(ellipse at center,#030b14aa,transparent 65%)}
-#model{display:block;width:100%;height:clamp(345px,34vw,615px);margin-top:26px;cursor:grab;touch-action:pan-y pinch-zoom;outline-offset:-3px}
+#model{display:block;width:100%;height:clamp(345px,34vw,615px);margin-top:0;cursor:grab;touch-action:pan-y pinch-zoom;outline-offset:-3px}
 #model:active{cursor:grabbing}
 .kilar #model{height:clamp(288px,28.4vw,505px)}
 .object-tools,.pick-choice,.object-tools button,.pick-choice button{display:flex;align-items:center;justify-content:center}
-.object-tools{margin:0 5%;border-top:1px solid var(--rule);justify-content:flex-start;color:var(--gray);font:500 12px/1.2 var(--mono);gap:9px;min-height:60px}
+.object-tools{margin:0;justify-content:flex-start;color:var(--gray);font:500 12px/1.2 var(--mono);gap:9px;min-height:60px}
 .exhibit button{min-width:44px;min-height:44px;font:580 15px/1.1 "Inter Tight",Arial,sans-serif;color:var(--ink)}
 .object-tools>button:first-child{margin-left:-10px}.object-tools .icon{width:20px;height:20px}
 .object-tools>button:last-child{margin-left:auto;color:var(--blue);gap:8px;text-align:right}
@@ -183,7 +174,7 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 .pick-choice a .icon{width:1em;color:var(--blue)}
 .exhibit button:hover,.exhibit a:hover{color:var(--blue)}
 @media(max-width:1050px){.object-tools{font-size:11px;gap:3px}.object-tools button{font-size:14px}}
-@media(max-width:750px){#model{height:clamp(300px,85vw,488px)}.kilar #model{height:clamp(245px,71vw,408px)}.object-tools{min-height:53px}.exhibit .spec{inset-block-start:13px}}
+@media(max-width:750px){#model{height:clamp(300px,85vw,488px)}.kilar #model{height:clamp(245px,71vw,408px)}.object-tools{min-height:53px}}
 @media(max-width:380px){.pick-choice{margin-inline:1%;gap:3px}.pick-choice small{font-size:10px}.pick-choice .bare{font-size:14px}}
 
 /* Keep the instrument in view just below the heading on small screens. */
@@ -197,11 +188,9 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
  .role-layout #pedal{touch-action:pan-y pinch-zoom}
 }
 @media(max-width:375px){
- :lang(en) #bar .logo svg[data-monogram="VK"]{display:block;width:25px}
 }
 @media(max-width:355px){
  :lang(en) #bar .logo{font-size:0;gap:0}
- :lang(en) #bar .logo svg[data-monogram="VK"]{width:32px}
 }
 
 /* Same magnification and reset controls on all five objects. */
@@ -215,7 +204,7 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 .pedal-tools .model-zoom{gap:5px}
 .instrument{container-type:inline-size}
 @container (max-width: 355px){
- .object-tools{margin-inline:4%;gap:0}
+ .object-tools{margin-inline:0;gap:0}
  .object-tools .model-zoom{padding-left:0;border-left:none}
  .object-tools>button:last-child{font-size:13px;max-width:42%;min-width:0;gap:4px;overflow-wrap:anywhere}
  .object-tools>button:last-child:before{display:none}
@@ -236,3 +225,18 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 .lesson-player iframe{border:0;display:block;background:black;width:100%;aspect-ratio:16/9}
 .lesson-player>.bare{padding:8px 20px;min-height:44px;width:fit-content}
 @media(max-width:750px){.lessons .refs .tiny{width:100%;margin-top:10px}}
+
+/* The model sits directly on the paper or the nocturnal background. */
+.instrument .spec{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--gray)}
+.instrument .spec button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--blue);font:500 13px var(--mono);padding-inline:8px;margin-right:-8px}
+.instrument .spec svg{width:17px;height:17px}
+[data-model-auto][aria-pressed=true] path:first-child,[data-model-auto][aria-pressed=false] path:last-child{display:none}
+.instrument .spec button:hover{color:var(--ink)}
+.instrument .spec button:focus-visible{outline-offset:-3px}
+.instrument #model,.instrument #pedal{background:transparent}
+.instrument canvas:not(:focus-visible){
+ mask-image:linear-gradient(transparent,#000 2%,#000 98%,transparent),linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);
+ mask-composite:intersect;
+}
+.pedal-tools #restore{margin-left:-10px}
+.pedal-tools #light{margin-right:-10px}

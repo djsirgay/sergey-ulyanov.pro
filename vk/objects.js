@@ -1,5 +1,21 @@
 (()=>{
 'use strict';
+// ASPEN, Grenadine, 30.03.2017. Four open corners and two flat-ended strokes.
+// Units on the plane of the instrument, looking from the audience towards the strings.
+function xMark(cx,cy,size,draw){
+ const angle=33*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),u=size/24;
+ function bar(x,y,w,h,a=0){
+  draw(cx+(x*c-y*s)*u,cy+(x*s+y*c)*u,w*u,h*u,angle+a)
+ }
+ for(const i of [-1,1]){
+  for(const j of [-1,1]){
+   bar(i*7,j*10.4,10,3.2);
+   bar(i*10.4,j*5.4,3.2,6.8);
+  }
+  bar(0,0,16.35,3.45,i*Math.PI/4)
+ }
+}
+
 // Seven-string stage guitar. Dimensions in cm, from bridge (x=0) to nut (x=68.58).
 function guitar(T,group,kit){
  const pi=Math.PI, V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -45,10 +61,14 @@ function guitar(T,group,kit){
   [18,-3.45,16.4,-3.9,16.4,-6.3],[16.4,-10.55,22.05,-12.06,25.44,-9.54],
   [25.96,-9.16,26.27,-9.63,25.91,-10.07],[20.5,-16.96,15.84,-10.55,9.9,-10.55],
   [6.16,-10.55,4.09,-15.15,-1.85,-15.15],[-8.38,-15.15,-12.8,-8.65,-12.8,0]])outline.bezierCurveTo(...c);
- plate(outline,ivory,-1.48,2.35,.8);
- // A thin contrasting perimeter and shallow facet around the pearl top.
+ const onyx=finish(0x282c34,0x475569,52);
+ plate(outline,onyx,-1.48,2.35,.8);
+ // A thin contrasting perimeter and shallow facet around the black top.
  const top=outline.getPoints(11).map(p=>V(p.x,p.y,1.669));
- top.pop();add(new T.TubeGeometry(new T.CatmullRomCurve3(top,true),174,.051,5,true),binding);
+ top.pop();add(new T.TubeGeometry(new T.CatmullRomCurve3(top,true),174,.134,6,true),ivory);
+ const decal=new T.MeshBasicMaterial({color:0xf9faf7});
+ const center=V(-6.02,-6.25,1.688);
+ xMark(center.x,center.y,8.35,(x,y,w,h,a)=>rect(decal,x,y,1.688,w,h,.028,a));
  const scale=68.58, fret=i=>scale*2**(-i/12), width=x=>3.48-.018*(x-fret(24));
  const start=fret(24)-.48;
  function taper(m,z,h,pad){
@@ -79,7 +99,7 @@ function guitar(T,group,kit){
  head.moveTo(scale,2.56);head.bezierCurveTo(72.7,2.76,72.35,5.26,74.35,4.94);
  head.lineTo(86.9,2.36);head.bezierCurveTo(86.8,.6,85.4,-.25,82.8,-1.34);
  head.lineTo(74.21,-4.87);head.bezierCurveTo(72.22,-5.51,72.5,-2.83,scale,-2.56);head.closePath();
- plate(head,ivory,-1.08,2.11,.24);
+ plate(head,onyx,-1.08,2.11,.24);
  rect(black,71.05,0,1.31,3.82,.94,.089);
  screw(69.65,0,1.38);screw(72.4,0,1.38);
  for(let j=0;j<3;j++)rect(j===2?guide:black,76.5+j*.9,.05,1.308,.38,1.75,.084,-.49);
@@ -126,7 +146,7 @@ function guitar(T,group,kit){
   paths.push([a,b]);
  }
  // Volume, tone and blade switch. The cyan markers are the only colour on the ivory top.
- for(const [x,y,t] of [[-.65,-10,.36],[5.37,-6.67,1.44]]){
+ for(const [x,y,t] of [[.67,-9.06,.36],[5.37,-6.67,1.44]]){
   disc(binding,x,y,1.711,1.59,.12,28);disc(black,x,y,2.306,1.375,1.27,32);
   disc(carbon,x,y,2.979,1.222,.147,24);
   disc(black,x,y,3.06,.957,.06,24);
@@ -176,7 +196,7 @@ function guitar(T,group,kit){
   mesh.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());
   group.add(mesh);return mesh;
  });
- return {update(time,on,dt){
+ return {focus:center.applyMatrix4(shaft).add(shift),update(time,on,dt){
   track.color.setHex(on?0x45f2f8:0x156272);
   for(let j=0;j<7;j++){
    const streak=glints[j];streak.visible=!!on;
@@ -453,14 +473,21 @@ function laptop(T,group,{print}){
   for(let x=3;x<w;x+=7)for(let y=4;y<h;y+=7)g.fillRect(x,y,3,3);
  });
  for(const x of [-2.887,2.887])flat(base,.257,2.02,holes,x,.63,.105);
- // A narrow bezel and a brushed, embossed VK on the back of the lid.
+ // A narrow bezel and a brushed, embossed pick on the back of the lid.
  slab(lid,6.3,4.04,.074,.19,aluminum,0,2.02,0);
  slab(lid,6.25,3.995,.026,.17,glass,0,2.02,.049);
  dot(lid,.039,edge,0,3.96,.071);dot(lid,.024,gem(0x152334),0,3.96,.072);
  dot(lid,.009,gem(0x77a4cc),-.006,3.969,.073);
- for(const [x,y,z,len] of [[.36,2.04,.32,.74],[.128,2.04,-.32,.74],[-.14,2.04,0,.74],[-.307,2.214,.8,.512],[-.307,1.856,-.8,.512]]){
-  slab(lid,.082,len,.014,.013,silver,x,y,-.064).rotation.z=z
- }
+ // Back of the screen. Local X is reversed when viewed from behind.
+ const stamp=new T.Shape(),letter=new T.Path();
+ stamp.moveTo(32,2);stamp.bezierCurveTo(48,2,62,6,62,19);stamp.bezierCurveTo(62,33,44,62,32,62);
+ stamp.bezierCurveTo(20,62,2,33,2,19);stamp.bezierCurveTo(2,6,16,2,32,2);
+ letter.moveTo(23,13);
+ for(const [x,y] of [[31,13],[28.6,26.5],[41,13],[51,13],[35,30],[43,43],[33.5,43],[26.9,32],[25,43],[17.6,43]])letter.lineTo(x,y);
+ letter.closePath();stamp.holes.push(letter);
+ const badge=new T.ExtrudeGeometry(stamp,{depth:.49,bevelEnabled:false,curveSegments:16});
+ badge.translate(-32,-32,0);badge.scale(-.016,-.016,-.016);
+ mesh(lid,badge,edge,0,2.02,-.061);
  // Cubase Pro project window with inspector, tracks, events, MixConsole and transport.
  const W=1600,H=1000,sw=6.04,sh=3.775;
  const art=print(W,H,(g,w,h)=>{
@@ -594,7 +621,7 @@ function pickSet(T,group,{print}){
       for(let k=0;k<5;k++){g.beginPath();g.ellipse(0,0,225-k*12,68+k*20,0,0,Math.PI*2);g.stroke()}
       g.restore();g.beginPath();g.arc(440,444,90,0,Math.PI*2);g.fill();g.fillStyle=base;text('✦',440,482,108,'Arial');g.fillStyle=ink
     }
-    text(['PAPER PLANE','IN SILENCE','UNIVERSAL LOVE'][i],440,666,i===2?29:34);
+    text(['BUMAZHNYY SAMOLYOT','MOLCHIM','VSELENSKAYA LYUBOV'][i],440,666,i===1?34:25);
     text('0'+(i+1)+' / 03',440,773,23);
    }
    g.globalAlpha=.11;
@@ -643,7 +670,7 @@ function viewer(canvas,kind,sync){
  const ac=new AbortController();
  const bind=(node,ev,fn,options)=>node.addEventListener(ev,fn,{...options,signal:ac.signal});
  let spin=0,active=false,drag=null,live=true,dy=pitch,dx=yaw,ay=pitch,ax=yaw,
-     tick=0,prior=0,seq=0,disposed=false,automatic=true,sample=0,animatedTime=0;
+     tick=0,prior=0,seq=0,disposed=false,automatic=!reduce.matches,sample=0;
  const tau=2*Math.PI,limit=x=>Math.max(-1.34,Math.min(1.34,x));
  const queue=()=>{if(!tick&&live&&!document.hidden&&!disposed)tick=requestAnimationFrame(paint)};
  const rig=canvas.closest('.instrument')||canvas.parentElement;
@@ -652,23 +679,44 @@ function viewer(canvas,kind,sync){
  canvas.style.touchAction='none';
  let zoom=1,second=null;
  function syncZoom(){
-   if(value)value.textContent=Math.round(zoom*100)+'%';
-   if(plus)plus.disabled=zoom>=2.4;
-   if(minus)minus.disabled=zoom<=.6;
+   const text=Math.round((automatic?camera.zoom:zoom)*100)+'%';
+   if(value&&value.textContent!==text)value.textContent=text;
+   if(plus&&plus.disabled!==(zoom>=2.4))plus.disabled=zoom>=2.4;
+   if(minus&&minus.disabled!==(zoom<=.6))minus.disabled=zoom<=.6;
  }
  syncZoom();
- function setZoom(next){
-   zoom=Math.max(.6,Math.min(2.4,next));syncZoom();
-   automatic=false;spin=0;queue()
+ const auto=rig?.querySelector('[data-model-auto]');
+ function syncAuto(){
+   if(!auto)return;
+   auto.setAttribute('aria-pressed',String(automatic));
+   auto.title=automatic?auto.dataset.pause:auto.dataset.play;
+   auto.setAttribute('aria-label',auto.title)
  }
- function stepZoom(by){setZoom((Math.round(100*zoom)+by)/100)}
+ function manual(){
+   if(!automatic)return;
+   automatic=false;dx=ax;dy=ay;zoom=camera.zoom;
+   syncAuto();syncZoom()
+ }
+ syncAuto();
+ if(auto)bind(auto,'click',()=>{
+   if(automatic){manual();return}
+   if(drag)return;
+   automatic=true;dx=ax;dy=ay;spin=0;prior=0;syncAuto();queue()
+ });
+ bind(reduce,'change',()=>{if(reduce.matches)manual();queue()});
+ function setZoom(next){
+   manual();
+   zoom=Math.max(.6,Math.min(2.4,next));syncZoom();
+   spin=0;queue()
+ }
+ function stepZoom(by){manual();setZoom((Math.round(100*zoom)+by)/100)}
  if(plus)bind(plus,'click',()=>stepZoom(20));
  if(minus)bind(minus,'click',()=>stepZoom(-20));
  bind(canvas,'wheel',e=>{
    if(!(e.ctrlKey||e.metaKey))return;
    e.preventDefault();
    const delta=Math.max(-150,Math.min(150,e.deltaY*(e.deltaMode?16:1)));
-   setZoom(zoom*Math.exp(-delta*.003))
+   manual();setZoom(zoom*Math.exp(-delta*.003))
  },{passive:false});
  function pinch(e){
    const point=e.pointerId===drag.id?drag:e.pointerId===second.id?second:null;
@@ -681,21 +729,34 @@ function viewer(canvas,kind,sync){
  function paint(now){
   tick=0;if(!live||disposed||document.hidden)return;
   const dt=prior?Math.min(.065,(now-prior)/1000):0;prior=now;
-  const idle=automatic&&!reduce.matches&&!drag;
-  if(idle)animatedTime+=dt;
+  if(automatic){
+    // Slow down near the working face, drawing closer on each broadside.
+    const laptop=kind==='teaching';
+    dx+=dt*(laptop?.39:.41)*(1-(laptop?.64:.54)*Math.cos(dx));
+    dy=pitch;
+    zoom=.96+.055*Math.cos(2*dx);
+  }
   if(active)seq+=dt;
   if(!drag){dx+=spin;spin*=Math.exp(-8.2*dt)}
-  const k=reduce.matches||drag?1:1-Math.exp(-13*dt);
+  const k=(reduce.matches&&!automatic)||drag?1:1-Math.exp(-13*dt);
   ax+=(dx-ax)*k;ay+=(dy-ay)*k;
   if(camera.zoom!==zoom){
     const delta=zoom-camera.zoom;
-    camera.zoom=reduce.matches||second||Math.abs(delta)<.0005?zoom:camera.zoom+delta*(1-Math.exp(-17*dt));
+    const easing=automatic?Math.min(1-Math.exp(-7*dt),2*dt/Math.abs(delta)):1-Math.exp(-17*dt);
+    camera.zoom=(reduce.matches&&!automatic)||second||Math.abs(delta)<.0005?zoom:camera.zoom+delta*easing;
     camera.updateProjectionMatrix()
   }
-  const drift=idle?.12*Math.sin(animatedTime*.75):0;
-  pivot.rotation.set(ay+(idle?.035*Math.sin(animatedTime*.98):0),ax+drift,roll,'YXZ');
+  if(automatic)syncZoom();
+  pivot.rotation.set(ay,ax,roll,'YXZ');
+  // On a long neck, zooming toward the geometric centre loses the whole body.
+  // Ease toward the inlay on the rotating instrument as the lens moves in.
+  if(mech.focus){
+    const t=Math.max(0,1-1.03/camera.zoom)*1.52;
+    pivot.position.copy(mech.focus).add(group.position).multiply(pivot.scale).applyQuaternion(pivot.quaternion).multiplyScalar(-t);
+    pivot.position.z=0;
+  }
   mech.update(seq,active,dt,sample);engine.render(scene,camera);
-  if(camera.zoom!==zoom||idle||active||Math.abs(spin)>.0005||Math.abs(dx-ax)+Math.abs(dy-ay)>.0004)queue();
+  if(camera.zoom!==zoom||automatic||active||Math.abs(spin)>.0005||Math.abs(dx-ax)+Math.abs(dy-ay)>.0004)queue();
  }
  function measure(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!(w&&h))return;
@@ -707,11 +768,12 @@ function viewer(canvas,kind,sync){
   camera.left=-aspect;camera.right=aspect;camera.top=1;camera.bottom=-1;camera.updateProjectionMatrix();queue()
  }
  function reset(){
-  dx=yaw+Math.round((ax-yaw)/tau)*tau;dy=pitch;setZoom(1)
+  manual();dx=yaw+Math.round((ax-yaw)/tau)*tau;dy=pitch;setZoom(1)
  }
  function action(){
+  manual();
   if(kind==='kilar'){
-    automatic=false;spin=0;dx=yaw+(Math.round((dx-yaw)/Math.PI)+1)*Math.PI;dy=pitch;
+    spin=0;dx=yaw+(Math.round((dx-yaw)/Math.PI)+1)*Math.PI;dy=pitch;
   }else{active=!active;seq=0}
   sync(active,sample);queue()
  }
@@ -725,7 +787,7 @@ function viewer(canvas,kind,sync){
   if(drag){
     second=point;drag.moved=second.moved=true;spin=0;return
   }
-  drag=point;spin=0;automatic=false;queue()
+  drag=point;spin=0;manual();queue()
  });
  bind(canvas,'pointermove',e=>{
   if(second)return pinch(e);
@@ -757,11 +819,11 @@ function viewer(canvas,kind,sync){
   if(e.key==='Enter'||e.key===' '){e.preventDefault();action();return}
   if(e.key==='Home'){e.preventDefault();reset();return}
   if(!e.key.startsWith('Arrow'))return;
-  e.preventDefault();automatic=false;spin=0;
+  e.preventDefault();manual();spin=0;
   if(e.key==='ArrowLeft')dx-=.3;if(e.key==='ArrowRight')dx+=.3;
   if(e.key==='ArrowUp')dy=limit(dy-.16);if(e.key==='ArrowDown')dy=limit(dy+.16);queue()
  });
- bind(reduce,'change',queue);bind(document,'visibilitychange',()=>{prior=0;queue()});
+ bind(document,'visibilitychange',()=>{prior=0;queue()});
  const observer=new ResizeObserver(measure);observer.observe(canvas);
  const screen=new IntersectionObserver(entries=>{live=entries[0].isIntersecting;prior=0;queue()});screen.observe(canvas);
  measure();sync(active,sample);

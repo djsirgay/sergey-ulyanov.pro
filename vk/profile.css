@@ -22,19 +22,20 @@
 .spot .aka{font-size:clamp(14px,1.12vw,21px);color:#bbb;line-height:1.42;letter-spacing:0;max-width:none;margin-top:1em}
 .spot .refs{margin-top:1.05em}
 .highlights{padding:clamp(22px,2vw,38px) 0;border-block:1px solid var(--rule)}
-.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.75vw,34px);margin-top:clamp(18px,1.5vw,32px)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.75vw,34px);margin-top:clamp(18px,1.5vw,32px)}
 .picks button{display:grid;grid-template-columns:min(6vw,110px) 1fr;align-items:center;gap:clamp(10px,1vw,19px);position:relative;line-height:1.16}
 .picks button:hover strong,.picks button:hover .icon{color:var(--blue)}
 .picks img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .picks small{display:block;font-size:clamp(10px,.76vw,14px);color:#b9b9c1}
 .picks strong{display:block;font-size:clamp(18px,1.44vw,28px);font-weight:650;letter-spacing:-.025em;line-height:1.08;margin:.35em 0;text-wrap:balance}
+.picks .pick-album{display:block;color:var(--ink);font-size:clamp(13px,1vw,18px);margin-bottom:4px}
 .picks .contribution{display:block;color:#c2c2c5;font-size:clamp(13px,1.02vw,19px);line-height:1.28}
 .picks .icon{position:absolute;right:0;top:0;width:1em;height:1em;color:var(--gray)}
 .disc-title{margin:clamp(44px,4.5vw,90px) 0 .66em}
 @media(max-width:1199px){
- .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 4vw}
+ .picks{gap:20px 2.2vw}
  .picks button{grid-template-columns:clamp(76px,8vw,100px) 1fr;gap:15px}
- .picks strong{font-size:clamp(18px,2.1vw,25px)}
+ .picks strong{font-size:clamp(18px,1.85vw,23px)}
  .picks .contribution{font-size:15px}
  .picks .icon{top:calc(50% - .5em)}
  .picks button>span{padding-right:15px}
@@ -75,7 +76,6 @@
  :lang(ru) #bar nav{font-size:14px;gap:14px}
 }
 @media(max-width:455px){
- :lang(ru) #bar .logo svg{display:none}
  :lang(ru) #bar .languages{gap:.31em}
 }
 @media(max-width:390px){
@@ -87,9 +87,6 @@
  .project>.bio-links{font-size:14px}
 }
 @media(max-width:350px){
- #bar .logo svg{display:none}
- :lang(ru) #bar .logo{font-size:0}
- :lang(ru) #bar .logo svg{display:block;width:29px}
  .project>.bio-links{font-size:13px}
  .project>.bio-links svg{display:none}
 }
@@ -110,3 +107,20 @@
 .isrc .icon{color:var(--blue)}
 @media(max-width:1050px){.evidence>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw}}
 @media(max-width:570px){.evidence>div{grid-template-columns:1fr}.evidence a{padding:1.12em 0}.evidence p{max-width:none}.evidence header{gap:.7em}}
+
+#bar .logo [data-brand]{display:block;width:clamp(36px,3.15vw,60px);height:auto;color:var(--blue);flex:none}
+#bar .logo:hover [data-brand]{color:var(--ink)}
+@media(max-width:750px){
+ #bar .logo [data-brand]{width:30px}
+ #bar .logo{gap:6px}
+}
+@media(max-width:460px){
+ #bar .logo span{display:none}
+ #bar .logo{display:grid;place-items:center;min-height:44px;min-width:36px}
+ #bar .logo [data-brand]{width:34px}
+}
+@media(min-width:751px) and (max-width:980px){
+ .picks button{grid-template-columns:1fr;align-content:start;gap:9px}
+ .picks button .icon{top:0}
+ .picks img{width:clamp(86px,13vw,120px)}
+}

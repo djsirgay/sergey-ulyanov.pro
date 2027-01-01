@@ -203,16 +203,33 @@ function rig(T){
     line(head,26,.117,[[s*8.2,8.1,-2.6],[s*8.04,11.43,-4.36],[s*6.8,10.48,-5.69],[s*6.31,6,-5.64],[s*5.15,1.5,-5.61],[s*2.85,-8.42,-3]]);
   }
   const vibrato=[];
+// ASPEN, Grenadine, 30.03.2017. Four open corners and two flat-ended strokes.
+// Units on the plane of the instrument, looking from the audience towards the strings.
+function xMark(cx,cy,size,draw){
+ const angle=33*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),u=size/24;
+ function bar(x,y,w,h,a=0){
+  draw(cx+(x*c-y*s)*u,cy+(x*s+y*c)*u,w*u,h*u,angle+a)
+ }
+ for(const i of [-1,1]){
+  for(const j of [-1,1]){
+   bar(i*7,j*10.4,10,3.2);
+   bar(i*10.4,j*5.4,3.2,6.8);
+  }
+  bar(0,0,16.35,3.45,i*Math.PI/4)
+ }
+}
   // Seven-string, two bevels around a hand-shaped double cutaway.
   const axe=marker(body,-8.5,8.7,18);
   const shape=new T.Shape();shape.moveTo(-20,0);
   for(let c of [[-20,8,-16,16,-9,16],[-2,16,3,10,11,12],[16,13,25,13,29,8.8],[17,10,14,6.8,16,2.9],[15,1,15,-1,16,-3.4],[11,-8,17,-10,21.5,-9],[17,-15,9,-13,5,-12],[-2,-12,-4,-17,-10,-16],[-17,-15,-20,-8,-20,0]])shape.bezierCurveTo(...c);
-  mesh(axe,new T.ExtrudeGeometry(shape,{depth:3.25,bevelEnabled:true,bevelSize:.78,bevelThickness:.8,bevelSegments:2,curveSegments:9}),246,0,0,-2.13);
+  mesh(axe,new T.ExtrudeGeometry(shape,{depth:3.25,bevelEnabled:true,bevelSize:.78,bevelThickness:.8,bevelSegments:2,curveSegments:9}),74,0,0,-2.13);
+  line(axe,229,.17,shape.getPoints(5).map(p=>[p.x,p.y,1.92]));
+  xMark(-13.04,-5.9,8.52,(x,y,w,h,a)=>{slab(axe,253,x,y,2.01,w,h,.086).rotation.z=a});
   slab(axe,177,41,0,-.1,55,6.15,3.25);
   slab(axe,ink,41,0,1.52,55,6.21,.74);
   slab(axe,bone,41,0,1.96,55,5.88,.41);
   const tip=new T.Shape();tip.moveTo(68.4,3);tip.lineTo(71,3.24);tip.lineTo(85.5,4.85);tip.quadraticCurveTo(81,-.8,73.5,-2.4);tip.lineTo(68.4,-3.1);tip.closePath();
-  mesh(axe,new T.ExtrudeGeometry(tip,{depth:1.8,bevelEnabled:true,bevelSize:.25,bevelThickness:.2,bevelSegments:1}),bone,0,0,-.3);
+  mesh(axe,new T.ExtrudeGeometry(tip,{depth:1.8,bevelEnabled:true,bevelSize:.25,bevelThickness:.2,bevelSegments:1}),74,0,0,-.3);
   for(let i=0;i<24;i++){
     const x=68.3-69*(1-2**(-i/12));
     slab(axe,57,x,0,2.28,i===0?.72:.17,6,.24);
@@ -230,7 +247,7 @@ function rig(T){
     slab(axe,ink,x,0,2.42,3.6,8.35,1);
     for(let i=0;i<7;i++)slab(axe,152,x,(i-3)*.97,2.92,1.78,.22,.18);
   }
-  for(let [x,y] of [[-8,-8],[-1,-6.5]])oval(axe,ink,x,y,2.68,1.45,1.45,.93);
+  for(let [x,y] of [[-4.2,-9.5],[2.6,-6.5]])oval(axe,ink,x,y,2.68,1.45,1.45,.93);
   // A woven ribbon with two stitched selvedges bends over the collarbone.
   const strapPath=new T.CatmullRomCurve3([[-19,1,-6],[-14,10,-11.4],[-6.5,21,-11.6],[3.8,33,-12.4],[12,44,-10.45],[13.91,50.1,-6.78],[13.85,53.59,-3.48],[13.23,54.54,.47],[12.7,54.03,3.33],[11.4,51.83,6.79],[9,45,12.2]].map(vec));
   const edge=(u,w)=>{

@@ -5,7 +5,8 @@ const main=E('content'), bar=E('bar'), end=E('end'), detail=E('detail');
 let mediaState={section:'live',group:''};
 let lang=0, page='home', pedal=null, viewItems=[], nodeObserver,activeOrdinal=-1;
 const tx=(e,r)=>lang?r:e;
-const local=a=>a[lang];
+const local=a=>lang?a[1]:latin(a[0]);
+const displayRecord=r=>lang?r:latinRecord(r);
 const base=document.documentElement.dataset.root||'';
 const entry=document.documentElement.dataset.entry||'home';
 const asset=path=>window.files?.[path]||base+path;
@@ -22,9 +23,9 @@ const socials=()=>`<div class="social"><a href="${insta}" target="_blank" rel="n
 const pages=[
  {id:'teaching',l:['Educator','Преподаватель'],sub:['Recording & Cubase Pro','Запись и Cubase Pro'],focus:[.445,.060],photo:'class',body:['How do you fix the timing of a guitar take or tune a single vocal note? In his Cubase lessons, Vanya walks through each edit on screen.','Как выровнять ритм гитары или поправить одну ноту в вокальной партии? В своих уроках Иван показывает каждый шаг на экране в Cubase.'],note:['He taught sound engineering at Uteens and the Ostankino School of Film and Television. In a workshop with LOUNA singer Lusine Gevorkyan, he demonstrated how to record and process vocals.','Иван преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино». Вместе с вокалисткой LOUNA Лусинэ Геворкян провёл мастер-класс по записи и обработке вокала.'],links:[[mk,'Vocal workshop','Мастер-класс по вокалу'],[school,'Uteens','Uteens'],['https://www.shkola-tv.ru/shkola-televideniya-ostankino/kursy-zvukorezhissura/','Ostankino','Останкино']],imgCredit:'StageOK · 2021',items:[]},
  {id:'musician',l:['Musician','Музыкант'],sub:['Guitar & keys','Гитара и клавиши'],focus:[.775,.211],photo:'arena',body:['Vanya sang and played guitar in Xudoznik. In 2013, he took the stage at 16 Tons with Romeo Must Die. Four years later, he was playing guitar with ASPEN.','В Xudoznik Иван пел и играл на гитаре. В 2013 году вышел на сцену «16 Тонн» с группой «Ромео должен умереть», а в 2017-м играл в ASPEN.'],note:['Vanya first worked on electronic arrangements for LOUNA. In 2019, he joined their anniversary show as a guest with ASPEN. That September he joined LOUNA on guitar.','Сначала Иван делал для LOUNA электронные аранжировки. В 2019 году вместе с ASPEN выступил на юбилее группы как гость. В сентябре того же года стал гитаристом LOUNA.'],links:[['https://www.16tons.ru/concert/2024-cvetkova-26feb/','Acoustic set at 16 Tons','Акустика в «16 тоннах»']],imgCredit:'LOUNA · 2020',items:['alive','quiet','rock','vzryvai']},
- {id:'arranger',l:['Arranger','Аранжировщик'],sub:['Writing & arranging','Музыка и аранжировки'],focus:[.496,.465],photo:'studio',body:['Vanya arranged the first two tracks on t.A.T.u.’s Waste Management. He also wrote the music for “White Robe”. For “You and I” he worked with a song by Ed Buller and Andy Kubiszewski.','Иван аранжировал две песни, которые открывают альбом Waste Management группы t.A.T.u. Для White Robe он сам написал музыку, а для You and I работал с песней Эда Буллера и Энди Кубишевски.'],note:['Earlier, Vanya used the name Xudoznik for his work on “Loves Me Not” and the title track of the Russian album Люди Инвалиды.','Раньше Иван подписывал аранжировки псевдонимом Xudoznik. Так он указан на записях Loves Me Not и заглавной песни альбома «Люди Инвалиды».'],links:[[book,'Album booklet','Буклет альбома'],[yt('XqgDoMK-BnQ'),'Loves Me Not','Loves Me Not']],imgCredit:'Ostankino',items:['robe','you','loves','people','dangerous','remix']},
- {id:'kilar',l:['KILAR','KILAR'],sub:['Solo project','Сольный проект'],focus:[.49,.267],photo:'live',body:['Vanya releases his own songs as KILAR. Start with “молчим”, a duet with Alyona Alekhina, or “бумажный самолёт” with Suponev Kirill.','Свои песни Иван выпускает под именем KILAR. Начать можно с дуэта «молчим» с Алёной Алёхиной или с «бумажного самолёта» с Кириллом Супоневым.'],note:['Vanya collects guitar picks. These three designs were inspired by his singles. Flip one over or select a song title to see the credits.','Иван коллекционирует медиаторы. Здесь три эскиза по мотивам его песен. Переверните медиатор или нажмите на название, чтобы открыть карточку песни.'],links:[[music,'YouTube Music','YouTube Music'],[soloUrl,'Artist playlist','Плейлист артиста']],imgCredit:'LOUNA · 2023',items:ordered.filter(r=>r.artist==='Kilar').map(r=>r.id)},
- {id:'sound',l:['Sound engineer','Звукорежиссёр'],sub:['Electronics & mixing','Электроника и сведение'],focus:[.394,.59],body:['For LOUNA’s tenth anniversary, the band returned to “My Rock ’n’ Roll”. Vanya handled the electronics, processing and vocal mix on the new version.','К десятилетию группы LOUNA заново записала «Мой рок-н-ролл». Иван работал над электроникой, обработкой и сведением вокала.'],note:['On The Best by t.A.T.u., his remix of “Ludi Invalidi” carries a separate credit under Vanya Kilar.','На сборнике The Best группы t.A.T.u. его ремикс «Люди Инвалиды» вышел под именем Vanya Kilar.'],links:[[yt('jrzIaKhje7k'),'LOUNA live','LOUNA вживую'],[school,'Studio work','Работа в студии']],items:['rock','remix']}
+ {id:'arranger',l:['Arranger','Аранжировщик'],sub:['Writing & arranging','Музыка и аранжировки'],focus:[.496,.465],photo:'studio',body:['Vanya arranged the first two tracks on t.A.T.u.’s Waste Management. He also wrote the music for “White Robe”. For “You and I” he worked with a song by Ed Buller and Andy Kubiszewski.','Иван аранжировал две песни, которые открывают альбом Waste Management группы t.A.T.u. Для White Robe он сам написал музыку, а для You and I работал с песней Эда Буллера и Энди Кубишевски.'],note:['Earlier, Vanya used the name Xudoznik for his work on “Loves Me Not” and the title track of the Russian album Ludi Invalidi.','Раньше Иван подписывал аранжировки псевдонимом Xudoznik. Так он указан на записях Loves Me Not и заглавной песни альбома «Люди Инвалиды».'],links:[[book,'Album booklet','Буклет альбома'],[yt('XqgDoMK-BnQ'),'Loves Me Not','Loves Me Not']],imgCredit:'Ostankino',items:['robe','you','loves','people','dangerous','remix']},
+ {id:'kilar',l:['KILAR','KILAR'],sub:['Solo project','Сольный проект'],focus:[.49,.267],photo:'live',body:['Vanya releases his own songs as KILAR. Start with “Molchim”, a duet with Alyona Alekhina, or “Bumazhnyy samolyot” with Suponev Kirill.','Свои песни Иван выпускает под именем KILAR. Начать можно с дуэта «молчим» с Алёной Алёхиной или с «бумажного самолёта» с Кириллом Супоневым.'],note:['Vanya collects guitar picks. These three designs were inspired by his singles. Flip one over or select a song title to see the credits.','Иван коллекционирует медиаторы. Здесь три эскиза по мотивам его песен. Переверните медиатор или нажмите на название, чтобы открыть карточку песни.'],links:[[music,'YouTube Music','YouTube Music'],[soloUrl,'Artist playlist','Плейлист артиста']],imgCredit:'LOUNA · 2023',items:ordered.filter(r=>r.artist==='Kilar').map(r=>r.id)},
+ {id:'sound',l:['Sound engineer','Звукорежиссёр'],sub:['Electronics & mixing','Электроника и сведение'],focus:[.394,.59],body:['For LOUNA’s tenth anniversary, the band returned to “Moy rok-n-roll”. Vanya handled the electronics, processing and vocal mix on the new version.','К десятилетию группы LOUNA заново записала «Мой рок-н-ролл». Иван работал над электроникой, обработкой и сведением вокала.'],note:['On The Best by t.A.T.u., his remix of “Ludi Invalidi” carries a separate credit under Vanya Kilar.','На сборнике The Best группы t.A.T.u. его ремикс «Люди Инвалиды» вышел под именем Vanya Kilar.'],links:[[yt('jrzIaKhje7k'),'LOUNA live','LOUNA вживую'],[school,'Studio work','Работа в студии']],items:['rock','remix']}
 ];
 const byId=id=>pages.find(p=>p.id===id);
 const inks=[
@@ -50,8 +51,8 @@ const flightBio=()=>[
   tx('Taught sound engineering at Uteens and the Ostankino School of Film and Television.','Преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино».'),
   tx('He started out arranging electronics for LOUNA. In 2019 he joined the band on guitar.','Сначала писал электронные аранжировки для LOUNA. В 2019 году стал гитаристом группы.'),
   tx('He wrote the music for “White Robe” and arranged the first two tracks on t.A.T.u.’s Waste Management.','Написал музыку к White Robe и аранжировал первые два трека альбома Waste Management группы t.A.T.u.'),
-  tx('For LOUNA’s anniversary version of “My Rock ’n’ Roll”, Vanya shaped the electronics and mixed the vocals.','В юбилейной версии песни «Мой рок-н-ролл» группы LOUNA Иван отвечал за электронику и сведение вокала.'),
-  tx('Vanya’s solo project. Start with “молчим”, a duet with Alyona Alekhina.','Сольный проект Ивана. Начните с песни «молчим» — дуэта с Алёной Алёхиной.')
+  tx('For LOUNA’s anniversary version of “Moy rok-n-roll”, Vanya shaped the electronics and mixed the vocals.','В юбилейной версии песни «Мой рок-н-ролл» группы LOUNA Иван отвечал за электронику и сведение вокала.'),
+  tx('Vanya’s solo project. Start with “Molchim”, a duet with Alyona Alekhina.','Сольный проект Ивана. Начните с песни «молчим» — дуэта с Алёной Алёхиной.')
 ].map((_,i,copy)=>copy[[0,1,2,4,5,3][i]]);
 const glyph=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`;
 const tool=(attr,en,ru,d)=>`<button type="button" ${attr} aria-label="${tx(en,ru)}" title="${tx(en,ru)}">${glyph(d)}</button>`;
@@ -136,7 +137,7 @@ async function mountJump(canvas,ui){
  try{
    const portrait=new Image();
    portrait.src=asset('assets/ivan-ink.png');
-   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=intro1')))]);
+   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=kp2')))]);
    if(canvas!==E('jump-figure'))return;
    motion=window.jumpStudy.mount(window.THREE,canvas,portrait,ui)
  }catch(error){
@@ -150,13 +151,13 @@ async function mountJump(canvas,ui){
  }
 }
 function header(){
- const monogram=lang?'<svg data-monogram="IK" viewBox="0 0 44 36" aria-hidden="true"><path fill="currentColor" d="M10 1h7L8 35H1zm11 0h7l-4.2 15.4L38.5 1H44L30.7 17l10.5 18h-9.1L22.9 20l-4.1 15H12z"/></svg>':'<svg data-monogram="VK" viewBox="0 0 61 36" aria-hidden="true"><path fill="currentColor" d="M1 1h8.6l3.3 24.3L26.4 1h8.7L15.6 35H6.4ZM38 1h7.7l-4.1 15L55.2 1H61L46.8 17l10.4 18h-9L39.9 20l-4.1 15h-7.3Z"/></svg>';
+ const pickMark='<svg data-brand="k-pick" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M32 2C48 2 62 6 62 19C62 33 44 62 32 62C20 62 2 33 2 19C2 6 16 2 32 2ZM23 13H31L28.6 26.5L41 13H51L35 30L43 43H33.5L26.9 32L25 43H17.6Z"/></svg>';
  const icon=document.querySelector('link[rel="icon"]');
- if(icon)icon.href=asset(lang?'assets/icon-ru.svg':'assets/icon.svg');
+ if(icon)icon.href=asset('assets/icon.svg')+(window.files?'':'?v=kp2');
  const current=byId(page)?'bio':page;
  const activePath=inFlight?'home/jump':page==='media'?['media',mediaState.section,mediaState.group].filter(Boolean).join('/'):page;
- bar.innerHTML=`<a class="logo" href="${href('home')}" aria-label="${name()}">${monogram}${name()}</a>
- <nav aria-label="${tx('Pages','Страницы')}">${[['home','Home','Главная'],['bio','Bio','Био'],['media','Media','Медиа'],['credits','Credits','Дискография']].map(([id,en,ru])=>`<a href="${id==='credits'?creditsURL():href(id)}" ${id===current?'aria-current="page"':''}>${tx(en,ru)}</a>`).join('')}</nav>
+ bar.innerHTML=`<a class="logo" href="${href('home')}" aria-label="${name()}">${pickMark}<span>${name()}</span></a>
+ <nav aria-label="${tx('Pages','Страницы')}">${[['home','Home','Главная'],['bio','Bio','Био'],['media','Media','Медиа'],['credits','Credits','Титры']].map(([id,en,ru])=>`<a href="${id==='credits'?creditsURL():href(id)}" ${id===current?'aria-current="page"':''}>${tx(en,ru)}</a>`).join('')}</nav>
  <div class="languages" aria-label="Language"><a lang="en" href="${page==='credits'?creditsURL(0):href(activePath,0)}" ${lang?'':'aria-current="true"'}>EN</a><i>/</i><a lang="ru" href="${page==='credits'?creditsURL(1):href(activePath,1)}" ${lang?'aria-current="true"':''}>RU</a></div>`;
  if(inFlight){end.innerHTML=jumpActions();return}
  end.innerHTML=`${socials()}${link('home',tx('Home','На главную'))}`
@@ -165,24 +166,32 @@ function header(){
 
 const roles=r=>r.roles.map(m=>local(roleNames[m])).join(' · ');
 const art=(r,cls='')=>`<img class="${cls}" width="300" height="300" loading="lazy" src="${asset(r.pic)}" alt="">`;
-const cover=r=>`<button class="cover" data-id="${r.id}"><span>${art(r)}<i>${ico('arrow','ne')}</i>${filmMark(r)}</span><b>${r.title}</b><small>${r.artist} · ${r.year}</small></button>`;
+const cover=source=>{const r=displayRecord(source);return `<button class="cover" data-id="${r.id}"><span>${art(r)}<i>${ico('arrow','ne')}</i>${filmMark(r)}</span><b>${r.title}</b><small>${r.artist} · ${r.year}</small></button>`};
 const back=()=>`<a class="back bare" href="${href('home')}">${ico('arrow','prev')} ${tx('Home','На главную')}</a>`;
 function nextRole(p){
  const next=pages[(pages.indexOf(p)+1)%pages.length];
  return `<a href="${href(next.id)}" class="next"><small class="tiny">${tx('Next','Дальше')}</small><b>${local(next.l)}</b>${ico('arrow')}</a>`
+}
+function modelSpec(title){
+ const play=tx('Start automatic rotation','Включить автовращение');
+ const pause=tx('Pause automatic rotation','Остановить автовращение');
+ return `<div class="spec tiny"><span>${title}</span>
+   <button type="button" data-model-auto aria-label="${play}" data-play="${play}" data-pause="${pause}" aria-pressed="false">
+    360° <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3v14l12-7Z"/><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>
+   </button></div>`
 }
 const modelZoom=()=>`<div class="model-zoom">
  ${tool('data-model-zoom="out"','Zoom out','Уменьшить модель','M5 12h14')}
  <span data-model-value>100%</span>
  ${tool('data-model-zoom="in"','Zoom in','Увеличить модель','M5 12h14M12 5v14')}
 </div>`;
-const equipment=()=>`<div class="instrument" data-instrument="sound"><canvas id="pedal" tabindex="0" aria-label="${tx('Interactive guitar pedal. Rotate with arrows, zoom with + or −. Enter toggles the light.','Гитарная педаль. Стрелки вращают, + и − меняют масштаб, Enter переключает индикатор.')}"></canvas><div class="pedal-tools"><button id="restore" aria-label="${tx('Reset angle and zoom','Сбросить ракурс и масштаб')}">${ico('reset')}</button>${modelZoom()}<button id="light" aria-label="${tx('Tap footswitch','Нажать переключатель')}"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v10M6 5a9 9 0 1 0 12 0"/></svg></button></div></div>`;
+const equipment=()=>`<div class="instrument" data-instrument="sound">${modelSpec(tx('Guitar pedal','Гитарная педаль'))}<canvas id="pedal" tabindex="0" aria-label="${tx('Interactive guitar pedal. Rotate with arrows, zoom with + or −. Enter toggles the light.','Гитарная педаль. Стрелки вращают, + и − меняют масштаб, Enter переключает индикатор.')}"></canvas><div class="pedal-tools"><button id="restore" aria-label="${tx('Reset angle and zoom','Сбросить ракурс и масштаб')}">${ico('reset')}</button>${modelZoom()}<button id="light" aria-label="${tx('Tap footswitch','Нажать переключатель')}"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v10M6 5a9 9 0 1 0 12 0"/></svg></button></div></div>`;
 let pedalPromise;
 async function loadPedal(){
  let canvas=E('pedal');if(!canvas)return;
  try{
   await three();
-  if(!window.makePedal)await loadScript(asset('pedal.js')+'?v=intro1');
+  if(!window.makePedal)await loadScript(asset('pedal.js')+'?v=kp2');
   if(canvas!==E('pedal'))return;
   pedal=window.makePedal(canvas);if(!pedal)throw Error('No WebGL');
   pedal.setActive(true);
@@ -203,7 +212,7 @@ function exhibit(p){
  const [title,start]=rigSpec[p.id],solo=p.id==='kilar';
  const hint=tx('Drag or use arrows to rotate. Pinch or press + or − to zoom. Enter activates the model.','Вращайте мышью или стрелками. Меняйте масштаб двумя пальцами или клавишами + и −. Enter для действия.');
  return `<div class="instrument exhibit" data-instrument="${p.id}">
-   <div class="spec tiny"><span>${local(title)}</span><span>3D</span></div>
+   ${modelSpec(local(title))}
    <canvas id="model" tabindex="0" role="button" aria-label="${local(title)}. ${hint}"></canvas>
    ${solo?`<div class="pick-choice">
       <button type="button" id="prior-pick" aria-label="${tx('Previous pick','Предыдущий медиатор')}">${ico('arrow','prev')}</button>
@@ -225,11 +234,11 @@ async function loadExhibit(p){
    button.dataset.on=on;
    if(collection){
      const song=pickSeries[index];
-     E('pick-name').innerHTML=`<a class="bare" href="${href('credits/solo'+(song+1))}"><small>${num(index+1)} / 03</small>${soloTracks[song][lang?0:1]}${ico('arrow','ne')}</a>`;
+     E('pick-name').innerHTML=`<a class="bare" href="${href('credits/solo'+(song+1))}"><small>${num(index+1)} / 03</small>${displayRecord(pick('solo'+(song+1))).title}${ico('arrow','ne')}</a>`;
    }
  }
  try{
-   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=intro1'))]);
+   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=kp2'))]);
    if(canvas!==E('model'))return;
    const mounted=window.makeInstrument(canvas,p.id,sync);
    if(!mounted)throw Error('WebGL unavailable');
@@ -300,7 +309,7 @@ function role(p){
  ${listenChip(p.id)}</div>
  </div>
  ${p.id==='teaching'?lessons():p.id==='musician'?liveSection():''}
- ${viewItems.length?`<div class="releaseTitle"><h2>${solo?tx('Singles','Синглы'):tx('Selected recordings','Избранные записи')}</h2>${link('credits',tx('Discography','Дискография'))}</div><div class="shelves">${viewItems.map(cover).join('')}</div>`:''}
+ ${viewItems.length?`<div class="releaseTitle"><h2>${solo?tx('Singles','Синглы'):tx('Selected recordings','Избранные записи')}</h2>${link('credits',tx('Credits','Титры'))}</div><div class="shelves">${viewItems.map(cover).join('')}</div>`:''}
  ${nextRole(p)}</article>`;
  if(p.id==='teaching')$('.lessons').addEventListener('click',openLesson);
  if(sound)loadPedal();else loadExhibit(p);
@@ -309,8 +318,8 @@ function bio(){
  main.innerHTML=`<article class="page project bio">${bioNav()}
  <div class="layout"><div class="copy"><div class="over tiny">${tx('Biography','Биография')}</div><h1>${name()}</h1>
  <p class="introtext">${tx('Vanya Kilar, also credited as Ivan Kilar, composed and arranged “White Robe” for t.A.T.u. He plays guitar in LOUNA and releases his own songs as KILAR.','Иван Килар написал музыку и сделал аранжировку White Robe для t.A.T.u. Он играет на гитаре в LOUNA и выпускает собственные песни под именем KILAR.')}</p>
- <p>${tx('On t.A.T.u.’s 2005 albums, he worked under the name Xudoznik. He co-produced “Dangerous and Moving” with Martin Kierszenbaum and arranged “Loves Me Not” for the Russian album Люди Инвалиды. His remix on The Best appeared under the name Vanya Kilar in 2006.','В 2005 году Иван работал с t.A.T.u. под псевдонимом Xudoznik. Вместе с Мартином Киршенбаумом он спродюсировал Dangerous and Moving, а для альбома «Люди Инвалиды» аранжировал Loves Me Not. В 2006 году его ремикс на сборнике The Best вышел под именем Vanya Kilar.')}</p>
- <p>${tx('Vanya also sang and played guitar in the band Xudoznik ('+nameRef(nameEvidence.band,'«Художник»')+' in Russian). In 2010 they opened for Babyshambles at Moscow’s B1 club. After playing with ASPEN and arranging electronics for LOUNA, he joined LOUNA as a guitarist in 2019.','В группе Xudoznik ('+nameRef(nameEvidence.band,'«Художник»')+') Иван пел и играл на гитаре. В 2010 году музыканты открывали концерт Babyshambles в московском «Б1». Позже Иван играл в ASPEN и делал электронные аранжировки для LOUNA, а в 2019 году стал гитаристом LOUNA.')}</p>
+ <p>${tx('On t.A.T.u.’s 2005 albums, he worked under the name Xudoznik. He co-produced “Dangerous and Moving” with Martin Kierszenbaum and arranged “Loves Me Not” for the Russian album Ludi Invalidi. His remix on The Best appeared under the name Vanya Kilar in 2006.','В 2005 году Иван работал с t.A.T.u. под псевдонимом Xudoznik. Вместе с Мартином Киршенбаумом он спродюсировал Dangerous and Moving, а для альбома «Люди Инвалиды» аранжировал Loves Me Not. В 2006 году его ремикс на сборнике The Best вышел под именем Vanya Kilar.')}</p>
+ <p>${tx('Vanya also sang and played guitar in the band '+nameRef(nameEvidence.band,'Xudoznik')+'. In 2010 they opened for Babyshambles at Moscow’s B1 club. After playing with ASPEN and arranging electronics for LOUNA, he joined LOUNA as a guitarist in 2019.','В группе Xudoznik ('+nameRef(nameEvidence.band,'«Художник»')+') Иван пел и играл на гитаре. В 2010 году музыканты открывали концерт Babyshambles в московском «Б1». Позже Иван играл в ASPEN и делал электронные аранжировки для LOUNA, а в 2019 году стал гитаристом LOUNA.')}</p>
 
  <p>${tx('He has also taught recording and sound engineering at Uteens and the Ostankino School of Film and Television.','Иван также преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино».')}</p>
  <div class="refs bio-refs">${link('credits/loves','Loves Me Not')}${link('credits/dangerous','Dangerous and Moving')}${link('media/live/xudo',tx('Live at B1','Концерт в «Б1»'))}${link('media/interviews/xudo',tx('2014 interview','Интервью 2014'))}${ext(gigStory,tx('Concert report','Репортаж'))}${link('media/press',tx('Articles in English','Статьи на английском'))}</div>
@@ -318,7 +327,7 @@ function bio(){
 
  ${bioTalks()}</article>`
 }
-const featured=['robe','dangerous','rock','solo3'].map(pick);
+const featured=['robe','dangerous','remix'].map(pick);
 let dialogItems=[];
 const filters={query:'',artist:'',role:'',grid:false,newFirst:true};
 // Keep a label's printed name separate from catalogue search terms.
@@ -350,13 +359,13 @@ function sourcesPanel(){
   ['LOUNA','2019','https://louna.ru/3312-2/',tx('The band announces Ivan Kilar as its new guitarist.','Группа представляет своего нового гитариста Ивана Килара.')],
   ['Uteens',tx('Faculty','Преподаватели'),school,tx('Ivan’s teaching profile lists his work with t.A.T.u., Sergey Lazarev and Yulia Savicheva.','Профиль Ивана в школе и его работа с t.A.T.u., Сергеем Лазаревым и Юлией Савичевой.')],
   ['Musecube','2015','https://musecube.org/newskub/premera-debyutnogo-video-gruppy-aspen-n/',tx('A profile of ASPEN connects Ivan Kilar with XUDOZNIK and t.A.T.u.','В статье об ASPEN упомянута работа Ивана Килара с XUDOZNIK и t.A.T.u.')],
-  ['Universal Music Group','2005',pick('loves').proof,tx('“Loves Me Not” on Люди Инвалиды credits Xudoznik for the arrangement.','В титрах Loves Me Not на альбоме «Люди Инвалиды» аранжировщик указан как Xudoznik.')],
+  ['Universal Music Group','2005',pick('loves').proof,tx('“Loves Me Not” on Ludi Invalidi credits Xudoznik for the arrangement.','В титрах Loves Me Not на альбоме «Люди Инвалиды» аранжировщик указан как Xudoznik.')],
   ['Waste Management','2009',book,tx('The booklet credits Vanya Kilar on “White Robe” and “You and I”. Copy hosted on Scribd.','В буклете Vanya Kilar указан в титрах White Robe и You and I. Копия на Scribd.')],
-  ['LOUNA','2026',pick('alive').proof,tx('LOUNA names Иван Килар as a co-composer of “Пока мы живы”.','В выходных данных сингла «Пока мы живы» Иван Килар указан среди авторов музыки.')]
+  ['LOUNA','2026',pick('alive').proof,tx('LOUNA names Ivan Kilar as a co-composer of “Poka my zhivy”.','В выходных данных сингла «Пока мы живы» Иван Килар указан среди авторов музыки.')]
  ];
  return `<section class="evidence" aria-labelledby="evidence-heading">
    <header><h2 class="tiny" id="evidence-heading">${tx('Independent sources','Независимые источники')}</h2>
-     <p>${tx('Credits appear under the names used on each release. Search by artist, title or ISRC.','В карточках сохранены имена из титров каждого релиза. Искать можно по артисту, треку или ISRC.')}</p>
+     <p>${tx('Russian titles and names appear in Latin script. Search in either alphabet or by ISRC.','В карточках сохранены имена из титров каждого релиза. Искать можно по артисту, треку или ISRC.')}</p>
    </header>
    <div>${list.map(([who,year,url,what])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">
    <div><strong>${who}</strong><small>${year}</small>${ico('arrow','ne')}</div><p>${what}</p></a>`).join('')}</div>
@@ -368,18 +377,18 @@ function credits(){
  main.innerHTML=`<article class="page credits">
  <section class="spot" aria-labelledby="profile-name">
  <figure><img src="${asset('assets/images/arena.jpg')}" alt="${tx('Vanya playing guitar with LOUNA','Иван с гитарой на концерте LOUNA')}" fetchpriority="high"><figcaption>LOUNA &nbsp; / &nbsp; 2020</figcaption></figure>
- <div class="spot-copy"><div class="tiny">${tx('Recording credits','Студийные работы')} &nbsp; / &nbsp; ${ordered.at(-1).year}–${ordered[0].year}</div>
+ <div class="spot-copy"><div class="tiny">${tx('Recording credits','Титры')} &nbsp; / &nbsp; ${ordered.at(-1).year}–${ordered[0].year}</div>
  <h1 id="profile-name">${name()}</h1>
  <p>${tx('Composer and arranger of “White Robe” by t.A.T.u. Guitarist in LOUNA. Singer-songwriter behind KILAR.','Автор музыки и аранжировки White Robe группы t.A.T.u. Гитарист LOUNA. Автор и исполнитель песен сольного проекта KILAR.')}</p>
  <p class="aka">${creditsByName()}</p>
  <div class="refs">${link('bio',tx('Biography','Биография'))}${link('media/live/louna',tx('On stage','На сцене'))}${link('media/press',tx('Articles in English','Статьи на английском'))}</div></div></section>
  <section class="highlights" aria-labelledby="chosen"><h2 class="tiny" id="chosen">${tx('Selected recordings','Избранные записи')}</h2>
  <div class="picks">${featured.map(r=>`<button data-feature="${r.id}" aria-haspopup="dialog">${art(r)}
- <span><small class="tiny">${r.artist==='Kilar'?'KILAR':r.artist} &nbsp;/&nbsp; ${r.year}</small><strong>${r.title}</strong><span class="contribution">${roles(r)}</span></span>${ico('arrow','ne')}</button>`).join('')}</div></section>
+ <span><small class="tiny">${r.artist} &nbsp;/&nbsp; ${r.year}</small><strong>${r.id==='remix'?'Ludi Invalidi':r.title}</strong><span class="pick-album">${r.album}</span><span class="contribution">${roles(r)}</span></span>${ico('arrow','ne')}</button>`).join('')}</div></section>
  ${sourcesPanel()}
  <h2 class="disc-title">${tx('Discography','Каталог записей')}</h2>
  <div class="filter" aria-label="${tx('Filters','Фильтры')}"><label>${ico('search')}<input type="search" id="find" autocomplete="off" placeholder="${tx('Track, name or ISRC','Трек, имя или ISRC')}" aria-label="${tx('Search','Поиск')}"></label>
- <select id="artist" aria-label="${tx('Artist','Артист')}">${opts([['',tx('All artists','Все артисты')],...Array.from(new Set(catalog.map(r=>r.artist))).map(id=>[id,id])],filters.artist)}</select>
+ <select id="artist" aria-label="${tx('Artist','Артист')}">${opts([['',tx('All artists','Все артисты')],...Array.from(new Set(catalog.map(r=>r.artist))).map(id=>[id,lang?id:latin(id)])],filters.artist)}</select>
  <select id="role" aria-label="${tx('Role','Роль')}">${opts([['',tx('All roles','Все роли')],...Object.keys(roleNames).map(k=>[k,local(roleNames[k])])],filters.role)}</select>
  <button id="sort"></button>
  <span class="views"><button id="rows" aria-label="${tx('Show list','Список')}">${ico('list')}</button><button id="tiles" aria-label="${tx('Show covers','Обложки')}">${ico('grid')}</button></span></div>
@@ -394,7 +403,7 @@ function credits(){
 }
 function results(){
  const clean=x=>x.toLowerCase().replace(/ё/g,'е').replace(/[.‘’'«»“”"(),\s–—-]/g,'');
- viewItems=(filters.newFirst?ordered:ordered.slice().reverse()).filter(r=>(!filters.artist||filters.artist===r.artist)&&(!filters.role||r.roles.includes(filters.role))&&clean([r.artist,r.title,r.album,r.year,r.signature,r.isrc||'',r.native,nameKeywords(r),...r.roles.flatMap(m=>roleNames[m])].join(' ')).includes(clean(filters.query)));
+ viewItems=(filters.newFirst?ordered:ordered.slice().reverse()).filter(r=>(!filters.artist||filters.artist===r.artist)&&(!filters.role||r.roles.includes(filters.role))&&clean([r.artist,r.title,r.album,r.year,r.signature,r.isrc||'',r.native,nameKeywords(r),...[r.title,r.artist,r.album,r.signature].map(latin),...r.roles.flatMap(m=>roleNames[m])].join(' ')).includes(clean(filters.query)));
  const match=viewItems.length;
  $('.found span').textContent=tx('Tracks','Записи')+'  '+num(match)+' / '+catalog.length;
  E('clear').hidden=!filters.query&&!filters.artist&&!filters.role;
@@ -402,12 +411,12 @@ function results(){
  E('sort').innerHTML=`${tx('Year','Год')}${ico('arrow',filters.newFirst?'down':'up')}`;
  E('results').className=filters.grid?'shelves':'table';
  const head=`<div class="track heads tiny"><span>${tx('Recording','Запись')}</span><span>${tx('Role','Роль')}</span><span>${tx('Credited to','В титрах')}</span><span>${tx('Year','Год')}</span></div>`;
- E('results').innerHTML=!match?`<p class="empty">${tx('No matches. Try another name or clear the filters.','Совпадений нет. Попробуйте другое имя или сбросьте фильтры.')}</p>`:filters.grid?viewItems.map(cover).join(''):head+viewItems.map(r=>`<button class="track" data-id="${r.id}"><span class="song">${art(r)}<span><b>${r.title}${filmMark(r)}</b><small>${r.artist}${r.album?' · '+r.album:''}</small></span></span><span class="role">${roles(r)}</span><span class="sig">${r.signature}</span><span class="year">${r.year}</span>${ico('arrow','ne')}</button>`).join('')
+ E('results').innerHTML=!match?`<p class="empty">${tx('No matches. Try another name or clear the filters.','Совпадений нет. Попробуйте другое имя или сбросьте фильтры.')}</p>`:filters.grid?viewItems.map(cover).join(''):head+viewItems.map(displayRecord).map(r=>`<button class="track" data-id="${r.id}"><span class="song">${art(r)}<span><b>${r.title}${filmMark(r)}</b><small>${r.artist}${r.album?' · '+r.album:''}</small></span></span><span class="role">${roles(r)}</span><span class="sig">${r.signature}</span><span class="year">${r.year}</span>${ico('arrow','ne')}</button>`).join('')
 }
 function showItem(i,items=viewItems){
  if(!items.length)return;
  dialogItems=items;
- activeOrdinal=(i+items.length)%items.length;const r=items[activeOrdinal];
+ activeOrdinal=(i+items.length)%items.length;const r=displayRecord(items[activeOrdinal]);
  detail.innerHTML=`<div class="book"><div class="art">${filmOnSong(r)}</div><section>
  <div class="tiny">${r.artist} &nbsp; / &nbsp; ${r.year}</div><h2 id="tracktitle">${r.title}</h2>
  ${r.album?`<div class="album">${r.album}</div>`:''}
@@ -448,7 +457,7 @@ function go(){
  const night=inFlight||marine||page==='credits';
  document.body.className=(night?'dark ':'')+(page==='home'?'home':'inside')+(inFlight?' flight':marine?' marine':'');
  $('meta[name="theme-color"]').content=inFlight||marine?'#081017':night?'#101010':'#fdfdfb';
- document.title=name()+' — '+(byId(page)?local(byId(page).l):page==='media'?local(areas[mediaState.section]):page==='credits'?tx('Recording credits','Дискография'):page==='bio'?tx('Biography','Биография'):tx('Musician, composer & educator','Музыкант, композитор и преподаватель'));
+ document.title=name()+' — '+(byId(page)?local(byId(page).l):page==='media'?local(areas[mediaState.section]):page==='credits'?tx('Recording credits','Титры'):page==='bio'?tx('Biography','Биография'):tx('Musician, composer & educator','Музыкант, композитор и преподаватель'));
  header();
  if(page==='home')orbitHome();else if(page==='bio')bio();else if(page==='media')mediaHome(mediaState);else if(page==='credits'){
   if(song){filters.role=filters.artist=filters.query=''}

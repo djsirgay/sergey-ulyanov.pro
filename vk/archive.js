@@ -92,7 +92,7 @@ function recordingLinks(r){
   const source=r.proof===book?tx('Album booklet','Буклет альбома'):r.proof===seen?tx('Credits in video description','Титры в описании видео'):tx('Credit source','Источник титров');
   items.push(ext(r.proof,source))
  }
- if(r.id==='remix')items.push(ext(nameEvidence.remix,'MusicBrainz · Ваня Килар'),ext(neonArticle,tx('Lena Katina in Neon','Лена Катина в Neon · EN')));
+ if(r.id==='remix')items.push(ext(nameEvidence.remix,tx('MusicBrainz · Vanya Kilar','MusicBrainz · Ваня Килар')),ext(neonArticle,tx('Lena Katina in Neon','Лена Катина в Neon · EN')));
  if(r.signature==='Xudoznik')items.push(link('bio',tx('Vanya’s biography','Биография Ивана')));
  return items.join('')
 }
