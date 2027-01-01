@@ -20,7 +20,7 @@ const name=()=>tx('Vanya Kilar','Иван Килар');
 const soloUrl='https://www.youtube.com/playlist?list=PL22AWU2EUFrgWeqbQY_YB8w_CMjunf0sc';
 const socials=()=>`<div class="social"><a href="${insta}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ico('ig')}</a><a href="${youtube}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">${ico('yt')}</a><a href="${vk}" target="_blank" rel="noopener" aria-label="VK" title="VK">${ico('vk')}</a></div>`;
 const pages=[
- {id:'teaching',l:['Educator','Преподаватель'],sub:['Recording & production','Запись и продакшн'],focus:[.445,.060],photo:'class',body:['Recording a vocal starts long before the mix. At a workshop in Moscow, Vanya and LOUNA singer Lusine Gevorkyan took a vocal performance from the microphone through processing.','Запись вокала начинается задолго до сведения. На мастер-классе в Москве Иван и вокалистка LOUNA Лусинэ Геворкян показали весь путь вокальной партии от микрофона до обработки.'],note:['Vanya has taught sound engineering, dubbing and Cubase Pro at Uteens. He has also taught music production at the Ostankino School of Film and Television.','В Uteens Иван преподавал звукорежиссуру, дубляж и работу с Cubase Pro. В Высшей школе кино и телевидения «Останкино» вёл занятия по звукорежиссуре.'],links:[[mk,'Vocal workshop','Мастер-класс по вокалу'],[school,'Uteens','Uteens'],['https://www.shkola-tv.ru/shkola-televideniya-ostankino/kursy-zvukorezhissura/','Ostankino','Останкино']],imgCredit:'StageOK · 2021',items:[]},
+ {id:'teaching',l:['Educator','Преподаватель'],sub:['Recording & Cubase Pro','Запись и Cubase Pro'],focus:[.445,.060],photo:'class',body:['How do you fix the timing of a guitar take or tune a single vocal note? In his Cubase lessons, Vanya walks through each edit on screen.','Как выровнять ритм гитары или поправить одну ноту в вокальной партии? В своих уроках Иван показывает каждый шаг на экране в Cubase.'],note:['He taught sound engineering at Uteens and the Ostankino School of Film and Television. In a workshop with LOUNA singer Lusine Gevorkyan, he demonstrated how to record and process vocals.','Иван преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино». Вместе с вокалисткой LOUNA Лусинэ Геворкян провёл мастер-класс по записи и обработке вокала.'],links:[[mk,'Vocal workshop','Мастер-класс по вокалу'],[school,'Uteens','Uteens'],['https://www.shkola-tv.ru/shkola-televideniya-ostankino/kursy-zvukorezhissura/','Ostankino','Останкино']],imgCredit:'StageOK · 2021',items:[]},
  {id:'musician',l:['Musician','Музыкант'],sub:['Guitar & keys','Гитара и клавиши'],focus:[.775,.211],photo:'arena',body:['Vanya sang and played guitar in Xudoznik. In 2013, he took the stage at 16 Tons with Romeo Must Die. Four years later, he was playing guitar with ASPEN.','В Xudoznik Иван пел и играл на гитаре. В 2013 году вышел на сцену «16 Тонн» с группой «Ромео должен умереть», а в 2017-м играл в ASPEN.'],note:['Vanya first worked on electronic arrangements for LOUNA. In 2019, he joined their anniversary show as a guest with ASPEN. That September he joined LOUNA on guitar.','Сначала Иван делал для LOUNA электронные аранжировки. В 2019 году вместе с ASPEN выступил на юбилее группы как гость. В сентябре того же года стал гитаристом LOUNA.'],links:[['https://www.16tons.ru/concert/2024-cvetkova-26feb/','Acoustic set at 16 Tons','Акустика в «16 тоннах»']],imgCredit:'LOUNA · 2020',items:['alive','quiet','rock','vzryvai']},
  {id:'arranger',l:['Arranger','Аранжировщик'],sub:['Writing & arranging','Музыка и аранжировки'],focus:[.496,.465],photo:'studio',body:['Vanya arranged the first two tracks on t.A.T.u.’s Waste Management. He also wrote the music for “White Robe”. For “You and I” he worked with a song by Ed Buller and Andy Kubiszewski.','Иван аранжировал две песни, которые открывают альбом Waste Management группы t.A.T.u. Для White Robe он сам написал музыку, а для You and I работал с песней Эда Буллера и Энди Кубишевски.'],note:['Earlier, Vanya used the name Xudoznik for his work on “Loves Me Not” and the title track of the Russian album Люди Инвалиды.','Раньше Иван подписывал аранжировки псевдонимом Xudoznik. Так он указан на записях Loves Me Not и заглавной песни альбома «Люди Инвалиды».'],links:[[book,'Album booklet','Буклет альбома'],[yt('XqgDoMK-BnQ'),'Loves Me Not','Loves Me Not']],imgCredit:'Ostankino',items:['robe','you','loves','people','dangerous','remix']},
  {id:'kilar',l:['KILAR','KILAR'],sub:['Solo project','Сольный проект'],focus:[.49,.267],photo:'live',body:['Vanya releases his own songs as KILAR. Start with “молчим”, a duet with Alyona Alekhina, or “бумажный самолёт” with Suponev Kirill.','Свои песни Иван выпускает под именем KILAR. Начать можно с дуэта «молчим» с Алёной Алёхиной или с «бумажного самолёта» с Кириллом Супоневым.'],note:['Vanya collects guitar picks. These three designs were inspired by his singles. Flip one over or select a song title to see the credits.','Иван коллекционирует медиаторы. Здесь три эскиза по мотивам его песен. Переверните медиатор или нажмите на название, чтобы открыть карточку песни.'],links:[[music,'YouTube Music','YouTube Music'],[soloUrl,'Artist playlist','Плейлист артиста']],imgCredit:'LOUNA · 2023',items:ordered.filter(r=>r.artist==='Kilar').map(r=>r.id)},
@@ -41,9 +41,10 @@ function bioNav(){
  return `<nav class="bio-links" aria-label="${tx('Biography sections','Разделы биографии')}">${sections.map(([id,label])=>
   `<a href="${href(id)}" ${page===id?'aria-current="page"':''}>${label}${ico('arrow','ne')}</a>`).join('')}</nav>`
 }
-let currentInk=3,inFlight=false,motion=null,studyPromise;
+const currentInk=3;
+let inFlight=false,motion=null,studyPromise;
 const flightOrder=[null,pages[0],pages[1],pages[4],pages[3],pages[2]];
-const flightTitles=()=>flightOrder.map(p=>p?local(p.l):tx('Full view','Общий план'));
+const flightTitles=()=>flightOrder.map(p=>p?local(p.l):tx('Intro','Интро'));
 const flightBio=()=>[
   tx('Guitarist in LOUNA, composer for t.A.T.u. and the artist behind KILAR.','Гитарист LOUNA, автор музыки для t.A.T.u. и создатель сольного проекта KILAR.'),
   tx('Taught sound engineering at Uteens and the Ostankino School of Film and Television.','Преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино».'),
@@ -64,11 +65,7 @@ function jumpActions(){
      <span class="time-now">00:00</span>
      <input type="range" value="0" aria-label="${tx('Jump timeline','Момент прыжка')}" min="0" max="10000" step="1">
      <span>00:20</span>
-     <label class="inks" title="${tx('Visual style','Стиль рисунка')}">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 0 20Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-       <select id="ink-style" aria-label="${tx('Visual style','Стиль рисунка')}">${[tx('Graphite','Графит'),tx('Manga','Манга'),tx('Comic','Комикс'),tx('Glitch','Помехи'),tx('Contour','Контур')].map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
-       ${glyph("M6 9l6 6 6-6")}
-     </label>
+
 
    </div>
    <nav class="stops" aria-label="${tx('Camera angles','Ракурсы')}">${flightTitles().map((label,i)=>`<button type="button" data-step="${i}" aria-pressed="${!i}"><small>${i?num(i):'360°'}</small>${label}</button>`).join('')}</nav>
@@ -98,9 +95,9 @@ function orbitHome(){
  </div>
  </section>`;
  const steps=$$('.stops button'),jumpLink=$('.open-story'),run=$('.run'),slider=$('.playback input');
- const ui={steps,jumpLink,run,slider,styles:E('ink-style'),
+ const ui={steps,jumpLink,run,slider,
    style(){return currentInk},
-   applyStyle(){currentInk=Number(this.styles.value);document.body.dataset.ink=currentInk},pan:$('[data-pan]'),orbit:$('[data-orbit]'),restart:$('[data-restart]'),next:$('[data-next]'),zoom:$$('[data-zoom]'),reset:$('[data-reset]'),
+   pan:$('[data-pan]'),orbit:$('[data-orbit]'),restart:$('[data-restart]'),next:$('[data-next]'),zoom:$$('[data-zoom]'),reset:$('[data-reset]'),
    select(i){
      const p=flightOrder[i],title=p?local(p.l):name();
      const screen=$('.air');
@@ -128,7 +125,7 @@ function orbitHome(){
    mode(p){this.orbit.setAttribute('aria-pressed',!p);this.pan.setAttribute('aria-pressed',p)},
    ready(){$('.air').classList.add('ready')}
  };
- ui.styles.value=String(currentInk);ui.applyStyle();ui.select(0);mountJump(E('jump-figure'),ui);
+ document.body.dataset.ink=String(currentInk);ui.select(0);mountJump(E('jump-figure'),ui);
 }
 const loadScript=src=>new Promise((yes,no)=>{const s=document.createElement('script');s.src=src;s.onload=yes;s.onerror=no;document.head.appendChild(s)});
 function three(){
@@ -139,7 +136,7 @@ async function mountJump(canvas,ui){
  try{
    const portrait=new Image();
    portrait.src=asset('assets/ivan-ink.png');
-   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=wide3')))]);
+   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=intro1')))]);
    if(canvas!==E('jump-figure'))return;
    motion=window.jumpStudy.mount(window.THREE,canvas,portrait,ui)
  }catch(error){
@@ -174,13 +171,18 @@ function nextRole(p){
  const next=pages[(pages.indexOf(p)+1)%pages.length];
  return `<a href="${href(next.id)}" class="next"><small class="tiny">${tx('Next','Дальше')}</small><b>${local(next.l)}</b>${ico('arrow')}</a>`
 }
-const equipment=()=>`<div class="instrument" data-instrument="sound"><canvas id="pedal" tabindex="0" aria-label="${tx('Interactive guitar pedal. Rotate using arrow keys. Enter toggles the light.','Гитарная педаль. Клавиши со стрелками поворачивают модель, Enter переключает индикатор.')}"></canvas><div class="pedal-tools"><button id="restore" aria-label="${tx('Reset angle','Сбросить ракурс')}">${ico('reset')}</button><span>${tx('Drag to rotate · Tap to switch','Вращайте и нажимайте')}</span><button id="light" aria-label="${tx('Tap footswitch','Нажать переключатель')}"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v10M6 5a9 9 0 1 0 12 0"/></svg></button></div></div>`;
+const modelZoom=()=>`<div class="model-zoom">
+ ${tool('data-model-zoom="out"','Zoom out','Уменьшить модель','M5 12h14')}
+ <span data-model-value>100%</span>
+ ${tool('data-model-zoom="in"','Zoom in','Увеличить модель','M5 12h14M12 5v14')}
+</div>`;
+const equipment=()=>`<div class="instrument" data-instrument="sound"><canvas id="pedal" tabindex="0" aria-label="${tx('Interactive guitar pedal. Rotate with arrows, zoom with + or −. Enter toggles the light.','Гитарная педаль. Стрелки вращают, + и − меняют масштаб, Enter переключает индикатор.')}"></canvas><div class="pedal-tools"><button id="restore" aria-label="${tx('Reset angle and zoom','Сбросить ракурс и масштаб')}">${ico('reset')}</button>${modelZoom()}<button id="light" aria-label="${tx('Tap footswitch','Нажать переключатель')}"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1v10M6 5a9 9 0 1 0 12 0"/></svg></button></div></div>`;
 let pedalPromise;
 async function loadPedal(){
  let canvas=E('pedal');if(!canvas)return;
  try{
   await three();
-  if(!window.makePedal)await loadScript(asset('pedal.js'));
+  if(!window.makePedal)await loadScript(asset('pedal.js')+'?v=intro1');
   if(canvas!==E('pedal'))return;
   pedal=window.makePedal(canvas);if(!pedal)throw Error('No WebGL');
   pedal.setActive(true);
@@ -190,7 +192,7 @@ async function loadPedal(){
  }
 }
 const rigSpec={
- teaching:[['Metronome','Метроном'],['Start','Запустить'],['Stop','Остановить']],
+ teaching:[['Cubase Pro','Cubase Pro'],['Run timeline','Запустить'],['Pause','Пауза']],
  musician:[['Seven-string guitar','Семиструнная гитара'],['Light up strings','Подсветить струны'],['Lights off','Убрать подсветку']],
  arranger:[['Eight-channel console','Восемь каналов'],['Run meters','Включить индикаторы'],['Stop meters','Остановить индикаторы']],
  kilar:[['Pick designs','Эскизы медиаторов'],['Flip','Перевернуть'],['Flip','Перевернуть']]
@@ -199,17 +201,17 @@ const pickSeries=[0,2,3];
 let objectsPromise;
 function exhibit(p){
  const [title,start]=rigSpec[p.id],solo=p.id==='kilar';
- const hint=tx('Drag or use arrow keys to rotate. Press Enter for the action.','Крутите мышью или стрелками. Нажмите Enter для действия.');
+ const hint=tx('Drag or use arrows to rotate. Pinch or press + or − to zoom. Enter activates the model.','Вращайте мышью или стрелками. Меняйте масштаб двумя пальцами или клавишами + и −. Enter для действия.');
  return `<div class="instrument exhibit" data-instrument="${p.id}">
-   <div class="spec tiny"><span>${local(title)}</span><span>${p.id==='teaching'?'96 BPM':'3D'}</span></div>
+   <div class="spec tiny"><span>${local(title)}</span><span>3D</span></div>
    <canvas id="model" tabindex="0" role="button" aria-label="${local(title)}. ${hint}"></canvas>
    ${solo?`<div class="pick-choice">
       <button type="button" id="prior-pick" aria-label="${tx('Previous pick','Предыдущий медиатор')}">${ico('arrow','prev')}</button>
       <span aria-live="polite" id="pick-name"></span>
       <button type="button" id="next-pick" aria-label="${tx('Next pick','Следующий медиатор')}">${ico('arrow')}</button></div>`:''}
    <div class="object-tools">
-    <button id="restore" type="button" aria-label="${tx('Reset angle','Сбросить ракурс')}">${ico('reset')}</button>
-    <span>${tx('Drag to rotate','Вращайте')}</span>
+    <button id="restore" type="button" aria-label="${tx('Reset angle and zoom','Сбросить ракурс и масштаб')}">${ico('reset')}</button>
+    ${modelZoom()}
     <button id="switch-gear" type="button">${local(start)}</button>
    </div>
  </div>`
@@ -227,7 +229,7 @@ async function loadExhibit(p){
    }
  }
  try{
-   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=wide3'))]);
+   await Promise.all([three(),window.makeInstrument?null:(objectsPromise||=loadScript(asset('objects.js')+'?v=intro1'))]);
    if(canvas!==E('model'))return;
    const mounted=window.makeInstrument(canvas,p.id,sync);
    if(!mounted)throw Error('WebGL unavailable');
@@ -246,6 +248,44 @@ async function loadExhibit(p){
  }
 }
 
+const cubaseLessons=[
+ ['bmM3nlEwuR4','7:31','Voice FX',['Processing a vocal','Обработка голоса']],
+ ['Wx4rXRg0KRY','6:46','Tune Vocal',['Tuning a vocal take','Коррекция нот вокала']],
+ ['5sMj2pasvYg','7:11','AudioWarp',['Tightening guitar timing','Ритм гитарной партии']],
+ ['GVFIA-lOlNM','3:41','Control Room',['Comparing a mix to a reference','Сравнение микса с референсом']]
+].map(([id,duration,topic,title])=>({id,duration,topic,title,pic:'assets/lessons/'+id+'.jpg'}));
+function lessons(){
+ const cards=cubaseLessons.map(f=>`<article class="film">
+   <a class="film-open" data-tutorial="${f.id}" href="${watch(f)}" target="_blank" rel="noopener noreferrer">
+    ${still(f)}<span class="film-meta tiny">${f.topic}</span>
+    <span class="film-name">${local(f.title)}</span>
+   </a></article>`).join('');
+ return `<section class="lessons" aria-labelledby="cubase-title">
+  <div class="releaseTitle"><h2 id="cubase-title">${tx('Cubase lessons','Уроки Cubase')}</h2>
+   ${ext('https://www.youtube.com/@ivankilar/videos',tx('All videos on YouTube','Все видео на YouTube'))}</div>
+  <div class="stagegrid">${cards}</div>
+  <div class="refs">${ext('https://www.youtube.com/playlist?list=PL22AWU2EUFrha5Aqlc6mPfNTm14OoBWDo',tx('Cubase 15 preferences','Настройки Cubase 15'))}
+    ${ext('https://www.youtube.com/playlist?list=PL22AWU2EUFrhvFgG5k7vI55MBRVtriAzH','Cubase 14')}
+    <span class="tiny">${tx('In Russian','На русском языке')}</span></div>
+ </section>`
+}
+// Only connect to the player on request. Local file previews use the direct links.
+function openLesson(e){
+ const a=e.target.closest('a[data-tutorial]');
+ if(!a||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||location.protocol!=='https:'||!detail.showModal)return;
+ const f=cubaseLessons.find(f=>f.id===a.dataset.tutorial);if(!f)return;
+ e.preventDefault();
+ detail.innerHTML=`<section class="lesson-player">
+  <header><h2 id="lesson-title">${local(f.title)}</h2><button class="x" aria-label="${tx('Close','Закрыть')}">${ico('close')}</button></header>
+  <iframe title="${local(f.title)}" src="https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  ${ext(watch(f),tx('Watch on YouTube','Смотреть на YouTube'))}</section>`;
+ detail.setAttribute('aria-labelledby','lesson-title');
+ detail.querySelector('.x').onclick=()=>detail.close();
+ const current=detail.firstElementChild;
+ detail.addEventListener('close',()=>current.remove(),{once:true});
+ detail.showModal();
+}
+
 function role(p){
  const sound=p.id==='sound',solo=p.id==='kilar';
  viewItems=p.items.map(pick);
@@ -259,9 +299,10 @@ function role(p){
  <div class="refs">${p.id==='musician'?link('media/live',tx('Live archive','Концерты')):solo?link('media/videos/solo',tx('Solo videos','Видео KILAR')):''}${p.links.map(([url,en,ru])=>ext(url,tx(en,ru))).join('')}</div>
  ${listenChip(p.id)}</div>
  </div>
- ${p.id==='musician'?liveSection():''}
+ ${p.id==='teaching'?lessons():p.id==='musician'?liveSection():''}
  ${viewItems.length?`<div class="releaseTitle"><h2>${solo?tx('Singles','Синглы'):tx('Selected recordings','Избранные записи')}</h2>${link('credits',tx('Discography','Дискография'))}</div><div class="shelves">${viewItems.map(cover).join('')}</div>`:''}
  ${nextRole(p)}</article>`;
+ if(p.id==='teaching')$('.lessons').addEventListener('click',openLesson);
  if(sound)loadPedal();else loadExhibit(p);
 }
 function bio(){
@@ -390,7 +431,7 @@ document.addEventListener('click',e=>{
  if(e.target===detail)detail.close()
 });
 document.addEventListener('keydown',e=>{
- if(detail.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showItem(activeOrdinal+(e.key==='ArrowRight'?1:-1),dialogItems)}
+ if(detail.open&&page!=='teaching'&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showItem(activeOrdinal+(e.key==='ArrowRight'?1:-1),dialogItems)}
 });
 function go(){
  const path=(location.hash.slice(1)||entry).split('/'),start=path[0]==='ru'?1:0;

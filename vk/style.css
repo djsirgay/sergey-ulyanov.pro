@@ -172,11 +172,11 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 .object-tools,.pick-choice,.object-tools button,.pick-choice button{display:flex;align-items:center;justify-content:center}
 .object-tools{margin:0 5%;border-top:1px solid var(--rule);justify-content:flex-start;color:var(--gray);font:500 12px/1.2 var(--mono);gap:9px;min-height:60px}
 .exhibit button{min-width:44px;min-height:44px;font:580 15px/1.1 "Inter Tight",Arial,sans-serif;color:var(--ink)}
-.object-tools button:first-child{margin-left:-10px}.object-tools .icon{width:20px;height:20px}
-.object-tools button:last-child{margin-left:auto;color:var(--blue);gap:8px;text-align:right}
-.object-tools button:last-child:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;flex:none}
+.object-tools>button:first-child{margin-left:-10px}.object-tools .icon{width:20px;height:20px}
+.object-tools>button:last-child{margin-left:auto;color:var(--blue);gap:8px;text-align:right}
+.object-tools>button:last-child:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;flex:none}
 .object-tools button[data-on=true]:before{background:currentColor}
-.kilar .object-tools button:last-child:before{display:none}
+.kilar .object-tools>button:last-child:before{display:none}
 .pick-choice{gap:8px;margin:0 4% 10px;justify-content:space-between}
 .pick-choice .bare{min-height:44px;display:flex;align-items:center;justify-content:center;gap:.62em;font-size:clamp(15px,1.32vw,22px);font-weight:590;text-align:center}
 .pick-choice small{font:500 11px/1 var(--mono);color:var(--blue);white-space:nowrap}
@@ -184,7 +184,7 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
 .exhibit button:hover,.exhibit a:hover{color:var(--blue)}
 @media(max-width:1050px){.object-tools{font-size:11px;gap:3px}.object-tools button{font-size:14px}}
 @media(max-width:750px){#model{height:clamp(300px,85vw,488px)}.kilar #model{height:clamp(245px,71vw,408px)}.object-tools{min-height:53px}.exhibit .spec{inset-block-start:13px}}
-@media(max-width:380px){.object-tools span{display:none}.pick-choice{margin-inline:1%;gap:3px}.pick-choice small{font-size:10px}.pick-choice .bare{font-size:14px}}
+@media(max-width:380px){.pick-choice{margin-inline:1%;gap:3px}.pick-choice small{font-size:10px}.pick-choice .bare{font-size:14px}}
 
 /* Keep the instrument in view just below the heading on small screens. */
 @media(min-width:751px){
@@ -203,3 +203,36 @@ body.inside.marine{--paper:#081017;--ink:#ecf7fa;--rule:#224554;--gray:#acc0ca;-
  :lang(en) #bar .logo{font-size:0;gap:0}
  :lang(en) #bar .logo svg[data-monogram="VK"]{width:32px}
 }
+
+/* Same magnification and reset controls on all five objects. */
+.model-zoom{display:flex;align-items:center;gap:1px;flex:none}
+.model-zoom svg{width:19px;height:19px}
+.model-zoom [data-model-value]{color:var(--ink);font:500 12px/1 var(--mono);min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+.model-zoom button:disabled{opacity:.32;cursor:default}
+.object-tools .model-zoom{padding-left:5px;border-left:1px solid var(--rule)}
+.pedal-tools .model-zoom button{background:none;border:none}
+.pedal-tools .model-zoom button:hover{color:var(--blue)}
+.pedal-tools .model-zoom{gap:5px}
+.instrument{container-type:inline-size}
+@container (max-width: 355px){
+ .object-tools{margin-inline:4%;gap:0}
+ .object-tools .model-zoom{padding-left:0;border-left:none}
+ .object-tools>button:last-child{font-size:13px;max-width:42%;min-width:0;gap:4px;overflow-wrap:anywhere}
+ .object-tools>button:last-child:before{display:none}
+ .model-zoom [data-model-value]{font-size:11px}
+}
+@container (max-width: 275px){
+ .object-tools .model-zoom [data-model-value]{display:none}
+}
+
+.lessons .releaseTitle{flex-wrap:wrap;gap:10px}
+.lessons .releaseTitle .bare{min-height:44px}
+.lessons .film-name{font-size:clamp(21px,1.7vw,34px);line-height:1.1}
+.lessons .refs .tiny{color:var(--gray);margin-left:auto}
+.lesson-player{background:var(--paper);padding-bottom:12px}
+.lesson-player header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 20px}
+.lesson-player header h2{font-size:clamp(18px,2.2vw,29px)}
+.lesson-player .x{position:static;flex:none}
+.lesson-player iframe{border:0;display:block;background:black;width:100%;aspect-ratio:16/9}
+.lesson-player>.bare{padding:8px 20px;min-height:44px;width:fit-content}
+@media(max-width:750px){.lessons .refs .tiny{width:100%;margin-top:10px}}

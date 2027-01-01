@@ -396,58 +396,154 @@ function consoleDesk(T,group,kit){
 }
 
 
-// Silent mechanical study. The bob and shaft swing about the same pivot.
-function metronome(T,group,{print}){
- const turn=Math.PI*2,bpm=96;
- const mat=(color,shine=0x353737)=>new T.MeshPhongMaterial({color,specular:shine,shininess:32});
- const coal=mat(0x191b21),rim=mat(0x33343a),brass=mat(0xce9258,0xb89b76),nickel=mat(0xd6dce0,0xededed),raw=mat(0x080a0e,0x15171a);
- function mount(g,m,x,y,z,parent=group){let o=new T.Mesh(g,m);parent.add(o);o.position.set(x,y,z);return o}
- function block(w,h,d,m,x,y,z,parent){return mount(new T.BoxGeometry(w,h,d),m,x,y,z,parent)}
- function tube(r,l,m,x,y,z){const b=mount(new T.CylinderGeometry(r,r,l,48),m,x,y,z);b.rotation.x=Math.PI/2;return b}
- function shell(w1,w2,thick,h,y,m){
-   const profile=new T.Shape();profile.moveTo(-w1/2,0);profile.lineTo(w1/2,0);profile.lineTo(w2/2,h);profile.lineTo(-w2/2,h);profile.closePath();
-   const geo=new T.ExtrudeGeometry(profile,{depth:thick,bevelEnabled:true,bevelSize:.032,bevelThickness:.036,bevelSegments:4});
-   mount(geo,m,0,y,-thick/2)
+// The project is a silent visual study. All waveforms are decorative.
+function laptop(T,group,{print}){
+ const satin=(color,specular=0x393941)=>new T.MeshPhongMaterial({color,specular,shininess:38});
+ const aluminum=satin(0x777d87),edge=satin(0x414856),silver=satin(0xbfc5cb),glass=satin(0x090b11,0x11131a),black=satin(0x17191e);
+ const gem=color=>new T.MeshBasicMaterial({color});
+ const base=new T.Group(),lid=new T.Group();
+ group.add(base,lid);base.rotation.x=-Math.PI/2;lid.rotation.x=-.205;
+ lid.position.set(0,.13,-1.86);
+ function mesh(p,g,m,x,y,z){
+   const part=new T.Mesh(g,m);part.position.set(x,y,z);p.add(part);return part
  }
- shell(2.84,.94,1.94,5.28,-2.46,coal);
- shell(2.9,2.82,2,.17,-2.69,rim);shell(2.92,2.92,2.02,.042,-2.8,brass);shell(2.94,2.94,2.04,.08,-2.93,raw);
- for(let x of [-1.12,1.12])for(let z of [-.74,.74])mount(new T.CylinderGeometry(.132,.148,.18,20),raw,x,-3.04,z);
- shell(.94,.85,1.96,.13,2.88,raw);shell(.81,.78,1.86,.044,3.065,brass);
- const dial=print(310,1200,(g,w,h)=>{
-   g.fillStyle='#f0e8d4';g.fillRect(0,0,w,h);
-   for(let i=0;i<31;i++){
-     const y=128+i*32;
-     const left=i%2===0;
-     g.fillStyle='#22222a';g.fillRect(left?104:148,y,58,3);
-     g.font='bold 27px monospace';g.textAlign=left?'right':'left';g.fillText(40+i*4,left?90:218,y+9);
-     if(40+i*4===bpm){g.fillStyle='#ec3923';g.fillRect(97,y-3,110,8)}
-   }
-   g.textAlign='center';g.font='bold 33px Arial';g.fillStyle='#191c21';g.fillText('B P M',155,1135);
-   g.strokeStyle='#a68b61';g.lineWidth=4;g.strokeRect(13,13,284,1174)
+ function slab(p,w,h,d,r,m,x,y,z){
+   const path=new T.Shape(),a=w/2,b=h/2;
+   path.moveTo(-a+r,-b);path.lineTo(a-r,-b);path.quadraticCurveTo(a,-b,a,-b+r);
+   path.lineTo(a,b-r);path.quadraticCurveTo(a,b,a-r,b);path.lineTo(-a+r,b);
+   path.quadraticCurveTo(-a,b,-a,b-r);path.lineTo(-a,-b+r);path.quadraticCurveTo(-a,-b,-a+r,-b);
+   const bevel=Math.min(r/4,.021,d*.28);
+   return mesh(p,new T.ExtrudeGeometry(path,{depth:d,bevelSize:bevel,bevelThickness:bevel,bevelSegments:3,curveSegments:6}),m,x,y,z-d/2)
+ }
+ function flat(p,w,h,m,x,y,z){return mesh(p,new T.PlaneGeometry(w,h),m,x,y,z)}
+ function dot(p,r,m,x,y,z){return mesh(p,new T.CircleGeometry(r,24),m,x,y,z)}
+ // Aluminum unibody, hinge barrel, trackpad and feet.
+ slab(base,6.3,4.14,.155,.23,aluminum,0,0,0);
+ slab(base,6.23,4.06,.048,.21,edge,0,0,-.12);
+ for(let x of [-2.83,2.83])for(let y of [-1.79,1.79])slab(base,.255,.255,.034,.127,black,x,y,-.161);
+ for(let side of [-1,1]){
+   for(let y of [.77,1.24])slab(base,.018,.26,.06,.008,black,side*3.171,y,-.005);
+   const pin=mesh(group,new T.CylinderGeometry(.092,.092,.83,32),edge,side*2.47,.117,-1.86);
+   pin.rotation.z=Math.PI/2;
+ }
+ slab(base,2.39,1.31,.009,.096,edge,0,-1.235,.1);
+ slab(base,2.345,1.264,.01,.08,aluminum,0,-1.235,.113);
+ slab(base,.98,.065,.026,.03,edge,0,-2.044,.084);
+ slab(base,5.34,2.148,.018,.11,glass,0,.643,.105);
+ const keys=print(1420,568,(g,w,h)=>{
+  g.fillStyle='#0d1016';g.fillRect(0,0,w,h);
+  const lines=['esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ●','~ 1 2 3 4 5 6 7 8 9 0 - = delete','tab Q W E R T Y U I O P [ ] |','caps A S D F G H J K L : " return','shift Z X C V B N M , . / shift','fn ctrl opt cmd space cmd opt ◁ ▽ ▷'];
+  lines.forEach((line,i)=>{
+   const row=line.split(' '),sizes=row.map(key=>({space:5.7,shift:2.22,caps:1.74,return:1.74,delete:1.6,tab:1.52,cmd:1.35}[key]||1));
+   const unit=w/sizes.reduce((a,b)=>a+b,0);
+   let x=0;
+   row.forEach((key,j)=>{
+    const y=i?70+(i-1)*99:0,width=unit*sizes[j],height=i?98:69;
+    g.fillStyle='#474953';g.fillRect(x+4,y+4,width-8,height-7);
+    g.fillStyle='#20232b';g.fillRect(x+5,y+7,width-10,height-12);
+    g.font=(key.length===1?'29':'20')+'px Arial';g.fillStyle='#edeff0';g.textAlign='center';
+    if(key!=='space')g.fillText(key,x+width/2,y+height*.58);
+    x+=width;
+   })
+  })
  });
- block(.97,3.8,.054,brass,0,.784,1.014);block(.92,3.75,.042,raw,0,.784,1.064);
- mount(new T.PlaneGeometry(.857,3.65),dial,0,.785,1.09);
- const nameplate=print(610,224,(g,w,h)=>{
-   g.fillStyle='#101219';g.fillRect(0,0,w,h);
-   g.fillStyle='#f8eee0';g.font='italic 950 101px Arial';g.textAlign='center';g.fillText('KILAR',w/2,114);
-   g.fillStyle='#dfb77d';g.font='bold 27px monospace';g.fillText('M E T R O N O M E',w/2,181);
+ flat(base,5.26,2.076,keys,0,.644,.122);
+ const holes=print(64,512,(g,w,h)=>{
+  g.fillStyle='#777d87';g.fillRect(0,0,w,h);g.fillStyle='#171a21';
+  for(let x=3;x<w;x+=7)for(let y=4;y<h;y+=7)g.fillRect(x,y,3,3);
  });
- block(1.68,.627,.063,brass,0,-1.955,1.019);mount(new T.PlaneGeometry(1.59,.55),nameplate,0,-1.955,1.055);
- for(let x of [-.70,.70])tube(.037,.037,nickel,x,-1.955,1.061);
- for(let i=0;i<11;i++)block(.024,1.16,.038,raw,(i-5)*.105,-1.34,-1.015);
- for(let y of [-2.24,2.55])for(let x of [-1,1])tube(.05,.022,brass,x*(y>0?.36:1.14),y,-1.012);
- const key=tube(.065,.51,nickel,1.544,-1.77,0);key.rotation.set(0,0,Math.PI/2);
- const loop=mount(new T.TorusGeometry(.21,.053,12,48),brass,2,-1.77,0);loop.scale.y=1.48;
- const pivot=new T.Group();group.add(pivot);pivot.position.set(0,-1.14,1.18);
- block(.083,3.98,.06,nickel,0,1.97,0,pivot);block(.024,3.92,.012,rim,0,1.975,.036,pivot);
- const weight=1.14+.785+(.5-(128+(bpm-40)*8)/1200)*3.65;
- block(.393,.32,.206,brass,0,weight,0,pivot);block(.436,.053,.245,nickel,0,weight+.153,0,pivot);
- block(.436,.053,.245,nickel,0,weight-.158,0,pivot);block(.41,.055,.238,raw,0,weight,0,pivot);
- for(let i=0;i<3;i++)tube([.204,.148,.069][i],[.31,.11,.045][i],[raw,brass,nickel][i],0,-1.14,[1.19,1.38,1.45][i]);
- const cue=new T.MeshBasicMaterial({color:0xe0502b});tube(.067,.068,cue,0,-1.436,1.036);
- return {update(time,on){
-    const angle=on?Math.sin(time*turn*bpm/120-.674)*.41:-.256;
-    pivot.rotation.z=angle;cue.color.setHex(on&&Math.abs(angle)>.401?0xffd478:0xcd4322)
+ for(const x of [-2.887,2.887])flat(base,.257,2.02,holes,x,.63,.105);
+ // A narrow bezel and a brushed, embossed VK on the back of the lid.
+ slab(lid,6.3,4.04,.074,.19,aluminum,0,2.02,0);
+ slab(lid,6.25,3.995,.026,.17,glass,0,2.02,.049);
+ dot(lid,.039,edge,0,3.96,.071);dot(lid,.024,gem(0x152334),0,3.96,.072);
+ dot(lid,.009,gem(0x77a4cc),-.006,3.969,.073);
+ for(const [x,y,z,len] of [[.36,2.04,.32,.74],[.128,2.04,-.32,.74],[-.14,2.04,0,.74],[-.307,2.214,.8,.512],[-.307,1.856,-.8,.512]]){
+  slab(lid,.082,len,.014,.013,silver,x,y,-.064).rotation.z=z
+ }
+ // Cubase Pro project window with inspector, tracks, events, MixConsole and transport.
+ const W=1600,H=1000,sw=6.04,sh=3.775;
+ const art=print(W,H,(g,w,h)=>{
+  function rect(x,y,width,height,tone){g.fillStyle=tone;g.fillRect(x,y,width,height)}
+  function text(label,x,y,sz=15,tone='#e9eef6'){
+   g.fillStyle=tone;g.font='600 '+sz+'px Arial';g.fillText(label,x,y)
+  }
+  const channels=['Lead Vox','Double L','Double R','Guitar DI','Guitar FX','Bass','Drums','Room'];
+  const palette=['#fe7b68','#ffb336','#ffd357','#55ceb0','#6cc3ff','#7188ed','#b688ff','#e58cc5'];
+  rect(0,0,w,h,'#252931');rect(0,0,w,42,'#171a23');
+  rect(15,11,19,19,'#ea3845');text('Cubase Pro',49,28,22);text('File      Edit      Project      Audio      MIDI      Scores      Media      Studio      Workspaces',211,27,16,'#b9bdc9');
+  text('KILAR    /    Session 01',1372,28,18);
+  rect(0,44,w,49,'#3c414b');
+  for(let i=0;i<42;i++){
+   let x=i*38+9;
+   rect(x,50,34,35,i===11?'#4783fa':'#292d36');
+   text(['↖','✂','↗','+','↔','◧','◯','M','S','≡'][i%10],x+7,75,19);
+  }
+  rect(0,97,210,563,'#1c2028');
+  text('Inspector',16,125,19);text('Visibility',122,125,16,'#9fa9bb');
+  rect(8,144,193,31,palette[0]);text('Lead Vox',22,166,17,'#171b21');
+  text('M     S     R     W     ●',19,205);
+  rect(14,227,175,5,'#505566');rect(117,224,16,11,'#e4e9eb');
+  ['Routing','Inserts','StudioEQ','Compressor','DeEsser','Sends','Fader','Channel Strip','Quick Controls'].forEach((s,i)=>{
+    rect(9,250+i*44,191,37,i>=2&&i<=4?'#36589e':'#353945');text('⌄   '+s,19,274+i*44,15)
+  });
+  rect(212,97,222,39,'#353b48');text('Tracks     /     08',225,122,16);
+  rect(438,97,1152,566,'#303641');
+  for(let j=0;j<32;j++){
+    const x=438+36*j;rect(x,97,1,563,j%4?'#424954':'#666d7e');
+    if(j%2===0)text(j+1,x+4,127,15,'#d2d5e2')
+  }
+  rect(511,98,862,7,'#a987fa');
+  let seed=3327;
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  channels.forEach((name,i)=>{
+    const y=139+65*i,tone=palette[i];
+    rect(213,y,219,63,i?'#474d59':'#626e7e');rect(213,y,9,63,tone);
+    text(name,239,y+24,19);text('M    S     ◉     R    W    ▸',240,y+49,14,'#cbd1df');rect(438,y,1152,1,'#131824');
+    const start=[2,4,8,0,4,1,0,16][i];
+    let j=start;while(j<32){
+     const bars=Math.min([8,8,4,6,4,8,4,8][i],32-j);
+     const x=438+j*36,ww=bars*36-3;
+     rect(x,y+2,ww,60,tone);rect(x,y+3,ww,14,'#00000046');
+     text(name+' 0'+(1+Math.floor(j/8)),x+6,y+14,12);
+     for(let k=1;k<ww-1;k+=2){
+      const env=i===6?Math.exp(-(k%36)*.083):.56+.4*Math.sin(k*.066+3*i)*Math.cos(k*.028);
+      const peak=(4+rand()*16)*env;
+      rect(x+k,y+39-peak,1.85,2*peak,'#101726ca')
+     }
+     j+=bars+(i===1||i===4?4:0)
+    }
+  });
+  rect(0,664,w,31,'#23252c');
+  text('MixConsole        Editor       Sampler Control      Pads',14,686,16);
+  for(let i=0;i<12;i++){
+   const x=4+133*i;
+   rect(x,700,128,239,'#393e47');rect(x,701,128,6,palette[i]||'#7891b9');
+   text(channels[i]||['Group','Delay','Reverb','Stereo Out'][i-8],x+9,732,16);
+   rect(x+8,746,110,21,'#272a30');text('M     S     R     W',x+12,762,13);
+   rect(x+30,780,6,127,'#121419');rect(x+77,779,24,135,'#151a22');
+   for(let n=0;n<13;n++)rect(x+45,780+n*10,n%3?7:16,2,'#9ca4b0');
+   rect(x+16,805+Math.floor(rand()*60),34,24,'#bec7d6')
+  }
+  rect(0,946,w,54,'#171c23');text('◀◀      ▶▶       ∞        ■         ▶        ●',419,981,24);
+  text('01. 01. 01. 000           120.000       4/4',824,981,21);text('48 kHz     /     24 bit',1377,979,17,'#bec8db')
+ });
+ const screen=art.map?new T.MeshBasicMaterial({map:art.map}):art;
+ flat(lid,sw,sh,screen,0,2.015,.072);
+ const sx=x=>(x/W-.5)*sw,sy=y=>2.015+(.5-y/H)*sh;
+ const mint=gem(0x82f6bc),white=gem(0xffffff),running=gem(0x5fffb3);
+ const cursor=flat(lid,.014,sh*.56,white,0,sy(381),.078);
+ const marker=flat(lid,.061,.031,white,0,sy(110),.079);
+ const meters=Array.from({length:12},(_,i)=>flat(lid,.064,.4,mint,sx(93+i*133),0,.08));
+ const led=dot(lid,.017,running,.12,3.958,.073);
+ let phase=.137;
+ return {update(time,on,dt){
+   if(on)phase=(phase+dt/12)%1;
+   cursor.position.x=marker.position.x=sx(445+1134*phase);led.visible=on;
+   meters.forEach((meter,i)=>{
+    const v=on?.16+.75*Math.abs(Math.sin(phase*101+i*.84)*Math.cos(phase*74+i*6.87)):.018;
+    meter.scale.y=v;meter.position.y=sy(913)+v*.2;
+   })
  }};
 }
 
@@ -516,8 +612,8 @@ function pickSet(T,group,{print}){
 }
 
 // Every role view shares the same camera and keeps its own mechanical action.
-const models={teaching:metronome,musician:guitar,arranger:consoleDesk,kilar:pickSet};
-const rest={teaching:[.09,-.37,-.03],musician:[.2,-.26,0],arranger:[-.34,-.32,.052],kilar:[.12,-.36,-.16]};
+const models={teaching:laptop,musician:guitar,arranger:consoleDesk,kilar:pickSet};
+const rest={teaching:[.29,-.26,0],musician:[.2,-.26,0],arranger:[-.34,-.32,.052],kilar:[.12,-.36,-.16]};
 function viewer(canvas,kind,sync){
  const T=window.THREE;
  const params={alpha:true,antialias:true,powerPreference:'low-power'};
@@ -545,11 +641,43 @@ function viewer(canvas,kind,sync){
  const [pitch,yaw,roll]=rest[kind];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const ac=new AbortController();
- const bind=(node,ev,fn)=>node.addEventListener(ev,fn,{signal:ac.signal});
+ const bind=(node,ev,fn,options)=>node.addEventListener(ev,fn,{...options,signal:ac.signal});
  let spin=0,active=false,drag=null,live=true,dy=pitch,dx=yaw,ay=pitch,ax=yaw,
      tick=0,prior=0,seq=0,disposed=false,automatic=true,sample=0,animatedTime=0;
  const tau=2*Math.PI,limit=x=>Math.max(-1.34,Math.min(1.34,x));
  const queue=()=>{if(!tick&&live&&!document.hidden&&!disposed)tick=requestAnimationFrame(paint)};
+ const rig=canvas.closest('.instrument')||canvas.parentElement;
+ const plus=rig?.querySelector('[data-model-zoom="in"]'),minus=rig?.querySelector('[data-model-zoom="out"]');
+ const value=rig?.querySelector('[data-model-value]'),oldTouch=canvas.style.touchAction;
+ canvas.style.touchAction='none';
+ let zoom=1,second=null;
+ function syncZoom(){
+   if(value)value.textContent=Math.round(zoom*100)+'%';
+   if(plus)plus.disabled=zoom>=2.4;
+   if(minus)minus.disabled=zoom<=.6;
+ }
+ syncZoom();
+ function setZoom(next){
+   zoom=Math.max(.6,Math.min(2.4,next));syncZoom();
+   automatic=false;spin=0;queue()
+ }
+ function stepZoom(by){setZoom((Math.round(100*zoom)+by)/100)}
+ if(plus)bind(plus,'click',()=>stepZoom(20));
+ if(minus)bind(minus,'click',()=>stepZoom(-20));
+ bind(canvas,'wheel',e=>{
+   if(!(e.ctrlKey||e.metaKey))return;
+   e.preventDefault();
+   const delta=Math.max(-150,Math.min(150,e.deltaY*(e.deltaMode?16:1)));
+   setZoom(zoom*Math.exp(-delta*.003))
+ },{passive:false});
+ function pinch(e){
+   const point=e.pointerId===drag.id?drag:e.pointerId===second.id?second:null;
+   if(!point)return;
+   const gap=()=>Math.max(8,Math.hypot(drag.x-second.x,drag.y-second.y));
+   const before=gap();
+   point.x=e.clientX;point.y=e.clientY;point.t=e.timeStamp;
+   setZoom(zoom*gap()/before)
+ }
  function paint(now){
   tick=0;if(!live||disposed||document.hidden)return;
   const dt=prior?Math.min(.065,(now-prior)/1000):0;prior=now;
@@ -559,22 +687,27 @@ function viewer(canvas,kind,sync){
   if(!drag){dx+=spin;spin*=Math.exp(-8.2*dt)}
   const k=reduce.matches||drag?1:1-Math.exp(-13*dt);
   ax+=(dx-ax)*k;ay+=(dy-ay)*k;
+  if(camera.zoom!==zoom){
+    const delta=zoom-camera.zoom;
+    camera.zoom=reduce.matches||second||Math.abs(delta)<.0005?zoom:camera.zoom+delta*(1-Math.exp(-17*dt));
+    camera.updateProjectionMatrix()
+  }
   const drift=idle?.12*Math.sin(animatedTime*.75):0;
   pivot.rotation.set(ay+(idle?.035*Math.sin(animatedTime*.98):0),ax+drift,roll,'YXZ');
   mech.update(seq,active,dt,sample);engine.render(scene,camera);
-  if(idle||active||Math.abs(spin)>.0005||Math.abs(dx-ax)+Math.abs(dy-ay)>.0004)queue();
+  if(camera.zoom!==zoom||idle||active||Math.abs(spin)>.0005||Math.abs(dx-ax)+Math.abs(dy-ay)>.0004)queue();
  }
  function measure(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!(w&&h))return;
   engine.setPixelRatio(Math.min(window.devicePixelRatio||1.4,2.3,Math.sqrt(1400000/(w*h))));
   engine.setSize(w,h,false);
   const aspect=w/h;
-  const fit={kilar:.77,arranger:.85,teaching:.875,musician:.922}[kind];
+  const fit={kilar:.77,arranger:.85,teaching:.742,musician:.922}[kind];
   pivot.scale.setScalar(2*fit/Math.max(size.x/aspect,size.y));
   camera.left=-aspect;camera.right=aspect;camera.top=1;camera.bottom=-1;camera.updateProjectionMatrix();queue()
  }
  function reset(){
-  dx=yaw+Math.round((ax-yaw)/tau)*tau;dy=pitch;automatic=false;spin=0;queue()
+  dx=yaw+Math.round((ax-yaw)/tau)*tau;dy=pitch;setZoom(1)
  }
  function action(){
   if(kind==='kilar'){
@@ -586,11 +719,16 @@ function viewer(canvas,kind,sync){
   sample=(sample+step+3)%3;reset();sync(active,sample);
  }
  bind(canvas,'pointerdown',e=>{
-  if(drag||e.button!==0)return;
-  drag={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,moved:false};spin=0;
-  automatic=false;canvas.setPointerCapture(e.pointerId);queue()
+  if(second||e.button!==0)return;
+  const point={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false};
+  canvas.setPointerCapture(e.pointerId);
+  if(drag){
+    second=point;drag.moved=second.moved=true;spin=0;return
+  }
+  drag=point;spin=0;automatic=false;queue()
  });
  bind(canvas,'pointermove',e=>{
+  if(second)return pinch(e);
   if(!drag||drag.id!==e.pointerId)return;
   const x=e.clientX-drag.x,y=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(x,y)<4)return;
@@ -600,13 +738,22 @@ function viewer(canvas,kind,sync){
   drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;queue()
  });
  function release(e){
-  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag)return;
+  if(second){
+    if(e.pointerId===drag.id)drag=second;
+    else if(e.pointerId!==second.id)return;
+    second=null;spin=0;queue();return
+  }
+  if(e.pointerId!==drag.id)return;
   const tap=!drag.moved&&e.type==='pointerup';
   if(e.timeStamp-drag.t>70)spin=0;
   drag=null;if(tap)action();else queue()
  }
  for(const event of ['pointerup','pointercancel','lostpointercapture'])bind(canvas,event,release);
  bind(canvas,'keydown',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&['+','=','-','_'].includes(e.key)){
+    e.preventDefault();stepZoom(e.key==='-'||e.key==='_'?-20:20);return
+  }
   if(e.key==='Enter'||e.key===' '){e.preventDefault();action();return}
   if(e.key==='Home'){e.preventDefault();reset();return}
   if(!e.key.startsWith('Arrow'))return;
@@ -619,7 +766,7 @@ function viewer(canvas,kind,sync){
  const screen=new IntersectionObserver(entries=>{live=entries[0].isIntersecting;prior=0;queue()});screen.observe(canvas);
  measure();sync(active,sample);
  return {toggle:action,reset,change,dispose(){
-   disposed=true;cancelAnimationFrame(tick);observer.disconnect();screen.disconnect();ac.abort();
+   disposed=true;cancelAnimationFrame(tick);observer.disconnect();screen.disconnect();ac.abort();canvas.style.touchAction=oldTouch;
    const used=new Set();
    group.traverse(obj=>{if(!obj.isMesh)return;used.add(obj.geometry);
     for(const m of [].concat(obj.material)){used.add(m);if(m.map)used.add(m.map)}

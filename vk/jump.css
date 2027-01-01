@@ -97,37 +97,19 @@ body.flight #end{display:block;min-height:0;z-index:2;margin-bottom:max(2svh,env
  .caption h1.long{font-size:7.3vw}
  .stops button,:lang(ru) .stops button{font-size:12px}
 }
-/* Open stage, no vignette. Web and static exports use the same five palettes. */
+/* Open stage, no vignette. Single glitch palette. */
 .air .plate{inset:0;width:auto;height:auto;aspect-ratio:auto;max-width:none;transform:none}
 .air .camera{overflow:hidden}
 .plate img{object-fit:cover}
-.inks{display:inline-flex;position:relative;isolation:isolate;align-items:center;gap:4px;margin-left:.6vw;padding:0;min-height:42px;color:var(--ink)}
-.inks svg{width:17px;height:17px;position:absolute;pointer-events:none;z-index:1}
-.inks svg:last-child{right:0;width:16px}
-.inks select{width:9.1em;max-width:190px;appearance:none;cursor:pointer;padding:11px 18px 11px 21px;text-align:center;border:0;font:590 clamp(14px,1.1vw,19px)/1.4 "Inter Tight",sans-serif;letter-spacing:-.015em}
-:lang(ru) .inks select{width:7.6em}
-.inks:focus-within,.inks:hover{color:var(--blue)}
-.inks option{color:var(--ink);background:var(--paper)}
-body.home.flight[data-ink="1"]{color-scheme:light;--paper:#f2edde;--ink:#191716;--gray:#56544b;--rule:#b5ae99;--blue:#b82417}
-body.home.flight[data-ink="1"] :is(.caption p,.playback,.stops small,.stops button:not([aria-pressed=true])){color:#554e40}
-body.home.flight[data-ink="1"] .run{color:#fff}
-body.home.flight[data-ink="1"] .stops [aria-pressed=true] small{color:var(--blue)}
-body.home.flight[data-ink="2"]{--paper:#190f26;--ink:#fff0d5;--rule:#4d3958;--blue:#49e9d9}
 body.home.flight[data-ink="3"]{--paper:#081017;--ink:#ecf7fa;--rule:#224d59;--blue:#38e8ef}
-body.home.flight[data-ink="4"]{--paper:#181011;--ink:#ffdfab;--rule:#56372c;--blue:#ff654c}
 .lens{background:color-mix(in srgb,var(--paper) 89%,transparent);padding:6px 8px;bottom:1%;font-size:11px}
 .air .plate:focus-within{outline-offset:-2px}
 @media(max-width:750px){
- .inks{margin:0}
- .inks svg:first-child{display:none}
- .inks select,:lang(ru) .inks select{width:6.1em;padding:12px 14px 12px 0;font-size:13px;text-align:right}
- :lang(en) .inks select{width:7.2em}
- .inks svg:last-child{width:13px}
  .air .plate{inset:0}
  .lens{font-size:10px;bottom:0;padding-left:1px}
  .air{grid-template-columns:minmax(0,1fr) 42px}
 }
-@media(max-width:360px){.inks select,:lang(ru) .inks select{font-size:12px}.playback button[data-next]{display:none}}
+@media(max-width:360px){.playback button[data-next]{display:none}}
 
 @media(prefers-reduced-motion:reduce){#jump-figure{transition:none}}
 

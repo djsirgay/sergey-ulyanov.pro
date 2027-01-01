@@ -1062,7 +1062,6 @@ function mount(T,canvas,image,ui){
   }
   function mode(p){panMode=p;canvas.classList.toggle('pan',p);ui.mode(p)}
   ui.steps.forEach((btn,i)=>on(btn,'click',()=>select(i)));
-  on(ui.styles,'change',()=>{ui.applyStyle();queue();refine()});
   on(ui.run,'click',()=>play(!playing));
   on(ui.restart,'click',()=>select(0,true));
   on(ui.next,'click',()=>{

@@ -233,6 +233,40 @@ window.makePedal = function makePedal(canvas) {
   let active=false,disposed=false,frame=0,last=0,life=0,drag=null,pressed=0,on=true;
   const rest={yaw:-.48,pitch:-.38};
   let yaw=rest.yaw,pitch=rest.pitch,toY=yaw,toX=pitch,drift=true,spin=0;
+  const ac=new AbortController();
+  const bind=(node,ev,fn,options)=>node.addEventListener(ev,fn,{...options,signal:ac.signal});
+  const rig=canvas.closest('.instrument')||canvas.parentElement;
+  const plus=rig?.querySelector('[data-model-zoom="in"]'),minus=rig?.querySelector('[data-model-zoom="out"]');
+  const value=rig?.querySelector('[data-model-value]'),oldTouch=canvas.style.touchAction;
+  canvas.style.touchAction='none';
+  let zoom=1,second=null;
+  function syncZoom(){
+    if(value)value.textContent=Math.round(zoom*100)+'%';
+    if(plus)plus.disabled=zoom>=2.4;
+    if(minus)minus.disabled=zoom<=.6;
+  }
+  syncZoom();
+  function setZoom(next){
+    zoom=Math.max(.6,Math.min(2.4,next));syncZoom();
+    drift=false;spin=0;queue()
+  }
+  function stepZoom(by){setZoom((Math.round(100*zoom)+by)/100)}
+  if(plus)bind(plus,'click',()=>stepZoom(20));
+  if(minus)bind(minus,'click',()=>stepZoom(-20));
+  bind(canvas,'wheel',e=>{
+    if(!(e.ctrlKey||e.metaKey))return;
+    e.preventDefault();
+    const delta=Math.max(-150,Math.min(150,e.deltaY*(e.deltaMode?16:1)));
+    setZoom(zoom*Math.exp(-delta*.003))
+  },{passive:false});
+  function pinch(e){
+    const point=e.pointerId===drag.id?drag:e.pointerId===second.id?second:null;
+    if(!point)return;
+    const gap=()=>Math.max(8,Math.hypot(drag.x-second.x,drag.y-second.y));
+    const before=gap();
+    point.x=e.clientX;point.y=e.clientY;point.t=e.timeStamp;
+    setZoom(zoom*gap()/before)
+  }
   function size(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
@@ -247,7 +281,7 @@ window.makePedal = function makePedal(canvas) {
   }
   function render(time){
     frame=0;if(disposed||!active||document.hidden)return;
-    if(last&&time-last<25&&!drag){queue();return}
+    if(last&&time-last<25&&!drag&&camera.zoom===zoom){queue();return}
     const dt=last?Math.min((time-last)*.001,.05):.016;
     last=time;life+=dt;
     const animated=drift&&!reduced.matches&&life<11;
@@ -259,43 +293,62 @@ window.makePedal = function makePedal(canvas) {
     if(!drag&&Math.abs(spin)>.0003){toY+=spin*dt;spin*=Math.exp(-7*dt)}
     const amt=reduced.matches?1:1-Math.exp(-(drag?29:14)*dt);
     yaw+=(toY-yaw)*amt;pitch+=(toX-pitch)*amt;
+    if(camera.zoom!==zoom){
+      const delta=zoom-camera.zoom;
+      camera.zoom=reduced.matches||second||Math.abs(delta)<.0005?zoom:camera.zoom+delta*(1-Math.exp(-17*dt));
+      camera.updateProjectionMatrix()
+    }
     box.rotation.set(pitch,yaw,-.085,'ZXY');
     box.position.y=.095;
     footShadow.scale.x=.57+.43*Math.abs(Math.cos(yaw));
     pressed=Math.max(0,pressed-dt);
     plunger.position.z=faceZ+.332-(reduced.matches?0:.083*Math.sin(pi*pressed/.24));
     renderer.render(scene,camera);
-    if(animated||Math.abs(toY-yaw)+Math.abs(toX-pitch)>.00015||Math.abs(spin)>.0003||pressed>0)queue();
+    if(camera.zoom!==zoom||animated||Math.abs(toY-yaw)+Math.abs(toX-pitch)>.00015||Math.abs(spin)>.0003||pressed>0)queue();
   }
   function toggle(){
     on=!on;led.material=on?cobalt:dark;halo.visible=on;glint.visible=on;pressed=.24;queue();return on
   }
   function reset(){
     toY=rest.yaw+Math.round((yaw-rest.yaw)/tau)*tau;toX=rest.pitch;
-    spin=0;drift=false;queue()
+    setZoom(1)
   }
   function down(e){
-    if(drag||e.button!==0)return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,t:e.timeStamp,moved:false};
-    canvas.setPointerCapture?.(e.pointerId);canvas.style.cursor='grabbing';drift=false;spin=0
+    if(second||e.button!==0)return;
+    const point={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false};
+    canvas.setPointerCapture?.(e.pointerId);
+    if(drag){
+      second=point;drag.moved=second.moved=true;spin=0;return
+    }
+    drag=point;canvas.style.cursor='grabbing';drift=false;spin=0
   }
   function move(e){
+    if(second)return pinch(e);
     if(!drag||drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     const w=Math.max(190,canvas.clientWidth);
-    if(Math.hypot(e.clientX-drag.ox,e.clientY-drag.oy)>4)drag.moved=true;
+    if(Math.hypot(dx,dy)>4)drag.moved=true;
     if(!drag.moved)return;
     toY+=dx*5/w;toX=Math.min(1.35,Math.max(-1.35,toX+dy*4/w));
     spin=reduced.matches?0:Math.max(-5,Math.min(5,dx*2400/w/Math.max(e.timeStamp-drag.t,8)));
     Object.assign(drag,{x:e.clientX,y:e.clientY,t:e.timeStamp});queue()
   }
   function end(e){
-    if(!drag||e.pointerId!==drag.id)return;
+    if(!drag)return;
+    if(second){
+      if(e.pointerId===drag.id)drag=second;
+      else if(e.pointerId!==second.id)return;
+      second=null;spin=0;queue();return
+    }
+    if(e.pointerId!==drag.id)return;
     const tap=!drag.moved&&e.type==='pointerup';
     if(e.timeStamp-drag.t>90)spin=0;
     drag=null;canvas.style.cursor='grab';if(tap)toggle();queue()
   }
   function keydown(e){
+    if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&['+','=','-','_'].includes(e.key)){
+      e.preventDefault();stepZoom(e.key==='-'||e.key==='_'?-20:20);return
+    }
     if(e.key==='Home'){reset();e.preventDefault();return}
     if(e.key===' '||e.key==='Enter'){toggle();e.preventDefault();return}
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
@@ -306,9 +359,9 @@ window.makePedal = function makePedal(canvas) {
   const oldCursor=canvas.style.cursor;
   canvas.style.cursor='grab';
   const hooks={pointerdown:down,pointermove:move,pointerup:end,pointercancel:end,lostpointercapture:end,keydown};
-  for(const k in hooks)canvas.addEventListener(k,hooks[k]);
+  for(const k in hooks)bind(canvas,k,hooks[k]);
   const obs=new ResizeObserver(size);obs.observe(canvas);size();
-  document.addEventListener('visibilitychange',queue);
+  bind(document,'visibilitychange',queue);
   return {
     toggle,reset,
     setActive(flag){
@@ -317,8 +370,7 @@ window.makePedal = function makePedal(canvas) {
     },
     dispose(){
       if(disposed)return;disposed=true;cancelAnimationFrame(frame);obs.disconnect();
-      document.removeEventListener('visibilitychange',queue);
-      for(const k in hooks)canvas.removeEventListener(k,hooks[k]);
+      ac.abort();canvas.style.touchAction=oldTouch;
       canvas.style.cursor=oldCursor;
       resources.forEach(x=>x.dispose());resources.clear();renderer.dispose()
     }
