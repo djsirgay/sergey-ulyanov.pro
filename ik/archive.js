@@ -3,27 +3,90 @@
 const interviewsURL='https://musecube.org/cubeinterview/xudoznik-budet-drugaya-epoha/';
 const gigStory='https://www.km.ru/music/e70ad6c0d6464621974b75992d433e08';
 const areas={live:['Live','Концерты'],videos:['Videos','Клипы'],broadcast:['TV & radio','ТВ и радио'],interviews:['Interviews','Интервью'],press:['Articles','Статьи']};
-// Editorial context is distinct from the release evidence in the recording dialog.
-const neonArticle='https://tatu-rocks.blogspot.com/2007/09/neon-mag-tatu.html';
-const reading=[
- {source:'Neon',year:2007,url:neonArticle,
-  title:['The remix Lena Katina played in her car','Ремикс, который Лена Катина слушала в машине'],
-  note:['Katina recalls how Vanya Kilar made “Ludi Invalidi” sound like a new song. The fan archive t.A.T.u. Rocks! preserves the English translation of her column.',
-        'Лена Катина вспоминает, как в ремиксе Вани Килара «Люди-инвалиды» зазвучали для неё как новая песня. Английский перевод колонки сохранился в фан-архиве t.A.T.u. Rocks!']},
- {source:'tomsbrain',year:2023,url:'https://thomasmcnab.wordpress.com/2023/04/24/deconstructed-and-mixed/#:~:text=Vanya%20Kilar',
-  title:['Deconstructed and Mixed','Электроника от The Best до Waste Management'],
-  note:['Writing about Kilar’s remix on The Best, Thomas McNab hears the first hints of the electronic sound that would shape Waste Management.',
-        'В статье Deconstructed and Mixed Томас Макнаб разбирает ремикс Килара для сборника The Best и отмечает, как его электронное звучание предвосхитило альбом Waste Management.']},
- {source:'Salve Music',year:2021,url:'https://en.salvemusic.com.ua/louna-luna-biografiya-gruppy/#:~:text=Ivan%20Kilar',
-  title:['LOUNA’s new guitarist','Новый гитарист LOUNA'],
-  note:['Salve Music’s history of the band briefly mentions Ivan Kilar taking over from guitarist Ruben Kazaryan during LOUNA’s tenth anniversary tour.',
-        'В истории группы есть короткое упоминание о том, как во время юбилейного тура Иван сменил Рубена Казарьяна на гитаре.']}
+// Keep editorial selections separate from release evidence and passing mentions.
+const aspenPremiere='https://musecube.org/newskub/premera-debyutnogo-video-gruppy-aspen-n/';
+const lounaAnnouncement='https://louna.ru/3312-2/';
+const radioTranscript='https://www.svoboda.org/a/24646298.html';
+const conversations=[
+ {source:'MuseCube',year:2014,url:interviewsURL,kind:['Interview','Интервью'],
+  title:['How Vanya picked up the guitar','Как Ваня взял в руки гитару'],
+  more:['Vanya and Vova Afonsky lived on the same floor. When Vanya stopped by, Vova and their friend Pasha were trying to master a barre chord. When the two neighbors started their band, Vanya suggested that Vova rap and he sing.',
+        'Ваня и Вова Афонский жили на одной лестничной площадке. В тот день Вова с общим приятелем Пашей пытались взять баррэ. А когда дело дошло до собственной группы, Ваня сам предложил распределить партии. Вова будет читать рэп, а он — петь.'],
+  note:['Two friends were trying to play a Lyapis Trubetskoy song. They doubted Vanya could learn it. He taught himself to play, went back to his neighbor Vova and suggested they start a band.',
+        'Друзья разучивали песню «Ляписа Трубецкого» и сомневались, что у Вани получится так же. В интервью Иван вспоминает, как сам научился играть и пришёл к соседу Вове с предложением собрать группу.']},
+ {source:'MuseCube',year:2015,url:xudo,kind:['Band interview','Интервью с группой'],
+  title:['Inside the Xudoznik studio','В студии Xudoznik'],
+  more:['The first sessions for Dvoe took place in 2004. Shapovalov focused on the music and left management to the band. By 2015 the musicians were recording their own albums, shooting videos and booking shows themselves.',
+        '«Двое» записывали в 2004 году. Шаповалов занимался звучанием, а организацию оставил музыкантам. К моменту интервью в 2015 году группа уже сама записывала альбомы, снимала клипы и устраивала концерты.'],
+  note:['Vanya sang and played guitar in Xudoznik. The band recalls recording its first demo album, Dvoe, with Ivan Shapovalov and putting its earnings towards a studio of its own.',
+        'В Xudoznik Иван пел и играл на гитаре. Музыканты рассказывают, как записали демоальбом «Двое» с Иваном Шаповаловым и на заработанные деньги оборудовали собственную студию.']}
+];
+const features=[
+ {source:['Vechernyaya Moskva','Вечерняя Москва'],year:2017,url:'https://vm.ru/entertainment/634613-v-efire-shou-proekta-ploshad-soglasiya-vystupit-gruppa-aspen',kind:['Profile','Портрет'],
+  title:['From t.A.T.u. to ASPEN','От t.A.T.u. до ASPEN'],
+  note:['Ahead of ASPEN’s TV appearance, the paper profiled its guitarist and arranger. Vanya’s credits include two t.A.T.u. albums, soundtracks and musicals.',
+        'К телеэфиру с ASPEN газета представила каждого участника группы. В портрете Ивана — работа над двумя альбомами t.A.T.u., саундтреками и мюзиклами.']},
+ {source:'StageOK',year:2021,url:mk,kind:['Photo essay','Фоторепортаж'],
+  title:['Recording vocals with Lusine Gevorkyan','Запись вокала с Лусинэ Геворкян'],
+  note:['Photographer Alla Che follows Vanya and LOUNA vocalist Lusine Gevorkyan as they teach a class on recording and processing vocals at Moscow’s Muztorg.',
+        'Алла Че сняла, как Иван и вокалистка LOUNA Лусинэ Геворкян ведут мастер-класс по записи и обработке вокала в московском «Музторге».']},
+ {source:['Kluch Media','Ключ-Медиа'],year:2021,url:lounaInterview,kind:['Interview & review','Беседа и репортаж'],
+  title:['How Vanya joined LOUNA','Как Ваня стал гитаристом LOUNA'],
+  note:['Lusine Gevorkyan explains how the band’s electronic arranger joined the live lineup. At a show in Vladimir, the reporter catches Vanya spinning across the stage.',
+        'Лусинэ Геворкян рассказывает, как аранжировщик электронных партий LOUNA стал гитаристом группы. А на концерте во Владимире журналист замечает фирменные вращения Вани на сцене.']},
+ {source:['Nashe Radio','НАШЕ Радио'],year:2020,url:'https://www.nashe.ru/news/louna-vypustili-akusticheskuyu-vendettu',kind:['Studio','В студии'],
+  title:['A home demo becomes LOUNA’s acoustic Vendetta','Как домашнее демо стало акустической «Вендеттой»'],
+  note:['LOUNA rediscovered a demo recorded before a show. Vanya mixed it, and the band used his mix as the soundtrack for the acoustic video.',
+        'Перед концертом LOUNA записала дома акустический вариант песни. Когда музыканты снова нашли демо, Ваня свёл запись. В таком виде она и прозвучала в клипе.']},
+ {source:'MuseCube',year:2015,url:'https://musecube.org/cubeinterview/gruppa-aspen-muzyka-po-prednaznacheniyu/',kind:['Interview','Интервью'],
+  title:['The search for a singer that led to ASPEN','Как из аранжировок выросла группа ASPEN'],
+  more:['The electronic project never took off. But Vanya’s arrangements helped bring Kristina’s own songs to a full band, with Nikita Muravyov on bass and Leonid Kinzbursky on drums. By the time ASPEN released Lotsiya, its sound was moving toward heavier rock.',
+        'Электронный проект так и не сложился. Зато с аранжировками Ивана песни Кристины зазвучали в полном составе. На басу играл Никита Муравьёв, на барабанах — Леонид Кинзбурский. К выходу «Лоции» ASPEN всё больше тяготела к тяжёлому звучанию.'],
+  note:['Vanya was looking for a singer for an electronic project. Kristina Sotyukova answered his ad. She tells MuseCube how he ended up arranging her songs instead.',
+        'Иван искал вокалистку для электронного проекта. На объявление откликнулась Кристина Сотюкова. Она вспоминает, как Ваня взялся за аранжировки её песен и вокруг них собрался состав ASPEN.']},
+ {source:'MuseCube',year:2014,url:'https://musecube.org/cubeinterview/roman-sologub-romeo-dolzhen-byl-umeret/',kind:['Interview','Интервью'],
+  title:['Roman Sologub on recording Ptitsa Sirin','Роман Сологуб о записи «Птицы Сирин»'],
+  more:['As Sologub prepared to perform under his own name, he described Vanya as a longtime friend and musical partner. They had already recorded the acoustic version and were planning to try several arrangements for an EP.',
+        'Впервые на афише концерта Роман указал собственное имя. Говоря об Иване, он вспоминает годы дружбы и совместной работы. Акустическая запись уже была готова, а для мини-альбома музыканты собирались попробовать ещё несколько аранжировок.'],
+  note:['As Romeo Must Die changed its lineup, Sologub kept working with Vanya. He recalls recording an acoustic version of the song with him.',
+        'Во время смены состава «Ромео должен умереть» Роман продолжил работать с Ваней. В интервью он вспоминает их совместную акустическую запись «Птицы Сирин».']},
+ {source:'MuseCube',year:2012,url:'https://musecube.org/otchet/otchet-music/romeo-dolzhen-umeret-on-ostavil-nam-sv/',kind:['Live review','Рецензия'],
+  title:['The guitar behind Romeo Must Die’s new sound','Гитара в новом звучании «Ромео должен умереть»'],
+  more:['The band traced its return to an acoustic show with Vanya after a long break. By the May 5 concert the set had turned toward synth-pop, but the musicians kept an acoustic rendition of Zima in the program.',
+        'По словам музыкантов, после перерыва они снова заиграли вместе благодаря пробному акустическому концерту с Иваном. К выступлению 5 мая программа стала танцевальной, но «Зиму» по-прежнему играли в акустике.'],
+  note:['At a show at Moscow’s China-Town club, the reviewer singles out Vanya’s light guitar phrasing against Marat Taturas’s dance arrangements.',
+        'На концерте в московском China-Town автор рецензии отмечает, как лёгкие гитарные партии Ивана сочетаются с танцевальной электроникой Марата Татураса.']}
+];
+const reading=[...conversations,...features];
+const pressArchive=[
+ [lounaAnnouncement,'LOUNA · 2019',['The band welcomes Vanya as its new guitarist','Группа представляет нового гитариста']],
+ [aspenPremiere,'MuseCube · 2015',['ASPEN’s first music video, Lotsiya','Премьера «Лоции», первого клипа ASPEN']],
+ [radioTranscript,['Radio Liberty · 2012','Радио Свобода · 2012'],['Xudoznik perform Shag on air','«Художник» исполняет «Шаг» в эфире']],
+ [gigStory,'KM.RU · 2010',['Xudoznik open for Babyshambles at B1','Xudoznik на разогреве у Babyshambles в «Б1»']]
 ];
 function pressSection(){
+ const outlet=s=>Array.isArray(s)?local(s):s;
+ const cards=items=>items.map(r=>{
+  const meta=`<span class="tiny">${outlet(r.source)} · ${r.year}<small>${local(r.kind)}</small></span>`;
+  const text=`<div><h3>${local(r.title)}</h3><p>${local(r.note)}</p></div>`;
+  if(!r.more)return `<article>${ext(r.url,meta+text,'reading-link')}</article>`;
+  return `<article><details class="press-story">
+   <summary class="reading-link">${meta}${text}${ico('arrow','down')}</summary>
+   <div class="press-copy"><p>${local(r.more)}</p>
+    <div class="refs">${ext(r.url,tx('Original on MuseCube','Оригинал на MuseCube'))}
+    ${r.url===interviewsURL?link('media/interviews/xudo',tx('Interview archive','Архив интервью')):''}</div>
+    <small>${tx('MuseCube may be unavailable in some regions.','В некоторых регионах MuseCube может не открываться.')}</small>
+   </div>
+  </details></article>`
+ }).join('');
  return `<section class="reading" aria-labelledby="reading-title">
- <div class="reading-head"><h2 class="tiny" id="reading-title">${tx('Articles in English','Статьи на английском')}</h2>${link('credits/remix',tx('Remix credits','О ремиксе'))}</div>
- ${reading.map(r=>`<article>${ext(r.url,`<span class="tiny">${r.source} &nbsp; / &nbsp; ${r.year}</span><div><h3>${local(r.title)}</h3><p>${local(r.note)}</p></div>`,'reading-link')}</article>`).join('')}
- </section>`
+ <div class="reading-head"><h2 class="tiny" id="reading-title">${tx('Vanya in conversation','Иван рассказывает')}</h2><span>${tx('Originals in Russian','Оригиналы на русском')}</span></div>
+ ${cards(conversations)}
+ <div class="reading-head"><h2 class="tiny">${tx('On stage and in the studio','На сцене и в студии')}</h2></div>
+ ${cards(features)}
+ <details class="press-archive"><summary>${tx('Band archives','Архив групп')}<sup>${pressArchive.length}</sup></summary>
+ ${pressArchive.map(([url,source,title])=>ext(url,`<span class="tiny">${outlet(source)}</span><span>${local(title)}</span>`,'reading-link archive-ref')).join('')}
+ </details></section>`
 }
 const musicFilm=new Map([...films.live,...films.videos].filter(f=>f.song).map(f=>[f.song,f]));
 const kindText=f=>local(({artist:['Artist video','Видео артиста'],videos:['Music video','Клип'],live:['Live video','Концерт'],broadcast:['On air','В эфире'],interviews:['Conversation','Разговор']})[f.kind]);
@@ -82,12 +145,6 @@ function filmOnSong(r){
  <span class="record-image">${art(r)}<i>${ico('play')}</i></span>
  <span class="record-label">${kindText(f)}<small>${f.duration}</small>${ico('arrow','ne')}</span></a>`
 }
-// Soyuz UL 082066. The seller's listing is temporary, the release page is permanent.
-function singleEdition(at=Date.now()){
- return at<Date.parse('2027-01-16T22:29:39+03:00')
-  ?{url:'https://meshok.net/item/275299929',store:['Meshok','Мешок']}
-  :{url:'https://www.discogs.com/release/1361095',store:['Discogs','Discogs']}
-}
 function recordingLinks(r){
  const f=musicFilm.get(r.id),seen=f?watch(f):'';
  let items=[];
@@ -102,8 +159,7 @@ function recordingLinks(r){
   items.push(ext('https://disqueriatiendapop.com.ar/productos/cd-t-a-t-u-tatu-waste-management-rusia-edicion-especial-limitada-transcendent-con-bonus-tracks-15-tracks-lvpwa/','Waste Management · CD · Tienda Pop'));
  }
  if(r.id==='plaschik'){
-  const offer=singleEdition();
-  items.push(ext(offer.url,tx('Single','Сингл')+' · CD + DVD · '+local(offer.store)),
+  items.push(ext('https://www.discogs.com/sell/release/1361095',tx('Single','Сингл')+' · CD + DVD · Discogs'),
    ext('https://www.cdvpodarok.ru/products/tatu-veselye-ulybki-firmennyi-disk',tx('Happy Smiles · CD · Special order','Весёлые улыбки · CD под заказ')));
  }
  if(r.id==='robe')items.push(link('credits/plaschik',tx('Beliy Plaschik · Russian version','Белый плащик · Русская версия')));
@@ -111,7 +167,7 @@ function recordingLinks(r){
  const pressing={dangerous:'B5',loves:'C4',remix:'C5'}[r.id];
  if(pressing)items.push(ext('https://interscope.com/products/dangerous-and-moving-deluxe-edition-caution-yellow-2lp',tx('Buy vinyl','Купить винил')+' · Interscope 2LP · '+pressing));
  if(r.id==='remix')items.push(ext('https://www.universal-music.co.jp/t-a-t-u/products/uics-1125/','The Best · CD + DVD · Universal Japan'));
- if(r.id==='remix')items.push(ext(nameEvidence.remix,tx('MusicBrainz · Vanya Kilar','MusicBrainz · Ваня Килар')),ext(neonArticle,tx('Lena Katina in Neon','Лена Катина в Neon · EN')));
+ if(r.id==='remix')items.push(ext(nameEvidence.remix,tx('MusicBrainz · Vanya Kilar','MusicBrainz · Ваня Килар')));
  if(r.signature==='Xudoznik')items.push(link('bio',tx('Vanya’s biography','Биография Ивана')));
  return items.join('')
 }

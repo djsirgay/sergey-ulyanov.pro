@@ -135,7 +135,7 @@ async function mountJump(canvas,ui){
  try{
    const portrait=new Image();
    portrait.src=asset('assets/ivan-ink.png');
-   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=air2')))]);
+   await Promise.all([portrait.decode(),three(),window.jumpStudy?null:(studyPromise||=loadScript(asset('jump.js')+(window.files?'':'?v=press1')))]);
    if(canvas!==E('jump-figure'))return;
    motion=window.jumpStudy.mount(window.THREE,canvas,portrait,ui)
  }catch(error){
@@ -322,7 +322,7 @@ function bio(){
  <p>${tx('Vanya also sang and played guitar in the band '+nameRef(nameEvidence.band,'Xudoznik')+'. In 2010 they opened for Babyshambles at Moscow’s B1 club. After playing with ASPEN and arranging electronics for LOUNA, he joined LOUNA as a guitarist in 2019.','В группе Xudoznik ('+nameRef(nameEvidence.band,'«Художник»')+') Иван пел и играл на гитаре. В 2010 году музыканты открывали концерт Babyshambles в московском «Б1». Позже Иван играл в ASPEN и делал электронные аранжировки для LOUNA, а в 2019 году стал гитаристом LOUNA.')}</p>
 
  <p>${tx('He has also taught recording and sound engineering at Uteens and the Ostankino School of Film and Television.','Иван также преподавал звукорежиссуру в Uteens и Высшей школе кино и телевидения «Останкино».')}</p>
- <div class="refs bio-refs">${link('credits/loves','Loves Me Not')}${link('credits/dangerous','Dangerous and Moving')}${link('media/live/xudo',tx('Live at B1','Концерт в «Б1»'))}${link('media/interviews/xudo',tx('2014 interview','Интервью 2014'))}${ext(gigStory,tx('Concert report','Репортаж'))}${link('media/press',tx('Articles in English','Статьи на английском'))}</div>
+ <div class="refs bio-refs">${link('credits/loves','Loves Me Not')}${link('credits/dangerous','Dangerous and Moving')}${link('media/live/xudo',tx('Live at B1','Концерт в «Б1»'))}${link('media/interviews/xudo',tx('2014 interview','Интервью 2014'))}${ext(gigStory,tx('Concert report','Репортаж'))}${link('media/press',local(areas.press))}</div>
  </div><figure><img src="${asset('assets/images/portrait.jpg')}" alt="${name()}"><figcaption>Uteens</figcaption></figure></div>
 
  ${bioTalks()}</article>`
@@ -336,7 +336,7 @@ const nameEvidence={
  vanya:'https://www.discogs.com/artist/1165405-%D0%92%D0%B0%D0%BD%D1%8F-%D0%9A%D0%B8%D0%BB%D0%B0%D1%80',
  ivan:'https://www.discogs.com/artist/6510020-%D0%98%D0%B2%D0%B0%D0%BD-%D0%9A%D0%B8%D0%BB%D0%B0%D1%80-2',
  ray:['https://www.nostalgairecordz.com/releases/ray-ocean-grey','https://www.nostalgairecordz.com/ru/releases/ray-ocean-grey'],
- band:'https://www.svoboda.org/a/24646298.html',
+ band:radioTranscript,
  remix:'https://musicbrainz.org/release/874e8eeb-bb36-30e0-a8e8-b3ac8a7a8da7'
 };
 const nameRef=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><u>${text}</u></a>`;
@@ -357,9 +357,9 @@ function nameKeywords(r){
 
 function sourcesPanel(){
  const list=[
-  ['LOUNA','2019','https://louna.ru/3312-2/',tx('The band announces Ivan Kilar as its new guitarist.','Группа представляет своего нового гитариста Ивана Килара.')],
+  ['LOUNA','2019',lounaAnnouncement,tx('The band announces Ivan Kilar as its new guitarist.','Группа представляет своего нового гитариста Ивана Килара.')],
   ['Uteens',tx('Faculty','Преподаватели'),school,tx('Ivan’s teaching profile lists his work with t.A.T.u., Sergey Lazarev and Yulia Savicheva.','Профиль Ивана в школе и его работа с t.A.T.u., Сергеем Лазаревым и Юлией Савичевой.')],
-  ['Musecube','2015','https://musecube.org/newskub/premera-debyutnogo-video-gruppy-aspen-n/',tx('A profile of ASPEN connects Ivan Kilar with XUDOZNIK and t.A.T.u.','В статье об ASPEN упомянута работа Ивана Килара с XUDOZNIK и t.A.T.u.')],
+  ['MuseCube','2015',aspenPremiere,tx('A profile of ASPEN connects Ivan Kilar with XUDOZNIK and t.A.T.u.','В статье об ASPEN упомянута работа Ивана Килара с XUDOZNIK и t.A.T.u.')],
   ['Universal Music Group','2005',pick('loves').proof,tx('“Loves Me Not” on Ludi Invalidi credits Xudoznik for the arrangement.','В титрах Loves Me Not на альбоме «Люди Инвалиды» аранжировщик указан как Xudoznik.')],
   ['Waste Management','2009',book,tx('The booklet credits Vanya Kilar on “White Robe” and “You and I”. Copy hosted on Scribd.','В буклете Vanya Kilar указан в титрах White Robe и You and I. Копия на Scribd.')],
   ['LOUNA','2026',pick('alive').proof,tx('LOUNA names Ivan Kilar as a co-composer of “Poka my zhivy”.','В выходных данных сингла «Пока мы живы» Иван Килар указан среди авторов музыки.')]
@@ -382,7 +382,7 @@ function credits(){
  <h1 id="profile-name">${name()}</h1>
  <p>${tx('Vanya wrote the music for t.A.T.u.’s “White Robe” and co-produced the title track of Dangerous and Moving. His remix of “Ludi Invalidi” appears on The Best. He plays guitar in LOUNA and releases solo work as KILAR.','Иван написал музыку к White Robe группы t.A.T.u. и стал сопродюсером заглавной песни альбома Dangerous and Moving. В сборник The Best вошёл его ремикс «Люди Инвалиды». Гитарист LOUNA, автор сольного проекта KILAR.')}</p>
  <p class="aka">${creditsByName()}</p>
- <div class="refs">${link('bio',tx('Biography','Биография'))}${link('media/live/louna',tx('On stage','На сцене'))}${link('media/press',tx('Articles in English','Статьи на английском'))}</div></div></section>
+ <div class="refs">${link('bio',tx('Biography','Биография'))}${link('media/live/louna',tx('On stage','На сцене'))}${link('media/press',local(areas.press))}</div></div></section>
  <section class="highlights" aria-labelledby="chosen"><h2 class="tiny" id="chosen">${tx('Selected recordings','Избранные записи')}</h2>
  <div class="picks">${featured.map(r=>`<button data-feature="${r.id}" aria-haspopup="dialog">${art(r)}
  <span><small class="tiny">${r.artist} &nbsp;/&nbsp; ${r.year}</small><strong>${r.id==='remix'?'Ludi Invalidi':r.title}</strong><span class="pick-album">${r.album}</span><span class="contribution">${roles(r)}</span></span>${ico('arrow','ne')}</button>`).join('')}</div></section>
