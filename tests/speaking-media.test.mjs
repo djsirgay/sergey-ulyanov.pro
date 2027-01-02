@@ -244,7 +244,7 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   const contact=html.split('id="contact"')[1].split('</section>')[0];
   assert.match(contact,/href="mailto:ulyanoow@gmail\.com">ulyanoow@gmail\.com<\/a>/);
   assert.equal((html.match(/href="mailto:/g)||[]).length,1,'Only the visible address opens a mail app');
-  assert.equal((html.match(/href="\/work-with-me\/#speaking"/g)||[]).length,3,'Hero, speaker bio and contact all open the speaking form');
+  assert.equal((html.match(/href="\/work-with-me\/#speaking"/g)||[]).length,2,'Hero and shared contact open the speaking form without a duplicate in Bio');
   assert.ok(contact.includes('href="/work-with-me/#speaking"'));
   for(const [,hash] of html.matchAll(/<a\b[^>]*href="(#[^"]+)"/g))assert.ok(html.includes('id="'+hash.slice(1)+'"'),hash);
   assert.match(css,/prefers-reduced-motion\s*:\s*reduce/);
@@ -257,7 +257,7 @@ test('vinyl sleeve is a real store link, with correct album title and accessible
   assert.match(sleeve,/aria-label="Explore Sergéy — Ray \(10th Anniversary Edition\)/);
   assert.match(sleeve,/class="speaking-vinyl" aria-hidden="true"/);
   assert.match(sleeve,/src="\/assets\/press\/ray-ocean-grey.jpg"/);
-  assert.match(html,/<h2>Ray <span class="speaking-album-subtitle">\(10th Anniversary Edition\)<\/span><\/h2>/);
+  assert.match(html,/<h3><a [^>]+>Ray <span class="speaking-album-subtitle">\(10th Anniversary Edition\)<\/span>/);
   assert.match(html,/Ocean Grey · Original Edition · Vinyl LP/);
   assert.doesNotMatch(html,/<h2>RAY — Ocean Grey<\/h2>/);
   assert.match(css,/@media\(hover:none\)\{\.speaking-vinyl/);
@@ -358,5 +358,19 @@ test('project counts follow a single collection, with deep links and first-party
   assert.doesNotMatch(collection,/I (performed|played) at Burning Man|Stanford/);
   for(const address of ['https://research.sergey-ulyanov.pro/protocol/?lang=en#instrument','/first-light/','/case-studies/label-operations/','https://www.refugeestorytellerscollective.org/members/sergy-ulyanov']){
     assert.ok(collection.includes('href="'+address+'"'),address);
+  }
+});
+
+test('Every project heading and visual open the same destination without scripting',()=>{
+  const projects=html.split('data-press-view="projects"')[1].split('data-press-view="bio"')[0];
+  const cards=[...projects.matchAll(/<article [^>]+>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length,12);
+  for(const [,card] of cards){
+    const links=[...card.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    const art = links.find(([, ,body])=>/<img |class="project-result"/.test(body));
+    const title = links.find(([markup,,body])=>body.includes('<h3>')||card.includes('<h3>'+markup));
+    assert.ok(art && title,card.slice(0,125));
+    assert.equal(art[1],title[1]);
+    assert.doesNotMatch(card,/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /);
   }
 });

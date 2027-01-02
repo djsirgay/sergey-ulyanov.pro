@@ -145,3 +145,26 @@ test('physician demo and contact files use the same address and retire the old r
   assert.ok(read(path + 'settings.js').includes(JSON.stringify(url)));
   assert.ok(read(path + 'Aleksei-Volkov.vcf').includes('URL;TYPE=WORK:' + url));
 });
+
+test('Work directory offers three paths to one collection with accurate counts and return links',()=>{
+  const groups=[...html.matchAll(/<section class="folio-group"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.equal(groups.length,3);
+  const js=read('work/gallery.js');
+  const assets = page => page.match(/\/work\/gallery\.(?:css|js)\?v=\d+/g);
+  assert.equal(assets(html).length,2);
+  for(const route of routes) assert.deepEqual(assets(read(route.slice(1)+'index.html')),assets(html),route);
+  for(const [,group] of groups) {
+    const entries=[...group.matchAll(/data-filter="([\w-]+)"[^>]*>([^<>]+)<sup>(\d+)<\/sup>/g)];
+    assert.equal(entries.length,8);
+    for(const [,key,name,count] of entries){
+      const hits=cards.filter(card=>card.categories.includes(key));
+      assert.equal(hits.length,Number(count),name);
+      assert.ok(hits.length>=2,key);
+      assert.ok(js.includes(key+":'"+name.replaceAll('&amp;','&')+"'"),name);
+    }
+  }
+  assert.ok(html.includes('All work<sup>'+cards.length+'</sup>'));
+  for(const [slug,category] of [['spiketon-m1','spatial'],['vanya-kilar','websites'],['aleksei-volkov','health'],['a-new-breath','apps'],['mchappy-day','food'],['volkswagen','outdoor']]) {
+    assert.ok(cards.find(c=>c.href==='/case-studies/'+slug+'/').categories.includes(category));
+  }
+});

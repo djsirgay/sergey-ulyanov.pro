@@ -3,8 +3,15 @@ from html import escape as e
 import json, re
 from portfolio_links import mark_outbound
 
-TABS = {'all':'All','campaigns':'Campaigns','products':'Digital','tools':'AI & tools','events':'Events',
-        'film':'Film & music','print':'Print & packaging','community':'Community','research':'Research'}
+GROUPS = {
+    'Discipline': {'campaigns':'Campaigns', 'products':'Digital', 'tools':'AI & tools', 'events':'Events',
+                   'film':'Film & music', 'print':'Print & packaging', 'community':'Community', 'research':'Research'},
+    'Format': {'websites':'Websites', 'apps':'Apps', 'spatial':'3D & 360°', 'video':'Video & motion',
+               'identity':'Brand identity', 'posters':'Posters', 'covers':'Album art', 'outdoor':'Outdoor'},
+    'Industry': {'music':'Music', 'screen':'Film & TV', 'education':'Education', 'technology':'Technology',
+                 'health':'Health', 'food':'Food & drink', 'agriculture':'Agriculture', 'nonprofits':'Nonprofits'}
+}
+TABS = {'all':'All work', **{k:v for group in GROUPS.values() for k,v in group.items()}}
 MEDIA = '/assets/work-stories/'
 SITE = 'https://sergey-ulyanov.pro'
 CHANNEL = 'https://www.youtube.com/channel/UCzqOHmurITZageMWh04_QiQ'
@@ -13,49 +20,49 @@ RESUME = '/downloads/Sergey_Ulyanov_Resume.pdf'
 # Each entry belongs to every relevant category but appears just once.
 # Route slug, headline, client or context, filters, portfolio plates.
 INDEX = [
- ('mchappy-day','McHappy Day','McDonald’s','campaigns events community',[1]),
- ('long-beach','A Walk to Water','Long Beach','products tools community research',[30,31]),
- ('ai-compliance-platform','EHS Mentor','Cal Poly DxHub × AWS','tools products',[9]),
- ('volkswagen','One Tiguan, Four Takes','Volkswagen','campaigns print',[0]),
- ('scream-7-complex','SCREAM 7','Paramount Pictures × Complex','campaigns film print',[5]),
- ('carlo-collodi-200','VERIFY YOU ARE HUMAN','Museo MAGMA','campaigns print',[27]),
- ('spiketon-m1','A motor that walks','Spiketon M1','products tools film',[]),
- ('vanya-kilar','Three t.A.T.u. albums, one musician','Vanya Kilar','products film',[]),
- ('aleksei-volkov','After the conference','Aleksei Volkov, MD','products research',[]),
- ('label-operations','From liner notes to checkout','Nostalgai Recordz','film tools products',[65,66]),
- ('fanta','Taste This Winter','Fanta','campaigns film',[3]),
- ('a-new-breath','A New Breath','Guided practice','products tools', [62]),
- ('art-estel','Packaging at 5 mL','Art Estel','print campaigns tools',[16,17,60]),
- ('x-factor','Backstage with Walter Afanasieff','The X Factor / Main Stage','film events',['walter-afanasieff']),
- ('together-apart','Together Apart','Cornetto · Cannes','campaigns film events',[7,46]),
- ('20-minutes-to-doors','20 Minutes to Doors','Event rehearsal','events tools products',[]),
- ('music-without-makeup','Music Without Make-Up','Film premiere','events film print',[38]),
- ('frandesa','From the Field to the Booth','Frandesa','events print products',[22,23,20]),
- ('joy-of-phonetics','Joy of Phonetics','Language learning','tools products research',[]),
- ('guest-list-review','Guest List Review','Event operations','events tools products',[44]),
- ('release-to-commerce','Album cover design','RAY · Vera Brezhneva · VIA GRA','film print products',[]),
- ('field-tour','A field you can revisit','Frandesa','products events',[32,33]),
- ('mcdonalds-campaigns','On the menu','McDonald’s','campaigns print',[2]),
+ ('mchappy-day','McHappy Day','McDonald’s','campaigns events community outdoor food nonprofits',[1]),
+ ('long-beach','A Walk to Water','Long Beach','products tools community research spatial video',[30,31]),
+ ('ai-compliance-platform','EHS Mentor','Cal Poly DxHub × AWS','tools products apps education technology',[9]),
+ ('volkswagen','One Tiguan, Four Takes','Volkswagen','campaigns print spatial outdoor',[0]),
+ ('scream-7-complex','SCREAM 7','Paramount Pictures × Complex','campaigns film print posters screen',[5]),
+ ('carlo-collodi-200','VERIFY YOU ARE HUMAN','Museo MAGMA','campaigns print posters',[27]),
+ ('spiketon-m1','A motor that walks','Spiketon M1','products tools film spatial video technology',[]),
+ ('vanya-kilar','Three t.A.T.u. albums, one musician','Vanya Kilar','products film websites spatial music',[]),
+ ('aleksei-volkov','After the conference','Aleksei Volkov, MD','products research websites health',[]),
+ ('label-operations','From liner notes to checkout','Nostalgai Recordz','film tools products websites music',[65,66]),
+ ('fanta','Taste This Winter','Fanta','campaigns film video outdoor food',[3]),
+ ('a-new-breath','A New Breath','Guided practice','products tools apps', [62]),
+ ('art-estel','Packaging at 5 mL','Art Estel','print campaigns tools identity',[16,17,60]),
+ ('x-factor','Backstage with Walter Afanasieff','The X Factor / Main Stage','film events music screen',['walter-afanasieff']),
+ ('together-apart','Together Apart','Cornetto · Cannes','campaigns film events posters screen food',[7,46]),
+ ('20-minutes-to-doors','20 Minutes to Doors','Event rehearsal','events tools products apps technology',[]),
+ ('music-without-makeup','Music Without Make-Up','Film premiere','events film print music screen',[38]),
+ ('frandesa','From the Field to the Booth','Frandesa','events print products apps identity agriculture',[22,23,20]),
+ ('joy-of-phonetics','Joy of Phonetics','Language learning','tools products research websites apps education',[]),
+ ('guest-list-review','Guest List Review','Event operations','events tools products apps technology',[44]),
+ ('release-to-commerce','Album cover design','RAY · Vera Brezhneva · VIA GRA','film print products covers music',[]),
+ ('field-tour','A field you can revisit','Frandesa','products events spatial agriculture',[32,33]),
+ ('mcdonalds-campaigns','On the menu','McDonald’s','campaigns print outdoor food',[2]),
  ('rentprimeroom','One email, three tasks','RentPrimeRoom','products campaigns',[82]),
- ('mageworx','One benefit per ad','MageWorx','products campaigns',[73]),
+ ('mageworx','One benefit per ad','MageWorx','products campaigns technology',[73]),
  ('motor-show','Catch a prize','BelRosBank · Motor Show','events products campaigns',[37]),
- ('societe-generale','A connected banking identity','Société Générale','print campaigns products',[10]),
- ('exodus-triada','Exodus Triada','Yuri Sherling','film events print',['ex1','ex2','ex9']),
- ('battle-for-the-harvest','The Battle for the Harvest','BASF × Frandesa','film campaigns',[11]),
- ('music-premieres','A backdrop for every shot','Music video premieres','film events print',[39]),
- ('artist-releases','Artist releases','Sony Music projects','film campaigns',[6]),
- ('frandesa-identity','Out in the world','Frandesa','campaigns print',[18,19,24,25,26]),
- ('web-design','Web design & e-commerce','Digital selection','products',[8]),
- ('video-editing','Editing & motion','Film selection','film',[4]),
- ('palacio','A record label takes shape','Palacio','products film research',[]),
- ('guchna','Where search broke down','GUCHNA','research tools film',[63]),
- ('unmute-belarus','Can AI spot a missing fact?','Unmute Belarus','research tools community',[64]),
- ('belarusian-language-systems','Belarusian culture as a living system','Language & culture','research community film',[]),
- ('health-outreach','Community health','Vstrecha','community print events',[47]),
- ('youth-media','Youth & mentoring','Youth media','community',[]),
- ('refugee-storytelling','Refugee Storytellers Collective','Migration','community',[]),
- ('charity-concerts','School supplies for 57 children','Charity concert','community events',[]),
- ('community-advocacy','Community work','Selected initiatives','community',[12])
+ ('societe-generale','A connected banking identity','Société Générale','print campaigns products identity',[10]),
+ ('exodus-triada','Exodus Triada','Yuri Sherling','film events print music',['ex1','ex2','ex9']),
+ ('battle-for-the-harvest','The Battle for the Harvest','BASF × Frandesa','film campaigns video agriculture',[11]),
+ ('music-premieres','A backdrop for every shot','Music video premieres','film events print music',[39]),
+ ('artist-releases','Artist releases','Sony Music projects','film campaigns covers music',[6]),
+ ('frandesa-identity','Out in the world','Frandesa','campaigns print identity outdoor agriculture',[18,19,24,25,26]),
+ ('web-design','Web design & e-commerce','Digital selection','products websites',[8]),
+ ('video-editing','Editing & motion','Film selection','film video',[4]),
+ ('palacio','A record label takes shape','Palacio','products film research identity music',[]),
+ ('guchna','Where search broke down','GUCHNA','research tools film music technology',[63]),
+ ('unmute-belarus','Can AI spot a missing fact?','Unmute Belarus','research tools community websites music',[64]),
+ ('belarusian-language-systems','Belarusian culture as a living system','Language & culture','research community film covers music',[]),
+ ('health-outreach','Community health','Vstrecha','community print events posters health nonprofits',[47]),
+ ('youth-media','Youth & mentoring','Youth media','community education',[]),
+ ('refugee-storytelling','Refugee Storytellers Collective','Migration','community nonprofits',[]),
+ ('charity-concerts','School supplies for 57 children','Charity concert','community events music education nonprofits',[]),
+ ('community-advocacy','Community work','Selected initiatives','community health nonprofits',[12])
 ]
 # New editorial intros. Existing projects retain their full, attributed case records.
 EXTRA = {
@@ -165,12 +172,33 @@ def clip(slug,title,file,poster,lang):
     language='English' if lang=='en' else 'Español'
     return f'<figure class="folio-movie"><video aria-label="{e(title)}" controls playsinline preload="none" poster="{art(poster)}" width="1920" height="1080" src="{movie}"><track kind="captions" src="{track}" srclang="{lang}" label="{language}"></video><figcaption>{e(title)}</figcaption></figure>'
 
+def work_directory():
+    def link(key):
+        n=sum(key=='all' or key in row[3].split() for row in INDEX)
+        name=e(TABS[key])
+        return f'<a href="#{key}" data-filter="{key}" id="{key}" aria-label="{name} · {n} projects" aria-controls="collection">{name}<sup>{n}</sup></a>'
+
+    groups=[]
+    for label,keys in GROUPS.items():
+        key='by-'+label.lower()
+        links=''.join(link(k) for k in keys)
+        groups.append(f'<section class="folio-group" id="{key}" aria-label="{label}"><h2>{label}</h2><div>{links}</div></section>')
+    return f'''<div class="folio-selection">
+{link('all')}
+<span id="results" role="status"></span>
+<button type="button" hidden aria-controls="categories" aria-expanded="true">Categories</button>
+</div>
+<nav class="folio-tabs" id="categories" aria-label="Browse projects">
+{chr(10).join(groups)}
+</nav>'''
+
+
 def build_work(root,data,head,nav,footer,out):
     cases={c['route'].split('/')[2]:c for c in data['case_plans']}
     refs=json.loads((root/'scripts/work-media.json').read_text())
     def add_meta(body):
         body=re.sub(r'<!--folio:.*?<!--/folio-->','',body,flags=re.S)
-        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=7"><script src="/work/gallery.js?v=5" defer></script><!--/folio--></head>')
+        body=body.replace('</head>','<!--folio:head--><link rel="stylesheet" href="/work/gallery.css?v=8"><script src="/work/gallery.js?v=6" defer></script><!--/folio--></head>')
         return re.sub(r'("dateModified":\s*")[0-9-]+',r'\g<1>2026-12-30',body)
     def figure(src,caption,source='',first=False):
         src=art(src)
@@ -235,15 +263,10 @@ def build_work(root,data,head,nav,footer,out):
         if slug in PROFILES:
             page=page.replace('2026-12-30','2027-01-01')
         path.write_text(mark_outbound(page))
-    filters=''
-    for k,t in TABS.items():
-        n=sum(k=='all' or k in row[3].split() for row in INDEX)
-        filters+=f'<a href="#{k}" data-filter="{k}" id="{k}" aria-label="{e(t)} · {n} projects" aria-controls="collection">{e(t)}<sup>{n}</sup></a>'
     page=head('Work','Campaigns, films, identities, print, interactive products and research. Explore projects by Sergéy Ulyanov.','/work/',cases['mchappy-day']['hero'])+nav('/work/')+f'''
 <main id="main" class="folio-index">
 <div class="folio-head"><h1>Selected <em>work</em><b>.</b></h1><div><a href="{MAIN}">Portfolio PDF ↗</a><a href="{RESUME}">Résumé PDF ↗</a><a href="{CHANNEL}">Films on YouTube ↗</a></div></div>
-<nav aria-label="Filter by discipline" class="folio-tabs">{filters}</nav>
-<h2 id="results" class="folio-sr" aria-live="polite">All work</h2>
+{work_directory()}
 <div id="collection">{''.join(cards)}</div>
 <div class="folio-tail"><a href="/first-light/">Visit the lake ↗</a><a href="/press/#interviews">Interviews ↗</a><a href="/research/">Research archive ↗</a><a href="#main">Back to top ↑</a></div>
 <details class="folio-notes"><summary>Additional contributions</summary>
