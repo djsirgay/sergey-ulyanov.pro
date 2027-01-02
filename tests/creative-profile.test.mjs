@@ -186,3 +186,12 @@ test('The studio name carries the same lightning mark in case labels and the evi
     assert.doesNotMatch(page,/Serg[eé]y Studio/i);
   }
 });
+
+test('About introduces both speaking topics and the digital service names its featured location',()=>{
+  const intro = about.split('class="profile-copy"')[1].split('class="profile-links"')[0];
+  assert.match(intro, /href="\/press\/#bio">public speaker/);
+  assert.match(intro, /LGBTQ\+ rights and the immigrant experience/);
+  const cover = home.split('class="area" href="/work/#products"')[1].split('</a>')[0];
+  assert.match(cover, /long-beach-marina\.webp/);
+  assert.match(cover, /Long Beach, CA/);
+});

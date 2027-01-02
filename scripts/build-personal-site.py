@@ -67,8 +67,8 @@ def write_profile():
 <section class="profile-intro"><div class="wrap profile-grid">
 <div class="profile-copy"><div class="eyebrow">About · Los Angeles</div>
 <h1>Sergéy<br><span>Ulyanov</span><b>.</b></h1>
-<p>I’m a creative lead from Belarus and the founder of <a href="https://www.youtube.com/@Sergey.Studio">Sergey ϟ Studio</a>.</p>
-<p>I set the visual direction for campaigns, write scripts, direct shoots and build interactive prototypes.</p>
+<p>I’m a creative lead from Belarus, a <a href="/press/#bio">public speaker</a> and the founder of <a href="https://www.youtube.com/@Sergey.Studio">Sergey ϟ Studio</a>.</p>
+<p>I speak about LGBTQ+ rights and the immigrant experience, drawing on my own move to Los Angeles. In my creative work, I direct campaigns and shoots, write scripts and build interactive prototypes.</p>
 <p>I founded <a href="/case-studies/release-to-commerce/">NostalgAI Recordz</a>, an independent label for musicians in exile. I designed the vinyl sleeves and built the online store where listeners can buy the records.</p>
 <p>I also founded <a href="https://usactors.pro/">USActors</a>, where I share paid gigs with fellow actors between shoots, and <a href="/first-light/">A New Breath</a>, a meditation app with guided sessions in 12 languages.</p>
 <div class="profile-links"><a class="text-link" href="#experience">Selected work ↓</a><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
@@ -168,7 +168,7 @@ if '--work-only' in sys.argv:
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
 description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-studio"></head>')
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-beach"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>
@@ -201,7 +201,10 @@ def direction_card(key,title,copy,slug):
     case=next(c for c in CASES.values() if c['route']=='/case-studies/'+slug+'/')
     assert any(item[0]==slug and key in item[3].split() for item in INDEX), (key,slug)
     image=art(COVERS.get(slug,case['preview']))
-    return f'''<a class="area" href="/work/#{key}"><div class="visual"><img src="{image}" loading="lazy" decoding="async" alt=""></div>
+    place = ('<span class="area-place"><svg width="14" height="17" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+             '<path d="M14.5 7.6c0 4.4-6.5 11-6.5 11s-6.5-6.6-6.5-11a6.5 6.5 0 1 1 13 0Z"/><circle cx="8" cy="7.5" r="2.3"/></svg>'
+             'Long Beach, CA</span>') if slug == 'long-beach' else ''
+    return f'''<a class="area" href="/work/#{key}"><div class="visual"><img src="{image}" loading="lazy" decoding="async" alt="">{place}</div>
 <div class="area-body"><div class="subhead"><h3>{e(title)}</h3><span aria-hidden="true">↗︎</span></div><p>{e(copy)}</p></div></a>'''
 services='''<section class="wrap focus" id="directions"><div class="bar" id="work">
 <div class="eyebrow" id="approach">Creative services</div><h2>Areas of work<span>.</span></h2></div><div class="areas">'''

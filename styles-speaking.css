@@ -356,3 +356,77 @@ body.press-page {
   .speaker-index-row svg {display:none}
   .speaker-index-row > a {font-size:14px}
 }
+
+/* Speaker kit */
+.speaker-photo {
+  width:min(252px,100%);display:block;margin-top:24px;
+  color:var(--speaking-green);font:600 15px/1.4 var(--brand-display);
+}
+.speaker-photo img {display:block;width:100%;height:auto;border:1px solid var(--speaking-line)}
+.speaker-photo>span {display:block;padding-block:11px}
+.speaker-photo:is(:hover,:focus-visible)>span {text-decoration:underline;text-underline-offset:4px}
+
+/* Projects */
+.project-lead {display:flex;justify-content:space-between;align-items:flex-end;gap:12px 30px;flex-wrap:wrap}
+.project-lead .speaking-eyebrow {margin-bottom:12px}
+.project-lead h2 {margin:0}
+.project-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.3vw,40px);padding-block:32px 44px;
+}
+.project-grid article {display:flex;flex-direction:column}
+.project-cover {display:block;color:var(--speaking-ink)}
+.project-cover img {
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  border:1px solid var(--speaking-line);margin-bottom:22px;
+}
+#projects .detail-label {font:400 12px/1.45 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin:0 0 9px;color:var(--speaking-green)}
+#projects h3 {font:750 clamp(24px,2.35vw,35px)/1.12 var(--brand-display);letter-spacing:-.045em;margin:0;text-wrap:balance}
+#projects h3 span {font-size:.72em;vertical-align:top}
+.project-cover:is(:hover,:focus-visible) h3 {color:var(--speaking-green)}
+.project-cover:is(:hover,:focus-visible) img {border-color:var(--speaking-green)}
+.project-grid article>p,.project-report p:not(.detail-label),.project-community p:not(.detail-label) {
+  margin:14px 0 16px;color:var(--speaking-muted);font-size:clamp(16px,1.24vw,19px);
+  line-height:1.55;max-width:67ch;text-wrap:pretty;
+}
+.project-actions {display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
+.project-actions a,.project-report a,#projects .speaking-store-note a {
+  display:inline-flex;align-items:center;min-height:44px;color:var(--speaking-ink);
+  font:650 16px/1.4 var(--brand-display);letter-spacing:-.02em;
+  text-decoration:underline;text-underline-offset:6px;text-decoration-color:#536254;
+}
+#projects :is(.project-actions,.project-report,.speaking-store-note) a:is(:hover,:focus-visible) {color:var(--speaking-green);text-decoration-color:currentColor}
+.project-report,.project-community {
+  display:grid;grid-template-columns:23% 1fr;align-items:center;gap:clamp(32px,6vw,94px);
+  padding-block:clamp(32px,4vw,60px);border-top:1px solid var(--speaking-line)
+}
+.project-result {color:var(--speaking-muted);font:500 clamp(26px,3.3vw,50px)/1 var(--brand-display);letter-spacing:-.045em}
+.project-result strong {font-size:1.85em;letter-spacing:-.07em;color:var(--speaking-green)}
+.project-result div {
+  margin-top:20px;height:32px;
+  background:linear-gradient(90deg,var(--speaking-green) calc(13 / 28 * 100%),#415144 0);
+  mask:repeating-linear-gradient(90deg,#000 0 calc(100% / 28 - 2px),transparent 0 calc(100% / 28));
+}
+.project-community img {display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.press-page #projects .speaking-music {padding-block:clamp(32px,4vw,60px)}
+#projects .speaking-music-layout {grid-template-columns:36% minmax(0,1fr);gap:clamp(38px,7vw,110px)}
+@media(max-width:760px) {
+  .speaker-identity {display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:14px;align-items:center}
+  .speaker-identity h2 {font-size:clamp(30px,8vw,44px)}
+  .speaker-identity .speaking-bio-formats {margin:14px 0 0;font-size:13px}
+  .speaker-photo {margin:0;font-size:13px;text-align:center;max-width:144px;justify-self:end}
+  .speaker-photo>span>span {display:none}
+  .project-grid {grid-template-columns:1fr;gap:24px;padding:18px 0 28px}
+  .project-grid article+article {padding-top:24px;border-top:1px solid var(--speaking-line)}
+  .project-cover {display:grid;grid-template-columns:1fr 32%;align-items:end;gap:6px 12px}
+  .project-cover img {grid-area:1/2/3;align-self:center;margin:0}
+  #projects .project-cover p {margin:0;font-size:11px}
+  #projects .project-cover h3 {align-self:start;font-size:clamp(21px,5.9vw,30px)}
+  .project-grid article>p {margin:12px 0 6px}
+  .project-actions {gap:0 15px}
+  .project-actions a {font-size:15px}
+  .project-report,.project-community,#projects .speaking-music-layout {grid-template-columns:1fr;gap:20px}
+  .project-result {display:flex;align-items:center;gap:9px}
+  .project-result div {margin:0 0 0 12px;flex:1;height:26px}
+  .project-community img {aspect-ratio:2.4;object-position:50% 40%}
+}

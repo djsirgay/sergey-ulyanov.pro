@@ -311,3 +311,23 @@ test('media views retain direct links and each disclosure has a title, source an
   assert.ok(ids.includes('media-fields'));
   assert.ok(html.indexOf('/press/media-filters.js') < html.indexOf('/press/sections.js'));
 });
+
+test('the speaker introduction and downloadable portrait work independently',()=>{
+  const bio = html.split('data-press-view="bio"')[1].split('data-press-view="articles"')[0];
+  const intro = bio.split('id="speaker-short-bio"')[1].split('</p>')[0];
+  assert.match(intro, /LGBTQ\+ rights and the immigrant experience/);
+  assert.match(bio, /href="\/assets\/work-2026\/sergey-green-portrait.webp" download=/);
+  assert.doesNotMatch(intro, /<img|Download portrait/);
+});
+
+test('Projects keeps old anchors and links directly to teaching, research and community work',()=>{
+  const projects = html.split('data-press-view="projects"')[1].split('id="contact"')[0];
+  for (const id of ['music','authored-research','related-work']) {
+    assert.equal(projects.split('id="'+id+'"').length, 2);
+  }
+  for(const url of ['https://research.sergey-ulyanov.pro/?lang=en','/joyofphonetics/?guide=teacher',
+    '/joyofphonetics/?guide=student','/downloads/GUCHNA-Technical-Report-v1.0.pdf',
+    ...['belarusian-language-systems','release-to-commerce','ai-compliance-platform','community-advocacy'].map(slug=>'/case-studies/'+slug+'/')]){
+    assert.ok(projects.includes('href="'+url+'"'),url);
+  }
+});
