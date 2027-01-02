@@ -28,6 +28,10 @@ h2 span,.subhead span{color:var(--lime)}
 .hero .status{margin-top:23px;color:#b2b9b4}
 .hero .hero-actions{margin-top:16px}
 .roles{display:grid;justify-items:start;gap:6px;line-height:1.55;font-size:clamp(13px,1.09vw,16px);font-weight:650;margin-top:18px}
+.ventures{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline}
+.venture-names{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 18px;max-width:100%}
+@media(max-width:380px){.venture-names{column-gap:10px}}
+@media(max-width:335px){.venture-names{display:flex;flex-wrap:wrap}}
 .roles span{color:var(--lime)}.roles a{white-space:nowrap}.roles>div{color:var(--muted)}.roles>div a{color:var(--text)}
 .roles a:hover,.roles a:focus-visible{color:var(--lime)}
 .roles a span{font-size:.94em;margin-left:2px}

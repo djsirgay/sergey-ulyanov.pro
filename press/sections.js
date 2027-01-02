@@ -1,70 +1,134 @@
-/* Jumps are ordinary anchors and the index works without scripting. */
+/* With scripting off the four views are ordinary sections in reading order. */
 (() => {
   const bar = document.querySelector('.speaker-index')
-  const menu = bar.querySelector('details')
   const header = document.querySelector('.personal-nav')
   const links = [...bar.querySelectorAll('a')]
-  const sections = [...menu.querySelectorAll('a')].map(link => document.getElementById(link.hash.slice(1)))
-  const mediaGroups = sections.filter(section => section.classList.contains('speaking-media-group'))
+  const panels = [...document.querySelectorAll('[data-press-view]')]
+  const groups = [...document.querySelectorAll('.speaking-media-group')]
+  const form = document.getElementById('media-filters')
+  const search = document.getElementById('media-search')
+  const fields = [...form.querySelectorAll('select')]
+  const filterLabel = form.querySelector('.media-options')
+  const filterFields = document.getElementById('media-fields')
+  const results = document.getElementById('media-results')
+  filterFields.hidden = true
+  filterLabel.hidden = false
+  filterLabel.addEventListener('click', () => {
+    filterFields.hidden = !filterFields.hidden
+    filterLabel.setAttribute('aria-expanded', String(!filterFields.hidden))
+  })
+  const groupLinks = [...document.querySelectorAll('#articles .speaker-library-links a')]
 
-  // Align jumps under the two sticky rows even with larger text or a wrapped wordmark.
   function measure() {
     document.body.style.setProperty('--speaker-header', header.offsetHeight + 'px')
+    document.body.style.setProperty('--speaker-index', bar.offsetHeight + 'px')
   }
   measure()
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header)
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false
-      menu.querySelector('summary').focus()
-    }
-  })
-  document.addEventListener('click', event => {
-    if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false
-  })
-  document.addEventListener('focusin', event => {
-    if (!menu.contains(event.target)) menu.open = false
-  })
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    observer.observe(bar)
+  }
 
-  // Use the topmost section below the controls, including direct visits by hash.
-  let current, frame
-  function markCurrent() {
-    frame = null
-    const start = bar.getBoundingClientRect().bottom + 32
-    let visible = sections[0]
-    for (const section of sections) {
-      if (!section.hidden && section.getBoundingClientRect().top <= start) visible = section
+  // Reuse each source record and its links. No second, abbreviated search index.
+  function makeRow(card) {
+    const row = document.createElement('details')
+    const summary = document.createElement('summary')
+    const info = document.createElement('div')
+    const heading = card.querySelector('h3')
+    const cover = card.querySelector('.press-editorial-cover img')
+    const thumb = document.createElement('span')
+    thumb.className = 'story-thumb'
+    thumb.setAttribute('aria-hidden','true')
+    if (cover) {
+      const image = cover.cloneNode(false)
+      image.alt = ''
+      thumb.append(image)
+    } else {
+      thumb.classList.add('format-' + card.dataset.mediaFormat.split(' ')[0])
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = sections.at(-1)
-    if (visible === current) return
-    current = visible
+    info.className = 'story-title'
+    info.append(card.querySelector('.detail-label'),heading)
+    summary.append(thumb, info, card.querySelector('.media-language'))
+    const body = document.createElement('div')
+    body.className = 'story-body'
+    body.append(...card.childNodes)
+    row.append(summary,body)
+    card.append(row)
+  }
+
+  const previewSize = 3
+  for (const group of groups) {
+    const cards = [...group.querySelectorAll('[data-media-language]')]
+    if (!cards.length) continue
+    cards.forEach(makeRow)
+    const list = cards[0].parentElement
+    list.classList.add('story-list')
+    list.id = group.id + '-list'
+    if (cards.length <= previewSize) continue
+    const more = document.createElement('button')
+    more.type = 'button'
+    more.className = 'more-stories'
+    more.setAttribute('aria-controls',list.id)
+    function expand(open) {
+      list.classList.toggle('preview',!open)
+      more.setAttribute('aria-expanded', String(open))
+      more.textContent = open ? 'Show fewer −' : 'Show ' + (cards.length - previewSize) + ' more +'
+    }
+    more.addEventListener('click', () => {
+      const open = more.getAttribute('aria-expanded') !== 'true'
+      expand(open)
+      updatePreviewCount()
+      if (open) cards[previewSize].querySelector('summary').focus({preventScroll:true})
+      else more.scrollIntoView({block:'nearest'})
+    })
+    expand(false)
+    list.after(more)
+  }
+
+  function updatePreviewCount() {
+    let total = 0
+    let shown = 0
+    for (const group of groups) {
+      const count = group.querySelectorAll('[data-media-language]').length
+      total += count
+      shown += group.querySelector('.story-list.preview') ? previewSize : count
+    }
+    results.textContent = 'Showing ' + shown + ' of ' + total + ' media entries.'
+  }
+
+  function syncLibrary() {
+    const count = fields.filter(field => field.value !== 'all').length
+    filterLabel.textContent = count ? 'Filters (' + count + ')' : 'Filters'
+    const active = Boolean(count || search.value.trim())
+    const panel = form.closest('[data-press-view]')
+    panel.classList.toggle('is-filtered',active)
+    if (!active) updatePreviewCount()
+    form.querySelector('[type="reset"]').hidden = !active
+    for (const link of groupLinks) link.hidden = document.getElementById(link.hash.slice(1)).hidden
+  }
+  // media-filters.js handles matches synchronously before updating the preview.
+  for (const event of ['input','change','reset','submit']) form.addEventListener(event,syncLibrary)
+  syncLibrary()
+
+  function showView() {
+    const target = document.getElementById(location.hash.slice(1))
+    const current = panels.find(panel => !panel.hidden)
+    const active = target?.closest('[data-press-view]') || (target && current) || panels[0]
+    if (target?.hidden && groups.includes(target)) form.reset()
+    for (const panel of panels) panel.hidden = panel !== active
     for (const link of links) {
-      const group = mediaGroups.includes(visible) && link.hash === '#articles' && !menu.contains(link)
-      if (group || link.hash === '#' + visible.id) link.setAttribute('aria-current','location')
+      if (link.hash === '#' + active.dataset.pressView) link.setAttribute('aria-current','page')
       else link.removeAttribute('aria-current')
     }
-  }
-  function queueUpdate() {
-    if (!frame) frame = requestAnimationFrame(markCurrent)
-  }
-  window.addEventListener('scroll', queueUpdate, {passive:true})
-  window.addEventListener('resize', queueUpdate)
-  window.addEventListener('pageshow', queueUpdate)
-  markCurrent()
-
-  // Never offer a jump to a group hidden by a search.
-  const groupLinks = [...document.querySelectorAll('.speaker-contents-panel a,.speaker-library-links a')]
-  function syncGroups() {
-    for (const group of mediaGroups) {
-      for (const link of groupLinks) {
-        if (link.hash === '#' + group.id) link.hidden = group.hidden
-      }
+    if (target) {
+      target.tabIndex = -1
+      target.focus({preventScroll:true})
+      target.scrollIntoView({block:'start',behavior:'instant'})
     }
-    queueUpdate()
   }
-  const filters = new MutationObserver(syncGroups)
-  for (const group of mediaGroups) filters.observe(group, {attributes:true,attributeFilter:['hidden']})
-  syncGroups()
+  window.addEventListener('hashchange',showView)
+  showView()
 
   const copy = document.getElementById('copy-bio')
   const bio = document.getElementById('speaker-short-bio')

@@ -223,10 +223,12 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   assert.match(nav[1],/class="speaker-index" aria-label="Speaking and media sections"/);
   assert.equal(declarations('.speaker-index').position,'sticky');
   assert.equal(declarations('.speaker-index').top,'var(--speaker-header)');
-  assert.match(nav[1],/<a href="#bio">Bio<\/a>/);
-  const index=nav[1].split('<details class="speaker-contents">')[1];
-  assert.deepEqual([...index.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),
-    ['interviews','themes','bio','authored-research','articles','public-work','creative-cultural-work','media-archive','music','projects','contact']);
+  assert.deepEqual([...nav[1].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]), ['speaking','bio','articles','projects']);
+  assert.doesNotMatch(nav[1],/index-wide|<details/);
+  assert.deepEqual([...html.matchAll(/data-press-view="([^"]+)"/g)].map(m=>m[1]), ['speaking','bio','articles','projects']);
+  for (const id of ['interviews','themes','bio','authored-research','articles','public-work','creative-cultural-work','media-archive','music','projects','contact']){
+    assert.equal(html.split('id="'+id+'"').length,2,id);
+  }
   assert.match(css,/\.speaker-index-row > a \{justify-content:center;min-width:44px/);
   assert.match(nav[0],/class="personal-nav[^"]*" aria-label="Primary"/);
   assert.match(nav[0],/href="\/press\/" aria-current="page"/);
@@ -286,10 +288,26 @@ test('phone photos retain complete frames, including wide phones below 761px', (
 test('speaker kit offers an introduction for organizers with copy and select fallback',()=>{
   const intro=html.match(/<p id="speaker-short-bio"[^>]*>([\s\S]+?)<\/p>/)?.[1];
   assert.ok(intro && textContent(intro).split(' ').length<85);
-  assert.match(intro,/Sergey Studio/);
+  assert.match(intro,/Sergey ϟ Studio/);
   assert.match(intro,/NostalgAI Recordz/);
   assert.match(html,/button hidden type="button" id="copy-bio" aria-controls="speaker-short-bio"/);
   const script=readFileSync(new URL('press/sections.js',root),'utf8');
   assert.ok(script.includes("navigator.clipboard.writeText(bio.textContent.trim())"));
   assert.ok(script.includes('selection.selectAllChildren(bio)'));
+});
+
+test('media views retain direct links and each disclosure has a title, source and format',()=>{
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
+  for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.equal(ids.filter(id=>id===anchor).length,1,anchor);
+  }
+  for (const {body,dataset} of entries) {
+    assert.match(body,/<h3\b/);
+    assert.match(body,/class="detail-label"/);
+    assert.match(body,/class="media-language"/);
+    assert.ok(dataset.mediaFormat);
+  }
+  assert.match(html,/aria-controls="media-fields"/);
+  assert.ok(ids.includes('media-fields'));
+  assert.ok(html.indexOf('/press/media-filters.js') < html.indexOf('/press/sections.js'));
 });

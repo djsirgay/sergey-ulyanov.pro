@@ -115,13 +115,14 @@ test('The homepage, About intro and speaker bio link both new projects alongside
     read('press/index.html').split('id="speaker-short-bio"')[1].split('</p>')[0],
   ];
   for(const bio of bios){
-    assert.ok(bio.includes('Sergey Studio') && bio.includes('NostalgAI Recordz'));
+    assert.ok(bio.includes('Sergey ϟ Studio') && bio.includes('NostalgAI Recordz'));
     assert.ok(bio.includes('href="https://usactors.pro/"') && bio.includes('>USActors'));
     assert.ok(bio.includes('href="/first-light/"') && bio.includes('>A New Breath'));
-    assert.doesNotMatch(bio,/two independent businesses/);
+    assert.doesNotMatch(bio,/two independent businesses|Creator of|I launched|I also built/);
+    assert.match(bio,/founder of|founded/i);
   }
   for(const bio of bios.slice(1)){
-    assert.match(bio,/paid work between shoots/);
+    assert.match(bio,/label for musicians in exile/);
     assert.match(bio,/meditation app/);
   }
 });
@@ -129,7 +130,7 @@ test('The homepage, About intro and speaker bio link both new projects alongside
 test('Both founding roles are consistent and the project link is a right-aligned text link below the cards',()=>{
   for(const html of [home,about,read('press/index.html')]){
     assert.match(html,/Founder|founder/);
-    assert.ok(html.includes('Sergey Studio') && html.includes('NostalgAI Recordz'));
+    assert.ok(html.includes('Sergey ϟ Studio') && html.includes('NostalgAI Recordz'));
     if(html!==read('press/index.html')) assert.ok(html.includes('https://www.youtube.com/@Sergey.Studio'));
   }
   assert.ok(home.includes('class="service-link"><a class="text-link" href="/work/">Explore all work ↗'));
@@ -175,4 +176,13 @@ test('The White Square trophy introduces recognition and the Emmy badge credits 
   assert.ok(kramer.includes('https://www.televisionacademy.com/bios/charles-kramer'));
   assert.ok(read('case-studies/x-factor/index.html').includes('English adaptation'));
   assert.ok(read('case-studies/x-factor/index.html').includes('Original Russian poster'));
+});
+
+test('The studio name carries the same lightning mark in case labels and the evidence index',()=>{
+  for (const path of ['scripts/site-content.json','scripts/build-personal-site.py','evidence/index.html',
+    ...['release-to-commerce','video-editing','web-design'].map(slug=>'case-studies/'+slug+'/index.html')]){
+    const page=read(path);
+    assert.ok(page.includes('Sergey ϟ Studio'),path);
+    assert.doesNotMatch(page,/Serg[eé]y Studio/i);
+  }
 });
