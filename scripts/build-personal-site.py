@@ -15,7 +15,7 @@ HEADLINE='Creative Lead & Creative Technologist'
 HOME_TITLE='Creative Lead | Art Direction, Digital Design & Applied AI'
 updated_routes = {route:'2026-12-28' for route in ('/', '/about/', '/work/', '/evidence/', '/recognition/collodi/', '/case-studies/carlo-collodi-200/', '/case-studies/release-to-commerce/')}
 updated_routes.update({c['route']:c['modified'] for c in CASES.values() if c.get('modified')})
-updated_routes.update({'/work-with-me/':'2026-12-30','/press/':'2026-12-30','/about/':'2026-12-30', '/':'2026-12-30'})
+updated_routes.update({'/work-with-me/':'2026-12-30','/press/':'2027-01-01','/about/':'2027-01-01', '/':'2027-01-01'})
 def head(title,description,route='/',image='/assets/work-2026/sergey-green-portrait.webp'):
     profile_page = route in ('/', '/about/')
     modified = updated_routes.get(route, '2026-11-17')
@@ -67,9 +67,10 @@ def write_profile():
 <section class="profile-intro"><div class="wrap profile-grid">
 <div class="profile-copy"><div class="eyebrow">About · Los Angeles</div>
 <h1>Sergéy<br><span>Ulyanov</span><b>.</b></h1>
-<p>I’m a creative lead from Belarus and the founder of two independent businesses.</p>
-<p>At <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio</a>, I combine art direction with hands-on production. I write campaign scripts, direct shoots and build interactive prototypes.</p>
+<p>I’m a creative lead from Belarus and the founder of <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio</a>.</p>
+<p>I set the visual direction for campaigns, write scripts, direct shoots and build interactive prototypes.</p>
 <p>I started <a href="/case-studies/release-to-commerce/">NostalgAI Recordz</a> to help musicians in exile release their work. I designed the vinyl sleeves and built the online store where listeners can buy the records.</p>
+<p>I launched <a href="https://usactors.pro/">USActors</a> to help fellow actors find paid work between shoots. I also built <a href="/first-light/">A New Breath</a>, a meditation app with guided sessions in 12 languages.</p>
 <div class="profile-links"><a class="text-link" href="#experience">Selected work ↓</a><a class="text-link" href="#awards">Awards ↓</a><a class="text-link" href="#recommendations">Recommendations ↓</a><a class="text-link" href="#speaking">Speaking &amp; Media ↓</a></div>
 </div>
 <div class="profile-image"><img src="/assets/work-2026/sergey-green-portrait.webp" alt="Sergéy Ulyanov" width="960" height="1200" fetchpriority="high" decoding="async"></div>
@@ -108,7 +109,7 @@ def write_profile():
     from profile_sections import recognition,recommendations
     proof=projects+recognition(recognitions,orbit)+recommendations(orbit)
     contact='<section class="contact-section" id="contact"><div class="wrap contact-grid"><div><h2>Work with me</h2><p>I’m open to roles across California and remote work on Pacific time.</p><a class="btn primary" href="/work-with-me/#role">Offer a role ↗︎</a></div><div class="profile-links"><a class="btn" href="/work-with-me/#project">Commission a project ↗︎</a><a class="text-link" href="/work/">Portfolio &amp; résumé ↗</a></div></div></section>'
-    header=head('About','Meet Sergéy Ulyanov, Los Angeles creative lead, human rights speaker and founder of Sergey Studio and NostalgAI Recordz.','/about/')
+    header=head('About','Sergéy Ulyanov is a creative lead and human rights speaker in Los Angeles. He founded Sergey Studio and NostalgAI Recordz and created USActors and A New Breath.','/about/')
     header=header.replace('</head>', '<link rel="stylesheet" href="/about/profile.css?v=20261230-recognition"><link rel="stylesheet" href="/about/chronology.css?v=3"><script src="/about/profile.js?v=3" defer></script><script src="/about/voices.js?v=1" defer></script></head>')
     (ROOT/'about').mkdir(exist_ok=True)
     (ROOT/'about/index.html').write_text(mark_outbound(header+nav('/about/')+intro+proof+media+contact+footer()))
@@ -150,8 +151,8 @@ def refresh_navigation():
         if 'class="direct-mail"' not in body and 'class="wrap footer-inner"' in body and route!='/work-with-me/':
             credit='<span>© 2026 SERGÉY ULYANOV · LOS ANGELES</span>'
             body=body.replace(credit,credit+DIRECT_EMAIL,1)
-        if route=='/':
-            body=re.sub(r'("dateModified": *")[0-9-]+',r'\g<1>2026-12-30',body)
+        if route in ('/', '/press/'):
+            body=re.sub(r'("dateModified": *")[0-9-]+',r'\g<1>'+updated_routes[route],body)
         if body!=source: path.write_text(mark_outbound(body))
 
 from work_library import build_work
@@ -174,6 +175,7 @@ home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel
 <h1>Creative ideas.<br><span>Working systems.</span></h1>
 <p class="hero-copy">I connect strategy, storytelling and hands-on production — from brand campaigns and video to digital products and AI-assisted workflows.</p>
 <div class="roles"><div>Founder of <a href="https://www.youtube.com/@Sergey.Studio">Sergey Studio <span>↗︎</span></a> and <a href="https://www.nostalgairecordz.com/">NostalgAI Recordz <span>↗︎</span></a></div>
+<div>Creator of <a href="https://usactors.pro/">USActors <span>↗︎</span></a> and <a href="/first-light/">A New Breath <span>↗︎</span></a></div>
 <a href="/press/">Human Rights Public Speaker <span>↗︎</span></a></div>
 <div class="status">Available for full-time and project work · Authorized to work in the U.S.</div>
 <div class="hero-actions"><a class="btn primary" href="#directions">Explore services ↓</a></div></div>

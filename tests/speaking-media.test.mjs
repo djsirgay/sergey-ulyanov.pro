@@ -157,7 +157,7 @@ test('new media are credited by original source, format and actual segment rathe
   assert.match(belsat[0].body,/35:08/);
   assert.match(belsat[0].body,/September 2026/);
   assert.doesNotMatch(belsat[0].body,/Sep 26|55 tracks|research validation/);
-  assert.match(html,/"dateModified":"2026-12-30"/);
+  assert.match(html,/"dateModified":"2027-01-01"/);
 });
 test('press metadata has readable page-scoped type and primary hover text stays dark',()=>{
   assert.match(css,/\.press-page \.press-source-mark\{font-size:14px/);

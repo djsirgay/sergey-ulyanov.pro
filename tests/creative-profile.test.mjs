@@ -108,6 +108,24 @@ test('Work keeps both public PDF links together above the category controls',()=
   assert.ok(intro.includes('Portfolio PDF ↗') && intro.includes('Résumé PDF ↗'));
 });
 
+test('The homepage, About intro and speaker bio link both new projects alongside the studio and label',()=>{
+  const bios = [
+    home.split('class="roles"')[1].split('class="status"')[0],
+    about.split('class="profile-copy"')[1].split('class="profile-links"')[0],
+    read('press/index.html').split('id="speaker-short-bio"')[1].split('</p>')[0],
+  ];
+  for(const bio of bios){
+    assert.ok(bio.includes('Sergey Studio') && bio.includes('NostalgAI Recordz'));
+    assert.ok(bio.includes('href="https://usactors.pro/"') && bio.includes('>USActors'));
+    assert.ok(bio.includes('href="/first-light/"') && bio.includes('>A New Breath'));
+    assert.doesNotMatch(bio,/two independent businesses/);
+  }
+  for(const bio of bios.slice(1)){
+    assert.match(bio,/paid work between shoots/);
+    assert.match(bio,/meditation app/);
+  }
+});
+
 test('Both founding roles are consistent and the project link is a right-aligned text link below the cards',()=>{
   for(const html of [home,about,read('press/index.html')]){
     assert.match(html,/Founder|founder/);
