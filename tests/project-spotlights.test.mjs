@@ -19,20 +19,42 @@ test('eight projects on About include both live experiences, and Web Design rema
     assert.ok(work.includes('href="' + cases.get(id).route + '"'), id);
 });
 
-test('the homepage logo strip links each brand directly to its matching case', () => {
-  const strip = read('index.html').split('class="brand-grid"')[1].split('</div>')[0];
-  const logos = [...strip.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
-  const ids = ['mcdonalds_mchappy_day', 'volkswagen_tiguan', 'fanta_winter', 'scream7_complex',
-    'sony_entertainment', 'calpoly_aws_ehs', 'basf_frandesa', 'community_campaigns'];
-  assert.equal(logos.length, ids.length);
-  for (const id of ids) {
-    const { route, logo } = cases.get(id);
-    const link = logos.find(([, href]) => href === route);
-    assert.ok(link, id);
-    assert.ok(link[2].includes('src="' + logo + '"'), id);
-    assert.match(link[2], /alt="[^"]+"/);
-    assert.ok(statSync(new URL('..' + logo, import.meta.url)).size > 0, logo);
+const home = read('index.html');
+const strips = [...home.matchAll(/<section class="brand-section"[^>]*>([\s\S]*?)<\/section>/g)];
+
+test('both logo strips can be paused, one after the introduction and one before contact', () => {
+  assert.equal(strips.length, 2);
+  assert.ok(home.indexOf('id="top"') < strips[0].index);
+  assert.ok(strips[0].index < home.indexOf('id="directions"'));
+  assert.ok(home.indexOf('Explore all work ↗') < strips[1].index);
+  assert.ok(strips[1].index < home.indexOf('id="contact"'));
+  for (const [, body] of strips) assert.match(body, /<button [^>]*aria-label="Pause [^"]+"/);
+});
+
+test('each original logo links to the matching case, including partners and community projects', () => {
+  const expected = new Map([
+    ['McDonald’s','mchappy-day'],['Volkswagen','volkswagen'],['Leo Burnett','volkswagen'],
+    ['Coca-Cola','fanta'],['Fanta','fanta'],['Paramount Pictures','scream-7-complex'],
+    ['Complex','scream-7-complex'],['Sony Music','artist-releases'],['AWS','ai-compliance-platform'],
+    ['Cal Poly','ai-compliance-platform'],['BASF','battle-for-the-harvest'],['Frandesa','frandesa'],
+    ['Unilever','together-apart'],['Cornetto','together-apart'],['Société Générale','societe-generale'],
+    ['The X Factor','x-factor'],['UNICEF','youth-media'],['The Global Fund','health-outreach'],
+    ['Human Rights First','refugee-storytelling'],['MageWorx','mageworx']
+  ]);
+  const seen = new Set();
+  for (const [, body] of strips) {
+    const links = [...body.matchAll(/<a href="([^"]+)"[^>]*>\s*<img [^>]*src="([^"]+)"[^>]*alt="([^"]+)"[^>]*>\s*<\/a>/g)];
+    assert.ok(links.length >= 10, 'Each strip needs a complete set of linked marks');
+    for (const [, href, src, name] of links) {
+      assert.equal(href, '/case-studies/' + expected.get(name) + '/', name);
+      assert.ok(!seen.has(src), 'Already featured ' + src);
+      assert.ok(statSync(new URL('..' + src, import.meta.url)).size > 0, src);
+      assert.ok(read(href.slice(1) + 'index.html').includes('<main'), href);
+      expected.delete(name);
+      seen.add(src);
+    }
   }
+  assert.deepEqual([...expected.keys()], []);
 });
 
 test('new project pages expose the original work before the brief and keep every gallery image actionable', () => {

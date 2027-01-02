@@ -168,7 +168,7 @@ if '--work-only' in sys.argv:
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
 description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-beach"></head>')
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-logos"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>
@@ -185,8 +185,54 @@ home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel
 <div class="portrait-universe"><img src="{portrait}" alt="Sergéy Ulyanov with a digital wireframe tracing half of his face" width="1122" height="1402" fetchpriority="high" decoding="async">{orbit()}</div>
 </div></section>''')
 (frag/'01b-routes.html').write_text('')
-brandids=['mcdonalds_mchappy_day','volkswagen_tiguan','fanta_winter','scream7_complex','sony_entertainment','calpoly_aws_ehs','basf_frandesa','community_campaigns']
-(frag/'02-metrics-brands.html').write_text('<section class="brand-section"><div class="wrap"><div class="brand-grid" aria-label="Selected project contexts">'+''.join(f'<a href="{CASES[k]["route"]}"><img class="brand-logo" src="{CASES[k]["logo"]}" alt="{e(CASES[k]["brand"])}" width="140" height="55"></a>' for k in brandids)+'</div><p class="brand-note">Agency campaigns, in-house projects and design concepts. Select a logo to see my role.</p></div></section>')
+# Each mark opens the work that explains the relationship, including work through partners.
+# The last value gives the mark an optical width at the 16px desktop scale.
+campaign_marks=[
+    ('McDonald’s','mcdonalds_mchappy_day',None,61),
+    ('Volkswagen','volkswagen_tiguan',None,56),
+    ('Coca-Cola','fanta_winter',None,128),
+    ('Paramount Pictures','scream7_complex',None,79),
+    ('Sony Music','sony_entertainment',None,155),
+    ('AWS','calpoly_aws_ehs',None,77),
+    ('Unilever','cornetto_together_apart',None,55),
+    ('Société Générale','societe_generale',None,144),
+    ('BASF','basf_frandesa',None,104),
+    ('Leo Burnett','volkswagen_tiguan','leo-burnett.png',150),
+]
+project_marks=[
+    ('The X Factor','x_factor','the-x-factor.png',67),
+    ('Complex','scream7_complex','/about/marks/complex.svg',114),
+    ('Fanta','fanta_winter','fanta_winter-logo.png',62),
+    ('UNICEF','youth-media','community_campaigns-logo.svg',130),
+    ('Cornetto','cornetto_together_apart','cornetto_together_apart-logo.png',82),
+    ('Cal Poly','calpoly_aws_ehs','/about/marks/calpoly.svg',124),
+    ('The Global Fund','health-outreach','global-fund.svg',130),
+    ('MageWorx','mageworx_commerce',None,125),
+    ('Frandesa','frandesa',None,113),
+    ('Human Rights First','refugee-storytelling','human-rights-first.svg',92),
+]
+
+def brand_strip(marks, label, *, reverse=False):
+    links=[]
+    for name,key,asset,width in marks:
+        case=CASES.get(key,{})
+        route=case.get('route',f'/case-studies/{key}/')
+        asset=asset or case['logo']
+        src=asset if asset.startswith('/') else '/assets/work-2026/'+asset
+        links.append(f'<a href="{route}"><img class="brand-logo" src="{src}" alt="{e(name)}" width="{width}" height="56" style="width:{width/16:g}em" decoding="async"></a>')
+    direction=' data-reverse' if reverse else ''
+    note='' if reverse else '<p class="brand-note">Agency campaigns, in-house projects and design concepts. Select a logo to see my role.</p>'
+    return f'''<section class="brand-section" aria-label="{label}"{direction}><div class="wrap">
+<div class="brand-row">
+<div class="brand-window"><div class="brand-track"><div class="brand-set">
+{chr(10).join(links)}
+</div></div></div>
+<button type="button" class="brand-toggle" aria-label="Pause logo animation" hidden>
+<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/><path d="M6 3l11 7-11 7z"/></svg>
+</button></div>{note}</div></section>'''
+
+(frag/'02-metrics-brands.html').write_text(brand_strip(campaign_marks,'Selected brands and agencies'))
+(frag/'03-project-marks.html').write_text(brand_strip(project_marks,'Entertainment, technology and community projects',reverse=True))
 # Direction links use the same covers and filters as the Work index.
 from work_library import art, COVERS, INDEX
 disciplines=[
@@ -241,7 +287,7 @@ contact='''<section class="contact-section" id="contact" aria-labelledby="projec
 <a href="/work-with-me/#speaking" data-track="media_brief">Invite me to speak <span aria-hidden="true">↗︎</span></a>
 <a href="/work-with-me/#collaboration" data-track="collaboration_brief">Collaborate <span aria-hidden="true">↗︎</span></a></div></div></section>'''
 home_footer=footer(direct=False).replace('<a href="/work-with-me/">WORK WITH ME</a>', '<a id="community" href="/work/#community">COMMUNITY</a> · <a id="research" href="/work/#research">RESEARCH</a>').replace('<a href="/evidence/#awards">','<a id="recognition" href="/evidence/#awards">')
-(frag/'06-contact-tail.html').write_text(contact+home_footer)
+(frag/'06-contact-tail.html').write_text(contact+home_footer.replace('/site.js?v=20261230-nav','/site.js?v=20270101-logos'))
 if '--home-only' in sys.argv:
     refresh_navigation()
     sys.exit(0)

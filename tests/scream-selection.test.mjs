@@ -61,9 +61,10 @@ test('the source, About, Work and recognition record consistently identify the e
  const record=read('evidence/index.html').split('id="award-complex"')[1].split('</article>')[0];
  assert.match(record,/My poster “IN PROGRESS” was one of the winning works exhibited at Complex LA in February 2026/);
  assert.match(record,/href="\/recognition\/complex\/"/);
- const brandLink=read('index.html').split('href="'+project.route+'"')[1].split('</a>')[0];
- assert.ok(brandLink.includes('src="'+project.logo+'"'));
- assert.match(brandLink,/alt="Paramount Pictures \/ Complex"/);
+ const brandLinks=read('index.html').split('href="'+project.route+'"').slice(1).map(link=>link.split('</a>')[0]);
+ for(const [name,src] of [['Paramount Pictures',project.logo],['Complex','/about/marks/complex.svg']]){
+  assert.ok(brandLinks.some(link=>link.includes('src="'+src+'"') && link.includes('alt="'+name+'"')),name);
+ }
 });
 
 test('award page distinguishes the fog design from the work on display and preserves the evidence',()=>{
