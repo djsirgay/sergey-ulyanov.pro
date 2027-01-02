@@ -111,10 +111,35 @@
   for (const event of ['input','change','reset','submit']) form.addEventListener(event,syncLibrary)
   syncLibrary()
 
+  // One project can belong to several subjects. Share the filtered view by URL.
+  const projects = document.getElementById('projects')
+  const filters = projects.querySelector('.project-filters')
+  const topics = [...filters.querySelectorAll('[data-project-filter]')]
+  const cards = [...projects.querySelectorAll('[data-project-topics]')]
+  const matches = (card, topic) =>
+    topic === 'all' || card.dataset.projectTopics.split(' ').includes(topic)
+  for (const link of topics) {
+    const count = document.createElement('small')
+    count.textContent = cards.filter(card => matches(card, link.dataset.projectFilter)).length
+    link.append(' ', count)
+  }
+  filters.hidden = false
+
+  function filterProjects(target) {
+    const selected = topics.find(link => link.hash === '#' + target?.id) || topics[0]
+    for (const link of topics) {
+      if (link === selected) link.setAttribute('aria-current','true')
+      else link.removeAttribute('aria-current')
+    }
+    for (const card of cards) card.hidden = !matches(card, selected.dataset.projectFilter)
+    projects.classList.toggle('by-topic', selected !== topics[0])
+  }
+
   function showView() {
     const target = document.getElementById(location.hash.slice(1))
     const current = panels.find(panel => !panel.hidden)
     const active = target?.closest('[data-press-view]') || (target && current) || panels[0]
+    if (active.dataset.pressView === 'projects') filterProjects(target)
     if (target?.hidden && groups.includes(target)) form.reset()
     for (const panel of panels) panel.hidden = panel !== active
     for (const link of links) {
@@ -122,9 +147,13 @@
       else link.removeAttribute('aria-current')
     }
     if (target) {
-      target.tabIndex = -1
-      target.focus({preventScroll:true})
-      target.scrollIntoView({block:'start',behavior:'instant'})
+      const topic = topics.find(link => link.hash === location.hash)
+      const start = topic ? projects : target
+      if (!topic || document.activeElement !== topic) {
+        start.tabIndex = -1
+        start.focus({preventScroll:true})
+      }
+      start.scrollIntoView({block:'start',behavior:'instant'})
     }
   }
   window.addEventListener('hashchange',showView)

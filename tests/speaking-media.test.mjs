@@ -223,9 +223,9 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   assert.match(nav[1],/class="speaker-index" aria-label="Speaking and media sections"/);
   assert.equal(declarations('.speaker-index').position,'sticky');
   assert.equal(declarations('.speaker-index').top,'var(--speaker-header)');
-  assert.deepEqual([...nav[1].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]), ['speaking','bio','articles','projects']);
+  assert.deepEqual([...nav[1].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]), ['speaking','articles','projects','bio']);
   assert.doesNotMatch(nav[1],/index-wide|<details/);
-  assert.deepEqual([...html.matchAll(/data-press-view="([^"]+)"/g)].map(m=>m[1]), ['speaking','bio','articles','projects']);
+  assert.deepEqual([...html.matchAll(/data-press-view="([^"]+)"/g)].map(m=>m[1]), ['speaking','articles','projects','bio']);
   for (const id of ['interviews','themes','bio','authored-research','articles','public-work','creative-cultural-work','media-archive','music','projects','contact']){
     assert.equal(html.split('id="'+id+'"').length,2,id);
   }
@@ -238,7 +238,7 @@ test('homepage typography and reachable mobile navigation remain deliberate',()=
   assert.match(shared,/\.personal-nav \.nav-links > a\s*[,{}][^{]*\{[^}]*min-height:\s*44px/);
   const hero=html.match(/<section class="speaking-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1]||'';
   assert.match(hero,/<a class="btn primary" href="\/work-with-me\/#speaking">Invite me to speak/);
-  assert.match(hero,/<a class="speaking-link" href="#articles">Browse the media library/);
+  assert.match(hero,/<a class="speaking-link" href="#articles">Explore all 30 interviews and stories/);
   assert.equal(declarations('.speaking-actions').display,'flex');
   assert.equal(declarations('.speaking-link')['min-height'],'44px');
   const contact=html.split('id="contact"')[1].split('</section>')[0];
@@ -313,7 +313,7 @@ test('media views retain direct links and each disclosure has a title, source an
 });
 
 test('the speaker introduction and downloadable portrait work independently',()=>{
-  const bio = html.split('data-press-view="bio"')[1].split('data-press-view="articles"')[0];
+  const bio = html.split('data-press-view="bio"')[1].split('id="contact"')[0];
   const intro = bio.split('id="speaker-short-bio"')[1].split('</p>')[0];
   assert.match(intro, /LGBTQ\+ rights and the immigrant experience/);
   assert.match(bio, /href="\/assets\/work-2026\/sergey-green-portrait.webp" download=/);
@@ -321,7 +321,7 @@ test('the speaker introduction and downloadable portrait work independently',()=
 });
 
 test('Projects keeps old anchors and links directly to teaching, research and community work',()=>{
-  const projects = html.split('data-press-view="projects"')[1].split('id="contact"')[0];
+  const projects = html.split('data-press-view="projects"')[1].split('data-press-view="bio"')[0];
   for (const id of ['music','authored-research','related-work']) {
     assert.equal(projects.split('id="'+id+'"').length, 2);
   }
@@ -329,5 +329,34 @@ test('Projects keeps old anchors and links directly to teaching, research and co
     '/joyofphonetics/?guide=student','/downloads/GUCHNA-Technical-Report-v1.0.pdf',
     ...['belarusian-language-systems','release-to-commerce','ai-compliance-platform','community-advocacy'].map(slug=>'/case-studies/'+slug+'/')]){
     assert.ok(projects.includes('href="'+url+'"'),url);
+  }
+});
+
+test('speaker landing gives the media count, profile and story without claiming an award',()=>{
+  const landing=html.split('data-press-view="speaking"')[1].split('data-press-view="articles"')[0];
+  assert.ok(landing.includes('Explore all '+entries.length+' interviews and stories'));
+  assert.ok(landing.includes('www.refugeestorytellerscollective.org/members/sergy-ulyanov'));
+  assert.ok(landing.includes('www.humanrightsfirst.org/library/never-lose-yourself'));
+  assert.doesNotMatch(landing,/award-winning|spokesperson|speaker for Human Rights First/i);
+});
+
+test('project counts follow a single collection, with deep links and first-party evidence',()=>{
+  const collection=html.split('data-press-view="projects"')[1].split('data-press-view="bio"')[0];
+  const topics=[...collection.matchAll(/data-project-topics="([^"]+)"/g)].map(m=>tokens(m[1]));
+  const filters=[...collection.matchAll(/data-project-filter="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(topics.length,12);
+  assert.deepEqual(filters,['all','research','ai','learning','music','community']);
+  for(const key of filters.slice(1)){
+    const anchor='id="projects-'+key+'"';
+    assert.ok(collection.split('<header class="project-lead">')[0].includes(anchor));
+    assert.ok(collection.includes('href="#projects-'+key+'" data-project-filter="'+key+'"'));
+    assert.equal(topics.filter(t=>t.includes(key)).length, {research:4, ai:5, learning:3, music:5, community:2}[key]);
+  }
+  assert.ok(topics.flat().every(t=>filters.includes(t)));
+  assert.ok(collection.includes('https://soundcloud.com/djsirgay/belarus'));
+  assert.match(collection,/55 Belarusian-language tracks/);
+  assert.doesNotMatch(collection,/I (performed|played) at Burning Man|Stanford/);
+  for(const address of ['https://research.sergey-ulyanov.pro/protocol/?lang=en#instrument','/first-light/','/case-studies/label-operations/','https://www.refugeestorytellerscollective.org/members/sergy-ulyanov']){
+    assert.ok(collection.includes('href="'+address+'"'),address);
   }
 });
