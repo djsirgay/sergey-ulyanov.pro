@@ -79,21 +79,13 @@
     return 'link_click';
   };
   // Add one visual repeat before link tracking is bound. Only the originals are tab stops.
-  document.querySelectorAll('.brand-row').forEach(row=>{
-    const viewport=row.querySelector('.brand-window');
+  document.querySelectorAll('.brand-window').forEach(viewport=>{
     const group=viewport.querySelector('.brand-set');
     const repeat=group.cloneNode(true);
     repeat.setAttribute('aria-hidden','true');
     repeat.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
     group.after(repeat);
     viewport.classList.add('is-moving');
-    const button=row.querySelector('.brand-toggle');
-    button.hidden=false;
-    button.setAttribute('aria-pressed','false');
-    button.addEventListener('click',()=>{
-      const paused=viewport.classList.toggle('is-paused');
-      button.setAttribute('aria-pressed',String(paused));
-    });
     viewport.addEventListener('focusin',event=>{
       if(event.target.matches('a:focus-visible')){
         event.target.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});

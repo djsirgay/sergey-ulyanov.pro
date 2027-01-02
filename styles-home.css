@@ -103,23 +103,20 @@ h2 span,.subhead span{color:var(--lime)}
 /* Each track travels by one complete set. Equal end padding keeps the join seamless. */
 .brand-section{padding-bottom:12px}
 .brand-section[data-reverse]{padding-bottom:20px;--drift:50s reverse}
-.brand-row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 0 11px}
+.brand-row{border-top:1px solid var(--line);padding:15px 0 11px}
 .brand-section[data-reverse] .brand-row{padding-top:24px}
-.brand-window{min-width:0;flex:1;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#557b3a transparent}
+.brand-window{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#557b3a transparent}
 .brand-track,.brand-set{width:max-content;display:flex;align-items:center}
 .brand-set{font-size:clamp(12px,1.25vw,16px)}
 .brand-set a{display:grid;place-items:center;height:4.5em;padding:0 2.1em;outline-offset:-3px}
-.brand-set a:focus-visible,.brand-toggle:focus-visible{outline:2px solid var(--lime)}
+.brand-set a:focus-visible{outline:2px solid var(--lime)}
 .brand-set .brand-logo{height:3.5em;max-width:none;max-height:none;opacity:.92;transition:opacity .16s,transform .2s}
 .brand-set a:is(:hover,:focus-visible) .brand-logo{opacity:1;transform:scale(1.06)}
 .brand-set img[alt="Société Générale"]{filter:none;margin-right:-2em}
 .brand-set img[alt="Cal Poly"]{filter:grayscale(1)}
 .brand-set img[alt="The X Factor"]{filter:none;height:4.1em}
 .brand-section .brand-note{margin:0 auto 6px;letter-spacing:.02em}
-.brand-toggle{display:grid;place-items:center;padding:0;background:none;color:var(--muted);border:0;min-width:44px;height:44px;cursor:pointer;border-radius:50%}
-.brand-toggle:before{content:"";position:absolute;border:1px solid #414c43;border-radius:50%;width:32px;height:32px}
-.brand-toggle:is(:hover,:focus-visible,[aria-pressed="true"]){color:var(--lime)}
-.brand-toggle[hidden],.brand-toggle[aria-pressed="true"] path:first-child,.brand-toggle:not([aria-pressed="true"]) path:last-child,.brand-set[aria-hidden]{display:none}
+.brand-set[aria-hidden]{display:none}
 @keyframes logo-drift{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:no-preference){
   .brand-window.is-moving:where(:not(:has(a:focus-visible))){
@@ -127,18 +124,17 @@ h2 span,.subhead span{color:var(--lime)}
   }
   .is-moving:where(:not(:has(a:focus-visible))) .brand-set[aria-hidden]{display:flex}
   .is-moving:where(:not(:has(a:focus-visible))) .brand-track{animation:logo-drift var(--drift,45s normal) linear infinite}
-  .brand-window:is(.is-paused,:active) .brand-track{animation-play-state:paused}
+  .brand-window:active .brand-track{animation-play-state:paused}
 }
 @media(hover:hover){.brand-window:hover .brand-track{animation-play-state:paused}}
 @media(max-width:760px){
   .brand-set a{padding-inline:1.65em}
-  .brand-row{gap:5px;padding:10px 0}
+  .brand-row{padding:10px 0}
   .brand-section[data-reverse]{padding-bottom:10px}
   .brand-section[data-reverse] .brand-row{padding-top:16px}
   .brand-section .brand-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-toggle{display:none}
   .brand-track{width:100%}
   .brand-set a:hover .brand-logo{transform:none}
   .brand-set{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 0}

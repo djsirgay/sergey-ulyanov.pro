@@ -22,13 +22,13 @@ test('eight projects on About include both live experiences, and Web Design rema
 const home = read('index.html');
 const strips = [...home.matchAll(/<section class="brand-section"[^>]*>([\s\S]*?)<\/section>/g)];
 
-test('both logo strips can be paused, one after the introduction and one before contact', () => {
+test('the two logo strips leave the full row for links without pause buttons', () => {
   assert.equal(strips.length, 2);
   assert.ok(home.indexOf('id="top"') < strips[0].index);
   assert.ok(strips[0].index < home.indexOf('id="directions"'));
   assert.ok(home.indexOf('Explore all work ↗') < strips[1].index);
   assert.ok(strips[1].index < home.indexOf('id="contact"'));
-  for (const [, body] of strips) assert.match(body, /<button [^>]*aria-label="Pause [^"]+"/);
+  for (const [, body] of strips) assert.doesNotMatch(body, /<button\b|Pause logo animation/);
 });
 
 test('each original logo links to the matching case, including partners and community projects', () => {

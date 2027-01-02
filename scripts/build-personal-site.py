@@ -168,7 +168,7 @@ if '--work-only' in sys.argv:
 frag=ROOT/'site-fragments'
 portrait='/assets/work-2026/sergey-digital-portrait.webp'
 description='Creative direction in Los Angeles. Explore services in advertising, web design, applied AI, live events, film and packaging, or get in touch with Sergéy Ulyanov.'
-home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-logos"></head>')
+home_head=head(HOME_TITLE,description,'/',portrait).replace('</head>','<link rel="stylesheet" href="/styles-home.css?v=20270101-marks"></head>')
 (frag/'00-head.html').write_text(home_head+nav()+'<main id="main">')
 (frag/'01-hero.html').write_text(f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-text"><div class="eyebrow">Sergéy Ulyanov · Creative lead · Los Angeles</div>
@@ -226,10 +226,7 @@ def brand_strip(marks, label, *, reverse=False):
 <div class="brand-row">
 <div class="brand-window"><div class="brand-track"><div class="brand-set">
 {chr(10).join(links)}
-</div></div></div>
-<button type="button" class="brand-toggle" aria-label="Pause logo animation" hidden>
-<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/><path d="M6 3l11 7-11 7z"/></svg>
-</button></div>{note}</div></section>'''
+</div></div></div></div>{note}</div></section>'''
 
 (frag/'02-metrics-brands.html').write_text(brand_strip(campaign_marks,'Selected brands and agencies'))
 (frag/'03-project-marks.html').write_text(brand_strip(project_marks,'Entertainment, technology and community projects',reverse=True))
@@ -287,7 +284,7 @@ contact='''<section class="contact-section" id="contact" aria-labelledby="projec
 <a href="/work-with-me/#speaking" data-track="media_brief">Invite me to speak <span aria-hidden="true">↗︎</span></a>
 <a href="/work-with-me/#collaboration" data-track="collaboration_brief">Collaborate <span aria-hidden="true">↗︎</span></a></div></div></section>'''
 home_footer=footer(direct=False).replace('<a href="/work-with-me/">WORK WITH ME</a>', '<a id="community" href="/work/#community">COMMUNITY</a> · <a id="research" href="/work/#research">RESEARCH</a>').replace('<a href="/evidence/#awards">','<a id="recognition" href="/evidence/#awards">')
-(frag/'06-contact-tail.html').write_text(contact+home_footer.replace('/site.js?v=20261230-nav','/site.js?v=20270101-logos'))
+(frag/'06-contact-tail.html').write_text(contact+home_footer.replace('/site.js?v=20261230-nav','/site.js?v=20270101-marks'))
 if '--home-only' in sys.argv:
     refresh_navigation()
     sys.exit(0)
